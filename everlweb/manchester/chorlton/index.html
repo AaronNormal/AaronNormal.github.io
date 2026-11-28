@@ -1311,6 +1311,47 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   nav.jnav .links,nav.hn .hlinks{gap:14px!important}
   nav.jnav .links a,nav.hn .hlinks a{font-size:14px!important}
 }
+/* ---- Phone polish batch, 28 Nov (audit-mobile #6 #9 #10 #12, contrast). Phones only; laptop untouched. ---- */
+@media (max-width:760px){
+  /* #6 no lone last words */
+  p,li,summary,dd,figcaption,label,blockquote{text-wrap:pretty}
+  h1,h2,h3,h4,summary,.btn{text-wrap:balance}
+  .tick a,.fnote a,.btn{white-space:nowrap}
+  /* #9 44pt taps */
+  nav.jnav .mnu,.mnu{min-width:44px!important;min-height:44px!important}
+  .dr-x{width:44px!important;height:44px!important}
+  .tabs button{min-height:44px!important}
+  footer.f .soc a{width:44px!important;height:44px!important}
+  .fq-more a,.ccx-else a,.notcity a,.rhead a,.cx-more a,a.back,.hs a[href^="mailto"],.dl section a[href^="mailto"],.fnote a{display:inline-block;padding-block:11px;margin-block:-11px}
+  /* #10 the closing card's line reads on the city-lights photo */
+  .jcta::before{background:linear-gradient(180deg,rgba(5,7,12,.9) 0,rgba(5,7,12,.8) 55%,rgba(5,7,12,.62) 78%,rgba(5,7,12,.82) 100%)!important}
+  .jcta p{color:#e6e9f0!important}
+  /* #12 sentence case, no uppercase micro-labels */
+  footer.f .fx-cols b{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
+  .fk{text-transform:none!important;letter-spacing:0!important;font-family:inherit!important;font-size:12.5px!important}
+  /* contrast: footer headings and copyright, legal 'Last updated' */
+  footer.f .fx-cols b,footer.f .copy{color:#8c93a6!important}
+  .dl .dl-upd{color:#6b7284!important}
+}
+/* Short phones (iPhone SE size): the hero headline sits on the lit skyline, so give it a soft shadow and dim the city a touch (28 Nov, audit-mobile #14) */
+@media (max-width:760px) and (max-height:620px){
+  html:not(.sky-light) .nx .s1.sky .cap h1,html:not(.sky-light) .nx .s1.sky .cap p{text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.45)}
+  html:not(.sky-light) .nx .s1 .skyimg{filter:brightness(.72)}
+}
+/* Tablets: the hero trust line in sentence case, not mono capitals (rule 7) */
+@media (min-width:761px) and (max-width:1000px){
+  .nx .s1 .trust,.nx .s1 .trust span{text-transform:none!important;letter-spacing:0!important;font-family:inherit!important;font-size:13px!important}
+}
+/* Something more page on phones: 64px section rhythm (was 96+96 of empty dark), no Home link over the hero photo (28 Nov, audit-mobile #15) */
+@media (max-width:760px){
+  .site:has(.prom) section.sec{padding-top:64px!important;padding-bottom:64px!important}
+  .site:has(.prom) section.sec.faq{padding-top:0!important}
+  .site:has(.prom) .crumb{display:none!important}
+}
+@media (max-width:760px){
+  a.logo,nav.hn a.hl{min-height:44px;display:inline-flex!important;align-items:center}
+  a[href^="mailto"],.notcity a{display:inline-block;padding-block:11px;margin-block:-11px}
+}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
 <div hidden aria-hidden="true" id="pvstub"><button id="vLap"></button><button id="vPhone"></button><button id="showToday"></button><button id="closeOv"></button><div id="ov"></div></div>
@@ -1493,7 +1534,7 @@ function centre(smooth){var b=blk();if(!b)return false;var r=b.getBoundingClient
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!/#get$/.test(h))return;if(a.pathname!==location.pathname||!document.getElementById('get'))return;e.preventDefault();var d=document.getElementById('drawer');if(d&&!d.hidden){var x=d.querySelector('.dr-x');x&&x.click();setTimeout(function(){centre(true)},360)}else centre(true);history.replaceState(null,'','#get')},true);
 if(location.hash==='#get')addEventListener('load',function(){setTimeout(function(){centre(false)},60)})})();</script><!--/ev:polishjs--><!--ev:mobjs--><script>(function(){if(!matchMedia('(max-width:760px)').matches)return;
 var dock=document.getElementById('dock'),seen=new Set();
-if(dock&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});dock.classList.toggle('evh',seen.size>0)});document.querySelectorAll('.badges,a.req,a.hget,.close .btn').forEach(function(el){if(!el.closest('#dock'))io.observe(el)})}
+if(dock&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});dock.classList.toggle('evh',seen.size>0)});document.querySelectorAll('.badges,a.req,a.hget,.close .btn,footer.f,#cform').forEach(function(el){if(!el.closest('#dock'))io.observe(el)})}
 document.querySelectorAll('.scr .loc').forEach(function(l){l.innerHTML=l.innerHTML.replace(/[A-Z][A-Z\u2019']+/g,function(w){return w[0]+w.slice(1).toLowerCase()})});
 var android=/Android/.test(navigator.userAgent),ob=document.querySelectorAll('.s1 .cap2 .badges.sb .badge');ob.forEach(function(b){var gp=!!b.querySelector('svg.gp');if(android===gp)b.classList.add('own');var t=b.querySelector('b');if(t){t.className='bl';t.textContent=gp?'Get it on Google Play':'Download on the App Store'}b.href='https://everl.com/app';b.setAttribute('aria-label',gp?'Get Everl on Google Play':'Download Everl on the App Store')});
 var SC=[].slice.call(document.querySelectorAll('.stry .st-scr'));if(SC.length){var nat=function(el){var t=el.parentNode.getBoundingClientRect().top+scrollY,c=el.parentNode.firstElementChild;while(c&&c!==el){t+=c.offsetHeight;c=c.nextElementSibling}return t};var sf=function(){var y=scrollY,vh=innerHeight,k=2e-6*Math.pow(800/vh,2);SC.forEach(function(sc){var c=sc.querySelector('.st-c');if(!c)return;var n=nat(sc)+.18*vh,o=(y>n&&sc.classList.contains('st-a'))?1:1-k*Math.pow(y-n,2),tr=Math.max(-80,Math.min(80,(n-y)*.1));c.style.opacity=Math.max(0,Math.min(1,o)).toFixed(3);c.style.transform='translate3d(0,'+tr.toFixed(1)+'px,0)'})};addEventListener('scroll',function(){requestAnimationFrame(sf)},{passive:true});sf()}
