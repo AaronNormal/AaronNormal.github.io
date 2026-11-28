@@ -608,6 +608,10 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
 }
 /* Phones, day sky: trust lines in dark ink so they read on the pale sky (28 Nov, audit #1). */
 @media (max-width:760px){html.sky-light .s1 .cap2 .trust{color:#46536b!important}}
+/* Phones: no Get Everl button in any page header (menu + floating button cover it), like the homepage (28 Nov). */
+@media (max-width:760px){.site .jnav .btn.dark,.site nav.nav .in>a.btn,.site nav.nav .hget{display:none!important}}
+/* Phones: sheen on "Everl+" in the menu card (28 Nov). */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){.dr a.dr-plus .dr-plus-t{background:linear-gradient(100deg,#c9cfdb 0%,#c9cfdb 36%,#f4f6fb 47%,#ffffff 50%,#f4f6fb 53%,#c9cfdb 64%,#c9cfdb 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:evsheen 4.5s cubic-bezier(.4,0,.2,1) .6s infinite}}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip--><p><a href="/everlweb/">Go to the Everl homepage</a></p><!--ev:polishjs--><script>(function(){var d=document.getElementById('drawer');if(!d)return;var H=document.documentElement,sy=0;
 function sibs(){var p=d.parentElement;return p?[].slice.call(p.children).filter(function(e){return e!==d&&e.tagName!=='SCRIPT'}):[]}
 function sync(){var open=!d.hidden;if(open){sy=scrollY;H.style.overflow='hidden';sibs().forEach(function(e){e.setAttribute('inert','')})}else{H.style.overflow='';sibs().forEach(function(e){e.removeAttribute('inert')})}}
