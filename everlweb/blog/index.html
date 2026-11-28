@@ -906,6 +906,22 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   a.logo,nav.hn a.hl{min-height:44px;display:inline-flex!important;align-items:center}
   a[href^="mailto"],.notcity a{display:inline-block;padding-block:11px;margin-block:-11px}
 }
+/* Phones, homepage: the top bar comes back on scroll up (28 Nov). Dark glass bar, white logo and menu on both skies. */
+.hn-float{display:none}
+@media (max-width:760px){
+  .site nav.hn.hn-float{display:flex;position:fixed!important;top:0!important;left:0;right:0;z-index:70;transform:translateY(-110%);transition:transform .28s ease;background:rgba(9,12,20,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+  .site nav.hn.hn-float.on{transform:none}
+  .site nav.hn.hn-float .hl{color:#fff!important}
+  .site nav.hn.hn-float .mnu{border-color:rgba(255,255,255,.28)!important;background:rgba(255,255,255,.1)!important;color:#fff!important}
+  .site nav.hn.hn-float .mnu span{background:#fff!important;width:18px;height:2px;border-radius:2px;display:block}
+  .site nav.hn.hn-float{align-items:center;gap:0;height:auto;min-height:64px;padding:10px 20px!important;padding-top:calc(10px + env(safe-area-inset-top,0px))!important;box-sizing:border-box}
+  .site nav.hn.hn-float .hlinks,.site nav.hn.hn-float .hget{display:none!important}
+  .site nav.hn.hn-float .sp{flex:1}
+  .site nav.hn.hn-float .hl{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.03em;text-decoration:none}
+  .site nav.hn.hn-float .hsw{position:relative;display:block;width:34px;height:20px;border-radius:99px;background:#34C759;box-shadow:0 0 18px rgba(52,199,89,.35);flex:none}
+  .site nav.hn.hn-float .hsw::after{content:"";position:absolute;top:2px;left:16px;width:16px;height:16px;border-radius:50%;background:#fff}
+  .site nav.hn.hn-float .mnu{display:inline-grid!important;width:44px;height:44px;border-radius:14px;margin-left:auto;align-content:center;justify-items:center;gap:6px;padding:0}
+}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip--><div hidden aria-hidden="true" id="pvstub"><button id="vLap"></button><button id="vPhone"></button><button id="showToday"></button><button id="closeOv"></button><div id="ov"></div></div>
 <div class="stage" id="stage"><div class="site"><nav class="jnav"><div class="in"><a class="logo" href="/everlweb/" aria-label="Everl home"><span class="sw"></span>everl</a><span class="sp"></span><div class="links"><a href="/everlweb/#how">How it works</a><a href="/everlweb/safety">Safety</a><a href="/everlweb/cities">Cities</a><a href="/everlweb/blog" class="on">Blog</a><a href="/everlweb/#up-for-more">Something more<span class="t18">18+</span></a></div><a class="btn dark" href="/everlweb/#get">Get Everl</a><button class="mnu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button></div></nav>
 <main class="in" id="main" tabindex="-1">
@@ -953,4 +969,9 @@ var SC=[].slice.call(document.querySelectorAll('.stry .st-scr'));if(SC.length){v
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches){var PR=[];[].slice.call(document.querySelectorAll('.nx .stk')).forEach(function(w,i,a){if(i<a.length-1&&w.firstElementChild)PR.push([w.firstElementChild,a[i+1]])});var sa=document.querySelector('.stry .st-a'),sb=document.querySelector('.stry .st-b');if(sa&&sb)PR.push([sa,sb]);
 PR.forEach(function(p){var d=document.createElement('i');d.className='evdim';d.setAttribute('aria-hidden','true');p[0].appendChild(d);p.push(d)});
 var dm=function(){var vh=innerHeight;PR.forEach(function(p){var c=Math.max(0,Math.min(1,(vh-p[1].getBoundingClientRect().top)/vh));p[2].style.opacity=(c*.6).toFixed(3)})};addEventListener('scroll',function(){requestAnimationFrame(dm)},{passive:true});dm()}
+/* homepage: the top bar lives in the first screen and scrolls away; a copy slides back in when you scroll up (28 Nov) */
+var hn=document.querySelector('.s1 nav.hn');if(hn){var fl=hn.cloneNode(true);fl.classList.add('hn-float');fl.setAttribute('aria-hidden','true');fl.querySelectorAll('a,button').forEach(function(x){x.tabIndex=-1});
+var om=hn.querySelector('.mnu'),cm=fl.querySelector('.mnu');if(cm&&om)cm.addEventListener('click',function(e){e.preventDefault();om.click()});
+(document.querySelector('.site')||document.body).appendChild(fl);var ly=scrollY,tk=false,setOn=function(on){fl.classList.toggle('on',on);fl.setAttribute('aria-hidden',on?'false':'true');fl.querySelectorAll('a,button').forEach(function(x){x.tabIndex=on?0:-1})};
+addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var y=scrollY;if(y<innerHeight*.9)setOn(false);else if(y<ly-6)setOn(true);else if(y>ly+6)setOn(false);if(Math.abs(y-ly)>6)ly=y})},{passive:true})}
 })();</script><!--/ev:mobjs--></body></html>
