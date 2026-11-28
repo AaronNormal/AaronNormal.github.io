@@ -1255,9 +1255,9 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .site .cty:has(.lf)::before{background:linear-gradient(180deg,rgba(5,7,12,.3) 0,rgba(5,7,12,0) 18%,rgba(5,7,12,.55) 34%,rgba(5,7,12,.88) 48%,rgba(5,7,12,.95) 100%)}
   .site .cty .lf{grid-template-columns:1fr;gap:10px;margin-top:16px}
   .site .cty .lf .inp{grid-column:1;grid-row:1;height:50px}
-  .site .cty .lf .btn{grid-column:1;grid-row:2;width:100%;height:50px}
-  .site .cty form.lf .tick{grid-column:1!important;grid-row:3!important;font-size:14px;line-height:1.4;gap:10px;margin-top:2px}
-  .site .cty form.lf .tick.upd{grid-row:4!important}
+  .site .cty .lf .btn{grid-column:1;grid-row:4;width:100%;height:50px;margin-top:4px}
+  .site .cty form.lf .tick{grid-column:1!important;grid-row:2!important;font-size:14px;line-height:1.4;gap:10px;margin-top:2px}
+  .site .cty form.lf .tick.upd{grid-row:3!important} /* ticks above the button (28 Nov, audit #6) */
   .site .cty form.lf .ts{grid-row:5!important}
   .site .cty .lf .tick input{width:20px;height:20px;flex:0 0 20px}
 }
@@ -1449,7 +1449,7 @@ var a=document.createTextNode(em?'We’ve sent a link to ':'We’ve sent you a l
 if(em){b.textContent=em;p.appendChild(a);p.appendChild(b);p.appendChild(document.createTextNode('. Tap it to confirm your Everl '+c+' spot. Your place isn’t saved until you do.'))}
 else{p.appendChild(a);p.appendChild(document.createTextNode('Tap it to confirm your Everl '+c+' spot. Your place isn’t saved until you do.'))}
 d.classList.remove('on');if(d.open)d.close();d.showModal();requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('on')})});
-try{f&&f.reset&&f.reset()}catch(e){}return true}})();
+try{f&&f.reset&&f.reset();f&&[].forEach.call(f.querySelectorAll('button[aria-busy=true]'),function(x){x.disabled=false;x.removeAttribute('aria-busy');if(x.dataset.evLabel)x.textContent=x.dataset.evLabel})}catch(e){}return true}})();
 ;(function(){function blk(){var g=document.getElementById('get');return g&&(g.querySelector('.in')||g)}
 function centre(smooth){var b=blk();if(!b)return false;var r=b.getBoundingClientRect(),vh=innerHeight,y=scrollY+r.top+r.height/2-vh/2;if(r.height>vh-40)y=scrollY+r.top-20;scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});return true}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!/#get$/.test(h))return;if(a.pathname!==location.pathname||!document.getElementById('get'))return;e.preventDefault();var d=document.getElementById('drawer');if(d&&!d.hidden){var x=d.querySelector('.dr-x');x&&x.click();setTimeout(function(){centre(true)},360)}else centre(true);history.replaceState(null,'','#get')},true);
