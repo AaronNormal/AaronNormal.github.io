@@ -911,6 +911,28 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
 @media (max-width:760px){.site .jnav .btn.dark,.site nav.nav .in>a.btn,.site nav.nav .hget{display:none!important}}
 /* Phones: sheen on "Everl+" in the menu card (28 Nov). */
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.dr a.dr-plus .dr-plus-t{background:linear-gradient(100deg,#c9cfdb 0%,#c9cfdb 36%,#f4f6fb 47%,#ffffff 50%,#f4f6fb 53%,#c9cfdb 64%,#c9cfdb 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:evsheen 4.5s cubic-bezier(.4,0,.2,1) .6s infinite}}
+/* Phone menu fits short screens: the panel scrolls and rows tighten (28 Nov, audit-mobile #5) */
+@media (max-width:760px){
+  .dr .dr-panel{overflow-y:auto!important;max-height:100dvh!important;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+}
+@media (max-width:760px) and (max-height:640px){
+  .dr-links a{padding:9px 0!important;font-size:22px!important}
+  .dr a.dr-plus{margin-top:10px!important}
+  .dr-foot{padding-top:12px!important}
+}
+/* Tablets 761-1000px: the top bar fits on one line (links were wrapping; homepage had no links). 28 Nov, audit-mobile #4 */
+@media (min-width:761px) and (max-width:1000px){
+  nav.jnav .in{padding-inline:28px!important}
+  nav.jnav .links,nav.hn .hlinks{gap:18px!important}
+  nav.hn .hlinks{display:flex!important;align-items:center}
+  nav.jnav .links a,nav.hn .hlinks a{white-space:nowrap;font-size:14.5px!important}
+  nav.jnav .in>a.btn,nav.hn .hget{white-space:nowrap;flex:none}
+}
+@media (min-width:761px) and (max-width:880px){
+  nav.jnav .in,nav.hn{gap:14px!important}
+  nav.jnav .links,nav.hn .hlinks{gap:14px!important}
+  nav.jnav .links a,nav.hn .hlinks a{font-size:14px!important}
+}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
 <div hidden aria-hidden="true" id="pvstub"><button id="vLap"></button><button id="vPhone"></button><button id="showToday"></button><button id="closeOv"></button><div id="ov"></div></div>

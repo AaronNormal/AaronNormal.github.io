@@ -1,0 +1,15 @@
+<!doctype html>
+<!-- Root 404 for mockups94.xyz (GitHub Pages only uses the site-root 404.html).
+     Wrong links under /everlweb/ show Everl's own 404 page; anything else gets a plain note.
+     Copy to ~/Desktop/mockups94-home/404.html when shipping. 28 Nov 2026. -->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Page not found</title>
+<script>
+if(location.pathname.indexOf('/everlweb/')===0){
+  fetch('/everlweb/404.html',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text()})
+  .then(function(h){document.open();document.write(h);document.close()})
+  .catch(function(){location.replace('/everlweb/404.html')});
+}
+</script>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;font:16px/1.5 system-ui,sans-serif;color:#0e1322;background:#fff}</style>
+</head><body><p>Page not found.</p></body></html>
