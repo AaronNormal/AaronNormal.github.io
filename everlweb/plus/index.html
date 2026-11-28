@@ -919,6 +919,32 @@ footer.f .soc{display:flex;gap:10px}
  .pxp .pay2 .tick{padding:10px 0;gap:12px}
  .pxp .pay2 .tick input{width:24px;height:24px;margin:0}
 }
+/* Everl+ Free vs Everl+ cards (28 Nov) */
+.pxp .pxc{background:#f4f5f8;color:#0b0f1c;padding:120px 0 110px}
+.pxp .pxc-in{max-width:960px;margin:0 auto;padding:0 24px;text-align:center}
+.pxp .pxc h2{margin:0;font-size:clamp(34px,3.4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1.04;text-wrap:balance}
+.pxp .pxc-sub{margin:14px auto 0;max-width:42ch;color:#5b6274;font-size:clamp(16px,1.25vw,18px);line-height:1.5;text-wrap:balance}
+.pxp .pxc-g{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px;text-align:left}
+.pxp .pxc-c{display:flex;flex-direction:column;background:#fff;border-radius:24px;padding:30px 30px 28px;box-shadow:0 1px 2px rgba(11,15,28,.04),0 18px 40px -26px rgba(11,15,28,.25)}
+.pxp .pxc-plus{box-shadow:0 0 0 2px #0b0f1c,0 18px 40px -22px rgba(11,15,28,.35)}
+.pxp .pxc-n{display:flex;align-items:center;gap:10px;margin:0;font-size:24px;font-weight:700;letter-spacing:-.03em}
+.pxp .pxc-n .sw{width:34px;height:20px;border-radius:99px;background:#34C759;position:relative;flex:none}
+.pxp .pxc-n .sw::after{content:"";position:absolute;top:2px;right:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.pxp .pxc-p{margin:6px 0 0;font-size:16px;color:#5b6274}
+.pxp .pxc ul{list-style:none;margin:22px 0 26px;padding:0;display:grid;gap:12px}
+.pxp .pxc li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4;color:#0b0f1c;text-wrap:balance}
+.pxp .pxc li::before{content:"";flex:none;width:22px;height:22px;margin-top:-1px;border-radius:50%;background:#e9ebf0 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235b6274%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 12.5l4 4 8-9%27/%3E%3C/svg%3E") center/12px no-repeat}
+.pxp .pxc-plus li::before{background-color:#34C759;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23062b14%27 stroke-width=%273.2%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 12.5l4 4 8-9%27/%3E%3C/svg%3E")}
+.pxp .pxc-b,.pxp .pxc-b2{margin-top:auto;display:flex;align-items:center;justify-content:center;height:52px;border-radius:99px;font-weight:600;font-size:16px;text-decoration:none}
+.pxp .pxc-b{background:#0b0f1c;color:#fff}
+.pxp .pxc-b2{background:#eef0f4;color:#0b0f1c}
+@media (max-width:760px){
+ .pxp .pxc{padding:84px 0 80px}
+ .pxp .pxc-in{padding:0 16px}
+ .pxp .pxc-g{grid-template-columns:1fr;gap:16px;margin-top:32px}
+ .pxp .pxc-c{padding:24px 22px 22px;border-radius:22px}
+ .pxp .pxc ul{margin:18px 0 22px}
+}
 /* Everl+ laptop plans: benefits left, plan picker right (28 Nov, option 6) */
 @media (min-width:1100px){
  .pxp .pxb-in{max-width:1120px;display:grid;grid-template-columns:1fr 560px;gap:80px;align-items:start}
@@ -1467,6 +1493,36 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
     <li><b>13.00</b>Padel <span>Someone’s in</span></li>
     <li><b>19.30</b>Dinner on Call Lane <span>2 seats free</span></li>
   </ol>
+</section>
+<section class="pxc" aria-labelledby="pxc-h">
+  <div class="pxc-in">
+    <h2 id="pxc-h">Free or Everl+.</h2>
+    <p class="pxc-sub">Meeting people is always free. Everl+ is for days when one meet isn’t enough.</p>
+    <div class="pxc-g">
+      <div class="pxc-c">
+        <p class="pxc-n">Everl</p>
+        <p class="pxc-p">Free, always</p>
+        <ul>
+          <li>See who’s up for the same thing</li>
+          <li>Meet one person at a time</li>
+          <li>Social and Something more (18+)</li>
+          <li>No profiles, no photos, no chat</li>
+        </ul>
+        <a class="pxc-b2" href="/everlweb/#get">Get Everl</a>
+      </div>
+      <div class="pxc-c pxc-plus">
+        <p class="pxc-n"><span class="sw" aria-hidden="true"></span>Everl+</p>
+        <p class="pxc-p">£17.99 a month or £179 a year</p>
+        <ul>
+          <li>Everything in Everl</li>
+          <li>Line up more than one meet a day</li>
+          <li>Plan ahead, even in another city</li>
+          <li>Covers Social and Something more</li>
+        </ul>
+        <a class="pxc-b" href="#plans">Start 3 days free</a>
+      </div>
+    </div>
+  </div>
 </section>
 <section class="pxb" id="plans" aria-labelledby="choose">
   <div class="pxb-in">
