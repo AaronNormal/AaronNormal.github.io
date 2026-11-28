@@ -603,6 +603,8 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .site .nx .stk+.stk>.scr,.site .stry .st-b{border-radius:22px 22px 0 0!important;box-shadow:0 -14px 34px rgba(0,0,0,.55)}
   .evdim{display:block;position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60}
 }
+/* Phones, day sky: trust lines in dark ink so they read on the pale sky (28 Nov, audit #1). */
+@media (max-width:760px){html.sky-light .s1 .cap2 .trust{color:#46536b!important}}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip--><p><a href="/everlweb/">Go to the Everl homepage</a></p><!--ev:polishjs--><script>(function(){var d=document.getElementById('drawer');if(!d)return;var H=document.documentElement,sy=0;
 function sibs(){var p=d.parentElement;return p?[].slice.call(p.children).filter(function(e){return e!==d&&e.tagName!=='SCRIPT'}):[]}
 function sync(){var open=!d.hidden;if(open){sy=scrollY;H.style.overflow='hidden';sibs().forEach(function(e){e.setAttribute('inert','')})}else{H.style.overflow='';sibs().forEach(function(e){e.removeAttribute('inert')})}}
