@@ -966,7 +966,11 @@ footer.f .soc{display:flex;gap:10px}
 .nx .upchip .usw::after{content:"";position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:#fff}
 .nx .upchip.more .usw{background:#8b5cf6;box-shadow:0 0 12px rgba(139,92,246,.55)}
 
-</style><style id="nightdark">/* night page: light and dark rhythm, light runs as rounded cards over the dark */
+</style><script>/*ev sky early: pick day or night before any CSS photo loads, so phones fetch one sky not four (28 Nov, audit #2)*/(function(){var h=new Date().getHours(),q=(location.search.match(/[?&]sky=(dawn|day|night)/)||[])[1];if(((q==="dawn"?"day":q)||(h>=5&&h<16?"day":"night"))!=="night")document.documentElement.classList.add("sky-light")})()</script><style id="nightdark">
+/* day sky chosen early (audit #2): day photos straight away, night ones never requested */
+html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/everlweb/img/hero-w-skyday-np-1920.webp)}
+@media (max-width:700px){html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/everlweb/img/hero-m-skyday-np-1116.webp)}}
+/* night page: light and dark rhythm, light runs as rounded cards over the dark */
 .site{background:#06080d}
 .site .show{--paper:#06080d;--mist:#131722;--ink:#f3f4f8;--ink2:#9aa1b3;--line:rgba(255,255,255,.1);background:#06080d!important;color:var(--ink)}
 .site .show h2,.site .show .h2{color:#fff}
