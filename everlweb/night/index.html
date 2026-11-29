@@ -764,6 +764,24 @@ html.hero-18:not(.hero-gay) .nx .s3{--img:url(/everlweb/img/story18-gigpair-w-11
 html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-left2-m-1129.webp);background-position:50% 30%}
 html.hero-18:not(.hero-gay) .nx .s3{--img:url(/everlweb/img/story18-gigpair-m-1129.webp);background-position:50% 30%}
 }
+
+/* Daytime homepage hero (29 Nov, Aaron): clear daytime sky at the top, then a slow eased bleed into deep navy (#0c1426) at the bottom.
+   Not on 18+ ad pages (they always use their own night styling). Laptop keeps dark words on the sky; phone words sit on the navy and turn white. */
+html.sky-light:not(.hero-18) .nx .s1.sky{background:linear-gradient(180deg,#b1cbe1 0,#bcd2e5 12svh,#bcd2e5 40%,#0c1426 78%)!important}
+html.sky-light:not(.hero-18) .s1 .cap2 .badges.sb .badge{background:#fff!important;color:#0b0f1c!important}
+html.sky-light:not(.hero-18) .s1 .cap2 .badges.sb .badge svg:not(.gp){fill:#0b0f1c!important;color:#0b0f1c!important}
+html.sky-light:not(.hero-18) .s1 .cap2 .trust,html.sky-light:not(.hero-18) .s1 .cap2 .nc{color:rgba(255,255,255,.85)!important}
+html.sky-light:not(.hero-18) .s1 .cap2 .nc a{color:#fff!important}
+@media (min-width:761px){
+html.sky-light:not(.hero-18) .nx .s1.sky::after{background:linear-gradient(180deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 20%,rgba(12,20,38,0) 56%,rgba(12,20,38,.06) 60%,rgba(12,20,38,.14) 65%,rgba(12,20,38,.28) 70%,rgba(12,20,38,.46) 75%,rgba(12,20,38,.64) 80%,rgba(12,20,38,.8) 85%,rgba(12,20,38,.92) 90%,#0c1426 96%)!important}
+}
+@media (max-width:760px){
+html.sky-light:not(.hero-18) .nx .s1.sky::after{background:linear-gradient(180deg,rgba(12,20,38,0) 0%,rgba(12,20,38,0) 19%,rgba(12,20,38,.05) 24%,rgba(12,20,38,.12) 29%,rgba(12,20,38,.22) 34%,rgba(12,20,38,.35) 39%,rgba(12,20,38,.5) 44%,rgba(12,20,38,.65) 49%,rgba(12,20,38,.78) 54%,rgba(12,20,38,.88) 59%,rgba(12,20,38,.95) 64%,#0c1426 70%)!important}
+html.sky-light:not(.hero-18) .nx .s1.sky h1{color:#fff!important;text-shadow:0 2px 18px rgba(0,0,0,.3)!important}
+html.sky-light:not(.hero-18) .nx .s1.sky.m-day h1 .dim,html.sky-light:not(.hero-18) .nx .s1.sky h1 .dim{background:none!important;-webkit-text-fill-color:#aab9d4!important;color:#aab9d4!important;animation:none!important}
+html.sky-light:not(.hero-18) .nx .s1.sky .cap .lead,html.sky-light:not(.hero-18) .nx .s1.sky .cap p{color:rgba(255,255,255,.88)!important}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){html.sky-light:not(.hero-18) .nx .s1.sky h1 .dim{color:#a0b0ce!important}}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip--><p><a href="/everlweb/">Go to the Everl homepage</a></p><!--ev:polishjs--><script>(function(){var d=document.getElementById('drawer');if(!d)return;var H=document.documentElement,sy=0;
 function sibs(){var p=d.parentElement;return p?[].slice.call(p.children).filter(function(e){return e!==d&&e.tagName!=='SCRIPT'}):[]}
 function sync(){var open=!d.hidden;if(open){sy=scrollY;H.style.overflow='hidden';sibs().forEach(function(e){e.setAttribute('inert','')})}else{H.style.overflow='';sibs().forEach(function(e){e.removeAttribute('inert')})}}
