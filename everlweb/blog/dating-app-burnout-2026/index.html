@@ -492,30 +492,19 @@ html.sky-light .nx .s1 .pill18{background:rgba(139,92,246,.14);color:#4c1d95;bor
 .nx .s1 h1.h18 .pre{display:block;font-size:.55em;line-height:1.25;font-weight:600;letter-spacing:-.015em;opacity:.85;margin-bottom:.15em}
 .nx .s1 h1.h18 .big{display:block;font-size:1.15em;line-height:1.05;text-wrap:balance}
 .nx .s1 h1 .l{display:block;text-wrap:balance}
-/* 18+ ad arrivals (/b, dating ad links): the ads' bar photo (him with a pint, her glancing over) instead of the skyline, always night styling */
+/* 18+ ad arrivals (/b, dating ad links): calm bar photo instead of the skyline, same centred layout, always night styling; two men for gay ad links (hero-gay) */
 html.hero-18.hero-b .nx .s1.sky{background:#05070c!important}
 html.hero-18.hero-b .nx .s1.sky .skyw{-webkit-mask-image:none!important;mask-image:none!important}
-html.hero-18.hero-b .nx .s1.sky .skyimg{background:url(/everlweb/img/hero-w-glance-1920.webp) 50% 30%/cover!important;animation:none!important;inset:0!important;width:100%!important;height:100%!important}
+/* laptops: like the skyline, the words sit above and the people sit in the gap between the words and the store buttons */
+html.hero-18.hero-b .nx .s1.sky .skyimg{background:url(/everlweb/img/hero-w-18bar-1129.webp) 50% 50%/cover!important;animation:none!important;inset:auto!important;left:0!important;top:27%!important;width:100%!important;height:100%!important;-webkit-mask-image:linear-gradient(180deg,transparent 4%,#000 30%);mask-image:linear-gradient(180deg,transparent 4%,#000 30%)}
 html.hero-18.hero-b .nx .s1.sky .skyw canvas,html.hero-18.hero-b .nx .s1.sky .clouds{display:none!important}
-html.hero-18.hero-b .nx .s1.sky::after{background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 40%,rgba(0,0,0,.6) 58%,rgba(0,0,0,.9) 100%)!important}
+html.hero-18.hero-b .nx .s1.sky::after{background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,0) 20%,rgba(0,0,0,0) 74%,rgba(0,0,0,.85) 100%)!important}
 html.hero-18.hero-b .nx .s1.sky h1{color:#fff!important}
 html.hero-18.hero-b .nx .s1.sky h1 .dim,html.hero-18.hero-b .nx .s1.sky h1 .pre{color:#c9cede!important}
 html.hero-18.hero-b .nx .s1.sky .cap p,html.hero-18.hero-b .nx .s1.sky .cap2 p,html.hero-18.hero-b .nx .s1.sky .cap2 p a{color:#e6e9f2!important}
 html.hero-18.hero-b .nx .s1.sky .pill18{background:rgba(139,92,246,.3);color:#f1ecff;border-color:rgba(185,166,255,.35)}
-@media (max-width:700px){html.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/hero-m-glance-1116.webp)!important;background-position:50% 18%!important}}
-/* laptops: words on the left over the dark side of the pub, so the two of them stay clear on the right */
-@media (min-width:701px){
-html.hero-18.hero-b .nx .s1.sky .skyimg{background-position:85% 30%!important}
-html.hero-18.hero-b .nx .s1.sky::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.6) 34%,rgba(0,0,0,0) 56%)}
-html.hero-18.hero-b .nx .s1.sky .cap,html.hero-18.hero-b .nx .s1.sky .cap2{left:max(48px,6vw)!important;right:auto!important;width:min(600px,42vw)!important;text-align:left!important;padding:0!important}
-html.hero-18.hero-b .nx .s1.sky .pill18{margin:0 0 16px}
-html.hero-18.hero-b .nx .s1.sky .cap h1,html.hero-18.hero-b .nx .s1.sky .cap .lead{margin-left:0!important;margin-right:0!important}
-html.hero-18.hero-b .nx .s1.sky .badges,html.hero-18.hero-b .nx .s1.sky .trust{justify-content:flex-start!important}
-}
-
-
-/* story band E (26 Nov): two clear situations, then "So we built everl" */
-.story{background:#07090f;color:#fff}
+html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/hero-w-18gay-1129.webp)!important}
+@media (max-width:700px){html.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/hero-m-18bar-1129.webp)!important;top:0!important;-webkit-mask-image:none;mask-image:none}html.hero-18.hero-b .nx .s1.sky::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 14%,rgba(0,0,0,0) 40%,rgba(0,0,0,.7) 52%,rgba(0,0,0,.9) 100%)!important}html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/hero-m-18gay-1129.webp)!important;top:11%!important;-webkit-mask-image:linear-gradient(180deg,transparent 3%,#000 13%)!important;mask-image:linear-gradient(180deg,transparent 3%,#000 13%)!important}}
 .story .in{max-width:760px;margin:0 auto;padding-block:clamp(96px,13cqi,160px);text-align:center}
 .story .em{font-style:normal;line-height:1}
 .story .s1{font-size:clamp(32px,5.4cqi,56px);line-height:1.04;letter-spacing:-.04em;font-weight:700;margin:0 auto;max-width:18ch;text-wrap:balance}
