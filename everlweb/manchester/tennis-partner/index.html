@@ -2218,6 +2218,17 @@ html.hero-18 .site #up-for-more{padding:clamp(88px,10vw,150px) 0 clamp(72px,7vw,
 .nx .s1 .pill18 .sw18::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .9s 1 both}
 html.hero-18 .nx .ph.s5.arr .upchip .usw:not(.off)::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .35s 1 both}
 @media (prefers-reduced-motion:reduce){.nx .s1 .pill18 .sw18::before,html.hero-18 .nx .ph.s5.arr .upchip .usw::before{animation:none!important}}
+/* 18+ ad visitors: the same couple through the story (29 Nov). Straight = one pair from the hero (bar, then wine). Gay = one pair of men (Canal Street, then the bar). */
+html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-bar-w-1129.webp);background-position:50% 40%}
+html.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/story18-yes-w-1129.webp);background-position:50% 35%}
+html.hero-18.hero-gay .nx .s4{--img:url(/everlweb/img/story18-gcanal-w-1129.webp);background-position:50% 40%}
+html.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/story18-gyes-w-1129.webp);background-position:50% 40%}
+@media (max-width:700px){
+html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-bar-m-1129.webp);background-position:50% 30%}
+html.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/story18-yes-m-1129.webp);background-position:50% 30%}
+html.hero-18.hero-gay .nx .s4{--img:url(/everlweb/img/story18-gcanal-m-1129.webp);background-position:50% 30%}
+html.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/story18-gyes-m-1129.webp);background-position:50% 30%}
+}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
 <div hidden aria-hidden="true" id="pvstub"><button id="vLap"></button><button id="vPhone"></button><button id="showToday"></button><button id="closeOv"></button><div id="ov"></div></div>
