@@ -1081,6 +1081,12 @@ html.sky-light:not(.hero-18) .nx .s1.sky.m-day h1 .dim,html.sky-light:not(.hero-
 html.sky-light:not(.hero-18) .nx .s1.sky .cap .lead,html.sky-light:not(.hero-18) .nx .s1.sky .cap p{color:rgba(255,255,255,.88)!important}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.sky-light:not(.hero-18) .nx .s1.sky h1 .dim{color:#a0b0ce!important}}
+/* Phones, daytime: the stacked hero stays stuck at the top under the later screens, and Safari tints the status bar from its background colour.
+   Make that colour navy (the photo still covers it) and let the photo run to the very top, so no light blue shows after the first screen (29 Nov). */
+@media (max-width:760px){
+html.sky-light:not(.hero-18) .nx .s1.sky{background:#0c1426!important}
+html.sky-light:not(.hero-18) .nx .s1.sky .skyw{-webkit-mask-image:none!important;mask-image:none!important}
+}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
 <div hidden aria-hidden="true" id="pvstub"><button id="vLap"></button><button id="vPhone"></button><button id="showToday"></button><button id="closeOv"></button><div id="ov"></div></div>

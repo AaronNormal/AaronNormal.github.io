@@ -1163,6 +1163,12 @@ html.sky-light:not(.hero-18) .nx .s1.sky.m-day h1 .dim,html.sky-light:not(.hero-
 html.sky-light:not(.hero-18) .nx .s1.sky .cap .lead,html.sky-light:not(.hero-18) .nx .s1.sky .cap p{color:rgba(255,255,255,.88)!important}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.sky-light:not(.hero-18) .nx .s1.sky h1 .dim{color:#a0b0ce!important}}
+/* Phones, daytime: the stacked hero stays stuck at the top under the later screens, and Safari tints the status bar from its background colour.
+   Make that colour navy (the photo still covers it) and let the photo run to the very top, so no light blue shows after the first screen (29 Nov). */
+@media (max-width:760px){
+html.sky-light:not(.hero-18) .nx .s1.sky{background:#0c1426!important}
+html.sky-light:not(.hero-18) .nx .s1.sky .skyw{-webkit-mask-image:none!important;mask-image:none!important}
+}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip--><div hidden aria-hidden="true" id="pvstub"><button id="vLap"></button><button id="vPhone"></button><button id="showToday"></button><button id="closeOv"></button><div id="ov"></div></div>
 <div class="stage" id="stage"><div class="site"><nav class="jnav"><div class="in"><a class="logo" href="/everlweb/" aria-label="Everl home"><span class="sw"></span>everl</a><span class="sp"></span><div class="links"><a href="/everlweb/#how">How it works</a><a href="/everlweb/safety">Safety</a><a href="/everlweb/cities">Cities</a><a href="/everlweb/blog">Blog</a><a href="/everlweb/#up-for-more">Something more<span class="t18">18+</span></a></div><a class="btn dark" href="/everlweb/#get">Get Everl</a><button class="mnu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button></div></nav><style id="nfpage">/* 404, redesigned 28 Nov: the Everl switch is off; tap it to go home */
 .nf2{background:#05070c}
