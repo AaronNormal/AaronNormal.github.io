@@ -1120,6 +1120,11 @@ html.hero-18 .nx .s2.on .bsw{background:#8b5cf6!important;box-shadow:0 0 0 1px r
 /* 18+ ad visitors: Something more sits right after the story, so it goes text-only (no repeat of the story photos) */
 html.hero-18 .site #up-for-more .um-bg{display:none!important}
 html.hero-18 .site #up-for-more{padding:clamp(88px,10vw,150px) 0 clamp(72px,7vw,110px)!important}
+/* 18+ ad visitors: one purple pulse, the homepage's swpulse ring, on the hero pill (on load) and on the "you both said yes" switch (as the screen arrives) */
+.nx .s1 .pill18 .sw18::before,html.hero-18 .nx .ph.s5 .upchip .usw:not(.off)::before{content:"";position:absolute;inset:-2px;border-radius:99px;border:2px solid rgba(167,139,250,.95);opacity:0;pointer-events:none}
+.nx .s1 .pill18 .sw18::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .9s 1 both}
+html.hero-18 .nx .ph.s5.arr .upchip .usw:not(.off)::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .35s 1 both}
+@media (prefers-reduced-motion:reduce){.nx .s1 .pill18 .sw18::before,html.hero-18 .nx .ph.s5.arr .upchip .usw::before{animation:none!important}}
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip--><div hidden aria-hidden="true" id="pvstub"><button id="vLap"></button><button id="vPhone"></button><button id="showToday"></button><button id="closeOv"></button><div id="ov"></div></div>
 <div class="stage" id="stage"><div class="site"><nav class="jnav"><div class="in"><a class="logo" href="/everlweb/" aria-label="Everl home"><span class="sw"></span>everl</a><span class="sp"></span><div class="links"><a href="/everlweb/#how">How it works</a><a href="/everlweb/safety">Safety</a><a href="/everlweb/cities">Cities</a><a href="/everlweb/blog">Blog</a><a href="/everlweb/#up-for-more">Something more<span class="t18">18+</span></a></div><a class="btn dark" href="/everlweb/#get">Get Everl</a><button class="mnu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button></div></nav><style id="nfpage">/* 404, redesigned 28 Nov: the Everl switch is off; tap it to go home */
 .nf2{background:#05070c}
