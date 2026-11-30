@@ -2216,7 +2216,7 @@ document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='psf
  var W=window,h=location.hostname,em=f.querySelector('input[type=email]').value.trim(),b=f.querySelector('button[type=submit]'),err=f.querySelector('.ev-err')||(function(){var m=document.createElement('p');m.className='ev-err';m.setAttribute('role','alert');f.appendChild(m);return m})();
  function tr(n,o){try{W.everlTrack&&W.everlTrack(n,o)}catch(x){}}
  function done(){var ok=document.getElementById('psok');ok.querySelector('b').textContent=em;f.hidden=true;ok.hidden=false;document.getElementById('plussoon').classList.add('done');ok.focus();tr('plus_soon_join',{page:location.pathname})}
- if(/(^|\.)mockups94\.xyz$/.test(h)||location.port==='8877'||location.protocol==='file:'){done();return}
+ if(!/(^|\.)everl\.com$/.test(h)){done();return}
  var t=f.querySelector('[name="cf-turnstile-response"]'),a=new Uint8Array(8);try{crypto.getRandomValues(a)}catch(x){}
  var q='';if(/[?&]utm_/.test(location.search))q=location.search.slice(0,500);else{try{var at=JSON.parse(sessionStorage.getItem('ev_attr')||'{}'),u=new URLSearchParams(at).toString();q=u?('?'+u).slice(0,500):''}catch(x){}}
  err.textContent='';b.disabled=true;b.textContent='Sending\u2026';
