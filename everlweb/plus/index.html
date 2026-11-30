@@ -755,6 +755,21 @@ footer.f .soc{display:flex;gap:10px}
 .pxp .pm{display:flex;flex-direction:column;gap:12px}
 .pxp .pm-email{position:relative;display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:600;color:#0b0f1c}
 .pxp .pm-email .inp{padding-right:120px}
+/* Everl+ checkout email (30 Nov, typing board): outline draws as you type and closes when the email is valid; typo hint; red only after leaving the field */
+.pxp .pm-email .ering{position:relative;display:block}
+.pxp .pm-email .ering .inp{position:relative;border-color:transparent}
+.pxp .pm-email .ering .inp:focus{border-color:transparent;box-shadow:0 0 0 3px rgba(11,15,28,.08)}
+.pxp .ering svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:1}
+.pxp .ering .base{fill:none;stroke:#dfe2e8;stroke-width:1;transition:stroke .2s}
+.pxp .ering:focus-within .base{stroke:#b7bcc8}
+.pxp .ering .draw{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;transition:stroke-dashoffset .45s cubic-bezier(.2,.8,.2,1),stroke .2s,stroke-width .2s}
+.pxp .ering.done .draw{stroke-width:2}
+.pxp .ering.bad .base,.pxp .ering.bad .draw{stroke:#c0362c}
+.pxp .em-msg{margin:-4px 2px 0;font-size:14px;line-height:1.45;color:var(--ink2);text-wrap:pretty}
+.pxp .em-msg:empty{display:none}
+.pxp .em-msg.err{color:#c0362c}
+.pxp .em-msg button{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:.2em;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.pxp .ering .draw,.pxp .ering .base{transition:none}}
 .pxp .olm{position:absolute;right:12px;bottom:14px;display:inline-flex;align-items:center;gap:6px;color:#00a650;font-size:13px}
 .pxp .olm svg{width:18px;height:18px}
 .pxp .olm b{color:#0b0f1c;font-weight:600}
@@ -1815,7 +1830,8 @@ html body .site .cmp2 .side.them h3,html body footer b{text-transform:none!impor
             <p class="sum" id="sum" aria-live="polite"></p>
           </div>
           <div class="pm">
-            <label class="pm-email"><span>Email</span><input class="inp" type="email" name="email" required autocomplete="email" placeholder="you@example.com"><span class="olm" aria-label="Onelink"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M8.2 5.8 12.4 10l-4.2 4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Onelink</b></span></label>
+            <label class="pm-email"><span>Email</span><span class="ering" id="ering"><input class="inp" type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-describedby="emmsg"></span><span class="olm" aria-label="Onelink"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="currentColor"/><path d="M8.2 5.8 12.4 10l-4.2 4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Onelink</b></span></label>
+            <p class="em-msg" id="emmsg" aria-live="polite"></p>
             <div class="pm-tabs" role="tablist" aria-label="Payment method">
               <button type="button" role="tab" aria-selected="true" class="on" data-m="card"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 9.5h20" stroke="currentColor" stroke-width="2.4"/><path d="M6 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Card</button>
               <button type="button" role="tab" aria-selected="false" data-m="rev"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#191C1F"/><g transform="translate(6.5 4) scale(.8)"><path fill="#fff" d="M20.9133 6.9566C20.9133 3.1208 17.7898 0 13.9503 0H2.424v3.8605h10.9782c1.7376 0 3.177 1.3651 3.2087 3.043.016.84-.2994 1.633-.8878 2.2324-.5886.5998-1.375.9303-2.2144.9303H9.2322a.2756.2756 0 0 0-.2755.2752v3.431c0 .0585.018.1142.052.1612L16.2646 24h5.3114l-7.2727-10.094c3.6625-.1838 6.61-3.2612 6.61-6.9494zM6.8943 5.9229H2.424V24h4.4704z"/></g></svg>Revolut Pay</button>
@@ -1878,7 +1894,25 @@ f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()
 })();</script><script>(function(){var r=document.querySelectorAll('.pxp .js-on');if(!r.length)return;if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){r.forEach(function(u){u.classList.add('on')});return}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.45});r.forEach(function(u){io.observe(u)})})();</script><script>(function(){var c=document.getElementById('ck');if(!c)return;c.classList.add('js');var st=document.getElementById('ckst');
 function go(n){c.classList.toggle('s2',n===2);st.textContent='Step '+n+' of 2';var t=document.getElementById('plans');if(t&&t.getBoundingClientRect().top<0)c.scrollIntoView({block:'start',behavior:'smooth'});if(n===2){var e=c.querySelector('input[type=email]');e&&setTimeout(function(){e.focus({preventScroll:true})},350)}}
-document.getElementById('ckgo').addEventListener('click',function(){go(2)});c.querySelectorAll('.ck-chg').forEach(function(b){b.addEventListener('click',function(){go(1)})});})();</script><script>(function(){var t=document.querySelectorAll('.pm-tabs button');if(!t.length)return;var c=document.getElementById('pmcard'),r=document.getElementById('pmrev');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});var rv=b.dataset.m==='rev';c.hidden=rv;r.hidden=!rv})})})();</script><script>(function(){var m=document.querySelector('.pxp .mont');if(!m)return;var im=[].slice.call(m.querySelectorAll('img')),sb=document.querySelector('.pxp .sbx'),bars=sb?[].slice.call(sb.querySelectorAll('.sb-bars button')):[],cap=sb&&sb.querySelector('.sb-cap'),i=0,T=3400,tm;
+document.getElementById('ckgo').addEventListener('click',function(){go(2)});c.querySelectorAll('.ck-chg').forEach(function(b){b.addEventListener('click',function(){go(1)})});})();</script><script>/* Everl+ checkout email (30 Nov): drawn outline, typo hint, late error. Submit and validation unchanged. */
+(function(){var ring=document.getElementById('ering'),msg=document.getElementById('emmsg');if(!ring||!msg||!window.ResizeObserver)return;var inp=ring.querySelector('input');if(!inp)return;
+var TYPO={'gmial.com':'gmail.com','gmai.com':'gmail.com','gmal.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gnail.com':'gmail.com','hotmial.com':'hotmail.com','hotmail.co':'hotmail.co.uk','hotmal.com':'hotmail.com','outlok.com':'outlook.com','outloo.com':'outlook.com','yahooo.com':'yahoo.com','yaho.com':'yahoo.com','icloud.co':'icloud.com','iclod.com':'icloud.com','btinternet.co':'btinternet.com','live.co':'live.co.uk'};
+var VALID=/^[^\s@]+@[^\s@]+\.[a-z]{2,}(\.[a-z]{2,})?$/i;
+var S='http://www.w3.org/2000/svg',svg=document.createElementNS(S,'svg'),b=document.createElementNS(S,'rect'),d=document.createElementNS(S,'rect');svg.setAttribute('aria-hidden','true');
+[b,d].forEach(function(x){x.setAttribute('x','0.5');x.setAttribute('y','0.5');x.setAttribute('rx','14');x.setAttribute('pathLength','100')});
+b.setAttribute('class','base');d.setAttribute('class','draw');d.style.strokeDasharray='100 100';d.style.strokeDashoffset='100';svg.appendChild(b);svg.appendChild(d);ring.insertBefore(svg,ring.firstChild);
+function fit(){var w=ring.clientWidth,h=ring.clientHeight;[b,d].forEach(function(x){x.setAttribute('width',Math.max(0,w-1));x.setAttribute('height',Math.max(0,h-1))})}fit();new ResizeObserver(fit).observe(ring);
+function set(p){d.style.strokeDashoffset=String(100-Math.max(0,Math.min(1,p))*100)}
+function progress(v){if(!v)return 0;var p=Math.min(.35,v.length*.05),at=v.indexOf('@');if(at>0)p=.5;var dom=at>0?v.slice(at+1):'';if(dom.length>1)p=.7;if(dom.indexOf('.')>-1)p=.85;if(VALID.test(v))p=1;return p}
+function typo(v){var at=v.lastIndexOf('@');if(at<1)return null;var dm=v.slice(at+1).toLowerCase();return TYPO[dm]?v.slice(0,at+1)+TYPO[dm]:null}
+function render(late){fit();var v=inp.value.trim(),ok=VALID.test(v),fix=typo(v);set(progress(v));ring.classList.toggle('done',ok&&!fix);
+ if(fix){msg.className='em-msg hint';msg.textContent='Did you mean ';var bt=document.createElement('button');bt.type='button';bt.textContent=fix;bt.addEventListener('click',function(){inp.value=fix;render(false);inp.focus()});msg.appendChild(bt);msg.appendChild(document.createTextNode('?'));ring.classList.remove('bad');return}
+ if(late&&v&&!ok){ring.classList.add('bad');msg.className='em-msg err';msg.textContent='That email isn’t complete. It needs to look like name@gmail.com.';return}
+ if(ok||!v)ring.classList.remove('bad');
+ if(!ring.classList.contains('bad')){msg.className='em-msg';msg.textContent=''}}
+inp.addEventListener('input',function(){if(ring.classList.contains('bad')&&VALID.test(inp.value.trim()))ring.classList.remove('bad');render(false)});
+inp.addEventListener('focus',fit);inp.addEventListener('blur',function(e){if(e.relatedTarget&&msg.contains(e.relatedTarget))return;render(true)});
+render(false)})();</script><script>(function(){var t=document.querySelectorAll('.pm-tabs button');if(!t.length)return;var c=document.getElementById('pmcard'),r=document.getElementById('pmrev');t.forEach(function(b){b.addEventListener('click',function(){t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});var rv=b.dataset.m==='rev';c.hidden=rv;r.hidden=!rv})})})();</script><script>(function(){var m=document.querySelector('.pxp .mont');if(!m)return;var im=[].slice.call(m.querySelectorAll('img')),sb=document.querySelector('.pxp .sbx'),bars=sb?[].slice.call(sb.querySelectorAll('.sb-bars button')):[],cap=sb&&sb.querySelector('.sb-cap'),i=0,T=3400,tm;
 var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 im.forEach(function(x,k){if(k)setTimeout(function(){x.loading='eager'},1200)});
 function go(n){im[i].classList.remove('on');im[n].classList.add('on');i=n;bars.forEach(function(b,k){b.classList.toggle('done',k<n);b.classList.remove('on');void b.offsetWidth;if(k===n)b.classList.add('on')});if(cap){cap.classList.remove('in');void cap.offsetWidth;cap.querySelector('b').textContent=im[n].dataset.t;cap.querySelector('span').textContent=im[n].dataset.c;cap.classList.add('in')}}
