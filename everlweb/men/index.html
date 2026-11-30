@@ -1635,6 +1635,15 @@ var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And finally
 var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; PICCADILLY, MANCHESTER';
 var c=document.querySelector('#get h2');if(c)c.textContent='Next time, you’ll both say hi.';
 var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-mn]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-mn','1');n.querySelector('summary').textContent='Can I use it if I’m not out?';n.querySelector('p').textContent='Yes. There’s no profile, no photo and no name, and nobody sees what you’re looking for unless you both say yes.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
+},0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>/*da18: Manchester dating app page wording on the 18+ homepage copy, straight or gay by ad link (30 Nov). Runs after the other 18+ scripts.*/(function(){if(!/\/manchester\/dating-app\/?$/.test(location.pathname))return;var R=document.documentElement;R.classList.add('dapage');
+var go=function(){setTimeout(function(){if(!R.classList.contains('hero-18'))return;var G=R.classList.contains('hero-gay');
+var h=document.querySelector('.nx .s1 h1');var pl=document.querySelector('.nx .s1 .pill18');if(pl)pl.parentNode.removeChild(pl);if(h&&h.querySelector('.l')){h.className=''}else if(h&&h.classList.contains('h18')){h.className='';h.innerHTML='The Manchester dating app for right now. '+'<span class="dim">No swiping. Just meeting.</span>'}var ld=document.querySelector('.nx .s1 .lead');if(ld){ld.innerHTML=ld.innerHTML.replace('when someone nearby is','when someone in Manchester is').replace('who&rsquo;s near and up','who in Manchester is up').replace('who’s near and up','who in Manchester is up')}
+var t=document.querySelector('.nx .s4 h3');if(t)t.innerHTML='You both swiped for an hour on the same tram.'+'<br><span class="d">'+'And never looked up.'+'</span>';
+var l4=document.querySelector('.nx .s4 .loc');if(l4)l4.innerHTML='&#x1F4CD; METROLINK, MANCHESTER';
+var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And met that night. No swiping.';
+var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; SPINNINGFIELDS, MANCHESTER';
+var c=document.querySelector('#get h2');if(c)c.textContent='Less swiping. More meeting.';
+var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-da]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-da','1');n.querySelector('summary').textContent='How is it different from other dating apps?';n.querySelector('p').textContent='No swiping, no profile and no chat to manage. You say what you want in private, and you only meet when you both say yes.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
 },0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><!--/ev:story18--><!--ev:hook--><script>/*hook: match the ad's story (insights i24)*/(function(){try{var q=new URLSearchParams(location.search),k=((q.get('hook')||'')+' '+(q.get('utm_content')||'')).toLowerCase();
 var M=/\/men(\.html|\/)?$/.test(location.pathname)||document.documentElement.classList.contains('hero-gay');var H=[[/neutral_walkedpast|samestreet|same_street/,['Same street.','Same minute.']],[/sametable|same_table|twotables/,['The best night out','is two tables away.']],[/walkedpast|walked_past|walked-past|lookup/,['You&rsquo;ve probably already','walked past them.']],[/henoticed|he_noticed/,M?['He noticed','you first.']:['You noticed them.','Maybe they noticed you.']],[/didhethink|did_he_think/,M?['Did he think','it too?']:['You noticed them.','Maybe they noticed you.']],[/noticed|didthey/,['You noticed them.','Maybe they noticed you.']],[/nevermet|never_met/,['You&rsquo;ve never met.','You might <span class="tn">tonight</span>.']]];
 var hit=null;H.forEach(function(h){if(!hit&&h[0].test(k))hit=h[1]});if(!hit)return;
@@ -2379,6 +2388,20 @@ html.mnpage.hero-18 .nx .s5{--img:url(/everlweb/img/mn18-yes-w-1130.webp);backgr
 html.mnpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/mn18-saw-m-1130b.webp)!important;background-size:cover!important;background-position:50% 0!important}
 html.mnpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
 html.mnpage.hero-18 .nx .s5{--img:url(/everlweb/img/mn18-yes-m-1130.webp);background-position:50% 0}
+}
+
+/* Manchester dating app page (30 Nov): same build as Manchester dating; straight or gay by ad link. Hero = both swiping on the same Metrolink tram; said yes = Spinningfields terrace */
+html.dapage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/da18-tram-w-1130.webp)!important;background-size:cover!important;background-position:50% 40%!important}
+html.dapage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/da18-gtram-w-1130.webp)!important;background-position:50% 55%!important}
+html.dapage.hero-18 .nx .s1.sky .skyimg{filter:brightness(.68) saturate(.95)}
+html.dapage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/da18-yes-w-1130.webp);background-position:50% 30%}
+html.dapage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/da18-gyes-w-1130.webp);background-position:50% 30%}
+@media (max-width:700px){
+html.dapage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/da18-tram-m-1130.webp)!important;background-size:cover!important;background-position:50% 0!important}
+html.dapage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/da18-gtram-m-1130.webp)!important}
+html.dapage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
+html.dapage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/da18-yes-m-1130.webp);background-position:50% 0}
+html.dapage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/da18-gyes-m-1130.webp);background-position:50% 0}
 }
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
