@@ -2890,7 +2890,7 @@ go();if(document.readyState==='loading')document.addEventListener('DOMContentLoa
 .qsoon .qs-sw{display:block;width:44px;height:26px;border-radius:99px;background:#34C759;position:relative;margin:0 0 20px}
 .qsoon .qs-sw::after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:#fff}
 .qsoon h2{text-align:left;margin:0 0 8px;padding-right:44px}
-.qsoon .qrp-t{text-align:left;margin:0 0 24px}
+.qsoon .qrp-t{text-align:left;margin:0 0 24px;max-width:none;text-wrap:pretty}
 .qsoon .qrp-t b{color:#fff;font-weight:500;overflow-wrap:anywhere}
 .qsoon form{display:grid;margin:0}
 .qsoon label{font:500 14px/1.4 Geist,system-ui,sans-serif;color:#c5ccdf;margin:0 0 8px}
@@ -2922,7 +2922,7 @@ var slot=d.querySelector('.qs-ts'),KEY=slot&&slot.getAttribute('data-key'),LIVE=
 function gotTok(x){tok=x||'';if(pend){var q=pend;pend=null;clearTimeout(tmo);q()}}
 function ts(){if(!LIVE||!KEY||wid!==null)return;var r=function(){if(wid!==null||!W.turnstile)return;try{wid=W.turnstile.render(slot,{sitekey:KEY,size:'flexible',appearance:'interaction-only',theme:'auto',callback:gotTok,'expired-callback':function(){tok=''},'error-callback':function(){tok='';if(pend){var q=pend;pend=null;clearTimeout(tmo);q()}}})}catch(_){}};
  if(W.turnstile)r();else{var o=W.evQsTs;W.evQsTs=function(){o&&o();r()};if(!document.querySelector('script[src*="turnstile/v0/api.js"]')){var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=evQsTs';sc.async=true;document.head.appendChild(sc)}else{var iv=setInterval(function(){if(W.turnstile){clearInterval(iv);r()}},300);setTimeout(function(){clearInterval(iv)},15000)}}}
-function done(em){h.textContent='You’re on the '+C+' list.';t.innerHTML='We’ve sent a link to <b></b>. Tap it to confirm, and we’ll email you the day Everl is out.';t.querySelector('b').textContent=em;f.hidden=true;bk.hidden=false;bk.focus();tr('store_soon_join',{store:store,city:C.toLowerCase(),page:location.pathname})}
+function done(em){h.textContent='You’re on the '+C+' list.';t.innerHTML='We’ve sent a link to<br><b></b>.<br>Tap it to confirm, and we’ll email you the day Everl is out.';t.querySelector('b').textContent=em;f.hidden=true;bk.hidden=false;d.querySelector('.qrp-c').focus();tr('store_soon_join',{store:store,city:C.toLowerCase(),page:location.pathname})}
 document.addEventListener('submit',function(e){if(e.target!==f)return;e.preventDefault();e.stopImmediatePropagation();var i=f.querySelector('#qsem');if(!f.checkValidity()){i.reportValidity();return}
  var em=i.value.trim();if(!/(^|\.)everl\.com$/.test(location.hostname)){done(em);return}
  var a=new Uint8Array(8),q='';try{crypto.getRandomValues(a)}catch(x){}
