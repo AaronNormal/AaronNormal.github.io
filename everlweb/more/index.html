@@ -1447,11 +1447,11 @@ go();if(document.readyState==='loading')document.addEventListener('DOMContentLoa
 .qsoon .qs-fine{margin:12px 0 0;font:400 13px/1.45 Geist,system-ui,sans-serif;color:#abb3c7}
 .qsoon .qs-fine a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .qsoon .qs-err{margin:10px 0 0;font:500 14px/1.45 Geist,system-ui,sans-serif;color:#ff8a80}.qsoon .qs-err:empty{display:none}
-.qsoon .ts:empty{display:none}.qsoon .ts{margin-top:10px}
+.qsoon .qs-ts:empty{display:none}.qsoon .qs-ts{margin-top:10px}
 .qsoon input:focus-visible,.qsoon button:focus-visible{outline:2px solid #34c759;outline-offset:2px}
 .qsoon .qrp-c:focus{outline:none}
 </style><dialog class="qrp qsoon" id="qsoon" aria-labelledby="qs-h" aria-describedby="qs-t" data-city="Manchester"><div class="qrp-c" tabindex="-1"><button type="button" class="qrp-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="qs-sw" aria-hidden="true"></span><h2 id="qs-h">Everl isn&rsquo;t on the App Store yet.</h2><p class="qrp-t" id="qs-t">Leave your email and we&rsquo;ll tell you the day you can download it in Manchester.</p>
-<form id="qsform" novalidate><label for="qsem">Email</label><input id="qsem" type="email" name="email" required autocomplete="email" inputmode="email" enterkeyhint="send" placeholder="name@example.com"><button type="submit" class="qs-go">Tell me when it&rsquo;s out</button><p class="qs-fine">By joining, you confirm you&rsquo;re 18+ and agree to the <a href="/everlweb/terms">Terms</a> and <a href="/everlweb/privacy">Privacy policy</a>.</p><p class="qs-err" role="alert" aria-live="polite"></p><input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" hidden aria-hidden="true"><div class="ts" data-sitekey="0x4AAAAAAD8tyWfdBuT1G3JY"></div></form>
+<form id="qsform" novalidate><label for="qsem">Email</label><input id="qsem" type="email" name="email" required autocomplete="email" inputmode="email" enterkeyhint="send" placeholder="name@example.com"><button type="submit" class="qs-go">Tell me when it&rsquo;s out</button><p class="qs-fine">By joining, you confirm you&rsquo;re 18+ and agree to the <a href="/everlweb/terms">Terms</a> and <a href="/everlweb/privacy">Privacy policy</a>.</p><p class="qs-err" role="alert" aria-live="polite"></p><input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" hidden aria-hidden="true"><div class="qs-ts" data-key="0x4AAAAAAD8tyWfdBuT1G3JY"></div></form>
 <button type="button" class="qs-back" hidden>Back to the page</button></div></dialog>
 <script>/*store buttons: coming soon card with an email list until the app is live in both stores*/(function(){var d=document.getElementById('qsoon');if(!d||!d.showModal)return;
 var W=window,C=d.getAttribute('data-city')||'Manchester',h=d.querySelector('#qs-h'),t=d.querySelector('#qs-t'),f=d.querySelector('#qsform'),bk=d.querySelector('.qs-back'),err=d.querySelector('.qs-err'),go=d.querySelector('.qs-go'),T0=t.innerHTML,store='ios';
@@ -1461,14 +1461,20 @@ var close=function(){d.close()};d.querySelector('.qrp-x').onclick=close;bk.oncli
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.badge,a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
 var gp=a.getAttribute('data-store')==='android'||/play\.google/.test(a.href);store=gp?'android':'ios';if(!f.hidden||bk.hidden)reset();
 if(bk.hidden)h.textContent=gp?'Everl isn’t on Google Play yet.':'Everl isn’t on the App Store yet.';
-tr('store_soon_tap',{store:store,page:location.pathname});d.showModal();d.querySelector('.qrp-c').focus()},true);
+tr('store_soon_tap',{store:store,page:location.pathname});d.showModal();d.querySelector('.qrp-c').focus();ts()},true);
+var slot=d.querySelector('.qs-ts'),KEY=slot&&slot.getAttribute('data-key'),LIVE=/(^|\.)everl\.com$/.test(location.hostname),wid=null,tok='',pend=null,tmo=null;
+function gotTok(x){tok=x||'';if(pend){var q=pend;pend=null;clearTimeout(tmo);q()}}
+function ts(){if(!LIVE||!KEY||wid!==null)return;var r=function(){if(wid!==null||!W.turnstile)return;try{wid=W.turnstile.render(slot,{sitekey:KEY,size:'flexible',appearance:'interaction-only',theme:'auto',callback:gotTok,'expired-callback':function(){tok=''},'error-callback':function(){tok='';if(pend){var q=pend;pend=null;clearTimeout(tmo);q()}}})}catch(_){}};
+ if(W.turnstile)r();else{var o=W.evQsTs;W.evQsTs=function(){o&&o();r()};if(!document.querySelector('script[src*="turnstile/v0/api.js"]')){var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=evQsTs';sc.async=true;document.head.appendChild(sc)}else{var iv=setInterval(function(){if(W.turnstile){clearInterval(iv);r()}},300);setTimeout(function(){clearInterval(iv)},15000)}}}
 function done(em){h.textContent='You’re on the '+C+' list.';t.innerHTML='We’ve sent a link to <b></b>. Tap it to confirm, and we’ll email you the day Everl is out.';t.querySelector('b').textContent=em;f.hidden=true;bk.hidden=false;bk.focus();tr('store_soon_join',{store:store,city:C.toLowerCase(),page:location.pathname})}
 document.addEventListener('submit',function(e){if(e.target!==f)return;e.preventDefault();e.stopImmediatePropagation();var i=f.querySelector('#qsem');if(!f.checkValidity()){i.reportValidity();return}
  var em=i.value.trim();if(!/(^|\.)everl\.com$/.test(location.hostname)){done(em);return}
- var tk=f.querySelector('[name="cf-turnstile-response"]'),a=new Uint8Array(8),q='';try{crypto.getRandomValues(a)}catch(x){}
+ var a=new Uint8Array(8),q='';try{crypto.getRandomValues(a)}catch(x){}
  if(/[?&]utm_/.test(location.search))q=location.search.slice(0,500);else{try{var at=JSON.parse(sessionStorage.getItem('ev_attr')||'{}'),u=new URLSearchParams(at).toString();q=u?('?'+u).slice(0,500):''}catch(x){}}
  err.textContent='';go.disabled=true;go.textContent='Sending…';
- fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,city:C.toLowerCase(),listType:'live',consent:true,otherCity:null,turnstileToken:(tk&&tk.value)||undefined,source:q,landing:location.pathname.slice(0,200),touches:[],jid:[].map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})})
+ var send=function(){
+ fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:em,city:C.toLowerCase(),listType:'live',consent:true,otherCity:null,turnstileToken:tok||undefined,source:q,landing:location.pathname.slice(0,200),touches:[],jid:[].map.call(a,function(x){return ('0'+x.toString(16)).slice(-2)}).join('')})})
  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return (r.ok&&j&&j.ok)?j:{ok:false,error:j&&j.error}})},function(){return {ok:false}})
- .then(function(j){go.disabled=false;go.removeAttribute('aria-busy');go.textContent='Tell me when it’s out';if(j.ok)done(em);else{err.textContent=j.error||'That didn’t go through. Please try again.';tr('join_failed',{error:String(j.error||'network').slice(0,80),page:location.pathname})}})
+ .then(function(j){go.disabled=false;go.removeAttribute('aria-busy');go.textContent='Tell me when it’s out';if(j.ok)done(em);else{err.textContent=j.error||'That didn’t go through. Please try again.';tr('join_failed',{error:String(j.error||'network').slice(0,80),page:location.pathname})}if(wid!==null&&W.turnstile){try{W.turnstile.reset(wid)}catch(_){}tok=''}})};
+ if(tok||!KEY||!LIVE){send()}else{ts();pend=send;tmo=setTimeout(function(){if(pend){pend=null;tr('join_blocked',{reason:'turnstile_timeout',form:'qsform',page:location.pathname});send()}},8000)}
 },true)})();</script><!--/ev:soon--></body></html>
