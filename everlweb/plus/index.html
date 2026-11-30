@@ -2144,4 +2144,33 @@ GP='<svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l
 var close=function(){d.close()};d.querySelector('.qrp-x').onclick=close;d.querySelector('.qs-ok').onclick=close;d.addEventListener('click',function(e){if(e.target===d)close()});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.badge,a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
 var gp=a.getAttribute('data-store')==='android'||/play\.google/.test(a.href);d.querySelector('#qs-h').textContent=gp?'Almost on Google Play.':'Almost on the App Store.';d.querySelector('.qs-ic').innerHTML=gp?GP:AP;
-try{window.posthog&&posthog.capture('store_soon_tap',{store:gp?'android':'ios'})}catch(_){}d.showModal();d.querySelector('.qrp-c').focus()},true)})();</script><!--/ev:soon--></body></html>
+try{window.posthog&&posthog.capture('store_soon_tap',{store:gp?'android':'ios'})}catch(_){}d.showModal();d.querySelector('.qrp-c').focus()},true)})();</script><!--/ev:soon--><!--ev:playbook-->
+<!--fix-price: price is the biggest thing on each comparison card (changes laptop)-->
+<style>
+.pxp .pxc-p.fx-pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:10px 0 0;color:#5b6274;font-size:15px}
+.pxp .pxc-p.fx-pr b{font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:#0b0f1c}
+.pxp .pxc-p.fx-pr .fx-alt{flex-basis:100%;font-size:15px;color:#5b6274}
+.pxp .pxc-p.fx-pr .fx-alt strong{font-weight:600;color:#0b0f1c}
+</style>
+<script>(function(){var p=document.querySelectorAll('.pxc-c .pxc-p');if(p.length<2||p[0].classList.contains('fx-pr'))return;
+p[0].classList.add('fx-pr');p[0].innerHTML='<b>Free</b> <span>always</span>';
+p[1].classList.add('fx-pr');p[1].innerHTML='<b>£17.99</b> <span>a month</span> <span class="fx-alt">or £179 a year, <strong>save £36</strong></span>';})();</script>
+<!--fix-badge: drop the green Recommended pill; green means live only. Label sits as plain grey text beside the plan name (changes laptop)-->
+<style>
+.pxp .ck .plA .pl-hot{margin-top:0}
+.pxp .ck .plA .pl-n .pl-edge.fx-rec{position:static;display:inline;margin-left:8px;padding:0;border-radius:0;background:none;color:#5b6274;font:500 14px/1 "Geist",system-ui,sans-serif}
+</style>
+<script>(function(){var e=document.querySelector('.ck .plA .pl-hot .pl-edge'),n=e&&e.closest('.pl').querySelector('.pl-n');if(!e||!n||e.classList.contains('fx-rec'))return;e.classList.add('fx-rec');n.appendChild(e);})();</script>
+<!--fix-saving: show the Annual saving clearly on its card (changes laptop)-->
+<style>.pxp .ck .pl .pl-d .fx-save{font-weight:600;color:#0b0f1c}
+.pxp .ck .pl:has(input:checked) .pl-d .fx-save{color:#0b0f1c}</style>
+<script>(function(){var r=document.querySelector('.pxb input[value=annual]');if(!r)return;var d=r.closest('.pl').querySelector('.pl-d');if(!d||d.querySelector('.fx-save'))return;
+d.innerHTML=d.innerHTML.replace('save £36','<span class="fx-save">save £36</span>');})();</script>
+<!--fix-contrast: reassurance under the plan button reaches 4.5:1 (colour only, changes laptop)-->
+<style>.pxp .ck-fine{color:#5b6274}</style>
+<!--fix-repeat: delete the third copy of the benefits list above the plan picker (phone only)-->
+<style>@media (max-width:760px){.pxp .pxb-head .pxb-get{display:none}.pxp .pxb-head .pxb-get+p{margin-top:14px}}</style>
+<!--fix-trust: drop "3 days free" tick under the "Start 3 days free" button so the line fits one row (phone only)-->
+<style>@media (max-width:760px){.pxp .p1 .trust span:first-child{display:none}.pxp .p1 .trust{flex-wrap:nowrap}}</style>
+<!--/ev:playbook-->
+</body></html>

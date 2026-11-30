@@ -2873,4 +2873,38 @@ GP='<svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l
 var close=function(){d.close()};d.querySelector('.qrp-x').onclick=close;d.querySelector('.qs-ok').onclick=close;d.addEventListener('click',function(e){if(e.target===d)close()});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.badge,a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
 var gp=a.getAttribute('data-store')==='android'||/play\.google/.test(a.href);d.querySelector('#qs-h').textContent=gp?'Almost on Google Play.':'Almost on the App Store.';d.querySelector('.qs-ic').innerHTML=gp?GP:AP;
-try{window.posthog&&posthog.capture('store_soon_tap',{store:gp?'android':'ios'})}catch(_){}d.showModal();d.querySelector('.qrp-c').focus()},true)})();</script><!--/ev:soon--><!--ev:stsw--><script>(function(){var b=document.querySelector('.stry .st-b');if(!b)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('arr');return}var f=function(){b.classList.toggle('arr',b.getBoundingClientRect().top<innerHeight*.35)};addEventListener('scroll',f,{passive:true});f()})();</script><!--/ev:stsw--></body></html>
+try{window.posthog&&posthog.capture('store_soon_tap',{store:gp?'android':'ios'})}catch(_){}d.showModal();d.querySelector('.qrp-c').focus()},true)})();</script><!--/ev:soon--><!--ev:stsw--><script>(function(){var b=document.querySelector('.stry .st-b');if(!b)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('arr');return}var f=function(){b.classList.toggle('arr',b.getBoundingClientRect().top<innerHeight*.35)};addEventListener('scroll',f,{passive:true});f()})();</script><!--/ev:stsw--><!--ev:playbook-->
+<!--fix:contrast--><style>
+@media (max-width:760px){
+  .site .wall .cf-card.on.in2 .wn-join{color:#06210f!important}
+}
+</style>
+<!--fix:onecta--><style>@media (max-width:760px){.dock.evh2 a{opacity:0!important;visibility:hidden!important;pointer-events:none!important}}</style>
+<script>(function(){if(!matchMedia('(max-width:760px)').matches||!('IntersectionObserver' in window))return;var d=document.getElementById('dock');if(!d)return;var s=new Set();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?s.add(e.target):s.delete(e.target)});d.classList.toggle('evh2',s.size>0)});
+document.querySelectorAll('.umx .um-go,.ap-foot .ap-cta').forEach(function(el){io.observe(el)})})()</script>
+<!--fix:faq--><style>
+@media (max-width:760px){
+  .faq.fq-short details.fq-more{display:none}
+  .faq .fq-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:12px 0 0;border:0;border-radius:16px;background:#fff;color:#0b0f1c;font:600 16px "Geist",system-ui,sans-serif;cursor:pointer}
+  .faq:not(.fq-short) .fq-btn{display:none}
+}
+@media (min-width:761px){.faq .fq-btn{display:none}}
+</style>
+<script>(function(){if(!matchMedia('(max-width:760px)').matches)return;var f=document.querySelector('.faq');if(!f)return;var ds=[].slice.call(f.querySelectorAll('details'));if(ds.length<=6)return;
+ds.slice(5).forEach(function(d){d.classList.add('fq-more')});f.classList.add('fq-short');
+var b=document.createElement('button');b.type='button';b.className='fq-btn';b.textContent=(ds.length-5)+' more questions';ds[ds.length-1].insertAdjacentElement('afterend',b);
+b.addEventListener('click',function(){f.classList.remove('fq-short');ds[5].querySelector('summary').focus()})})()</script>
+<!--fix:footer--><style>
+footer.f .fx-strip{display:none!important}
+</style>
+<!--fix:press--><style>
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){
+  .badges .badge,.site .umx .um-go,.close .btn,.cty .btn,.fq-btn{transition:transform .12s ease}
+  .badges .badge:active,.site .umx .um-go:active,.close .btn:active,.ap-cta:active,.cty .btn:active,.fq-btn:active{transform:scale(.96)!important}
+  .dock a:active{transform:translateY(-62px) scale(.96)!important}
+  .badges .badge.fx-pressed{transform:scale(.96)!important}
+}
+</style>
+<!--/ev:playbook-->
+</body></html>

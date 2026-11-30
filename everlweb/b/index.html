@@ -2863,4 +2863,29 @@ GP='<svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l
 var close=function(){d.close()};d.querySelector('.qrp-x').onclick=close;d.querySelector('.qs-ok').onclick=close;d.addEventListener('click',function(e){if(e.target===d)close()});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.badge,a[href*="apps.apple.com"],a[href*="play.google.com"]');if(!a)return;e.preventDefault();e.stopImmediatePropagation();
 var gp=a.getAttribute('data-store')==='android'||/play\.google/.test(a.href);d.querySelector('#qs-h').textContent=gp?'Almost on Google Play.':'Almost on the App Store.';d.querySelector('.qs-ic').innerHTML=gp?GP:AP;
-try{window.posthog&&posthog.capture('store_soon_tap',{store:gp?'android':'ios'})}catch(_){}d.showModal();d.querySelector('.qrp-c').focus()},true)})();</script><!--/ev:soon--><!--ev:stsw--><script>(function(){var b=document.querySelector('.stry .st-b');if(!b)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('arr');return}var f=function(){b.classList.toggle('arr',b.getBoundingClientRect().top<innerHeight*.35)};addEventListener('scroll',f,{passive:true});f()})();</script><!--/ev:stsw--></body></html>
+try{window.posthog&&posthog.capture('store_soon_tap',{store:gp?'android':'ios'})}catch(_){}d.showModal();d.querySelector('.qrp-c').focus()},true)})();</script><!--/ev:soon--><!--ev:stsw--><script>(function(){var b=document.querySelector('.stry .st-b');if(!b)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('arr');return}var f=function(){b.classList.toggle('arr',b.getBoundingClientRect().top<innerHeight*.35)};addEventListener('scroll',f,{passive:true});f()})();</script><!--/ev:stsw--><!--ev:playbook-->
+<!--fix-hero: phone hero headline keeps each line on one line (no orphan word). Phones only.-->
+<script>/*fix-hero*/(function(){if(!matchMedia('(max-width:760px)').matches)return;
+function fit(){var h=document.querySelector('.nx .s1 h1');if(!h)return;var L=h.querySelectorAll('.l');if(!L.length)return;
+ h.style.removeProperty('font-size');var fs=parseFloat(getComputedStyle(h).fontSize),min=28;
+ function over(){for(var i=0;i<L.length;i++){var l=L[i],ws=l.style.whiteSpace;l.style.whiteSpace='nowrap';var o=l.scrollWidth>l.clientWidth+1;l.style.whiteSpace=ws;if(o)return true}return false}
+ while(over()&&fs>min){fs-=1;h.style.setProperty('font-size',fs+'px','important')}}
+function run(){fit();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(run,0)});else run();
+addEventListener('resize',fit)})();</script>
+<!--fix-faq: phones show the first 6 questions, then one "Show 5 more questions" button (11 was a long wall). Phones only.-->
+<style>/*fix-faq*/@media (max-width:760px){#faq .fq-hide{display:none!important}#faq .fq-all{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin:12px 0 0;border:0;border-radius:18px;background:#fff;color:#0b0f1c;font:600 16px/1.2 Geist,system-ui,sans-serif;cursor:pointer}}@media (min-width:761px){#faq .fq-all{display:none}}</style>
+<script>/*fix-faq*/(function(){if(!matchMedia('(max-width:760px)').matches)return;
+function go(){var F=document.querySelector('#faq .rv:not(.faqhead)');if(!F||F.querySelector('.fq-all'))return;var D=[].slice.call(F.querySelectorAll('details'));var keep=6;if(D.length<=keep+1)return;
+ var rest=D.slice(keep);rest.forEach(function(d){d.classList.add('fq-hide')});
+ var b=document.createElement('button');b.type='button';b.className='fq-all';b.textContent='Show '+rest.length+' more questions';b.setAttribute('aria-expanded','false');
+ b.onclick=function(){rest.forEach(function(d){d.classList.remove('fq-hide')});b.remove();var s=rest[0].querySelector('summary');if(s)s.focus({preventScroll:true})};
+ F.appendChild(b)}
+/* run after the 18+ scripts have re-ordered the questions */
+if(document.readyState==='complete')go();else addEventListener('load',function(){setTimeout(go,50)})})();</script>
+<!--fix-strip: laptop only. The footer "Get Everl. It's free." strip repeats the closer's store buttons straight after it; hide it when the closer (#get) is on the page. Phones already hide it.-->
+<style>/*fix-strip*/body:has(#get.close) footer.f .fx-strip{display:none!important}body:has(#get.close) footer.f .fxin{padding-top:56px!important}</style>
+<!--fix-cue: the hero "Scroll down" arrow gets a 48px tap area (was 50x30). Phones only, nothing moves.-->
+<style>/*fix-cue*/@media (max-width:760px){.nx .s1 .cue a[aria-label="Scroll down"]{position:relative}.nx .s1 .cue a[aria-label="Scroll down"]::after{content:"";position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%)}}</style>
+<!--/ev:playbook-->
+</body></html>
