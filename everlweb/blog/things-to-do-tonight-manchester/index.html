@@ -1,4 +1,33 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--ev:head--><style>.skip{position:absolute;left:12px;top:-60px;z-index:10000;background:#0e1322;color:#fff;padding:10px 16px;border-radius:10px;font:600 15px/1.2 Geist,system-ui,sans-serif;text-decoration:none}.skip:focus{top:12px;outline:2px solid #fff;outline-offset:2px}main#main:focus{outline:none}form.lf .tick.upd{grid-row:3!important;grid-column:1/-1!important}form.lf .ts{grid-row:4!important;grid-column:1/-1!important}.ts:empty{display:none}.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}button[aria-busy=true]{opacity:.7;cursor:progress}.f .co{flex-basis:100%}.inapp a[href*="plus"],.inapp .badge,.inapp .badges,.inapp .dock,.inapp .store,.inapp .qrbig,.inapp .hint.lap{display:none!important}</style><script>(function(){
+<!doctype html><html lang="en-GB"><head><!--ev:auditfix--><style>.ev-wait{grid-column:1/-1;flex-basis:100%;width:100%;margin:10px 0 0;font:500 14px/1.45 Geist,system-ui,sans-serif;text-align:center;text-wrap:balance}.ev-wait:empty{display:none}</style><script>(function(){
+var W=window,D=document,KEY='everl_touches',last=null,ticket='';
+try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[A-Za-z0-9_-]{4,64}$/.test(ref))sessionStorage.setItem('ev_ref',ref)}catch(e){}
+function touches(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.slice(-12):[]}catch(e){return []}}
+function campaign(q){return new URLSearchParams(q).get('utm_campaign')||''}
+if(/[?&]utm_/.test(location.search))try{var l=touches(),p=l[l.length-1];if(!(p&&campaign(p.search)===campaign(location.search)&&Date.now()-p.at<18e5)){l.push({search:location.search.slice(0,500),at:Date.now(),path:location.pathname});localStorage.setItem(KEY,JSON.stringify(l.slice(-12)))}}catch(e){}
+function reset(f){try{var s=f&&f.querySelector('.ts');if(s&&s.__evWid!=null&&W.turnstile)W.turnstile.reset(s.__evWid)}catch(e){}}
+/* the cities form empties its city box on send: put the choice back if the send fails */
+function restore(f){var p=f&&f.__evPick;if(!p)return;['#ncitysel','#nother'].forEach(function(q,i){var x=f.querySelector(q);if(x){x.value=p[i];x.dispatchEvent(new Event(i?'input':'change',{bubbles:true}))}})}
+var F=W.fetch;
+if(F)W.fetch=function(u,o){
+ if((u!=='/api/waitlist'&&u!=='/api/support')||!o||o.method!=='POST')return F.apply(W,arguments);
+ var f=last;
+ if(u==='/api/waitlist')try{var b=JSON.parse(o.body),r=sessionStorage.getItem('ev_ref'),up=f&&f.querySelector('input[name=updates]');
+  if(r&&!b.referredBy)b.referredBy=r;b.touches=touches();b.updates=!!(up&&up.checked);o=Object.assign({},o,{body:JSON.stringify(b)})}catch(e){}
+ var req=F.call(W,u,o);
+ req.then(function(res){if(u==='/api/waitlist')res.clone().json().then(function(d){var good=res.ok&&d&&d.ok;ticket=(good&&d.resendTicket)||'';if(!good)restore(f)},function(){restore(f)});setTimeout(function(){reset(f)},0)},function(){reset(f);restore(f)});
+ return req};
+function note(f,msg){var m=f.querySelector('.ev-wait');if(!m){if(!msg)return;m=D.createElement('p');m.className='ev-wait';m.setAttribute('role','alert');f.appendChild(m)}m.textContent=msg}
+W.addEventListener('submit',function(e){var f=e.target;if(!f||f.tagName!=='FORM'||f.id==='qsform')return void(last=f);last=f;note(f,'');
+ var pick=f.querySelector('#ncitysel'),town=f.querySelector('#nother');if(pick&&pick.value)f.__evPick=[pick.value,town?town.value:''];
+ var again=D.querySelector('.evib-again');if(again){again.disabled=false;again.textContent='send it again'}
+ clearTimeout(f.__evT1);clearTimeout(f.__evT2);
+ f.__evT1=setTimeout(function(){var s=f._evWait&&f.querySelector('.ts');if(s&&s.offsetHeight)s.scrollIntoView({block:'nearest',behavior:'smooth'})},2500);
+ f.__evT2=setTimeout(function(){if(!f._evWait)return;var b=f.querySelector('button[type=submit],button:not([type])'),s=f.querySelector('.ts');if(b&&b.dataset.evLabel)b.textContent=b.dataset.evLabel;
+  note(f,s&&s.offsetHeight?'Tick the security check to send, or email hello@everl.com.':'The security check didn\u2019t finish. Turn off any blocker and reload, or email hello@everl.com.')},10000)},true);
+W.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.evib-again');if(!a||!ticket)return;e.preventDefault();e.stopImmediatePropagation();a.disabled=true;a.textContent='sending\u2026';
+ F.call(W,'/api/waitlist/resend',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ticket:ticket})}).then(function(r){return r.ok},function(){return false}).then(function(ok){a.textContent=ok?'sent again':'send it again';a.disabled=ok})},true);
+})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--ev:head--><style>.skip{position:absolute;left:12px;top:-60px;z-index:10000;background:#0e1322;color:#fff;padding:10px 16px;border-radius:10px;font:600 15px/1.2 Geist,system-ui,sans-serif;text-decoration:none}.skip:focus{top:12px;outline:2px solid #fff;outline-offset:2px}main#main:focus{outline:none}form.lf .tick.upd{grid-row:3!important;grid-column:1/-1!important}form.lf .ts{grid-row:4!important;grid-column:1/-1!important}.ts:empty{display:none}.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}button[aria-busy=true]{opacity:.7;cursor:progress}.f .co{flex-basis:100%}.inapp a[href*="plus"],.inapp .badge,.inapp .badges,.inapp .dock,.inapp .store,.inapp .qrbig,.inapp .hint.lap{display:none!important}</style><script>(function(){
 var W=window,D=document,H=D.documentElement,P="blog-things-to-do-tonight-manchester",SS;
 try{SS=W.sessionStorage}catch(e){SS=null}
 function sg(k){try{return SS&&SS.getItem(k)}catch(e){return null}}
@@ -75,10 +104,10 @@ function ready(){
   var i=D.createElement('input');i.type='hidden';i.name=k;i.value=A[k];f.appendChild(i)})});
  /* Turnstile, only when a site key is set */
  var slots=D.querySelectorAll('.ts[data-sitekey]');
- if(SITEKEY&&slots.length){W.evTs=function(){[].forEach.call(slots,function(el){try{W.turnstile.render(el,{sitekey:SITEKEY,size:'flexible',appearance:'interaction-only',theme:'auto',callback:function(){var f=el.closest('form');if(f&&f._evWait){f._evWait=0;f.requestSubmit()}}})}catch(e){}})};
+ if(SITEKEY&&slots.length){W.evTs=function(){[].forEach.call(slots,function(el){try{el.__evWid=W.turnstile.render(el,{sitekey:SITEKEY,size:'flexible',appearance:'interaction-only',theme:'auto',callback:function(){var f=el.closest('form');if(f&&f._evWait){f._evWait=0;f.requestSubmit()}}})}catch(e){}})};
   var t=D.createElement('script');t.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=evTs';t.async=true;t.defer=true;D.head.appendChild(t)}
  /* page events */
- if(P==='more')track('upformore_view',{page:page()});
+ 
  if(Q.get('verified')==='1'){var j=Q.get('j');var vp={landing:page()};if(j&&/^[a-f0-9]{1,32}$/.test(j))vp.jid=j;track('waitlist_verify',vp)}
  /* desktop QR seen */
  var qr=D.querySelector('.qrbig,.qrc');
@@ -95,7 +124,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',ready);else re
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600&display=swap">
 <style>
-/* Layout: built from Aaron's picks. Dark photo hero, light middle, dark closer. One radius, one rhythm, one accent. */
+
 :root{
   --night:#0e1322; --night2:#171d30; --ink:#0b0f1c; --ink2:#5b6275; --line:#e6e8ee; --paper:#ffffff; --mist:#f4f5f8;
   --on:#f6f7fb; --on2:#aab2c7; --green:#34C759; --more:#8b5cf6; --moreBg:#15112a;
@@ -113,7 +142,7 @@ a{color:inherit}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.04em;text-wrap:balance}
 p{margin:0}
 
-/* preview bar */
+
 .pbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:90;background:#06080f;border-bottom:1px solid #1b2136;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#aab2c7}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:95;background:#06080f}
 .pbar b{color:#fff;font-weight:600}.pbar .sp{flex:1}
@@ -134,7 +163,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .head{display:flex;flex-direction:column;gap:16px;margin-bottom:56px}
 .head.center{align-items:center}
 
-/* bits */
+
 .logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--word);font-weight:600;font-size:24px;letter-spacing:-.02em;color:inherit;text-decoration:none}
 .sw{width:40px;height:24px;border-radius:99px;background:var(--green);position:relative;flex:none;display:inline-block;vertical-align:middle}
 .sw::after{content:"";position:absolute;top:2px;left:18px;width:20px;height:20px;border-radius:50%;background:#fff}
@@ -149,7 +178,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lap{display:none}
 @container (min-width:900px){.lap,.hero .scan{display:flex}.mob{display:none!important}}
 
-/* iPhone frame */
+
 .iphone{container-type:inline-size;position:relative;width:280px;aspect-ratio:433/905;border-radius:14.6%/7%;padding:.9%;
   background:linear-gradient(140deg,#6c6e73 0%,#2c2d30 18%,#1b1c1e 50%,#3a3b3e 82%,#77797e 100%);
   box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 40px 70px -30px rgba(0,0,0,.6)}
@@ -207,7 +236,7 @@ footer.f{background:var(--night);color:var(--on2);font-size:14px}
 footer.f .in{display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;padding-top:36px;padding-bottom:36px}
 footer.f a{text-decoration:none;color:var(--on2)}footer.f .logo{color:#fff;margin-right:auto}footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 @container (max-width:759px){footer.f .in{display:grid;grid-template-columns:1fr 1fr}footer.f .logo{grid-column:1/-1}footer.f .copy{text-align:left}}
-/* article */
+
 .ahead{max-width:760px;margin:0 auto;padding-block:56px 32px}
 .ahead h1{font-size:clamp(38px,6.4cqi,68px);line-height:1;letter-spacing:-.04em;margin:14px 0}
 .ahead .dek{font-size:20px;color:var(--ink2)}
@@ -236,7 +265,7 @@ footer.f a{text-decoration:none;color:var(--on2)}footer.f .logo{color:#fff;margi
 .abody details p{font-size:17px;color:var(--ink2)}
 .abody .src{font-size:15px;color:var(--ink2);padding-left:18px}
 .abody .src a{color:var(--ink2)}
-/* phone rows */
+
 @container (max-width:639px){
   .jgrid{gap:18px}
   .jgrid .card{display:grid;grid-template-columns:96px 1fr;grid-template-rows:auto 1fr;column-gap:14px;row-gap:6px;align-items:start}
@@ -269,7 +298,7 @@ footer.f .soc{display:flex;gap:10px}
 .crumb{display:flex;width:max-content;align-items:center;gap:4px;margin:0 0 18px -4px;font-size:15px;font-weight:500;color:var(--ink2);text-decoration:none}
 .crumb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .crumb:hover{color:var(--ink)}
-/* tidy journal */
+
 .jbody{grid-template-columns:1fr!important}
 @container (min-width:1000px){.jgrid{grid-template-columns:repeat(3,1fr)}}
 .related{padding-bottom:40px}.rhead{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.rhead a{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
@@ -280,13 +309,13 @@ footer.f .soc{display:flex;gap:10px}
 .dock a svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .dock.on a{opacity:1}
 @container (min-width:900px){.dock{display:none}}
-/* desktop pass */
+
 @container (min-width:900px){.jcta{gap:32px}.jcta .badges{flex:none;flex-wrap:nowrap}}
 @container (min-width:760px){.ahead{max-width:680px}}
 @container (min-width:1000px){.jgrid .card:not(.wide) .pic{aspect-ratio:4/3}.jgrid .card h3{font-size:22px}.jgrid .card.wide h3{font-size:30px;line-height:1.12;max-width:32ch}}
-/* end desktop pass */
 
-/* side menu drawer */
+
+
 .dr{position:absolute;left:0;right:0;z-index:80}
 .dr[hidden]{display:none}
 .dr-bg{position:absolute;inset:0;background:rgba(8,10,18,.4);opacity:0;transition:opacity .25s}
@@ -318,9 +347,9 @@ footer.f .soc{display:flex;gap:10px}
 .dr.dark .dr-get{background:#fff;color:#0f1118}
 .dr.dark .dr-soc a{background:rgba(255,255,255,.1);color:#fff}
 .dr.dark .dr-row{color:var(--on2)}
-/* end side menu drawer */
+
 </style><!--seo--><meta name="description" content="Bored, restless and nothing planned? A no-fuss guide to doing something tonight in Manchester, district by district, solo-friendly and last-minute."><link rel="canonical" href="https://everl.com/blog/things-to-do-tonight-manchester"><meta name="theme-color" content="#0e1322"><link rel="icon" href="/everlweb/favicon.ico" sizes="32x32"><link rel="icon" href="/everlweb/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/everlweb/apple-touch-icon.png"><link rel="manifest" href="/everlweb/site.webmanifest"><meta property="og:type" content="article"><meta property="og:site_name" content="Everl"><meta property="og:locale" content="en_GB"><meta property="og:title" content="Things to do tonight in Manchester when you&#x27;re bored"><meta property="og:description" content="Bored, restless and nothing planned? A no-fuss guide to doing something tonight in Manchester, district by district, solo-friendly and last-minute."><meta property="og:url" content="https://everl.com/blog/things-to-do-tonight-manchester"><meta property="og:image" content="https://everl.com/og/everl-og-journal.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="People chatting after a padel game, with the words Everl Journal"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Things to do tonight in Manchester when you&#x27;re bored"><meta name="twitter:description" content="Bored, restless and nothing planned? A no-fuss guide to doing something tonight in Manchester, district by district, solo-friendly and last-minute."><meta name="twitter:image" content="https://everl.com/og/everl-og-journal.jpg"><meta property="article:published_time" content="2026-08-25"><meta property="article:modified_time" content="2026-09-02"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://everl.com/#org","name":"Everl","url":"https://everl.com/","alternateName":["Everl app","Everl UK"],"description":"Everl is a UK app for adults that helps you meet people near you in person: switch on when you are free, both say yes, then meet where you both choose.","disambiguatingDescription":"The UK meet-in-person app at everl.com.","logo":{"@type":"ImageObject","url":"https://everl.com/icon-512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/everl.app","https://www.facebook.com/profile.php?id=61593360002124"],"areaServed":[{"@type":"City","name":"Manchester"},{"@type":"City","name":"Leeds"}]},{"@type":"BlogPosting","@id":"https://everl.com/blog/things-to-do-tonight-manchester#article","headline":"Things to do tonight in Manchester when you're bored","description":"Bored, restless and nothing planned? A no-fuss guide to doing something tonight in Manchester, district by district, solo-friendly and last-minute.","datePublished":"2026-08-25","dateModified":"2026-09-02","author":{"@id":"https://everl.com/#org"},"publisher":{"@id":"https://everl.com/#org"},"image":"https://everl.com/og/everl-og-journal.jpg","mainEntityOfPage":"https://everl.com/blog/things-to-do-tonight-manchester","inLanguage":"en-GB"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://everl.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://everl.com/blog"},{"@type":"ListItem","position":3,"name":"Things to do tonight in Manchester when you're bored","item":"https://everl.com/blog/things-to-do-tonight-manchester"}]},{"@type":"FAQPage","@id":"https://everl.com/blog/things-to-do-tonight-manchester#faq","mainEntity":[{"@type":"Question","name":"What is there to do tonight in Manchester on your own?","acceptedAnswer":{"@type":"Answer","text":"Plenty that doesn’t need a plus-one: a Northern Quarter bar, a pub quiz, a small gig, a late film, a board-game café or an evening climbing session. Sit at the bar rather than a table, pick somewhere with an obvious focal point, and allow yourself to leave after one drink."}},{"@type":"Question","name":"Where should I go in Manchester if I decide last minute?","acceptedAnswer":{"@type":"Answer","text":"Choose a district rather than an event. The Northern Quarter for density and options, Ancoats for something calmer, Oxford Road for cheaper and younger, Deansgate for smarter and later, Chorlton or Didsbury for a local high street, Salford Quays for a walk by the water."}},{"@type":"Question","name":"How do I find last-minute things to do tonight?","acceptedAnswer":{"@type":"Answer","text":"Skip the fortnight-ahead planning: pick a walkable area, choose a format with built-in conversation such as a quiz, gig or class, and go. Midweek is better than people assume, since quizzes and small gigs are exactly when the boredom tends to hit."}},{"@type":"Question","name":"How can I meet people spontaneously tonight?","acceptedAnswer":{"@type":"Answer","text":"Choose activity over mingling, say yes to whatever’s on, and use a proximity tool like Everl, which tells you when someone nearby is up for the same thing. No profile or planning required. Meet in person. 18+."}},{"@type":"Question","name":"What is Everl?","acceptedAnswer":{"@type":"Answer","text":"Everl is a free app for meeting people near you in person. Switch on when you’re free, pick what you’re up for, and when someone nearby wants the same and you both say yes, you meet where you both choose. Live in Manchester."}}]}]}</script><!--/seo--><!--ev:polish--><style>.kick,.tag,.lbl{text-transform:none!important;letter-spacing:0!important}footer.f .in>a{padding-block:10px}.crumb{min-height:44px;display:flex!important;width:max-content;align-items:center}.pg-hero .kick,.kick{display:block}.tick a{display:inline-block;padding-block:2px}.how .st .n,.col .n{background:#7c3aed!important}.jcta h3+p{margin-top:10px}.hero .lf .tick{color:#e3e6f0!important}.hero .lf .tick a{color:#fff!important}.hero:has(#lform-hero) .ph::after{background:linear-gradient(0deg,rgba(7,9,15,.97) 0%,rgba(7,9,15,.9) 50%,rgba(7,9,15,.55) 75%,rgba(7,9,15,.25) 100%)!important}.hero:has(#lform-hero) .lf{max-width:460px}.hero .lf .btn{background:#fff!important;color:#0b0f1c!important}.fxin{display:grid!important;grid-template-columns:1fr;gap:28px!important;padding-top:44px!important;padding-bottom:28px!important;border-bottom:1px solid rgba(255,255,255,.1)}@container (min-width:760px){.fxin{grid-template-columns:1fr 1fr;gap:48px!important}}.fx{display:contents}.fx h3{font-size:15px;font-weight:600;color:#fff;margin:0 0 12px}.fx ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}.fx a{display:inline-block;padding-block:6px;font-size:14px;color:inherit;text-decoration:none}.fx a:hover{color:#fff;text-decoration:underline}
-/* homepage carousel + cities block (25 Nov). Added by build/launch.py on every run, so rebuilds can't drop it. */
+
 .wall-head{text-align:center;margin:0 auto 36px;max-width:640px;display:grid;justify-items:center}
 .wall-head .h2,.wall-head .lead{text-align:center;margin-inline:auto}
 .wall-head .lead{max-width:46ch}
@@ -343,7 +372,7 @@ footer.f .soc{display:flex;gap:10px}
 .ccx-else{grid-column:1/-1;text-align:center;font-size:16px;color:var(--ink2);margin:10px 0 0}
 .ccx-else a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* Manchester "Live now" card: photo on top, text on solid dark below (homepage .ccx + cities page .cc2) */
+
 .ccx.live,.cc2.live{position:relative;overflow:hidden;justify-content:flex-start!important;min-height:0!important;
  background:var(--img) center top/100% auto no-repeat,#0e1322!important;padding:calc(50% + 24px) 28px 28px!important;color:#fff}
 .ccx.live::before,.ccx.live::after,.cc2.live::before,.cc2.live::after{display:none!important}
@@ -351,7 +380,7 @@ footer.f .soc{display:flex;gap:10px}
 .ccx.live h3,.cc2.live h2{color:#fff}
 .ccx.live p,.cc2.live p{color:#c9cfdf!important}
 
-/* phone hero: fills the screen, text sits in the dark bottom area, clean line breaks (25 Nov) */
+
 @container (max-width:599px){
  .hero{min-height:100svh!important}
  .hero .body{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))!important}
@@ -364,12 +393,12 @@ footer.f .soc{display:flex;gap:10px}
  .hero .notcity{font-size:14px!important;margin-top:0!important}
 }
 
-/* Leeds "Next" card matches Manchester: photo on top, sign-up below (homepage .ccx + cities page .cc2) */
+
 .ccx.next,.cc2.next{position:relative;overflow:hidden;justify-content:flex-start!important;min-height:0!important;
  background:var(--img) center top/100% auto no-repeat,#f4f5f8!important;padding:calc(50% + 24px) 28px 28px!important}
 .ccx.next .tag,.cc2.next .tag{position:absolute!important;top:18px;left:18px;margin:0!important;padding:6px 12px!important;border-radius:99px!important;background:rgba(255,255,255,.88)!important;color:#0b0f1c!important;font-size:13px!important;font-weight:600!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
-/* Cities page: one "pick your city" sign-up block in place of the numbered list */
+
 .notify{display:block!important;background:#f4f5f8;border-radius:26px;padding:clamp(22px,4cqi,40px)!important}
 .notify .cj-head{margin-bottom:18px}
 .notify .cj-head h2{font-size:clamp(28px,3.4cqi,40px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
@@ -388,7 +417,7 @@ footer.f .soc{display:flex;gap:10px}
 #nform #nother{grid-column:1/-1}
 #nform .tick{font-size:13px}
 
-/* Safety page redesign (25 Nov): hero photo, alternating feature rows, three quiet points */
+
 .sfx-hero{display:grid;gap:28px;align-items:center}
 .sfx-hcopy{display:flex;flex-direction:column;gap:14px}
 .sfx-hph{border-radius:var(--r,28px);overflow:hidden;aspect-ratio:4/3;background:#e9ebf1}
@@ -414,7 +443,7 @@ footer.f .soc{display:flex;gap:10px}
 .sfx-three p{color:var(--ink2);font-size:16px;line-height:1.55;margin:0}
 .sfx + .alert{margin-top:clamp(56px,8cqi,96px)}
 
-/* Cities page sign-up: heading left, picker + form right on wide screens */
+
 .notify{margin-top:clamp(48px,6cqi,80px)}
 @container (min-width:900px){
  .notify{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:56px;align-items:start;padding:44px 48px!important}
@@ -422,7 +451,7 @@ footer.f .soc{display:flex;gap:10px}
  #nform{max-width:none}
 }
 
-/* insights pass (25 Nov) */
+
 .hook{font-size:17px;color:#d9d0ff;font-style:italic;margin:6px 0 2px}
 @container (max-width:699px){.steps3{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-inline:calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-left,0px));scrollbar-width:none}.steps3::-webkit-scrollbar{display:none}.steps3 .st{flex:0 0 84%;scroll-snap-align:center}}
 main p a:not(.btn):not(.badge):not(.cj),.lead a,.sub a,.faq p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -437,23 +466,23 @@ main p a:not(.btn):not(.badge):not(.cj),.lead a,.sub a,.faq p a{text-decoration:
 .share .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
 a.back{display:inline-block;margin-top:6px;color:var(--ink2)}
 
-/* phones: the two store buttons share the width evenly (Eren: looked off-centre) */
+
 @container (max-width:599px){.badges{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;width:100%}.badges .badge{justify-content:center;min-width:0}}
 
-/* glance hero photo (25 Nov): keep both faces in frame */
+
 @container (min-width:1000px){.hero-b .hero .ph{background-position:96% 40%!important}}
 @container (max-width:999px){.hero-b .hero .ph{background-size:cover!important;background-position:50% 20%!important}}
 .badge b,.badge small{white-space:nowrap}
 @container (max-width:399px){.badges .badge b{font-size:17px}.badges .badge{padding-inline:10px}}
 
-/* about (26 Nov): why we made Everl, from the team */
+
 .about.sec .in{max-width:680px}
 .about .h2{margin-bottom:22px}
 .about p{font-size:19px;line-height:1.6;color:var(--ink2);margin-top:14px}
 .about p:first-of-type{color:var(--ink);font-size:21px;line-height:1.5}
 .about .sig{margin-top:24px;font-size:16px;font-weight:600;color:var(--ink)}
 
-/* phone hero bottom, calm version (26 Nov): one row of short ticks, one quiet line under it */
+
 .hero .nc-pre,.hero .nc-short{display:none}
 @container (max-width:599px){
  .hero .trust{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;white-space:nowrap;margin-top:4px!important}
@@ -468,7 +497,7 @@ a.back{display:inline-block;margin-top:6px;color:var(--ink2)}
  .hero .hjoin .lf .tick{font-size:12.5px!important;line-height:1.35;margin-top:2px!important}
  .hero .hjoin .lf{row-gap:6px!important}
 }
-/* phone demo (second screen): switched off, a tap on the switch, then Everl on. CSS only, loops, clean frames */
+
 .scr.dmx{position:relative;overflow:hidden}
 .scr.dmx img{display:block;width:100%;height:auto}
 .scr.dmx .fb{position:absolute;inset:0;opacity:0;animation:dmxb 8s ease-in-out infinite}
@@ -477,14 +506,14 @@ a.back{display:inline-block;margin-top:6px;color:var(--ink2)}
 @keyframes dmxt{0%,20%{opacity:0;transform:scale(.6)}24%{opacity:1;transform:scale(1)}31%,100%{opacity:0;transform:scale(1.6)}}
 @media (prefers-reduced-motion:reduce){.scr.dmx .fb{animation:none;opacity:1;transform:none}.scr.dmx .tp{display:none}}
 
-/* 18+ hero (/b and dating-ad arrivals): small lead-in line, big two-line headline, Something more pill */
+
 .hero .pill18{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:14px;font-weight:600;padding:6px 14px 6px 8px;border-radius:99px;background:rgba(139,92,246,.18);color:#e4dbff;border:1px solid rgba(185,166,255,.25)}
 .hero .pill18 .sw18{width:32px;height:19px;border-radius:99px;background:#8b5cf6;position:relative}
 .hero .pill18 .sw18::after{content:"";position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#fff}
 .hero h1.h18 .pre{display:block;font-size:.5em;line-height:1.2;font-weight:600;letter-spacing:-.015em;color:#e3e6f0;margin-bottom:.18em}
 .hero h1.h18 .big{display:block;text-wrap:balance}
 @container (max-width:599px){.hero h1.h18 .pre{font-size:clamp(19px,5.6cqi,23px)}.hero h1.h18 .big{font-size:clamp(36px,11cqi,46px);line-height:1.02}}
-/* same 18+ hero and ad lines on the homepage-style hero (.nx .s1, since 27 Nov) */
+
 .nx .s1 .pill18{display:inline-flex;align-items:center;gap:10px;margin:0 auto 14px;font-size:14px;font-weight:600;padding:6px 14px 6px 8px;border-radius:99px;background:rgba(139,92,246,.22);color:#efe9ff;border:1px solid rgba(185,166,255,.3);text-shadow:none}
 .nx .s1 .pill18 .sw18{width:32px;height:19px;border-radius:99px;background:#8b5cf6;position:relative}
 .nx .s1 .pill18 .sw18::after{content:"";position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#fff}
@@ -492,14 +521,14 @@ html.sky-light .nx .s1 .pill18{background:rgba(139,92,246,.14);color:#4c1d95;bor
 .nx .s1 h1.h18 .pre{display:block;font-size:.55em;line-height:1.25;font-weight:600;letter-spacing:-.015em;opacity:.85;margin-bottom:.15em}
 .nx .s1 h1.h18 .big{display:block;font-size:1.15em;line-height:1.05;text-wrap:balance}
 .nx .s1 h1 .l{display:block;text-wrap:balance}
-/* 18+ ad arrivals (/b, dating ad links): calm bar photo instead of the skyline, same centred layout, always night styling; two men for gay ad links (hero-gay) */
+
 html.hero-18.hero-b .nx .s1.sky{background:#05070c!important}
 html.hero-18.hero-b .nx .s1.sky .skyw{-webkit-mask-image:none!important;mask-image:none!important}
-/* full-screen photo like the skyline: words over the soft bar lights at the top, the two of them in the gap above the store buttons */
+
 html.hero-18.hero-b .nx .s1.sky .skyimg{background:url(/everlweb/img/hero-w-18bar2-1129.webp) 50% 24%/cover!important;animation:none!important;inset:0!important;width:100%!important;height:100%!important}
 html.hero-18.hero-b .nx .s1.sky .skyw canvas,html.hero-18.hero-b .nx .s1.sky .clouds{display:none!important}
 html.hero-18.hero-b .nx .s1.sky::after{background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.5) 36%,rgba(0,0,0,.15) 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,0) 72%,rgba(0,0,0,.8) 100%)!important}
-html.hero-18.hero-b .nx .s1.sky .cap{left:0!important;right:0!important}/* Safari placed the words off-centre on load without explicit edges */
+html.hero-18.hero-b .nx .s1.sky .cap{left:0!important;right:0!important}
 html.hero-18.hero-b .nx .s1.sky h1{color:#fff!important}
 html.hero-18.hero-b .nx .s1.sky h1 .dim,html.hero-18.hero-b .nx .s1.sky h1 .pre{color:#c9cede!important}
 html.hero-18.hero-b .nx .s1.sky .cap p,html.hero-18.hero-b .nx .s1.sky .cap2 p,html.hero-18.hero-b .nx .s1.sky .cap2 p a{color:#e6e9f2!important}
@@ -528,7 +557,7 @@ html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/her
 .story.arm .built.shown .sw{background:#34C759}.story.arm .built.shown .sw::after{left:.48em}
 .story .sit p{text-align:left}
 
-/* story band E sizing pass (26 Nov): one scale, two clean lines per card, tappable switch */
+
 .story .s1{font-size:clamp(30px,4.6cqi,50px)}
 .story .sit{max-width:480px;gap:12px}
 .story .sit li{padding:16px 18px;gap:14px;transition:transform .25s ease,border-color .25s ease,background .25s ease}
@@ -545,7 +574,7 @@ html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/her
 .story .swb:focus-visible{outline:2px solid #34C759;outline-offset:4px}
 .story .swb.off .sw{background:#3a4155!important}.story .swb.off .sw::after{left:.05em!important;transition-delay:0s!important}
 
-/* story band E tidy (26 Nov): centred cards, side by side on laptops, smoother staged reveal, link into How it works */
+
 .story .sit li{flex-direction:column;align-items:center;text-align:center;gap:12px;padding:22px 20px}
 .story .sit p{text-align:center!important}
 @container (min-width:760px){.story .sit{grid-template-columns:1fr 1fr;max-width:640px;gap:14px}}
@@ -560,7 +589,7 @@ html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/her
 .story.arm .built.shown .sw::after{transition-delay:.7s}
 .story.arm .built.shown .sw{transition-delay:.6s}
 
-/* story band: night-page switch merged in (26 Nov) */
+
 .story .built{margin-top:clamp(64px,9cqi,96px);display:flex;flex-direction:column;align-items:center;gap:22px}
 .story .bsw{width:88px;height:52px;border-radius:99px;background:#34C759;position:relative;box-shadow:0 0 44px rgba(52,199,89,.32);transition:background .25s ease .5s,box-shadow .5s ease .5s}
 .story .bsw::after{content:"";position:absolute;top:4px;left:40px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:left .45s cubic-bezier(.34,1.56,.64,1) .5s}
@@ -570,8 +599,8 @@ html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/her
 .story .bh .dim{display:block;color:#5d6478}
 .story .end{margin-top:22px;text-wrap:pretty}
 
-/* ===== 27 Nov: site-wide consistency with the new homepage ===== */
-/* Footer: grouped columns, no rule (26 Nov) */
+
+
 footer.f{border-top:0!important;background:#0e1322!important}
 footer.f .in.fx{display:grid!important;grid-template-columns:1.2fr 2fr;gap:40px 48px;padding-top:64px;padding-bottom:40px}
 footer.f .fx-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
@@ -590,27 +619,27 @@ footer.f .fx-bot .co{color:#6f7689;font-size:13px}
  footer.f .fx-cols{grid-template-columns:1fr 1fr;row-gap:32px}
  footer.f .fx-cols a{padding:4px 0!important}
 }
-/* Something more 18+ tag (menus and footer) */
+
 .t18{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;font:600 10px/1.2 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:#7c5ce0;background:rgba(139,92,246,.12);vertical-align:2px;font-style:normal}
 footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
-/* Article FAQs: soft cards and a circled plus, no divider lines */
+
 .abody details{border:0!important;border-radius:16px;background:#f4f5f8;padding:0 20px;margin:0 0 8px}
 .abody summary{padding:18px 0!important;font-size:17px!important;align-items:center;letter-spacing:-.01em;text-wrap:balance}
 .abody summary::after{content:""!important;flex:none;width:28px;height:28px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%230b0f1c%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 6v12M6 12h12%27/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .abody details[open] summary::after{transform:rotate(45deg)}
 .abody details p{padding-bottom:18px;margin:0}
-/* Blog download card: the homepage's night skyline */
+
 .jcta{position:relative;isolation:isolate;overflow:hidden;background:#05070c url(/everlweb/img/hero-w-skyline-1920.webp) 50% 78%/cover no-repeat!important}
 .jcta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,7,12,.92) 0,rgba(5,7,12,.7) 45%,rgba(5,7,12,.35) 100%)}
 .jcta h3{color:#fff;text-wrap:balance}
 @media (max-width:700px){.jcta{background-image:url(/everlweb/img/hero-m-skyline-1116.webp)!important;background-position:50% 70%!important}.jcta::before{background:linear-gradient(180deg,rgba(5,7,12,.85) 0,rgba(5,7,12,.55) 60%,rgba(5,7,12,.75) 100%)}}
-/* Blog home intro: no lone word */
+
 .jhead p{text-wrap:balance}
 
-/* store badge logos never shrink */
+
 .badge svg{flex:none}
 
-/* Plain article pages (Delete, Terms, Privacy, Child safety) */
+
 
 .dl{background:var(--paper,#fff)}
 .dl .dl-a{max-width:680px;margin:0 auto;padding:88px 24px 120px}
@@ -636,7 +665,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
 .dl-legal section{margin-top:44px}
 .dl-legal section ul li{font-size:16.5px}
 
-/* Help: soft answer cards and a calm contact card (27 Nov) */
+
 .acc details{border:0!important;border-radius:16px;background:#f4f5f8;padding:0 20px;margin:0 0 8px;transition:background .2s}
 .acc details:hover{background:#eef0f4}
 .acc summary{padding:18px 0!important;letter-spacing:-.01em;text-wrap:balance}
@@ -654,7 +683,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
 .contact .chips span{background:#fff;color:var(--ink);border-color:rgba(11,15,28,.1)}
 .contact .chips input:checked+span{background:#0b0f1c!important;color:#fff!important;border-color:#0b0f1c!important}
 .contact .btn{background:#0b0f1c!important;color:#fff!important}
-/* check-your-inbox pop-up, new style (27 Nov) */
+
 .evib{padding:0;border:0;background:transparent;max-width:min(440px,calc(100vw - 32px));width:100%;color:#fff;overflow:visible}
 .evib::backdrop{background:rgba(5,7,12,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .evib-c{position:relative;text-align:center;padding:40px 32px 26px;border-radius:28px;background:radial-gradient(120% 90% at 50% 0%,#1b2236 0%,#0b0e16 60%,#07090f 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px -20px rgba(0,0,0,.7);opacity:0;transform:translateY(14px) scale(.98);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -674,7 +703,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
 .evib-again:focus-visible{text-decoration-thickness:2px}
 .evib-pv{margin:14px 0 0;font-size:12px;color:#5be07f}
 @media (prefers-reduced-motion:reduce){.evib-c,.evib-sw,.evib-sw::after{transition:none}}
-/* ---- Phone-only fixes (27 Nov review, approved m2-m10). Nothing here applies above 760px. ---- */
+
 @media (max-width:760px){
   .dock a{height:48px!important;font-size:16px!important;max-width:320px!important;transform:translateY(-62px)!important}
   .dock.evh a{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
@@ -692,7 +721,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   nav.hn{padding-top:10px!important}
   .nx .skyimg,.nx .skyw canvas{animation:none!important}
 }
-/* ---- Hero store buttons, option C (27 Nov pick): two white pills, logo left, your store first. Phones only. ---- */
+
 @media (max-width:760px){
   .s1 .cap2 .badges.sb{display:flex!important;flex-direction:column;align-items:stretch;gap:12px;max-width:360px;margin-inline:auto}
   .s1 .cap2 .badges.sb .badge{position:relative;width:100%;height:56px;box-sizing:border-box;justify-content:center;border-radius:99px;background:#fff;color:#0b0f1c;border:0;padding:0 52px}
@@ -704,7 +733,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .s1 .cap2 .badges.sb .badge small{display:none}
   .s1 .cap2 .badges.sb .badge b{font-size:inherit;font-weight:inherit}
 }
-/* ---- Working phone menu (approved 27 Nov): button in the top bar, pinned full screen, readable, Everl+ card. ---- */
+
 @media (max-width:760px){
   nav.hn .mnu,.nav .mnu{display:inline-grid!important;align-content:center;justify-items:center;gap:6px;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);padding:0;margin-left:8px;cursor:pointer}
   nav.hn .mnu span,.nav .mnu span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
@@ -724,21 +753,21 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .dr-plus-l{font-size:15px;line-height:1.45;color:#c9cfdb}
   .dr-plus-b{margin-top:8px;display:flex;align-items:center;justify-content:center;height:44px;border-radius:99px;background:#fff;color:#0b0f1c;font-weight:600;font-size:16px}
 }
-/* ---- Phones: less dead scroll between stacked screens (27 Nov). Desktop unchanged. ---- */
+
 @media (max-width:760px){
   .nx .stk{height:112lvh}
   .nx .stk:last-of-type{height:100lvh}
-  /* each screen stays put while the next one slides over it: same 112lvh step, the next wrapper overlaps by 100lvh (27 Nov) */
-  .site .nx .stk{height:255lvh!important} /* 55lvh hold before the next screen starts covering (27 Nov: 12lvh cut off too early) */
+  
+  .site .nx .stk{height:255lvh!important} 
   .site .nx .stk+.stk{margin-top:-100lvh}
   .site .nx .stk:last-of-type{height:100lvh!important}
 }
 @media (min-width:761px){nav.hn .mnu{display:none!important}}
-/* ---- Story cards on phones rise with the scroll, like the hero screens (27 Nov). ---- */
+
 @media (max-width:760px){.stry .st-c{will-change:opacity,transform}}
-/* Phones: no Get Everl in the top bar (menu holds it). 27 Nov. */
+
 @media (max-width:760px){nav.hn .hget{display:none!important}}
-/* ---- Phone menu, simplified (27 Nov feedback: too much going on). One list, one offer, one button. ---- */
+
 @media (max-width:760px){
   .dr-row,.dr-soc,.dr-small,.dr-plus-l,.dr-plus-b{display:none!important}
   .dr-top{padding-block:16px 8px!important}
@@ -753,13 +782,13 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .dr-foot{margin-top:auto;padding-top:20px}
   .dr-get{height:56px;border-radius:99px;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center}
 }
-/* Phones: the Everl+ row is light with dark text; the floating Get Everl spans the screen like the store buttons. */
+
 @media (max-width:760px){
   .dr a.dr-plus{background:#f2f4f8!important;color:#0b0f1c!important}
   .dr-plus-t{color:#0b0f1c!important}
   .dock a{max-width:none!important;width:100%!important}
 }
-/* ---- Phone hero C (27 Nov pick): city on top, headline + one paragraph + two buttons together on the dark ground. ---- */
+
 @media (max-width:760px){
   .nx .s1.sky .cap{top:auto!important}
   .nx .s1.sky .cap h1{font-size:34px!important}
@@ -771,13 +800,13 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .s1 .cap2 .badges.sb .badge svg{position:static!important;transform:none!important;width:20px!important;height:20px!important;flex:none}
   .s1 .cap2 .badges.sb .badge .bl{font-size:17px!important;font-weight:600!important;letter-spacing:-.01em}
 }
-/* Phone hero C: short phones lift the city further and use a slightly smaller headline. */
+
 @media (max-width:760px) and (max-height:740px){
   .nx .s1.sky .skyimg,.nx .s1.sky .skyw canvas{transform:translateY(-32%)!important}
   .nx .s1.sky .cap h1{font-size:30px!important}
   .nx .s1.sky::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 14%,rgba(0,0,0,0) 26%,rgba(0,0,0,.8) 40%,#05070c 50%)!important}
 }
-/* Phone hero C in daytime: light ground under the words, dark buttons. */
+
 @media (max-width:760px){
   html.sky-light .nx .s1.sky::after{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 18%,rgba(217,231,239,0) 34%,rgba(217,231,239,.9) 50%,#d9e7ef 62%)!important}
   html.sky-light .nx .s1.sky .cap .lead,html.sky-light .nx .s1.sky .cap p{color:#2b3245!important;text-shadow:none!important}
@@ -791,12 +820,12 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   html.sky-light nav.hn .mnu{border-color:rgba(11,15,28,.18)!important;background:rgba(255,255,255,.55)!important}
   html.sky-light nav.hn .mnu span{background:#0b0f1c!important}
 }
-/* ---- Phone hero trust lines, option A (27 Nov pick): the three approved points, sentence case, two rows under the buttons. No top banner. ---- */
+
 @media (max-width:760px){
   .nx .s1.sky .cap2 .trust{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:16px 0 0;font-family:inherit!important;font-size:14px!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;line-height:1.4;color:rgba(255,255,255,.82)}
   .nx .s1.sky .cap2 .trust span::before{content:"✓ ";color:#34C759}
 }
-/* ---- Phone menu: Everl+ as a compact premium card; Help matches the other links (27 Nov). ---- */
+
 @media (max-width:760px){
   .dr a.dr-plus{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin:16px 0 4px!important;padding:16px 18px!important;border-radius:18px;background:#0b0f1c!important;color:#fff!important;text-decoration:none}
   .dr a.dr-plus .dr-plus-top{grid-column:1;display:flex;align-items:center;gap:10px}
@@ -807,34 +836,34 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .dr-small{margin-top:4px!important}
   .dr-small a{font-size:24px!important;font-weight:600!important;letter-spacing:-.02em;color:#0b0f1c!important;padding:15px 0!important}
 }
-/* ---- Phone hero: same sheen as the Everl+ hero line, on "You just don't know it yet." (27 Nov). ---- */
+
 @media (max-width:760px){
   .nx .s1.sky h1 .dim{background:linear-gradient(100deg,#9aa1b3 0%,#9aa1b3 36%,#f4f6fb 47%,#ffffff 50%,#f4f6fb 53%,#9aa1b3 64%,#9aa1b3 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:evsheen 4.5s cubic-bezier(.4,0,.2,1) 1s infinite}
   html.sky-light .nx .s1.sky h1 .dim{background-image:linear-gradient(100deg,#5f6d8a 0%,#5f6d8a 36%,#2b3550 47%,#0b0f1c 50%,#2b3550 53%,#5f6d8a 64%,#5f6d8a 100%)}
 }
 @keyframes evsheen{0%{background-position:100% 0}45%,100%{background-position:0 0}}
-/* Phones: same sheen on the "And hundreds more" chip (28 Nov). */
+
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.site .show .acts-more .am-t{background:linear-gradient(100deg,#aab1c2 0%,#aab1c2 36%,#f4f6fb 47%,#ffffff 50%,#f4f6fb 53%,#aab1c2 64%,#aab1c2 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:evsheen 4.5s cubic-bezier(.4,0,.2,1) 1.6s infinite}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.nx .s1.sky h1 .dim{animation:none;background:none;color:#9aa1b3!important}html.sky-light .nx .s1.sky h1 .dim{color:#5f6d8a!important}}
-/* Phones: switch screen content starts higher, less empty dark after the hero (27 Nov). */
+
 @media (max-width:760px){.nx .s2{justify-content:flex-start!important;padding-top:16svh!important}}
-/* ---- Story: the "You're on" switch turns on as the screen arrives, like the activity chips (27 Nov; all widths, Aaron's call). ---- */
+
 .site .stry .st-b .st-sw{background:#3a3f4d;box-shadow:none;transition:background .35s ease .15s,box-shadow .35s ease .15s}
 .site .stry .st-b .st-sw::after{right:auto;left:2px;transition:left .35s cubic-bezier(.2,.8,.2,1) .15s}
 .site .stry .st-b.arr .st-sw{background:#34C759;box-shadow:0 0 12px rgba(52,199,89,.45)}
 .site .stry .st-b.arr .st-sw::after{left:calc(100% - 20px)}
 @media (max-width:760px){.site .stry .st-b.arr .st-sw::after{left:calc(100% - 18px)}}
-/* ---- Phones: story screens move like the activity screens (same hold, same rise). ---- */
+
 @media (max-width:760px){
   .site .stry .st-scr{height:100lvh}
   .site .stry .st-gap,.site .stry .st-gap2{height:12lvh!important}
-  /* first screen holds longer so "New city. Nobody to call." is not covered straight away (27 Nov) */
+  
   .site .stry .st-gap{height:55lvh!important}
-  .site .stry .st-a .st-c{margin-bottom:28px} /* new city text sits a little higher, clear of the Get Everl button (28 Nov) */
+  .site .stry .st-a .st-c{margin-bottom:28px} 
 }
-/* Phones: city line under the Leeds card, question on one line and the link whole on the next (27 Nov). */
+
 @media (max-width:760px){.ccx-else a{display:block;width:max-content;margin:4px auto 0}}
-/* Phones: Leeds waiting-list card, form stacked full width, title on the dark part, easier tick boxes (27 Nov). */
+
 @media (max-width:760px){
   .site .cty:has(.lf){min-height:520px}
   .site .cty:has(.lf)::before{background:linear-gradient(180deg,rgba(5,7,12,.3) 0,rgba(5,7,12,0) 18%,rgba(5,7,12,.55) 34%,rgba(5,7,12,.88) 48%,rgba(5,7,12,.95) 100%)}
@@ -842,23 +871,23 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .site .cty .lf .inp{grid-column:1;grid-row:1;height:50px}
   .site .cty .lf .btn{grid-column:1;grid-row:4;width:100%;height:50px;margin-top:4px}
   .site .cty form.lf .tick{grid-column:1!important;grid-row:2!important;font-size:14px;line-height:1.4;gap:10px;margin-top:2px}
-  .site .cty form.lf .tick.upd{grid-row:3!important} /* ticks above the button (28 Nov, audit #6) */
+  .site .cty form.lf .tick.upd{grid-row:3!important} 
   .site .cty form.lf .ts{grid-row:5!important}
   .site .cty .lf .tick input{width:20px;height:20px;flex:0 0 20px}
 }
-/* Phones: screen-to-screen handover feels like cards (27 Nov): the arriving screen has rounded top corners and a soft shadow, the one underneath dims as it is covered (.evdim, set by MOB_JS). */
+
 .evdim{display:none}
 @media (max-width:760px){
   .site .nx .stk+.stk>.scr,.site .stry .st-b{border-radius:22px 22px 0 0!important;box-shadow:0 -14px 34px rgba(0,0,0,.55)}
   .evdim{display:block;position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60}
 }
-/* Phones, day sky: trust lines in dark ink so they read on the pale sky (28 Nov, audit #1). */
+
 @media (max-width:760px){html.sky-light .s1 .cap2 .trust{color:#46536b!important}}
-/* Phones: no Get Everl button in any page header (menu + floating button cover it), like the homepage (28 Nov). */
+
 @media (max-width:760px){.site .jnav .btn.dark,.site nav.nav .in>a.btn,.site nav.nav .hget{display:none!important}}
-/* Phones: sheen on "Everl+" in the menu card (28 Nov). */
+
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.dr a.dr-plus .dr-plus-t{background:linear-gradient(100deg,#c9cfdb 0%,#c9cfdb 36%,#f4f6fb 47%,#ffffff 50%,#f4f6fb 53%,#c9cfdb 64%,#c9cfdb 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:evsheen 4.5s cubic-bezier(.4,0,.2,1) .6s infinite}}
-/* Phone menu fits short screens: the panel scrolls and rows tighten (28 Nov, audit-mobile #5) */
+
 @media (max-width:760px){
   .dr .dr-panel{overflow-y:auto!important;max-height:100dvh!important;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
 }
@@ -867,7 +896,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .dr a.dr-plus{margin-top:10px!important}
   .dr-foot{padding-top:12px!important}
 }
-/* Tablets 761-1000px: the top bar fits on one line (links were wrapping; homepage had no links). 28 Nov, audit-mobile #4 */
+
 @media (min-width:761px) and (max-width:1000px){
   nav.jnav .in{padding-inline:28px!important}
   nav.jnav .links,nav.hn .hlinks{gap:18px!important}
@@ -880,38 +909,38 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   nav.jnav .links,nav.hn .hlinks{gap:14px!important}
   nav.jnav .links a,nav.hn .hlinks a{font-size:14px!important}
 }
-/* ---- Phone polish batch, 28 Nov (audit-mobile #6 #9 #10 #12, contrast). Phones only; laptop untouched. ---- */
+
 @media (max-width:760px){
-  /* #6 no lone last words */
+  
   p,li,summary,dd,figcaption,label,blockquote{text-wrap:pretty}
   h1,h2,h3,h4,summary,.btn{text-wrap:balance}
   .tick a,.fnote a,.btn{white-space:nowrap}
-  /* #9 44pt taps */
+  
   nav.jnav .mnu,.mnu{min-width:44px!important;min-height:44px!important}
   .dr-x{width:44px!important;height:44px!important}
   .tabs button{min-height:44px!important}
   footer.f .soc a{width:44px!important;height:44px!important}
   .fq-more a,.ccx-else a,.notcity a,.rhead a,.cx-more a,a.back,.hs a[href^="mailto"],.dl section a[href^="mailto"],.fnote a{display:inline-block;padding-block:11px;margin-block:-11px}
-  /* #10 the closing card's line reads on the city-lights photo */
+  
   .jcta::before{background:linear-gradient(180deg,rgba(5,7,12,.9) 0,rgba(5,7,12,.8) 55%,rgba(5,7,12,.62) 78%,rgba(5,7,12,.82) 100%)!important}
   .jcta p{color:#e6e9f0!important}
-  /* #12 sentence case, no uppercase micro-labels */
+  
   footer.f .fx-cols b{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
   .fk{text-transform:none!important;letter-spacing:0!important;font-family:inherit!important;font-size:12.5px!important}
-  /* contrast: footer headings and copyright, legal 'Last updated' */
+  
   footer.f .fx-cols b,footer.f .copy{color:#8c93a6!important}
   .dl .dl-upd{color:#6b7284!important}
 }
-/* Short phones (iPhone SE size): the hero headline sits on the lit skyline, so give it a soft shadow and dim the city a touch (28 Nov, audit-mobile #14) */
+
 @media (max-width:760px) and (max-height:620px){
   html:not(.sky-light) .nx .s1.sky .cap h1,html:not(.sky-light) .nx .s1.sky .cap p{text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.45)}
   html:not(.sky-light) .nx .s1 .skyimg{filter:brightness(.72)}
 }
-/* Tablets: the hero trust line in sentence case, not mono capitals (rule 7) */
+
 @media (min-width:761px) and (max-width:1000px){
   .nx .s1 .trust,.nx .s1 .trust span{text-transform:none!important;letter-spacing:0!important;font-family:inherit!important;font-size:13px!important}
 }
-/* Something more page on phones: 64px section rhythm (was 96+96 of empty dark), no Home link over the hero photo (28 Nov, audit-mobile #15) */
+
 @media (max-width:760px){
   .site:has(.prom) section.sec{padding-top:64px!important;padding-bottom:64px!important}
   .site:has(.prom) section.sec.faq{padding-top:0!important}
@@ -921,7 +950,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   a.logo,nav.hn a.hl{min-height:44px;display:inline-flex!important;align-items:center}
   a[href^="mailto"],.notcity a{display:inline-block;padding-block:11px;margin-block:-11px}
 }
-/* Phones, homepage: the top bar comes back on scroll up (28 Nov). Dark glass bar, white logo and menu on both skies. */
+
 .hn-float{display:none}
 @media (max-width:760px){
   .site nav.hn.hn-float{display:flex;position:fixed!important;top:0!important;left:0;right:0;z-index:70;transform:translateY(-110%);transition:transform .28s ease;background:rgba(9,12,20,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
@@ -937,7 +966,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .site nav.hn.hn-float .hsw::after{content:"";position:absolute;top:2px;left:16px;width:16px;height:16px;border-radius:50%;background:#fff}
   .site nav.hn.hn-float .mnu{display:inline-grid!important;width:44px;height:44px;border-radius:14px;margin-left:auto;align-content:center;justify-items:center;gap:6px;padding:0}
 }
-/* Phones: footer in two even columns. Everl on the left; Support then Legal on the right, so Help and Contact don't sit alone (28 Nov) */
+
 @media (max-width:760px){
   footer.f .fx-cols{grid-template-columns:1fr 1fr!important;grid-template-rows:auto 1fr;row-gap:20px!important;align-items:start}
   footer.f .fx-cols>div:nth-child(1){grid-column:1;grid-row:1/3}
@@ -945,7 +974,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   footer.f .fx-cols>div:nth-child(3){grid-column:2;grid-row:2}
 }
 
-/* 18+ ad visitors: missed-moment story screens (story18 in launch.py). Grey switch = Everl off, purple = on */
+
 html.hero-18 .nx .ph .upchip .usw.off{background:#5b6170!important;box-shadow:none!important}
 html.hero-18 .nx .ph .c .upchip .usw.off::after,html.hero-18 .nx .ph.arr .c .upchip .usw.off::after{right:auto;left:2px!important}
 html.hero-18 .nx .s4{--img:url(/everlweb/img/hero-w-glance-1920.webp);background-position:60% 35%}
@@ -959,20 +988,19 @@ html.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/story18-yes-m-1129.w
 html.hero-18.hero-gay .nx .s4{--img:url(/everlweb/img/story18-canal-m-1129.webp)}
 }
 
-/* 18+ ad visitors: hide the friends/activities sections that break the ad's story (29 Nov audit).
-   How it works and the closer stay; they get 18+ versions next. */
+
 html.hero-18 section.show,html.hero-18 section.stry,html.hero-18 section.feat,html.hero-18 section.wall{display:none!important}
-/* 18+ ad visitors: the big "switch on" switch is purple (Something more), matching the story screens */
+
 html.hero-18 .nx .s2.on .bsw{background:#8b5cf6!important;box-shadow:0 0 0 1px rgba(139,92,246,.4),0 10px 40px rgba(139,92,246,.35)!important}
-/* 18+ ad visitors: Something more sits right after the story, so it goes text-only (no repeat of the story photos) */
+
 html.hero-18 .site #up-for-more .um-bg{display:none!important}
 html.hero-18 .site #up-for-more{padding:clamp(88px,10vw,150px) 0 clamp(72px,7vw,110px)!important}
-/* 18+ ad visitors: one purple pulse, the homepage's swpulse ring, on the hero pill (on load) and on the "you both said yes" switch (as the screen arrives) */
+
 .nx .s1 .pill18 .sw18::before,html.hero-18 .nx .ph.s5 .upchip .usw:not(.off)::before{content:"";position:absolute;inset:-2px;border-radius:99px;border:2px solid rgba(167,139,250,.95);opacity:0;pointer-events:none}
 .nx .s1 .pill18 .sw18::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .9s 1 both}
 html.hero-18 .nx .ph.s5.arr .upchip .usw:not(.off)::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .35s 1 both}
 @media (prefers-reduced-motion:reduce){.nx .s1 .pill18 .sw18::before,html.hero-18 .nx .ph.s5.arr .upchip .usw::before{animation:none!important}}
-/* 18+ ad visitors: the same couple through the story (29 Nov). Straight = one pair from the hero (bar, then wine). Gay = one pair of men (Canal Street, then the bar). */
+
 html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-bar-w-1129.webp);background-position:50% 40%}
 html.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/story18-yes-w-1129.webp);background-position:50% 35%}
 html.hero-18.hero-gay .nx .s4{--img:url(/everlweb/img/story18-gcanal-w-1129.webp);background-position:50% 40%}
@@ -983,9 +1011,9 @@ html.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/story18-yes-m-1129.w
 html.hero-18.hero-gay .nx .s4{--img:url(/everlweb/img/story18-gcanal-m-1129.webp);background-position:50% 30%}
 html.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/story18-gyes-m-1129.webp);background-position:50% 30%}
 }
-/* 18+ straight hero on phones: couple and bar sit a little lower (29 Nov) */
+
 @media (max-width:700px){html.hero-18.hero-b:not(.hero-gay) .nx .s1.sky .skyimg{background-size:auto 112%!important;background-position:50% 0!important}}
-/* 18+ straight: each screen acts out its line with the hero couple (29 Nov): she leaves the bar, then the two of them a few people apart at the gig */
+
 html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-left-w-1129.webp);background-position:50% 40%}
 html.hero-18:not(.hero-gay) .nx .s3{--img:url(/everlweb/img/story18-gigpair-w-1129.webp);background-position:50% 40%}
 @media (max-width:700px){
@@ -993,8 +1021,7 @@ html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-left2-m-1129
 html.hero-18:not(.hero-gay) .nx .s3{--img:url(/everlweb/img/story18-gigpair-m-1129.webp);background-position:50% 30%}
 }
 
-/* Daytime homepage hero (29 Nov, Aaron): clear daytime sky at the top, then a slow eased bleed into deep navy (#0c1426) at the bottom.
-   Not on 18+ ad pages (they always use their own night styling). Laptop keeps dark words on the sky; phone words sit on the navy and turn white. */
+
 html.sky-light:not(.hero-18) .nx .s1.sky{background:linear-gradient(180deg,#b1cbe1 0,#bcd2e5 12svh,#bcd2e5 40%,#0c1426 78%)!important}
 html.sky-light:not(.hero-18) .s1 .cap2 .badges.sb .badge{background:#fff!important;color:#0b0f1c!important}
 html.sky-light:not(.hero-18) .s1 .cap2 .badges.sb .badge svg:not(.gp){fill:#0b0f1c!important;color:#0b0f1c!important}
@@ -1010,14 +1037,13 @@ html.sky-light:not(.hero-18) .nx .s1.sky.m-day h1 .dim,html.sky-light:not(.hero-
 html.sky-light:not(.hero-18) .nx .s1.sky .cap .lead,html.sky-light:not(.hero-18) .nx .s1.sky .cap p{color:rgba(255,255,255,.88)!important}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.sky-light:not(.hero-18) .nx .s1.sky h1 .dim{color:#a0b0ce!important}}
-/* Phones, daytime: the stacked hero stays stuck at the top under the later screens, and Safari tints the status bar from its background colour.
-   Make that colour navy (the photo still covers it) and let the photo run to the very top, so no light blue shows after the first screen (29 Nov). */
+
 @media (max-width:760px){
 html.sky-light:not(.hero-18) .nx .s1.sky{background:#0c1426!important}
 html.sky-light:not(.hero-18) .nx .s1.sky .skyw{-webkit-mask-image:none!important;mask-image:none!important}
 }
 
-/* Northern Quarter page (29 Nov): its own photos, same couples as /b. Hero on Thomas Street, "said yes" on Stevenson Square. */
+
 html.nqpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/nq18-pass-w-1129.webp)!important;background-size:cover!important;background-position:50% 70%!important}
 html.nqpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/nq18-gpass-w-1129.webp)!important;background-position:50% 45%!important}
 html.nqpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/nq18-yes-w-1129.webp);background-position:50% 35%}
@@ -1030,7 +1056,7 @@ html.nqpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/nq18-yes-m-11
 html.nqpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/nq18-gyes-m-1129.webp);background-position:50% 0}
 }
 
-/* Gay Village page (30 Nov): same build as the Northern Quarter page, always the gay version; Canal Street photos with the /b gay couple */
+
 html.gvpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/gv18-pass-w-1130.webp)!important;background-size:cover!important;background-position:50% 30%!important}
 html.gvpage.hero-18 .nx .s5{--img:url(/everlweb/img/gv18-yes-w-1130.webp);background-position:50% 30%}
 @media (max-width:700px){
@@ -1039,7 +1065,7 @@ html.gvpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;an
 html.gvpage.hero-18 .nx .s5{--img:url(/everlweb/img/gv18-yes-m-1130.webp);background-position:50% 0}
 }
 
-/* Manchester dating page (30 Nov): same build as Northern Quarter; straight or gay by ad link. Hero = strangers at neighbouring tables in a Deansgate bar; said yes = same pair sharing one table */
+
 html.mdpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/md18-pass-w-1130.webp)!important;background-size:cover!important;background-position:50% 55%!important}
 html.mdpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/md18-gpass-w-1130.webp)!important;background-position:50% 50%!important}
 html.mdpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/md18-yes-w-1130.webp);background-position:50% 30%}
@@ -1052,7 +1078,7 @@ html.mdpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/md18-yes-m-11
 html.mdpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/md18-gyes-m-1130.webp);background-position:50% 0}
 }
 
-/* /men page (30 Nov): same build as Gay Village, always the gay version. Hero = the /b men catching each other's eye across a Piccadilly bar; said yes = laughing together at the bar */
+
 html.mnpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/mn18-saw-w-1130.webp)!important;background-size:cover!important;background-position:50% 20%!important}
 html.mnpage.hero-18 .nx .s5{--img:url(/everlweb/img/mn18-yes-w-1130.webp);background-position:50% 30%}
 @media (max-width:700px){
@@ -1061,7 +1087,7 @@ html.mnpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;an
 html.mnpage.hero-18 .nx .s5{--img:url(/everlweb/img/mn18-yes-m-1130.webp);background-position:50% 0}
 }
 
-/* Manchester dating app page (30 Nov): same build as Manchester dating; straight or gay by ad link. Hero = both swiping on the same Metrolink tram; said yes = Spinningfields terrace */
+
 html.dapage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/da18-tram-w-1130.webp)!important;background-size:cover!important;background-position:50% 40%!important}
 html.dapage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/da18-gtram-w-1130.webp)!important;background-position:50% 55%!important}
 html.dapage.hero-18 .nx .s1.sky .skyimg{filter:brightness(.68) saturate(.95)}
@@ -1075,7 +1101,7 @@ html.dapage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/da18-yes-m-11
 html.dapage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/da18-gyes-m-1130.webp);background-position:50% 0}
 }
 
-/* /m/manchester and /m/leeds (30 Nov): the gay ad pages. "Look up." line above the headline (Eren's opening, echoes the ads); Manchester uses the /men photos (html.mnpage), Leeds has Call Lane photos */
+
 .nx .s1 .lookup{margin:0 0 12px!important;font-size:clamp(24px,2.6vw,34px)!important;line-height:1.1!important;font-style:italic;font-weight:500;letter-spacing:-.015em;color:rgba(255,255,255,.82)!important;text-align:center}
 html.mlpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/ml18-saw-w-1130.webp)!important;background-size:cover!important;background-position:50% 20%!important}
 html.mlpage.hero-18 .nx .s5{--img:url(/everlweb/img/ml18-yes-w-1130.webp);background-position:50% 30%}
@@ -1086,7 +1112,7 @@ html.mlpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;an
 html.mlpage.hero-18 .nx .s5{--img:url(/everlweb/img/ml18-yes-m-1130.webp);background-position:50% 0}
 }
 
-/* unslop 30 Nov 2026, site-wide: Aaron's approved homepage picks carried to every page (board GxT9skGNE3KKWsEazDrwaB). Declined, so NOT here: emoji chips, place tags, the purple heart, one-colour story headlines */
+
 .eyb{display:none!important}
 .fk{display:none!important}
 .dots{display:none!important}
@@ -1101,7 +1127,7 @@ html body .site .cmp2 .side.them h3,html body footer b{text-transform:none!impor
   <article class="abody"><h2>Decide at 9pm, not three weeks out</h2><p>Somewhere along the way we made spontaneity a scheduling problem. The best nights rarely come from a plan locked in a fortnight ago: they come from deciding, at 9pm, that you’re not staying in. Manchester is unusually good for this: the centre is dense and walkable, the districts run into each other, and you can change your mind about the evening twice without needing a taxi.</p><p>The bar is also lower than the sofa is telling you. You are not looking for a great night. You’re looking for a decent hour outside the flat, and the rest tends to follow from that. Almost nobody regrets having gone out; the regret is nearly always about the evening that got talked out of itself at half past eight.</p><h2>Pick by district, not by event</h2><p>The fastest way to decide is to choose an area and let it hand you the options, rather than searching for a specific thing to attend. The Northern Quarter is the default for a reason: bars at every noise level, small venues, late food, and enough foot traffic that walking around is itself the activity. Ancoats is a slightly calmer version of the same idea, better if you want to hear yourself talk.</p><p>The Oxford Road corridor skews younger and cheaper, with student-facing venues and gig rooms. Deansgate and Spinningfields lean smarter and later. If you’d rather it felt local than central, Chorlton and Didsbury both have a proper high-street evening, and Salford Quays is the one to pick when you want a walk by water and a quieter drink at the end of it.</p><p>Choose the district by the volume you can face tonight. That single decision does more for how the evening goes than any amount of scrolling for events.</p><h2>The go-out-anyway list</h2><p>You don’t need an event. Walk into a bar and pick the one with the right noise level. Find a pub quiz: plenty of places run them midweek, which is exactly when the boredom hits. Catch whatever’s on at a small music venue, where the ticket is usually cheap and nobody minds that you came alone.</p><p>Beyond that: a late film, a board-game café, an evening climbing session, a swim, a long walk with a good playlist and a specific destination so it doesn’t fizzle. Late-opening galleries and museums run event nights more often than people realise. The activity is a container: the point is being out and among people, and almost any container will do.</p><p>If you want the night to be social rather than just out, choose a format with built-in conversation. Anything where you’re doing a thing shoulder-to-shoulder beats anything where you’re expected to &quot;mingle&quot;, because the activity gives you something to talk about and somewhere to look.</p><h2>If you’ve got an hour, not a night</h2><p>Not every dead evening needs a full night out, and treating it as all-or-nothing is why so many of them end on the sofa. An hour is enough to change how the day feels. A walk with a destination (a bridge, a canal stretch, a particular coffee), a single drink somewhere with people in it, a late gym session, a swim, a browse round a shop that’s open late.</p><p>The trick is to give the hour a shape so it doesn’t dissolve into aimless scrolling somewhere else. Pick the place before you leave, go, and let yourself come straight home afterwards with no guilt about it. Half the value of going out is simply having left, and that part is available on a Tuesday with no plans and no company.</p><h2>Solo, but not lonely</h2><p>Going out alone has quietly lost its stigma, and a fair share of any room is doing the same thing. A bar, a gig, a quiz, a class, a late screening: none of them require a plus-one, and most are easier to fall into conversation at than you’d expect, because there’s an obvious shared subject in front of you.</p><p>A few things make it easier. Sit at the bar rather than at a table; it’s the difference between being a party of one and being a person in a room. Go somewhere with a counter, a screen or a stage, so there’s a natural focus. Arrive slightly early at a gig, when people actually talk. And give yourself permission to leave after one drink. Knowing you can go home whenever you like is usually what makes staying easy.</p><h2>A few practicalities</h2><p>Sort the way home before you go out, not at midnight. Check the last tram or train for your line, or accept in advance that it’s a taxi and budget for it: the decision is much cheaper made sober, and &quot;how am I getting back&quot; is the thing that most often keeps people in.</p><p>Take a card and a bit of cash, keep your phone charged enough to get home, and if you’re meeting someone new, keep it to a public, busy place and tell a friend where you are. None of that is about being nervous; it’s the same admin that makes a spontaneous night feel light rather than fraught.</p><h2>Find out who else is up for it</h2><p>The reason a random Tuesday feels flat usually isn’t that nobody’s up for it: it’s that you don’t know about them. Plenty of people near you are also out, also a bit restless, and would happily meet someone if it were easy. That information simply isn’t available to you any more, and it used to be.</p><p>Everl is built for that exact moment, and it’s ours, so treat this as an interested view. Everl is our app: switch on when you’re free and it tells you when someone nearby is up for the same thing. You meet in person when you both say yes. No profiles, no swiping, anonymous until it’s mutual, 18+.</p><p>But the app is the small part. You’re not bored because there’s nothing to do in Manchester: there’s more on tonight than you could get through in a year. You’re bored because you’re indoors. Fix the second thing and the first takes care of itself.</p><h2>Common questions</h2><details><summary>What is there to do tonight in Manchester on your own?</summary><p>Plenty that doesn’t need a plus-one: a Northern Quarter bar, a pub quiz, a small gig, a late film, a board-game café or an evening climbing session. Sit at the bar rather than a table, pick somewhere with an obvious focal point, and allow yourself to leave after one drink.</p></details><details><summary>Where should I go in Manchester if I decide last minute?</summary><p>Choose a district rather than an event. The Northern Quarter for density and options, Ancoats for something calmer, Oxford Road for cheaper and younger, Deansgate for smarter and later, Chorlton or Didsbury for a local high street, Salford Quays for a walk by the water.</p></details><details><summary>How do I find last-minute things to do tonight?</summary><p>Skip the fortnight-ahead planning: pick a walkable area, choose a format with built-in conversation such as a quiz, gig or class, and go. Midweek is better than people assume, since quizzes and small gigs are exactly when the boredom tends to hit.</p></details><details><summary>How can I meet people spontaneously tonight?</summary><p>Choose activity over mingling, say yes to whatever’s on, and use a proximity tool like Everl, which tells you when someone nearby is up for the same thing. No profile or planning required. Meet in person. 18+.</p></details><details><summary>What is Everl?</summary><p>Everl is a free app for meeting people near you in person. Switch on when you’re free, pick what you’re up for, and when someone nearby wants the same and you both say yes, you meet where you both choose. Live in Manchester.</p></details></article>
   <section class="related"><div class="rhead"><h2>Keep reading</h2><a href="/everlweb/blog">All articles →</a></div><div class="rgrid"><a class="card" href="/everlweb/blog/spontaneity-last-minute-plans"><div class="pic"><img src="/everlweb/img/blog-spontaneity-last-minute-plans-1100.webp" srcset="/everlweb/img/blog-spontaneity-last-minute-plans-1100.webp 1100w, /everlweb/img/blog-spontaneity-last-minute-plans-2200.webp 2200w" sizes="(min-width:900px) 60vw, 100vw" alt=""></div><span class="meta"><span class="cat">Guide</span><span>7 min read</span><span>2 Sep 2026</span></span><h3>Why nobody is spontaneous anymore, and how to get last-minute plans back</h3></a><a class="card" href="/everlweb/blog/meet-people-hate-small-talk"><div class="pic"><img src="/everlweb/img/blog-meet-people-hate-small-talk-1100.webp" srcset="/everlweb/img/blog-meet-people-hate-small-talk-1100.webp 1100w, /everlweb/img/blog-meet-people-hate-small-talk-2200.webp 2200w" sizes="(min-width:900px) 60vw, 100vw" alt="" loading="lazy" decoding="async"></div><span class="meta"><span class="cat">Guide</span><span>7 min read</span><span>2 Sep 2026</span></span><h3>How to meet people when you hate small talk</h3></a><a class="card" href="/everlweb/blog/meet-people-irl-2026"><div class="pic"><img src="/everlweb/img/blog-meet-people-irl-2026-1100.webp" srcset="/everlweb/img/blog-meet-people-irl-2026-1100.webp 1100w, /everlweb/img/blog-meet-people-irl-2026-2200.webp 2200w" sizes="(min-width:900px) 60vw, 100vw" alt="" loading="lazy" decoding="async"></div><span class="meta"><span class="cat">Guide</span><span>6 min read</span><span>25 Aug 2026</span></span><h3>How people are actually meeting in real life in 2026</h3></a></div></section><div class="jcta"><div><h3>The best nights aren’t planned three weeks out.</h3><p>Free on iPhone and Android. Live in Manchester, Leeds next.</p></div><div class="badges"><a class="badge" href="https://apps.apple.com/gb/app/id6839644477" data-store="ios"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.everl.app" data-store="android"><svg viewBox="0 0 24 24" class="gp" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.2 13.4 12l-9.8 9.8c-.3-.2-.5-.6-.5-1.1V3.3c0-.5.2-.9.5-1.1z"/><path fill="#34A853" d="M3.6 2.2c.3-.2.8-.2 1.3.1L16.6 9l-3.2 3z"/><path fill="#FBBC04" d="m16.6 9 3.5 2c.7.4.7 1.6 0 2l-3.5 2-3.2-3z"/><path fill="#EA4335" d="m13.4 12 3.2 3-11.7 6.7c-.5.3-1 .3-1.3.1z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div></div>
 </main>
-<div class="dr" id="drawer" hidden><div class="dr-bg" data-close></div><aside class="dr-panel" role="dialog" aria-modal="true" aria-label="Menu"><div class="dr-top"><a class="logo" href="/everlweb/" aria-label="Everl home"><span class="sw"></span>everl</a><button class="dr-x" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><nav class="dr-links" aria-label="Site"><a href="/everlweb/#how">How it works</a><a href="/everlweb/#safety">Safety</a><a href="/everlweb/#cities">Cities</a><a href="/everlweb/blog" class=on aria-current=page>Blog</a><a href="/everlweb/#up-for-more">Something more<span class="t18">18+</span></a></nav><a class="dr-plus" href="/everlweb/plus"><span class="dr-plus-top"><span class="dr-plus-t">Everl+</span><span class="dr-plus-c">Coming soon</span></span><span class="dr-plus-l">Line up several plans and plan ahead.</span><span class="dr-plus-arrow" aria-hidden="true">&rsaquo;</span></a><nav class="dr-small" aria-label="More"><a href="/everlweb/help">Help</a><a href="/everlweb/help#contact">Contact</a></nav><div class="dr-foot"><a class="dr-get" href="/everlweb/#get" data-close>Get Everl</a><div class="dr-row"><span>Free on iPhone and Android</span><span class="dr-soc"><a href="https://www.instagram.com/everl.app" target="_blank" rel="noopener" aria-label="Everl on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/profile.php?id=61593360002124" target="_blank" rel="noopener" aria-label="Everl on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M13.5 21.5v-7.6h2.6l.4-3h-3V9c0-.9.3-1.5 1.5-1.5h1.6V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.8v3h2.6v7.5z"/></svg></a></span></div></div></aside></div><footer class="f"><!--ev:fxstrip--><div class="fx-strip"><div class="in"><div><h3>Get Everl. It&rsquo;s free.</h3><p>On iPhone and Android. Live in Manchester, Leeds next.</p></div><div class="badges"><a class="badge" href="https://apps.apple.com/gb/app/id6839644477" data-store="ios"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.everl.app" data-store="android"><svg viewBox="0 0 24 24" class="gp" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.2 13.4 12l-9.8 9.8c-.3-.2-.5-.6-.5-1.1V3.3c0-.5.2-.9.5-1.1z"/><path fill="#34A853" d="M3.6 2.2c.3-.2.8-.2 1.3.1L16.6 9l-3.2 3z"/><path fill="#FBBC04" d="m16.6 9 3.5 2c.7.4.7 1.6 0 2l-3.5 2-3.2-3z"/><path fill="#EA4335" d="m13.4 12 3.2 3-11.7 6.7c-.5.3-1 .3-1.3.1z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div></div></div><!--/ev:fxstrip--><div class="in fx"><div class="fx-brand"><a class="logo" href="/everlweb/" aria-label="Everl home"><span class="sw"></span>everl</a><p class="fx-tag">Switch on when you&rsquo;re free. Meet people nearby who are up for the same thing.</p><span class="soc"><a class="ig" href="https://www.instagram.com/everl.app" target="_blank" rel="noopener" aria-label="Everl on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="ig" href="https://www.facebook.com/profile.php?id=61593360002124" target="_blank" rel="noopener" aria-label="Everl on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M13.5 21.5v-7.6h2.6l.4-3h-3V9c0-.9.3-1.5 1.5-1.5h1.6V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.8v3h2.6v7.5z"/></svg></a></span></div><nav class="fx-cols" aria-label="Footer"><div><b>Everl</b><a href="/everlweb/#cities">Cities</a><a href="/everlweb/#safety">Safety</a><a href="/everlweb/blog">Blog</a><a href="/everlweb/plus">Everl+</a><a href="/everlweb/#up-for-more">Something more<span class="t18">18+</span></a></div><div><b>Support</b><a href="/everlweb/help">Help</a><a href="/everlweb/help#contact">Contact</a></div><div><b>Legal</b><a href="/everlweb/terms">Terms</a><a href="/everlweb/privacy">Privacy</a><a href="/everlweb/child-safety">Child safety standards</a><a href="/everlweb/delete">Delete your account</a></div></nav><div class="fx-bot"><span class="copy">© 2026 Everl. 18+ only.</span><!--ev:co--><!-- COMPANY_LINE --><!--/ev:co--></div></div></footer><div class="dock" id="dock"><a class="btn dark store" href="/everlweb/#get">Get Everl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div><script>(function(){var st=document.getElementById("stage"),L=document.getElementById("vLap"),P=document.getElementById("vPhone");if(!st||!L||!P)return;function v(p){st.classList.toggle("phone",p);P.setAttribute("aria-pressed",p);L.setAttribute("aria-pressed",!p);try{localStorage.setItem("ev3",p?"1":"0")}catch(e){}}L.onclick=function(){v(false)};P.onclick=function(){v(true)};try{if(localStorage.getItem("ev3")==="1")v(true)}catch(e){}})();</script><script>(function(){var n=document.querySelector(".jnav"),b=n&&n.querySelector(".mnu");if(!b)return;b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});n.querySelectorAll(".msheet a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("open");b.setAttribute("aria-expanded","false")})})})();</script><script>(function(){var d=document.getElementById("dock");if(!d)return;var past=false,vis=new Set();function u(){d.classList.toggle("on",past&&vis.size===0)}addEventListener("scroll",function(){past=scrollY>420;u()},{passive:true});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});u()});document.querySelectorAll(".jcta,footer.f,#contact,#get,.cg,#notify,.ccw,.ctarow").forEach(function(el){io.observe(el)})}if(matchMedia("(pointer:coarse)").matches){d.querySelector("a").href="https://everl.com/app"}})();</script><script>(function(){var d=document.getElementById("drawer");if(!d)return;var site=document.querySelector(".site")||document.body,last=null,t;function open(e){if(e){e.preventDefault();e.stopImmediatePropagation()}last=document.activeElement;var r=site.getBoundingClientRect(),pb=document.querySelector(".pbar"),ph=pb?pb.getBoundingClientRect().bottom:0,top=Math.max(0,ph-r.top);d.style.top=top+"px";d.style.height=(innerHeight-Math.max(ph,r.top))+"px";clearTimeout(t);d.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("show")})});document.documentElement.style.overflow="hidden";var x=d.querySelector(".dr-x");x&&x.focus();document.querySelectorAll(".mnu").forEach(function(b){b.setAttribute("aria-expanded","true")})}function close(){d.classList.remove("show");document.documentElement.style.overflow="";document.querySelectorAll(".mnu").forEach(function(b){b.setAttribute("aria-expanded","false")});document.querySelectorAll(".nav.open,.jnav.open").forEach(function(n){n.classList.remove("open")});t=setTimeout(function(){d.hidden=true},340);last&&last.focus&&last.focus()}document.querySelectorAll(".mnu").forEach(function(b){b.addEventListener("click",open,true)});d.querySelectorAll("[data-close]").forEach(function(el){el.addEventListener("click",close)});d.querySelectorAll(".dr-links a,.dr-small a").forEach(function(a){a.addEventListener("click",function(){if(a.getAttribute("href").indexOf("#")>-1&&a.pathname===location.pathname)close()})});addEventListener("keydown",function(e){if(e.key==="Escape"&&!d.hidden)close()})})();</script><!--ev:bigstore--><style>/*30 Nov: desktop only. Bigger store buttons (hero, Get Everl) and a footer download strip with white buttons. Phones unchanged.*/@media (min-width:761px){
+<div class="dr" id="drawer" hidden><div class="dr-bg" data-close></div><aside class="dr-panel" role="dialog" aria-modal="true" aria-label="Menu"><div class="dr-top"><a class="logo" href="/everlweb/" aria-label="Everl home"><span class="sw"></span>everl</a><button class="dr-x" type="button" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><nav class="dr-links" aria-label="Site"><a href="/everlweb/#how">How it works</a><a href="/everlweb/#safety">Safety</a><a href="/everlweb/#cities">Cities</a><a href="/everlweb/blog" class=on aria-current=page>Blog</a><a href="/everlweb/#up-for-more">Something more<span class="t18">18+</span></a></nav><a class="dr-plus" href="/everlweb/plus"><span class="dr-plus-top"><span class="dr-plus-t">Everl+</span><span class="dr-plus-c">Coming soon</span></span><span class="dr-plus-l">Line up several plans and plan ahead.</span><span class="dr-plus-arrow" aria-hidden="true">&rsaquo;</span></a><nav class="dr-small" aria-label="More"><a href="/everlweb/help">Help</a><a href="/everlweb/help#contact">Contact</a></nav><div class="dr-foot"><a class="dr-get" href="/everlweb/#get" data-close>Get Everl</a><div class="dr-row"><span>Free on iPhone and Android</span><span class="dr-soc"><a href="https://www.instagram.com/everl.app" target="_blank" rel="noopener" aria-label="Everl on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/profile.php?id=61593360002124" target="_blank" rel="noopener" aria-label="Everl on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M13.5 21.5v-7.6h2.6l.4-3h-3V9c0-.9.3-1.5 1.5-1.5h1.6V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.8v3h2.6v7.5z"/></svg></a></span></div></div></aside></div><footer class="f"><!--ev:fxstrip--><div class="fx-strip"><div class="in"><div><h3>Get Everl. It&rsquo;s free.</h3><p>On iPhone and Android. Live in Manchester, Leeds next.</p></div><div class="badges"><a class="badge" href="https://apps.apple.com/gb/app/id6839644477" data-store="ios"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="badge" href="https://play.google.com/store/apps/details?id=com.everl.app" data-store="android"><svg viewBox="0 0 24 24" class="gp" aria-hidden="true"><path fill="#4285F4" d="M3.6 2.2 13.4 12l-9.8 9.8c-.3-.2-.5-.6-.5-1.1V3.3c0-.5.2-.9.5-1.1z"/><path fill="#34A853" d="M3.6 2.2c.3-.2.8-.2 1.3.1L16.6 9l-3.2 3z"/><path fill="#FBBC04" d="m16.6 9 3.5 2c.7.4.7 1.6 0 2l-3.5 2-3.2-3z"/><path fill="#EA4335" d="m13.4 12 3.2 3-11.7 6.7c-.5.3-1 .3-1.3.1z"/></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div></div></div><!--/ev:fxstrip--><div class="in fx"><div class="fx-brand"><a class="logo" href="/everlweb/" aria-label="Everl home"><span class="sw"></span>everl</a><p class="fx-tag">Switch on when you&rsquo;re free. Meet people nearby who are up for the same thing.</p><span class="soc"><a class="ig" href="https://www.instagram.com/everl.app" target="_blank" rel="noopener" aria-label="Everl on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg></a><a class="ig" href="https://www.facebook.com/profile.php?id=61593360002124" target="_blank" rel="noopener" aria-label="Everl on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M13.5 21.5v-7.6h2.6l.4-3h-3V9c0-.9.3-1.5 1.5-1.5h1.6V4.8c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4V11H7.8v3h2.6v7.5z"/></svg></a></span></div><nav class="fx-cols" aria-label="Footer"><div><b>Everl</b><a href="/everlweb/#cities">Cities</a><a href="/everlweb/#safety">Safety</a><a href="/everlweb/blog">Blog</a><a href="/everlweb/plus">Everl+</a><a href="/everlweb/#up-for-more">Something more<span class="t18">18+</span></a></div><div><b>Support</b><a href="/everlweb/help">Help</a><a href="/everlweb/help#contact">Contact</a></div><div><b>Legal</b><a href="/everlweb/terms">Terms</a><a href="/everlweb/privacy">Privacy</a><a href="/everlweb/child-safety">Child safety standards</a><a href="/everlweb/delete">Delete your account</a></div></nav><div class="fx-bot"><span class="copy">© 2026 Everl. 18+ only.</span><!--ev:co--><!-- COMPANY_LINE --><!--/ev:co--></div></div></footer><div class="dock" id="dock"><a class="btn dark store" href="/everlweb/#get">Get Everl<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div><script>(function(){var st=document.getElementById("stage"),L=document.getElementById("vLap"),P=document.getElementById("vPhone");if(!st||!L||!P)return;function v(p){st.classList.toggle("phone",p);P.setAttribute("aria-pressed",p);L.setAttribute("aria-pressed",!p);try{localStorage.setItem("ev3",p?"1":"0")}catch(e){}}L.onclick=function(){v(false)};P.onclick=function(){v(true)};try{if(localStorage.getItem("ev3")==="1")v(true)}catch(e){}})();</script><script>(function(){var n=document.querySelector(".jnav"),b=n&&n.querySelector(".mnu");if(!b)return;b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o)});n.querySelectorAll(".msheet a").forEach(function(a){a.addEventListener("click",function(){n.classList.remove("open");b.setAttribute("aria-expanded","false")})})})();</script><script>(function(){var d=document.getElementById("dock");if(!d)return;var past=false,vis=new Set();function u(){d.classList.toggle("on",past&&vis.size===0)}addEventListener("scroll",function(){past=scrollY>420;u()},{passive:true});if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});u()});document.querySelectorAll(".jcta,footer.f,#contact,#get,.cg,#notify,.ccw,.ctarow").forEach(function(el){io.observe(el)})}if(matchMedia("(pointer:coarse)").matches){var evs=/Android/i.test(navigator.userAgent)?"https://play.google.com/store/apps/details?id=com.everl.app":/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)?"https://apps.apple.com/gb/app/id6839644477":"";if(evs)d.querySelector("a").href=evs}})();</script><script>(function(){var d=document.getElementById("drawer");if(!d)return;var site=document.querySelector(".site")||document.body,last=null,t;function open(e){if(e){e.preventDefault();e.stopImmediatePropagation()}last=document.activeElement;var r=site.getBoundingClientRect(),pb=document.querySelector(".pbar"),ph=pb?pb.getBoundingClientRect().bottom:0,top=Math.max(0,ph-r.top);d.style.top=top+"px";d.style.height=(innerHeight-Math.max(ph,r.top))+"px";clearTimeout(t);d.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add("show")})});document.documentElement.style.overflow="hidden";var x=d.querySelector(".dr-x");x&&x.focus();document.querySelectorAll(".mnu").forEach(function(b){b.setAttribute("aria-expanded","true")})}function close(){d.classList.remove("show");document.documentElement.style.overflow="";document.querySelectorAll(".mnu").forEach(function(b){b.setAttribute("aria-expanded","false")});document.querySelectorAll(".nav.open,.jnav.open").forEach(function(n){n.classList.remove("open")});t=setTimeout(function(){d.hidden=true},340);last&&last.focus&&last.focus()}document.querySelectorAll(".mnu").forEach(function(b){b.addEventListener("click",open,true)});d.querySelectorAll("[data-close]").forEach(function(el){el.addEventListener("click",close)});d.querySelectorAll(".dr-links a,.dr-small a").forEach(function(a){a.addEventListener("click",function(){if(a.getAttribute("href").indexOf("#")>-1&&a.pathname===location.pathname)close()})});addEventListener("keydown",function(e){if(e.key==="Escape"&&!d.hidden)close()})})();</script><!--ev:bigstore--><style>@media (min-width:761px){
 html body .nx .s1 .cap2 .badges.sb{gap:14px!important;margin-top:4px!important}
 html body .nx .s1 .cap2 .badges.sb .badge,html body .close .badges .badge,html body footer.f .fx-strip .badge{display:inline-flex!important;flex-direction:row!important;align-items:center!important;height:62px!important;min-width:200px!important;padding:0 24px 0 20px!important;gap:12px!important;border-radius:14px!important;justify-content:center!important;text-decoration:none!important;box-sizing:border-box!important}
 html body .nx .s1 .cap2 .badges.sb .badge svg,html body .close .badges .badge svg,html body footer.f .fx-strip .badge svg{width:28px!important;height:28px!important;flex:none!important}
@@ -1124,7 +1150,7 @@ new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['hidden']
 d.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(d.querySelectorAll('a[href],button:not([disabled])')).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});})();
 ;(function(){window.evInbox=function(city,f){var em='';try{em=(f&&f.querySelector('input[type=email]')||{}).value||''}catch(e){}
 var d=document.getElementById('evinbox');if(!d){d=document.createElement('dialog');d.id='evinbox';d.className='evib';d.setAttribute('aria-labelledby','evib-h');
-d.innerHTML='<div class="evib-c"><span class="evib-sw" aria-hidden="true"></span><h2 id="evib-h">Check your inbox.</h2><p class="evib-p"></p><p class="evib-s">Nothing there after a minute? Check junk, or <button type="button" class="evib-again">send it again</button>.</p><button type="button" class="evib-ok" autofocus>Done</button></div>';
+d.innerHTML='<div class="evib-c"><span class="evib-sw" aria-hidden="true"></span><h2 id="evib-h">Check your inbox.</h2><p class="evib-p"></p><p class="evib-s">Nothing there after a minute? Check junk, or <button type="button" class="evib-again">send it again</button>. Already confirmed this email? Then you’re on the list.</p><button type="button" class="evib-ok" autofocus>Done</button></div>';
 (document.querySelector('.site')||document.body).appendChild(d);
 d.querySelector('.evib-ok').addEventListener('click',function(){d.close()});
 d.querySelector('.evib-again').addEventListener('click',function(){d.close();var i=f&&f.querySelector('input[type=email]');i&&i.focus()});
@@ -1143,7 +1169,7 @@ try{f&&f.reset&&f.reset();f&&[].forEach.call(f.querySelectorAll('button[aria-bus
 ;(function(){function blk(){var g=document.getElementById('get');return g&&(g.querySelector('.in')||g)}
 function centre(smooth){var b=blk();if(!b)return false;var r=b.getBoundingClientRect(),vh=innerHeight,y=scrollY+r.top+r.height/2-vh/2;if(r.height>vh-40)y=scrollY+r.top-20;scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});return true}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!/#get$/.test(h))return;if(a.pathname!==location.pathname||!document.getElementById('get'))return;e.preventDefault();var d=document.getElementById('drawer');if(d&&!d.hidden){var x=d.querySelector('.dr-x');x&&x.click();setTimeout(function(){centre(true)},360)}else centre(true);history.replaceState(null,'','#get')},true);
-if(location.hash==='#get')addEventListener('load',function(){setTimeout(function(){centre(false)},60)})})();</script><!--/ev:polishjs--><!--ev:laws--><style>/*design laws 30 Nov 2026, PHONES ONLY, site-wide (Aaron's approved picks, board DqZ9Neoj): one store-pill style (law of similarity), safety points as plain rows (Pragnanz), join-the-list agreement line instead of a required tick (Tesler). Everl+ checkout keeps its tick on purpose*/
+if(location.hash==='#get')addEventListener('load',function(){setTimeout(function(){centre(false)},60)})})();</script><!--/ev:polishjs--><!--ev:laws--><style>
 @media (max-width:760px){
 html body .badges:not(.sb){display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;max-width:none!important;align-items:stretch!important;align-self:stretch!important}
 html body .badges:not(.sb) .badge{width:100%!important;height:56px!important;border-radius:99px!important;padding:0 24px!important;justify-content:center!important;gap:10px!important;background:#fff!important;color:#0b0f1c!important;border:0!important;box-shadow:none!important}
@@ -1169,7 +1195,7 @@ function lum(el){while(el&&el!==document.documentElement){var c=getComputedStyle
 function go(){var android=/Android/.test(navigator.userAgent);
 document.querySelectorAll('.badges:not(.sb)').forEach(function(w){if(lum(w.parentElement)>.6)w.classList.add('lw-light');w.querySelectorAll('.badge').forEach(function(b){var gp=!!b.querySelector('svg.gp');if(android===gp)b.classList.add('own');var t=b.querySelector('b');if(t)t.textContent=gp?'Get it on Google Play':'Download on the App Store'})});
 document.querySelectorAll('form:not(#pform) input[type=checkbox][name=consent][required]').forEach(function(c){var f=c.form,l=c.closest('.tick')||c.closest('label');if(!f||!l||f.querySelector('.lw-agree'))return;var btn=f.querySelector('button[type=submit],button:not([type])');if(!btn)return;c.checked=true;c.required=false;l.classList.add('lw-hid');var p=document.createElement('p');p.className='lw-agree';var lc=getComputedStyle(l);p.style.color=lc.color;p.style.order=lc.order;p.style.gridColumn='1 / -1';p.appendChild(document.createTextNode('By joining, you confirm you’re 18+ and agree to the '));var a=l.querySelectorAll('a');if(a.length>1){p.appendChild(a[0].cloneNode(true));p.appendChild(document.createTextNode(' and '));p.appendChild(a[1].cloneNode(true))}else{p.appendChild(document.createTextNode('Terms and Privacy policy'))}p.appendChild(document.createTextNode('.'));btn.insertAdjacentElement('afterend',p)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script><!--/ev:laws--><!--ev:colourfix--><style>/* colour check 30 Nov 2026 (board 6pgiTZ4A): contrast fixes, sitewide */
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script><!--/ev:laws--><!--ev:colourfix--><style>
 footer.f .fx-cols b,footer.f .fx-bot .copy,footer.f .fx-bot .co,footer.f .copy{color:#abb3c7!important}
 footer.f .fx-tag{color:#c5ccdf!important}
 .nx .s2 .note,.nx .s2 .note span{color:#c5ccdf!important}
@@ -1201,7 +1227,7 @@ var hn=document.querySelector('.s1 nav.hn');if(hn){var fl=hn.cloneNode(true);fl.
 var om=hn.querySelector('.mnu'),cm=fl.querySelector('.mnu');if(cm&&om)cm.addEventListener('click',function(e){e.preventDefault();om.click()});
 (document.querySelector('.site')||document.body).appendChild(fl);var ly=scrollY,tk=false,setOn=function(on){fl.classList.toggle('on',on);fl.setAttribute('aria-hidden',on?'false':'true');fl.querySelectorAll('a,button').forEach(function(x){x.tabIndex=on?0:-1})};
 addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var y=scrollY;if(y<innerHeight*.9)setOn(false);else if(y<ly-6)setOn(true);else if(y>ly+6)setOn(false);if(Math.abs(y-ly)>6)ly=y})},{passive:true})}
-})();</script><!--/ev:mobjs--><!--ev:cue--><style>.cue{display:none}@media (max-width:700px){.cue-on .cue{display:flex;justify-content:center;height:36px;align-items:flex-end;color:#fff;transition:opacity .3s}.cue-on .cue a{color:inherit;display:flex;padding:4px 14px;filter:drop-shadow(0 0 4px rgba(0,0,0,.35))}.cue-on .cue svg{width:22px;height:22px;animation:cueb 2s ease-in-out infinite}@keyframes cueb{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(4px);opacity:.7}}.nx .s1.has-cue .cap{transform:translateY(-36px)}.cue-on .cue.gone{opacity:0;pointer-events:none}}@media (prefers-reduced-motion:reduce){.cue-on .cue svg{animation:none}}</style><script>/*cue: phone scroll chevron*/(function(){var s=document.querySelector(".nx .s1"),c=s&&s.querySelector(".cap2");if(!c){s=document.querySelector("header.hero");c=s&&s.querySelector(".in.body .copy");if(c&&s.offsetHeight<innerHeight*.85)c=null}if(!c||c.querySelector(".cue"))return;var d=document.createElement("div");d.className="cue";d.innerHTML='<a href="#" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';d.firstChild.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:s.getBoundingClientRect().bottom+scrollY,behavior:"smooth"})});c.appendChild(d);s.classList.add("has-cue","cue-on");addEventListener("scroll",function(){d.classList.toggle("gone",scrollY>40)},{passive:true})})();</script><!--/ev:cue--><!--ev:qrpop--><style>/* store QR pop-up v3 (30 Nov): calmer. One heading, one line, the store switch, the code, one fallback link. Same night card as the check-your-inbox pop-up */
+})();</script><!--/ev:mobjs--><!--ev:cue--><style>.cue{display:none}@media (max-width:700px){.cue-on .cue{display:flex;justify-content:center;height:36px;align-items:flex-end;color:#fff;transition:opacity .3s}.cue-on .cue a{color:inherit;display:flex;padding:4px 14px;filter:drop-shadow(0 0 4px rgba(0,0,0,.35))}.cue-on .cue svg{width:22px;height:22px;animation:cueb 2s ease-in-out infinite}@keyframes cueb{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(4px);opacity:.7}}.nx .s1.has-cue .cap{transform:translateY(-36px)}.cue-on .cue.gone{opacity:0;pointer-events:none}}@media (prefers-reduced-motion:reduce){.cue-on .cue svg{animation:none}}</style><script>/*cue: phone scroll chevron*/(function(){var s=document.querySelector(".nx .s1"),c=s&&s.querySelector(".cap2");if(!c){s=document.querySelector("header.hero");c=s&&s.querySelector(".in.body .copy");if(c&&s.offsetHeight<innerHeight*.85)c=null}if(!c||c.querySelector(".cue"))return;var d=document.createElement("div");d.className="cue";d.innerHTML='<a href="#" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';d.firstChild.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:s.getBoundingClientRect().bottom+scrollY,behavior:"smooth"})});c.appendChild(d);s.classList.add("has-cue","cue-on");addEventListener("scroll",function(){d.classList.toggle("gone",scrollY>40)},{passive:true})})();</script><!--/ev:cue--><!--ev:qrpop--><style>
 dialog.qrp{border:0;padding:0;margin:auto;background:transparent;color:#fff;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:visible;font-family:Geist,system-ui,sans-serif}
 dialog.qrp::backdrop{background:rgba(5,7,12,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 dialog.qrp[open] .qrp-c{animation:qrpIn .32s cubic-bezier(.2,.8,.2,1)}
@@ -1247,7 +1273,7 @@ d.querySelector('.qrp-x').addEventListener('click',function(){d.close()});
 d.addEventListener('click',function(e){if(e.target===d)d.close()});
 d.addEventListener('close',function(){if(last&&last.focus)last.focus()});
 })()</script><!--/ev:qrpop--><!--ev:send--><style>.ev-err{margin:12px 0 0;font:500 14px/1.45 Geist,system-ui,sans-serif;color:#ff8a80;text-align:center}.ev-err:empty{display:none}</style>
-<script>/*send (30 Nov): on everl.com, sign-ups go to Eren's /api/waitlist and Help messages to /api/support, in the same format as his own form, before the pop-up shows. mockups94 and the local preview have no back-end, so they stay preview-only.*/
+<script>
 (function(){var h=location.hostname,W=window;if(/(^|\.)mockups94\.xyz$/.test(h)||location.port==='8877'||location.protocol==='file:')return;
 function btn(f,on){var b=f&&f.querySelector('button[type=submit],button:not([type])');if(!b)return;if(on){if(!b.dataset.evLabel)b.dataset.evLabel=b.textContent;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent='Sending…'}else{b.disabled=false;b.removeAttribute('aria-busy');if(b.dataset.evLabel)b.textContent=b.dataset.evLabel}}
 function src(){if(/[?&]utm_/.test(location.search))return location.search.slice(0,500);try{var a=JSON.parse(sessionStorage.getItem('ev_attr')||'{}'),q=new URLSearchParams(a).toString();return q?('?'+q).slice(0,500):''}catch(e){return ''}}
@@ -1264,7 +1290,7 @@ function go(){
  var SE=W.evSent;if(SE&&!SE._ev){W.evSent=function(f){var g=function(n){var x=f.querySelector('[name="'+n+'"]');return x?x.value.trim():''},t=f.querySelector('input[name=topic]:checked'),M={'Account':'account','Billing & membership':'billing','Refund':'refund','Safety':'safety','Something else':'other'};say(f,'');btn(f,true);
   post('/api/support',{email:g('email'),message:g('message'),category:M[t?t.value:'']||'other'}).then(function(d){btn(f,false);if(d.ok){SE(f)}else{say(f,(d.error||'That didn’t send.')+(d.error?'':' Please try again, or email hello@everl.com.'))}})};W.evSent._ev=1}
 }
-go();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);addEventListener('load',go)})();</script><!--/ev:send--><!--ev:soon--><style>/* store buttons, coming soon (30 Nov, approved board 1MiDtrsD): night card with an email list for this page's city; shown until STORES_LIVE */
+go();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);addEventListener('load',go)})();</script><!--/ev:send--><!--ev:soon--><style>
 .qsoon .qrp-c{padding:32px 28px 28px;text-align:left}
 .qsoon .qs-sw{display:block;width:44px;height:26px;border-radius:99px;background:#34C759;position:relative;margin:0 0 20px}
 .qsoon .qs-sw::after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:#fff}
@@ -1301,7 +1327,7 @@ var slot=d.querySelector('.qs-ts'),KEY=slot&&slot.getAttribute('data-key'),LIVE=
 function gotTok(x){tok=x||'';if(pend){var q=pend;pend=null;clearTimeout(tmo);q()}}
 function ts(){if(!LIVE||!KEY||wid!==null)return;var r=function(){if(wid!==null||!W.turnstile)return;try{wid=W.turnstile.render(slot,{sitekey:KEY,size:'flexible',appearance:'interaction-only',theme:'auto',callback:gotTok,'expired-callback':function(){tok=''},'error-callback':function(){tok='';if(pend){var q=pend;pend=null;clearTimeout(tmo);q()}}})}catch(_){}};
  if(W.turnstile)r();else{var o=W.evQsTs;W.evQsTs=function(){o&&o();r()};if(!document.querySelector('script[src*="turnstile/v0/api.js"]')){var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=evQsTs';sc.async=true;document.head.appendChild(sc)}else{var iv=setInterval(function(){if(W.turnstile){clearInterval(iv);r()}},300);setTimeout(function(){clearInterval(iv)},15000)}}}
-function done(em){h.textContent='You’re on the '+C+' list.';t.innerHTML='We’ve sent a link to<br><b></b>.<br>Tap it to confirm, and we’ll email you the day Everl is out.';t.querySelector('b').textContent=em;f.hidden=true;bk.hidden=false;d.querySelector('.qrp-c').focus();tr('store_soon_join',{store:store,city:C.toLowerCase(),page:location.pathname})}
+function done(em){h.textContent='You’re on the '+C+' list.';t.innerHTML='We’ve sent a link to<br><b></b>.<br>Tap it to confirm, and we’ll email you the day Everl is out. Already confirmed? You’re on the list.';t.querySelector('b').textContent=em;f.hidden=true;bk.hidden=false;d.querySelector('.qrp-c').focus();tr('store_soon_join',{store:store,city:C.toLowerCase(),page:location.pathname})}
 document.addEventListener('submit',function(e){if(e.target!==f)return;e.preventDefault();e.stopImmediatePropagation();var i=f.querySelector('#qsem');if(!f.checkValidity()){i.reportValidity();return}
  var em=i.value.trim();if(!/(^|\.)everl\.com$/.test(location.hostname)){done(em);return}
  var a=new Uint8Array(8),q='';try{crypto.getRandomValues(a)}catch(x){}
@@ -1312,4 +1338,5 @@ document.addEventListener('submit',function(e){if(e.target!==f)return;e.preventD
  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return (r.ok&&j&&j.ok)?j:{ok:false,error:j&&j.error}})},function(){return {ok:false}})
  .then(function(j){go.disabled=false;go.removeAttribute('aria-busy');go.textContent='Tell me when it’s out';if(j.ok)done(em);else{err.textContent=j.error||'That didn’t go through. Please try again.';tr('join_failed',{error:String(j.error||'network').slice(0,80),page:location.pathname})}if(wid!==null&&W.turnstile){try{W.turnstile.reset(wid)}catch(_){}tok=''}})};
  if(tok||!KEY||!LIVE){send()}else{ts();pend=send;tmo=setTimeout(function(){if(pend){pend=null;tr('join_blocked',{reason:'turnstile_timeout',form:'qsform',page:location.pathname});send()}},8000)}
-},true)})();</script><!--/ev:soon--></body></html>
+},true)})();</script><!--/ev:soon--><style>p.why{grid-template-columns:minmax(0,1fr)!important}@media (max-width:760px){.site .wall .wn-join{padding:0 9px!important}.site .wall .wn-bar{gap:8px 6px!important}}.sq-chip p,.cmp2 .side li,.fcard p{-webkit-hyphens:manual!important;hyphens:manual!important}@media (max-width:600px){.lead,.faq details p{-webkit-hyphens:manual!important;hyphens:manual!important}}</style>
+</body></html>

@@ -1,4 +1,33 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--ev:head--><style>.skip{position:absolute;left:12px;top:-60px;z-index:10000;background:#0e1322;color:#fff;padding:10px 16px;border-radius:10px;font:600 15px/1.2 Geist,system-ui,sans-serif;text-decoration:none}.skip:focus{top:12px;outline:2px solid #fff;outline-offset:2px}main#main:focus{outline:none}form.lf .tick.upd{grid-row:3!important;grid-column:1/-1!important}form.lf .ts{grid-row:4!important;grid-column:1/-1!important}.ts:empty{display:none}.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}button[aria-busy=true]{opacity:.7;cursor:progress}.f .co{flex-basis:100%}.inapp a[href*="plus"],.inapp .badge,.inapp .badges,.inapp .dock,.inapp .store,.inapp .qrbig,.inapp .hint.lap{display:none!important}</style><script>(function(){
+<!doctype html><html lang="en-GB"><head><!--ev:auditfix--><style>.ev-wait{grid-column:1/-1;flex-basis:100%;width:100%;margin:10px 0 0;font:500 14px/1.45 Geist,system-ui,sans-serif;text-align:center;text-wrap:balance}.ev-wait:empty{display:none}</style><script>(function(){
+var W=window,D=document,KEY='everl_touches',last=null,ticket='';
+try{var ref=new URLSearchParams(location.search).get('ref');if(ref&&/^[A-Za-z0-9_-]{4,64}$/.test(ref))sessionStorage.setItem('ev_ref',ref)}catch(e){}
+function touches(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a.slice(-12):[]}catch(e){return []}}
+function campaign(q){return new URLSearchParams(q).get('utm_campaign')||''}
+if(/[?&]utm_/.test(location.search))try{var l=touches(),p=l[l.length-1];if(!(p&&campaign(p.search)===campaign(location.search)&&Date.now()-p.at<18e5)){l.push({search:location.search.slice(0,500),at:Date.now(),path:location.pathname});localStorage.setItem(KEY,JSON.stringify(l.slice(-12)))}}catch(e){}
+function reset(f){try{var s=f&&f.querySelector('.ts');if(s&&s.__evWid!=null&&W.turnstile)W.turnstile.reset(s.__evWid)}catch(e){}}
+/* the cities form empties its city box on send: put the choice back if the send fails */
+function restore(f){var p=f&&f.__evPick;if(!p)return;['#ncitysel','#nother'].forEach(function(q,i){var x=f.querySelector(q);if(x){x.value=p[i];x.dispatchEvent(new Event(i?'input':'change',{bubbles:true}))}})}
+var F=W.fetch;
+if(F)W.fetch=function(u,o){
+ if((u!=='/api/waitlist'&&u!=='/api/support')||!o||o.method!=='POST')return F.apply(W,arguments);
+ var f=last;
+ if(u==='/api/waitlist')try{var b=JSON.parse(o.body),r=sessionStorage.getItem('ev_ref'),up=f&&f.querySelector('input[name=updates]');
+  if(r&&!b.referredBy)b.referredBy=r;b.touches=touches();b.updates=!!(up&&up.checked);o=Object.assign({},o,{body:JSON.stringify(b)})}catch(e){}
+ var req=F.call(W,u,o);
+ req.then(function(res){if(u==='/api/waitlist')res.clone().json().then(function(d){var good=res.ok&&d&&d.ok;ticket=(good&&d.resendTicket)||'';if(!good)restore(f)},function(){restore(f)});setTimeout(function(){reset(f)},0)},function(){reset(f);restore(f)});
+ return req};
+function note(f,msg){var m=f.querySelector('.ev-wait');if(!m){if(!msg)return;m=D.createElement('p');m.className='ev-wait';m.setAttribute('role','alert');f.appendChild(m)}m.textContent=msg}
+W.addEventListener('submit',function(e){var f=e.target;if(!f||f.tagName!=='FORM'||f.id==='qsform')return void(last=f);last=f;note(f,'');
+ var pick=f.querySelector('#ncitysel'),town=f.querySelector('#nother');if(pick&&pick.value)f.__evPick=[pick.value,town?town.value:''];
+ var again=D.querySelector('.evib-again');if(again){again.disabled=false;again.textContent='send it again'}
+ clearTimeout(f.__evT1);clearTimeout(f.__evT2);
+ f.__evT1=setTimeout(function(){var s=f._evWait&&f.querySelector('.ts');if(s&&s.offsetHeight)s.scrollIntoView({block:'nearest',behavior:'smooth'})},2500);
+ f.__evT2=setTimeout(function(){if(!f._evWait)return;var b=f.querySelector('button[type=submit],button:not([type])'),s=f.querySelector('.ts');if(b&&b.dataset.evLabel)b.textContent=b.dataset.evLabel;
+  note(f,s&&s.offsetHeight?'Tick the security check to send, or email hello@everl.com.':'The security check didn\u2019t finish. Turn off any blocker and reload, or email hello@everl.com.')},10000)},true);
+W.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.evib-again');if(!a||!ticket)return;e.preventDefault();e.stopImmediatePropagation();a.disabled=true;a.textContent='sending\u2026';
+ F.call(W,'/api/waitlist/resend',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ticket:ticket})}).then(function(r){return r.ok},function(){return false}).then(function(ok){a.textContent=ok?'sent again':'send it again';a.disabled=ok})},true);
+})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><!--ev:head--><style>.skip{position:absolute;left:12px;top:-60px;z-index:10000;background:#0e1322;color:#fff;padding:10px 16px;border-radius:10px;font:600 15px/1.2 Geist,system-ui,sans-serif;text-decoration:none}.skip:focus{top:12px;outline:2px solid #fff;outline-offset:2px}main#main:focus{outline:none}form.lf .tick.upd{grid-row:3!important;grid-column:1/-1!important}form.lf .ts{grid-row:4!important;grid-column:1/-1!important}.ts:empty{display:none}.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}button[aria-busy=true]{opacity:.7;cursor:progress}.f .co{flex-basis:100%}.inapp a[href*="plus"],.inapp .badge,.inapp .badges,.inapp .dock,.inapp .store,.inapp .qrbig,.inapp .hint.lap{display:none!important}</style><script>(function(){
 var W=window,D=document,H=D.documentElement,P="leeds-board-games",SS;
 try{SS=W.sessionStorage}catch(e){SS=null}
 function sg(k){try{return SS&&SS.getItem(k)}catch(e){return null}}
@@ -75,10 +104,10 @@ function ready(){
   var i=D.createElement('input');i.type='hidden';i.name=k;i.value=A[k];f.appendChild(i)})});
  /* Turnstile, only when a site key is set */
  var slots=D.querySelectorAll('.ts[data-sitekey]');
- if(SITEKEY&&slots.length){W.evTs=function(){[].forEach.call(slots,function(el){try{W.turnstile.render(el,{sitekey:SITEKEY,size:'flexible',appearance:'interaction-only',theme:'auto',callback:function(){var f=el.closest('form');if(f&&f._evWait){f._evWait=0;f.requestSubmit()}}})}catch(e){}})};
+ if(SITEKEY&&slots.length){W.evTs=function(){[].forEach.call(slots,function(el){try{el.__evWid=W.turnstile.render(el,{sitekey:SITEKEY,size:'flexible',appearance:'interaction-only',theme:'auto',callback:function(){var f=el.closest('form');if(f&&f._evWait){f._evWait=0;f.requestSubmit()}}})}catch(e){}})};
   var t=D.createElement('script');t.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=evTs';t.async=true;t.defer=true;D.head.appendChild(t)}
  /* page events */
- if(P==='more')track('upformore_view',{page:page()});
+ 
  if(Q.get('verified')==='1'){var j=Q.get('j');var vp={landing:page()};if(j&&/^[a-f0-9]{1,32}$/.test(j))vp.jid=j;track('waitlist_verify',vp)}
  /* desktop QR seen */
  var qr=D.querySelector('.qrbig,.qrc');
@@ -96,7 +125,7 @@ if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',ready);else re
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Outfit:wght@600&family=Geist+Mono:wght@500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
-/* Layout: built from Aaron's picks. Dark photo hero, light middle, dark closer. One radius, one rhythm, one accent. */
+
 :root{
   --night:#0e1322; --night2:#171d30; --ink:#0b0f1c; --ink2:#5b6275; --line:#e6e8ee; --paper:#ffffff; --mist:#f4f5f8;
   --on:#f6f7fb; --on2:#aab2c7; --green:#34C759; --more:#8b5cf6; --moreBg:#15112a;
@@ -114,7 +143,7 @@ a{color:inherit}
 h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.04em;text-wrap:balance}
 p{margin:0}
 
-/* preview bar */
+
 .pbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:90;background:#06080f;border-bottom:1px solid #1b2136;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:#aab2c7}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:95;background:#06080f}
 .pbar b{color:#fff;font-weight:600}.pbar .sp{flex:1}
@@ -135,7 +164,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .head{display:flex;flex-direction:column;gap:16px;margin-bottom:56px}
 .head.center{align-items:center}
 
-/* bits */
+
 .logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--word);font-weight:600;font-size:24px;letter-spacing:-.02em;color:inherit;text-decoration:none}
 .sw{width:40px;height:24px;border-radius:99px;background:var(--green);position:relative;flex:none;display:inline-block;vertical-align:middle}
 .sw::after{content:"";position:absolute;top:2px;left:18px;width:20px;height:20px;border-radius:50%;background:#fff}
@@ -150,7 +179,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .lap{display:none}
 @container (min-width:900px){.lap,.hero .scan{display:flex}.mob{display:none!important}}
 
-/* iPhone frame */
+
 .iphone{container-type:inline-size;position:relative;width:280px;aspect-ratio:433/905;border-radius:14.6%/7%;padding:.9%;
   background:linear-gradient(140deg,#6c6e73 0%,#2c2d30 18%,#1b1c1e 50%,#3a3b3e 82%,#77797e 100%);
   box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 40px 70px -30px rgba(0,0,0,.6)}
@@ -161,7 +190,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
 .island{position:absolute;left:50%;top:5.4cqi;transform:translateX(-50%);width:28.5cqi;height:8.4cqi;border-radius:99px;background:#000;z-index:2}
 
-/* 1 HERO: full-screen photo, words at the bottom (Hinge / Revolut mobile pattern) */
+
 .hero{position:relative;isolation:isolate;background:#07090f;color:#fff;overflow:hidden;min-height:max(640px,170cqi);display:flex;flex-direction:column}
 .hero .ph{position:absolute;inset:0;z-index:-2;background-image:var(--hm);background-size:auto 115%;background-position:50% 100%;background-repeat:no-repeat;background-color:#07090f}
 .hero .ph::after{content:"";position:absolute;inset:0;background:
@@ -195,7 +224,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   .hero .scan{display:flex}
 }
 
-/* 2 PROOF (Jeton) */
+
 .proof{background:var(--paper);text-align:center}
 .proof .big{font-size:clamp(48px,10cqi,128px);line-height:.95;letter-spacing:-.05em;font-weight:700}
 .proof .big .sw{width:1.25em;height:.72em;border-radius:99px;margin:0 .08em .06em;vertical-align:middle}
@@ -204,7 +233,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .proof .badges{justify-content:center;margin-top:20px}
 .proof .badge{background:var(--ink);border-color:var(--ink)}
 
-/* 3 HOW (Biograph) */
+
 .how{background:var(--paper);padding-top:0}
 .cards3{display:grid;gap:20px}
 @container (min-width:900px){.cards3{grid-template-columns:repeat(3,1fr);gap:24px}}
@@ -217,7 +246,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .step h3{font-size:22px;letter-spacing:-.03em}
 .step p{color:var(--ink2);font-size:16px}
 
-/* 4 FEATURES (Apple) */
+
 .feat{background:var(--mist)}
 .cards2{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
 @container (min-width:900px){.cards2{grid-template-columns:1fr 1fr}}
@@ -229,7 +258,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .fcard p{color:var(--ink2);max-width:44ch}
 .fcard .txt{display:flex;flex-direction:column;gap:6px}
 
-/* 5 MODES (IKEA) */
+
 .modes{background:var(--paper)}
 .mcards{display:grid;gap:20px}
 @container (min-width:900px){.mcards{grid-template-columns:1.45fr 1fr}}
@@ -248,7 +277,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .facts div{display:flex;gap:12px;align-items:baseline;color:#d8d2f0;font-size:17px}
 .facts div::before{content:"";flex:none;width:14px;height:8px;border-left:2px solid #b9a6ff;border-bottom:2px solid #b9a6ff;transform:rotate(-45deg) translateY(-3px)}
 
-/* 6 SAFETY (Campsite) */
+
 .safe{background:var(--paper)}
 .scard{background:var(--night);color:var(--on);border-radius:var(--r);padding:64px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
 @container (min-width:900px){.scard{padding:88px 64px}}
@@ -263,7 +292,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .promise b{display:block;font-size:17px;margin-bottom:2px}
 .promise span{color:var(--on2);font-size:15px}
 
-/* 7 WALL (Bevel) */
+
 .wall{background:var(--paper);padding-top:0;overflow:hidden}
 .photos{display:flex;gap:12px;justify-content:center;align-items:center;margin-bottom:0}
 .photos .col{display:flex;flex-direction:column;gap:12px;flex:none}
@@ -271,7 +300,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .photos .col:nth-child(n+6){display:none}
 @container (min-width:760px){.photos .col:nth-child(n+6){display:flex}}
 
-/* 8 FAQ */
+
 .faq{background:var(--mist)}
 .faq .in{display:grid;gap:40px}
 @container (min-width:900px){.faq .in{grid-template-columns:.8fr 1.2fr}}
@@ -282,7 +311,7 @@ summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:va
 details[open] summary::after{content:"−"}
 details p{padding-bottom:22px;color:var(--ink2)}
 
-/* 9 CLOSER (Shop) */
+
 .close{background:var(--night);color:var(--on);text-align:center}
 .close .in{display:flex;flex-direction:column;align-items:center;gap:18px}
 .close.sec{padding-block:96px}
@@ -297,7 +326,7 @@ footer.f a{text-decoration:none}footer.f a:hover{color:#fff}
 footer.f .logo{color:#fff;margin-right:auto}
 footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 
-/* sticky get-the-app pill on phones */
+
 .dock{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;justify-content:center;pointer-events:none;height:0;overflow:visible}
 .dock{padding:0 16px}
 .dock a{pointer-events:auto;transform:translateY(-70px);width:100%;max-width:440px;height:56px;border-radius:99px;font-size:17px;gap:10px;box-shadow:0 14px 34px rgba(8,12,24,.32),0 0 0 1px rgba(255,255,255,.06) inset;opacity:0;transition:opacity .3s}
@@ -306,7 +335,7 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 @container (min-width:900px){.dock{display:none}}
 
 
-/* trust line + mid-page CTA rows */
+
 .hero .trust{display:flex;flex-wrap:nowrap;gap:6px 16px;font-size:14px;color:#f1f3f9;margin-top:2px;white-space:nowrap}
 .hero .trust span{display:inline-flex;align-items:center;gap:7px}
 .hero .trust span::before{content:"";width:12px;height:7px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg) translateY(-2px)}
@@ -316,7 +345,7 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 .ctarow.dk .badge{background:#000;border-color:rgba(255,255,255,.22)}
 .ctanote{font-size:14px;color:var(--ink2)}
 .ctarow.dk .ctanote{color:var(--on2)}
-/* interests strip */
+
 .ints{background:var(--paper);text-align:center;padding-block:88px 40px}
 @container (min-width:900px){.ints{padding-block:120px 48px}}
 .ints .big{text-wrap:balance;max-width:14ch;margin-inline:auto;font-size:clamp(40px,6.4cqi,84px);line-height:.95;letter-spacing:-.05em;font-weight:700}
@@ -327,13 +356,13 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 .chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;background:var(--mist);font-weight:500;font-size:16px}
 .chip i{font-style:normal}
 .chip.more{background:var(--ink);color:#fff}
-/* benefit line */
+
 .why{display:grid;gap:14px;margin:0 0 48px}
 @container (min-width:900px){.why{grid-template-columns:repeat(3,1fr);gap:20px}}
 .why div{background:#fff;border-radius:22px;padding:22px 24px}
 .why b{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:4px}
 .why span{color:var(--ink2);font-size:16px}
-/* social bullets */
+
 .mcard .sbul{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px;color:#eef0f7;font-size:16px}
 .mcard .sbul div{display:flex;gap:10px;align-items:baseline}
 .mcard .sbul div::before{content:"";flex:none;width:12px;height:7px;border-left:2px solid var(--green);border-bottom:2px solid var(--green);transform:rotate(-45deg) translateY(-3px)}
@@ -341,17 +370,17 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 .mcard .go.lbl svg{width:16px;height:16px}
 .mcard.more .big{font-size:clamp(28px,2.8cqi,34px)!important;line-height:1.05!important}
 .mcard.more{min-height:480px}
-/* faq single column */
+
 .faq .in{display:block!important}.faq .in>div{max-width:820px}
 .faq .h2{text-align:left;margin-bottom:36px}
-/* wall on phones: neat grid */
+
 @container (max-width:759px){
   .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   .photos .col{display:contents}
   .photos .col:nth-child(n+5){display:none!important}
   .photos img{width:100%!important;height:auto!important;aspect-ratio:3/4;border-radius:14px}
 }
-/* footer on phones */
+
 @container (max-width:759px){footer.f .in{display:grid;grid-template-columns:1fr 1fr;gap:14px}footer.f .logo{grid-column:1/-1}}
 
 @container (max-width:899px){.step .pic{aspect-ratio:4/3}.step .pic img{object-position:center 35%}.hero .lead{font-size:16px}}
@@ -387,7 +416,7 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 .fcard .pic.flat::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(0deg,#e9ebf1,rgba(233,235,241,0))}
 .fcard .pic.flat img{max-width:100%}
 @container (max-width:759px){footer.f .copy{text-align:left}}
-/* final spacing pass: one rhythm */
+
 .ints{padding-bottom:8px!important}
 .how.sec{padding-top:64px!important;padding-bottom:88px}
 .wall.sec{padding-bottom:88px}
@@ -395,7 +424,7 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 .fcard .pic.flat{padding-bottom:36px}
 .mcard{min-height:440px}
 @container (max-width:899px){.feat.sec{padding-bottom:64px}.safe.sec{padding-top:64px}.fcard .pic.flat{padding-bottom:24px}}
-/* hero v5: real phone, single live line */
+
 .hero .live{display:flex;align-items:center;gap:10px;font-size:15px;color:#eef0f7;margin-top:4px}
 .sw.sm{width:30px;height:18px}.sw.sm::after{width:14px;height:14px;top:2px;left:14px}
 .hphone{display:none}
@@ -408,7 +437,7 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 .mphone .iphone{width:232px;flex:none;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 30px 60px -20px rgba(8,12,24,.45)}
 @container (min-width:1000px){.mphone{display:none}}
 @container (max-width:999px){.hero{min-height:max(680px,190cqi)!important}.hero .body{padding-bottom:48px!important}.hero .ph{background-size:auto 125%!important;background-position:50% 100%!important}}
-/* phone demo: hidden -> tap -> on -> scroll the plans -> back (10s loop) */
+
 .scr.demo{position:relative}
 .demo .roll{position:absolute;left:0;top:0;width:100%;animation:roll 10s cubic-bezier(.45,0,.2,1) infinite}
 .demo .roll img{display:block;width:100%;height:auto;object-fit:initial}
@@ -421,7 +450,7 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 @keyframes glow{0%,15%{opacity:0;transform:scale(.4)}23%{opacity:.9;transform:scale(1)}36%,100%{opacity:0;transform:scale(1.5)}}
 @keyframes roll{0%,36%{transform:translateY(0)}60%,78%{transform:translateY(-28.3%)}88%,100%{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.demo .roll,.demo .hid,.demo .tap,.demo .glow{animation:none}.demo .hid,.demo .tap,.demo .glow{opacity:0}}
-/* showcase: phone on its own on the white page */
+
 .show{background:var(--paper);padding-block:72px 24px}
 .show .in{display:flex;flex-direction:column-reverse;gap:40px;align-items:center}
 .show .txt{text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center}
@@ -435,10 +464,10 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
   .show .phonecol{display:flex;justify-content:center}
   .show .phonecol .iphone{width:300px}
 }
-/* comparison table */
+
 .cmp{background:var(--paper)}
 .tblwrap{max-width:980px;margin:0 auto;overflow-x:auto}
-/* v6 sections */
+
 .how2{background:var(--paper)}
 .steps3{display:grid;gap:44px}
 @container (min-width:900px){.steps3{grid-template-columns:repeat(3,1fr);gap:24px}}
@@ -547,7 +576,7 @@ footer.f .copy{opacity:.7;flex-basis:100%;text-align:right}
 .ccx.soon li{font-size:16px;font-weight:500;padding:9px 15px;border-radius:99px;background:var(--mist)}
 .ccx.soon li.rest{background:none;border:1px dashed #c9cdd8;color:var(--ink2)}
 #compare .head{margin-bottom:36px}
-/* reveal on scroll, visible at rest */
+
 .rv{transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s}
 .rv.pre{transform:translateY(24px);opacity:.001}
 @media (prefers-reduced-motion:reduce){.rv,.rv.pre{transition:none;transform:none;opacity:1}.step .pic img{transition:none}}
@@ -567,7 +596,7 @@ footer.f .soc{display:flex;gap:10px}
 @container (max-width:759px){.nav .in{gap:10px}}
 @container (min-width:760px){.nav .mnu{display:none}}
 
-/* up for more band 25 Nov */
+
 .upm{background:#0b0c0f;color:var(--on)}
 .upm .in{display:grid;gap:36px}
 .upm-ph{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3}
@@ -589,7 +618,7 @@ footer.f .soc{display:flex;gap:10px}
  .upm-copy{order:1}
 }
 
-/* side menu drawer */
+
 .dr{position:absolute;left:0;right:0;z-index:80}
 .dr[hidden]{display:none}
 .dr-bg{position:absolute;inset:0;background:rgba(8,10,18,.4);opacity:0;transition:opacity .25s}
@@ -621,9 +650,9 @@ footer.f .soc{display:flex;gap:10px}
 .dr.dark .dr-get{background:#fff;color:#0f1118}
 .dr.dark .dr-soc a{background:rgba(255,255,255,.1);color:#fff}
 .dr.dark .dr-row{color:var(--on2)}
-/* end side menu drawer */
 
-/* audit fixes 25 Nov */
+
+
 .hero .trust{flex-wrap:wrap;white-space:normal}
 .hero .notcity{font-size:15px;color:#eef0f7;margin-top:2px}.hero .notcity a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .lf,.lf2{display:grid;gap:10px;width:100%}
@@ -637,7 +666,7 @@ footer.f .soc{display:flex;gap:10px}
 .ccx.soon .cj{color:inherit;text-decoration:none;display:inline-flex;gap:8px;align-items:center}.ccx.soon .cj span{font-weight:600;opacity:.6}
 .ccx.soon li:has(.cj):hover{background:#e9ebf1}
 .lf2 select.inp,.lf select.inp,select.inp{-webkit-appearance:none;appearance:none;padding-right:48px;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2714%27 height=%2714%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%235b6275%27 stroke-width=%272.4%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:16px}
-/* leeds card tidy 25 Nov */
+
 .ccx.next .tag{background:none;color:var(--ink2);padding:0;border-radius:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
 .ccx.next .lf{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:14px}
 .ccx.next .lf .inp{grid-column:1;grid-row:1;height:48px;border-color:#e1e4ea}
@@ -660,9 +689,9 @@ footer.f .soc{display:flex;gap:10px}
 .ccx.else .go{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
 .ccx.else .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ccx.else:hover{border-color:#c9cdd8}
-/* end audit fixes */
 
-/* fixpass 25 Nov */
+
+
 .dock a{pointer-events:none;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 .dock.on a{pointer-events:auto;visibility:visible;transition:opacity .25s,visibility 0s}
 .dock.dark a{background:#fff;color:#0b0f1c;box-shadow:0 14px 34px rgba(0,0,0,.45)}
@@ -700,7 +729,7 @@ footer.f .soc{display:flex;gap:10px}
  .hero .lead{font-size:19px!important;max-width:34ch!important}
 }
 
-/* upm polish 25 Nov */
+
 .upm .h2 .l{display:block}
 .upm-pts{flex-direction:column;align-items:flex-start;gap:12px;margin:26px 0 30px}
 .upm-note{font-size:14px;color:var(--on2);margin-top:14px}
@@ -713,7 +742,7 @@ footer.f .soc{display:flex;gap:10px}
  .upm-ph{aspect-ratio:1/1!important}
  .upm-ph img{object-position:50% 40%}
 }
-</style><style>/* night screens (scoped) */
+</style><style>
 .nx *{box-sizing:border-box}
 .nx,.nx{margin:0;background:#000;color:#fff;font:16px/1.5 "Geist",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .nx a{color:inherit}
@@ -852,7 +881,7 @@ footer.f .soc{display:flex;gap:10px}
 .nx .skyimg{background-position:50% 62%!important}}
 .nx .s3::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,.1) 45%,rgba(0,0,0,.6) 68%,rgba(0,0,0,.9) 100%)!important}
 .nx{position:relative}
-/* activity screens: readable, chip switches on, staged arrival (26 Nov) */
+
 .nx .ph::after{z-index:0}
 .nx .ph .c{z-index:1}
 .nx .ph .c::before{content:"";position:absolute;left:50%;top:55%;width:min(900px,120%);height:150%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,0,0,.5),rgba(0,0,0,.22) 55%,transparent 80%);z-index:-1;pointer-events:none}
@@ -871,7 +900,7 @@ footer.f .soc{display:flex;gap:10px}
 @media (max-width:700px){.nx .ph.arr .c .upchip .usw::after{left:calc(100% - 18px)}}
 @media (prefers-reduced-motion:reduce){.nx .ph .c .upchip,.nx .ph h3,.nx .ph .sub,.nx .ph .loc{opacity:1;transform:none;transition:none}.nx .ph .upchip .usw{background:#34C759!important}.nx .ph .c .upchip .usw::after{left:calc(100% - 22px)}}
 
-/* G (Aaron 26 Nov): lights up + ink wipe, replaces the halo */
+
 .nx .s2.on .bsw::before{animation:none!important}
 .nx .s2::before{left:0!important;top:0!important;width:100%!important;height:100%!important;transform:none!important;border-radius:0!important;background:radial-gradient(120% 80% at 50% 0%,#1b2236 0%,#0b0e16 45%,#000 75%)!important;opacity:0;transition:opacity 1.6s ease .2s!important}
 .nx .s2.on::before{opacity:1!important;transform:none!important}
@@ -885,13 +914,13 @@ footer.f .soc{display:flex;gap:10px}
 .nx .s2.on p .w{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.nx .s2 h2{color:#fff}.nx .s2 h2 .dim{background-position:0 0}.nx .s2 p .w{opacity:1;transform:none}.nx .s2::before{opacity:1}}
 
-/* Eren 26 Nov: bigger Up for chips */
+
 .nx .ph .c .upchip{font-size:17px!important;font-weight:600;gap:12px;padding:10px 18px 10px 11px!important;margin-bottom:20px;background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.2)}
 .nx .ph .c .upchip .usw{width:40px;height:24px}
 .nx .ph .c .upchip .usw::after{width:20px;height:20px}
 .nx .upchip .c18{margin-left:2px;font:600 11px "Geist Mono",monospace;letter-spacing:.06em;background:#8b5cf6;color:#fff;padding:3px 7px;border-radius:99px}
 @media (max-width:700px){.nx .ph .c .upchip{font-size:15px!important;padding:8px 14px 8px 9px!important}.nx .ph .c .upchip .usw{width:34px;height:20px}.nx .ph .c .upchip .usw::after{width:16px;height:16px}}
-/* Eren 26 Nov: one green pulse when the switch turns on, then a soft glow behind the words */
+
 .nx .s2 .bsw{overflow:visible}
 .nx .s2 .bsw::before{content:"";position:absolute;inset:-2px;border-radius:99px;border:2px solid rgba(52,199,89,.9);opacity:0;pointer-events:none}
 .nx .s2.on .bsw::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .15s 1 both}
@@ -902,7 +931,7 @@ footer.f .soc{display:flex;gap:10px}
 .nx .s2 p{color:#e6e9f2!important}
 @media (prefers-reduced-motion:reduce){.nx .s2.on .bsw::before{animation:none}}
 
-/* dawn + day polish: seamless top, palette-matched type, softer base */
+
 .nx .s1.sky.m-dawn{background:linear-gradient(180deg,#b4bcc6,#c4c6cd 12svh)}
 .nx .s1.sky.m-day{background:linear-gradient(180deg,#b1cbe1,#bcd2e5 12svh)}
 .nx .s1.sky.m-dawn .skyw,.nx .s1.sky.m-day .skyw{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9svh);mask-image:linear-gradient(180deg,transparent 0,#000 9svh)}
@@ -922,7 +951,7 @@ footer.f .soc{display:flex;gap:10px}
 .nx .s1.sky.m-dawn .trust,.nx .s1.sky.m-day .trust{color:rgba(255,255,255,.9)}
 .dots.dk i{background:rgba(14,22,34,.3)!important}.dots.dk i.on{background:#0e1622!important}.dots.dk span{color:rgba(14,22,34,.7)!important}
 
-/* dawn and day versions of the skyline hero (5-9:59 dawn, 10-15:59 day, otherwise night; ?sky=dawn|day|night to preview) */
+
 .nx .s1.sky.m-dawn .skyimg{background-image:url(/everlweb/img/hero-w-skydawn-1920.webp)}
 .nx .s1.sky.m-day .skyimg{background-image:url(/everlweb/img/hero-w-skyday-np-1920.webp)}
 @media (max-width:700px){.nx .s1.sky.m-dawn .skyimg{background-image:url(/everlweb/img/hero-m-skydawn-1116.webp)}.nx .s1.sky.m-day .skyimg{background-image:url(/everlweb/img/hero-m-skyday-np-1116.webp)}}
@@ -935,7 +964,7 @@ footer.f .soc{display:flex;gap:10px}
 .nx .s1.sky.m-dawn .hget,.nx .s1.sky.m-day .hget{background:#0b0f1c;color:#fff}
 .nx .s1.sky.m-dawn .skyw::after,.nx .s1.sky.m-day .skyw::after{opacity:.5}
 
-/* type scale: hero leads, everything else steps down */
+
 .nx .s1.sky h1{font-size:clamp(34px,4.2vw,60px)!important;line-height:1.04;letter-spacing:-.04em}
 @media (min-width:701px) and (max-height:820px){.nx .s1.sky h1{font-size:clamp(32px,3.8vw,52px)!important}}
 .nx .s2 h2{font-size:clamp(30px,3.4vw,48px)!important;line-height:1.06;letter-spacing:-.04em}
@@ -967,16 +996,16 @@ footer.f .soc{display:flex;gap:10px}
 .nx .upchip.more .usw{background:#8b5cf6;box-shadow:0 0 12px rgba(139,92,246,.55)}
 
 </style><script>/*ev sky early: pick day or night before any CSS photo loads, so phones fetch one sky not four (28 Nov, audit #2)*/(function(){var h=new Date().getHours(),q=(location.search.match(/[?&]sky=(dawn|day|night)/)||[])[1];if(((q==="dawn"?"day":q)||(h>=5&&h<16?"day":"night"))!=="night")void 0})()</script><script>/*ev lazy photos: on phones, photos for screens further down load when you get near them (28 Nov, go-live check #5)*/(function(){if(!("IntersectionObserver" in window)||!matchMedia("(max-width:760px)").matches)return;var H=document.documentElement;H.classList.add("lzy");function go(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("lz-on");io.unobserve(e.target)}})},{rootMargin:"150% 0px 150% 0px"});document.querySelectorAll(".nx .scr.ph,.show,.acts-pop,.st-scr,.cty,section.close").forEach(function(el){io.observe(el)});addEventListener("beforeprint",function(){H.classList.remove("lzy")})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})()</script><style id="nightdark">
-/* lazy photos on phones (go-live check #5): no background photo until the screen is near */
+
 html.lzy .nx .scr.ph:not(.lz-on),html.lzy .show:not(.lz-on),html.lzy .acts-pop:not(.lz-on),html.lzy .st-scr:not(.lz-on),html.lzy .cty:not(.lz-on){background-image:none!important}
 html.lzy section.close:not(.lz-on)::before{background-image:none!important}
 
-/* day sky chosen early (audit #2): day photos straight away, night ones never requested */
+
 html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/everlweb/img/hero-w-skyday-np-1920.webp)}
 @media (max-width:700px){html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/everlweb/img/hero-m-skyday-np-1116.webp)}}
-/* "Free on iPhone and Android" sits a little further from the Switch on button (28 Nov, was 12px) */
+
 .nx #s2 a.req+.note{margin-top:20px!important}
-/* night page: light and dark rhythm, light runs as rounded cards over the dark */
+
 .site{background:#06080d}
 .site .show{--paper:#06080d;--mist:#131722;--ink:#f3f4f8;--ink2:#9aa1b3;--line:rgba(255,255,255,.1);background:#06080d!important;color:var(--ink)}
 .site .show h2,.site .show .h2{color:#fff}
@@ -988,7 +1017,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 @container (max-width:759px){.site .how2,.site .safe2,.site .wall{border-radius:28px 28px 0 0}.site .feat,.site .faq{border-radius:0 0 28px 28px}.site .safe2{border-radius:28px}}
 .site .how2 .h2,.site .safe2 .h2,.site .cities3 .h2,.site .feat .h2{color:var(--ink)}
 
-/* Mates bailed: photo cards in the night style */
+
 .site .feat .head{margin-bottom:40px}
 .site .feat .cards2{gap:16px}
 .site .feat .fcard{position:relative;border-radius:28px;overflow:hidden;gap:0;isolation:isolate;background:#06080d}
@@ -998,14 +1027,14 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 .site .feat .fcard .txt{position:absolute;left:0;right:0;bottom:0;padding:28px;color:#fff;z-index:1}
 .site .feat .fcard h3{color:#fff!important;font-size:clamp(22px,2.4cqi,28px);line-height:1.12}
 .site .feat .fcard p{color:#d6dae6;font-size:16px;max-width:40ch}
-/* phone demo: calmer, smoother loop */
+
 .scr.dmx .fb{animation:dmxb2 9s cubic-bezier(.4,0,.2,1) infinite!important}
 .scr.dmx .tp{animation:dmxt2 9s ease-out infinite!important}
 @keyframes dmxb2{0%,26%{opacity:0}36%,84%{opacity:1}96%,100%{opacity:0}}
 @keyframes dmxt2{0%,16%{opacity:0;transform:scale(.7)}20%{opacity:1;transform:scale(1)}30%,100%{opacity:0;transform:scale(1.5)}}
 .site .cities3{border-radius:0;box-shadow:none}
 
-/* type scale (night page) */
+
 .site .h2{font-size:clamp(30px,3.4cqi,48px)!important;line-height:1.04!important}
 .site .close h2{font-size:clamp(36px,4.2cqi,60px)!important;line-height:1!important}
 .site .lead,.site .close .pre{font-size:clamp(16px,1.25vw,18px)!important}
@@ -1013,7 +1042,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 .site .feat .fcard h3{font-size:clamp(20px,2cqi,26px)!important}
 
 
-/* Whatever you're into: phone in the city + live switch (Aaron 26 Nov) */
+
 .site .show{position:relative;isolation:isolate;background:#06080d url(/everlweb/img/show-city-blur-1600.webp) 50% 60%/cover!important}
 @container (max-width:759px){.site .show{background-image:url(/everlweb/img/show-city-blur-m-800.webp)!important;background-position:50% 50%!important}}
 .site .show::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,8,13,.88) 0%,rgba(6,8,13,.55) 48%,rgba(6,8,13,.3) 100%)}
@@ -1041,12 +1070,12 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 .scr.dmx .fb,.scr.dmx .tp{display:none!important}
 @media (prefers-reduced-motion:reduce){.scr.dmx .lcard *{transition:none!important}.scr.dmx .ltap{display:none}}
 
-/* white runs: straight edges, no rounded cards (Aaron 26 Nov) */
+
 .site .how2,.site .safe2,.site .wall,.site .feat,.site .faq,.site .cities3{border-radius:0!important;box-shadow:none!important}
 
 
 
-/* one voice: mono labels above every section heading, headings centred like the night screens */
+
 .site .eyb{display:inline-flex;align-items:center;gap:8px;align-self:center;font:500 11.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#0b0f1c;background:#eef0f4;border:1px solid rgba(11,15,28,.06);padding:7px 12px;border-radius:99px;margin-bottom:2px}
 .site .eyb::before{content:"";width:6px;height:6px;border-radius:50%;background:#34C759;box-shadow:0 0 8px rgba(52,199,89,.6)}
 .site .eyb.dk{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12)}
@@ -1058,7 +1087,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 .site .close .eyb{margin-bottom:6px}
 .site .cmp2 .vs{margin-inline:auto!important}
 
-/* How Everl works: cover flow (Aaron picked F2, 26 Nov) */
+
 .site .how2 .ctarow{align-items:center!important}.site .how2 .ctarow .badges{justify-content:center!important}
 .site .hw{margin-top:8px}
 .site .hw-stage{position:relative;height:clamp(380px,46cqi,560px);border-radius:28px;background:linear-gradient(180deg,#f4f5f8,#eceef3);overflow:hidden;perspective:1400px}
@@ -1093,14 +1122,14 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 @container (max-width:759px){.site .hw-stage{height:clamp(340px,110cqi,460px)}.site .hw-ph{width:42cqi;top:8%}}
 @media (prefers-reduced-motion:reduce){.site .hw-ph,.site .hw-cap,.site .hw-glass .lcard *{transition:none!important;animation:none!important}}
 
-/* cover flow v2: whole phones always visible, flat (Safari-safe), side phones smaller with a gap */
+
 .site .hw-stage{--w:clamp(180px,21cqi,270px);height:calc(var(--w) * 2.164 + 110px)!important;perspective:none!important}
 .site .hw-floor{display:none!important}
 .site .hw-ph{width:var(--w)!important;top:52px!important;transform:translateX(-50%) translateX(calc(var(--p,0) * 108%)) scale(calc(1 - var(--a,0) * .14))!important;transform-origin:50% 60%;filter:brightness(calc(1 - var(--a,0) * .04)) saturate(calc(1 - var(--a,0) * .15))!important;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease!important}
 .site .hw-ph[aria-current="false"]{opacity:.92}
 @container (max-width:759px){.site .hw-stage{--w:46cqi;height:calc(var(--w) * 2.164 + 80px)!important}.site .hw-ph{top:36px!important}}
 
-/* cover flow v3: fixed order 1-2-3, active step steps forward; labelled steps instead of dots */
+
 .site .hw-ph{transform:translateX(-50%) translateX(calc(var(--p,0) * 104%)) translateY(calc(var(--a,0) * 4%)) scale(calc(1 - var(--a,0) * .12))!important;z-index:calc(3 - var(--a,0))!important}
 .site .hw-ph[aria-current="true"]{z-index:4!important}
 .site .hw{display:flex;flex-direction:column}.site .hw-dots{order:-1;gap:8px!important;margin:0 0 20px!important;flex-wrap:wrap}
@@ -1112,21 +1141,21 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 
 @container (max-width:759px){.site .hw-ph{transform:translateX(-50%) translateX(calc(var(--q,0) * 104%)) translateY(calc(var(--a,0) * 4%)) scale(calc(1 - var(--a,0) * .12))!important}.site .hw-dot{font-size:13px!important;padding:7px 12px 7px 7px!important}}
 
-/* cover flow fit: steps, phones and caption visible together on a laptop screen */
+
 .site .hw-stage{--w:clamp(150px,min(20cqi,25vh),250px)!important;height:calc(var(--w) * 2.164 + 84px)!important}
 .site .hw-ph{top:40px!important}
 .site .hw-caps{margin-top:18px!important;min-height:88px!important}
 .site .hw-dots{margin-bottom:16px!important}
 @container (max-width:759px){.site .hw-stage{--w:min(46cqi,30vh)!important;height:calc(var(--w) * 2.164 + 64px)!important}.site .hw-ph{top:28px!important}}
 
-/* focused carousel: one main phone, the other two tucked behind on each side (flat, Safari-safe) */
+
 .site .hw-stage{--w:clamp(170px,min(22cqi,27vh),270px)!important}
 .site .hw-ph{transform:translateX(-50%) translateX(calc(var(--p,0) * 62%)) translateY(calc(var(--a,0) * 5%)) scale(calc(1 - var(--a,0) * .2))!important;filter:brightness(calc(1 - var(--a,0) * .22)) saturate(calc(1 - var(--a,0) * .3))!important;opacity:1!important;z-index:calc(3 - var(--a,0) * 2)!important;transition:transform .9s cubic-bezier(.22,.8,.24,1),filter .7s ease,opacity .7s ease!important}
 .site .hw-ph[aria-current="true"]{z-index:5!important}
 .site .hw-ph[aria-current="true"] .hw-dev{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 0 0 2.5px rgba(0,0,0,.6),0 40px 70px -26px rgba(14,19,34,.55),0 16px 30px -14px rgba(14,19,34,.4)}
 @container (max-width:759px){.site .hw-stage{--w:min(50cqi,32vh)!important}.site .hw-ph{transform:translateX(-50%) translateX(calc(var(--q,0) * 58%)) translateY(calc(var(--a,0) * 5%)) scale(calc(1 - var(--a,0) * .22))!important}}
 
-/* step switch: one segmented control inside the stage, sliding thumb, progress line */
+
 .site .hw-stage{padding-top:0}
 .site .hw-seg{position:absolute!important;left:50%;top:18px;transform:translateX(-50%);z-index:8;display:inline-flex!important;flex-wrap:nowrap!important;gap:0!important;margin:0!important;padding:4px;border-radius:99px;background:rgba(11,15,28,.06);border:1px solid rgba(11,15,28,.06);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .site .hw-seg .hw-dot{white-space:nowrap;flex:none;position:relative;z-index:1;background:transparent!important;border:0!important;padding:8px 16px 8px 10px!important;color:#5b6275!important;transition:color .3s ease}
@@ -1142,19 +1171,19 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 @container (max-width:759px){.site .hw-seg{top:12px;max-width:calc(100% - 16px)}.site .hw-seg .hw-dot{padding:7px 9px 7px 6px!important;font-size:12px!important;gap:5px}.site .hw-seg .hw-dot .hw-dn{width:19px;height:19px;font-size:11px}.site .hw-ph{top:60px!important}.site .hw-stage{height:calc(var(--w) * 2.164 + 92px)!important}}
 @media (prefers-reduced-motion:reduce){.site .hw-thumb,.site .hw-thumb i{transition:none!important;animation:none!important}}
 
-/* a little more room between the step switch and the phones */
+
 .site .hw-ph{top:92px!important}
 .site .hw-stage{height:calc(var(--w) * 2.164 + 130px)!important}
 @container (max-width:759px){.site .hw-ph{top:74px!important}.site .hw-stage{height:calc(var(--w) * 2.164 + 108px)!important}}
 
-/* Mates bailed v2: landscape on laptop, the two answers, mono corner labels */
+
 @container (min-width:900px){.site .feat .fcard .pic{aspect-ratio:4/3!important}}
 .site .feat .fcard .fk{display:inline-flex;align-items:center;gap:7px;margin-bottom:10px;font:500 10.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.18);padding:6px 10px;border-radius:99px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .site .feat .fcard .fk::before{content:"";width:6px;height:6px;border-radius:50%;background:#34C759;box-shadow:0 0 8px rgba(52,199,89,.6)}
 .site .feat .fcard .txt{display:flex;flex-direction:column;align-items:flex-start}
 .site .feat .cards2{max-width:1100px;margin-inline:auto}
 
-/* Why Everl, refined: white Everl card kept; no rules; the five pairs line up across */
+
 .site .cmp2 .vs{max-width:940px!important;margin:8px auto 0!important;display:grid;grid-template-columns:1fr 1fr!important;gap:20px!important;align-items:stretch!important}
 .site .cmp2 .side{padding:34px 36px!important;border-radius:28px}
 .site .cmp2 .side.them{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.06)}
@@ -1168,7 +1197,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 
 
 
-/* Safety: night square, St Peter's (26 Nov) */
+
 .site .sqx{--ih:min(56.25vw,1240px);position:relative;isolation:isolate;overflow:hidden;background:#05070c;color:#fff;padding:calc(var(--ih)*.6) 0 clamp(64px,6vw,96px)!important}
 .site .sqx .sq-bg{position:absolute;left:0;right:0;top:0;height:var(--ih);z-index:0}
 .site .sqx .sq-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
@@ -1199,7 +1228,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
  .site .sqx .sq-chip p{font-size:14px}
 }
 
-/* Something more: full-bleed screen like the Gay Village one (26 Nov) */
+
 .site .umx{--ih:min(62vw,1100px);position:relative;isolation:isolate;overflow:hidden;background:#05070c;color:#fff;display:flex;justify-content:center;padding:calc(var(--ih)*.53) 0 clamp(64px,6vw,96px)!important}
 .site .umx .um-bg{position:absolute;left:0;right:0;top:0;height:var(--ih);z-index:0}
 .site .umx .um-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 28%;display:block}
@@ -1234,7 +1263,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
  .site .umx .um-h{font-size:30px}
 }
 
-/* What's on: one neat bar per card, Join turns into You're in (26 Nov) */
+
 .site .wall .cf-card{position:relative}
 .site .wall .wn-bar{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t t" "w j";align-items:center;gap:6px 10px;padding:11px 10px 10px 14px;border-radius:16px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 6px 22px rgba(10,14,26,.18);color:#0b0f1c;text-align:left;opacity:0;transform:translateY(12px);transition:opacity .4s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
 .site .wall .wn-t{grid-area:t;font-size:15px;font-weight:600;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1250,7 +1279,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 @media (max-width:700px){.site .wall .wn-bar{padding:10px 8px 8px 12px;gap:6px 8px}.site .wall .wn-t{font-size:14px}.site .wall .wn-w{font-size:12.5px}.site .wall .wn-join{min-width:0;height:30px;padding:0 12px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){.site .wall .wn-bar,.site .wall .wn-join,.site .wall .wn-join>span{transition:none}}
 
-/* Cities: two matching dusk photo cards (26 Nov) */
+
 .site .cities3 .ccw{gap:18px}
 .site .cty{position:relative;isolation:isolate;overflow:hidden;border-radius:26px;min-height:660px;display:flex;flex-direction:column;justify-content:flex-end;padding:30px;color:#fff;background:#0b0f1c var(--img) 50% 30%/cover no-repeat}
 .site .cty::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,7,12,.35) 0,rgba(5,7,12,0) 22%,rgba(5,7,12,0) 42%,rgba(5,7,12,.72) 66%,rgba(5,7,12,.92) 100%)}
@@ -1276,7 +1305,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 .site .umx .um-h,.site .umx .um-sub,.site .cty p,.site .sqx .lead,.site .sqx .sq-chip p{text-wrap:balance}
 @media (max-width:700px){.site .umx .um-h .d{display:block}}
 
-/* FAQs polish: smooth open, circled plus, help link (26 Nov) */
+
 .site .faq{interpolate-size:allow-keywords}
 .site .faq details{border-radius:18px;padding:0 22px;margin-bottom:8px;transition:box-shadow .25s ease}
 .site .faq details:hover{box-shadow:0 4px 18px rgba(11,15,28,.06)}
@@ -1291,7 +1320,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
 .site .faq .fq-more a{color:var(--ink);font-weight:600}
 @media (prefers-reduced-motion:reduce){.site .faq details::details-content,.site .faq summary::after{transition:none}}
 
-/* Get Everl: bookend the page with the night skyline (26 Nov) */
+
 .site .close{position:relative;isolation:isolate;overflow:hidden;background:#05070c!important;padding:120px 0 clamp(300px,30vw,440px)!important}
 .site .close::before{content:"";position:absolute;left:0;right:0;bottom:0;height:min(62vw,820px);z-index:-1;background:url(/everlweb/img/hero-w-skyline-leeds1129-1920.webp) 50% 70%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%);mask-image:linear-gradient(180deg,transparent 0,#000 45%)}
 .site .close::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#05070c 0,rgba(5,7,12,.6) 40%,rgba(5,7,12,.12) 72%,rgba(14,19,34,.55) 92%,#0e1322 100%)}
@@ -1302,7 +1331,7 @@ html.sky-light .nx .s1.sky,html.sky-light .nx .skyimg{background-image:url(/ever
  .site .close::before{height:min(130vw,560px);background-image:url(/everlweb/img/hero-m-skyline-leeds1129-1116.webp);background-position:50% 65%}
 }
 
-/* Footer: grouped columns, no rule (26 Nov) */
+
 footer.f{border-top:0!important;background:#0e1322!important}
 footer.f .in.fx{display:grid!important;grid-template-columns:1.2fr 2fr;gap:40px 48px;padding-top:64px;padding-bottom:40px}
 footer.f .fx-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
@@ -1322,7 +1351,7 @@ footer.f .fx-bot .co{color:#6f7689;font-size:13px}
  footer.f .fx-cols a{padding:4px 0!important}
 }
 
-/* Eren 27 Nov: "and hundreds more" opens a calm picker, then a payoff */
+
 .site .show .acts-more{cursor:pointer;border:0;font-family:inherit;font-size:16px;font-weight:500;line-height:24px;color:#f3f4f8;-webkit-appearance:none;appearance:none}.site .show .acts-more:hover{background:rgba(34,39,54,.9)!important}
 .acts-pop{position:fixed;inset:0;margin:auto;width:min(720px,calc(100vw - 24px));height:min(700px,calc(100svh - 32px));padding:0;border-radius:28px;border:1px solid rgba(255,255,255,.1);color:#fff;overflow:hidden;background:#0c101a url(/everlweb/img/show-city-blur-1600.webp) center/cover;box-shadow:0 40px 120px rgba(0,0,0,.6);opacity:1;transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1),overlay .3s allow-discrete,display .3s allow-discrete}
 @starting-style{.acts-pop:popover-open{opacity:0;transform:translateY(18px) scale(.98)}}
@@ -1382,16 +1411,16 @@ footer.f .fx-bot .co{color:#6f7689;font-size:13px}
 
 .site .how2 .head .lead{max-width:660px!important}
 
-/* How it works: badges get their own line and room (Eren 04:25) */
+
 .site .how2 .ctarow{flex-direction:column;align-items:center;gap:16px;margin-top:68px!important}
 .site .how2 .ct-l{margin:0;font-size:16px;font-weight:600;color:var(--ink);text-align:center}
 @media (max-width:700px){.site .how2 .ctarow{margin-top:44px!important}}
 
-/* How it works: room between the phones box and the step caption */
+
 .site .how2 .hw-caps{margin-top:38px!important}
 @media (max-width:700px){.site .how2 .hw-caps{margin-top:28px!important}}
 
-/* How it works: one spacing rhythm (27 Nov) */
+
 .site .hw-seg{top:24px!important}
 .site .hw-ph{top:102px!important}
 .site .how2 .hw-caps{margin-top:40px!important}
@@ -1403,7 +1432,7 @@ footer.f .fx-bot .co{color:#6f7689;font-size:13px}
  .site .how2 .ctarow{margin-top:40px!important}
 }
 
-/* Why Everl: Other apps easier to read (Eren 06:15) */
+
 .site .cmp2 .side.them li{color:#b9bfcc!important}
 .site .cmp2 .side.them h3{color:#a9b0c0!important}
 .site .cmp2 .side.them .ic{stroke:rgba(255,255,255,.6)!important}
@@ -1413,7 +1442,7 @@ footer.f .fx-bot .co{color:#6f7689;font-size:13px}
 
 .site .cities3 .lead{text-wrap:balance}
 
-/* Story screens (Eren 13:08): same widescreen look as the night screens */
+
 .site .stry{position:relative;background:#05070c}
 .site .stry .st-scr{position:sticky;top:0;height:100svh;min-height:560px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:#05070c var(--img) 50% 50%/cover no-repeat;color:#fff}
 .site .stry .st-a{--img:url(/everlweb/img/story-coffee-1920.webp);background-position:60% 50%}
@@ -1435,12 +1464,12 @@ footer.f .fx-bot .co{color:#6f7689;font-size:13px}
  .site .stry .st-sw{width:34px;height:20px}.site .stry .st-sw::after{width:16px;height:16px}
 }
 
-/* Manchester card: store badges instead of a Get Everl button */
+
 .site .cty .cty-badges{display:flex!important;flex-wrap:wrap;gap:10px;margin-top:20px;justify-content:flex-start!important}
 .site .cty .cty-badges .badge{box-shadow:0 6px 18px rgba(0,0,0,.25)}
 @media (max-width:700px){.site .cty .cty-badges{flex-wrap:nowrap;gap:8px}.site .cty .cty-badges .badge{height:40px;padding:0 11px 0 9px;gap:7px}.site .cty .cty-badges .badge b{font-size:14px}.site .cty .cty-badges .badge small{font-size:9px}.site .cty .cty-badges .badge svg{width:17px;height:17px}}
 
-/* Get Everl ending follows the hero: daytime skyline 5am to 3:59pm */
+
 html.sky-light .site .close{background:#d9e7ef!important}
 html.sky-light .site .close::before{background-image:url(/everlweb/img/hero-w-skyday-1920.webp)}
 html.sky-light .site .close::after{background:linear-gradient(180deg,#d9e7ef 0,rgba(217,231,239,.55) 38%,rgba(217,231,239,0) 62%,rgba(14,19,34,0) 86%,rgba(14,19,34,.5) 95%,#0e1322 100%)}
@@ -1451,7 +1480,7 @@ html.sky-light .site .close .eyb.dk{color:#0b0f1c;background:rgba(255,255,255,.7
 html.sky-light .site .close .qrbig{box-shadow:0 20px 50px rgba(30,50,70,.18)}
 @media (max-width:700px){html.sky-light .site .close::before{background-image:url(/everlweb/img/hero-m-skyday-1116.webp)}}
 
-/* drifting clouds (27 Nov huddle) */
+
 .nx .clouds{position:absolute;left:0;right:0;top:0;height:58%;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(#000 0,#000 55%,transparent 100%);mask-image:linear-gradient(#000 0,#000 55%,transparent 100%)}
 .nx .clouds i{position:absolute;top:0;left:0;width:200%;height:100%;background-repeat:repeat-x;background-size:50% 100%;will-change:transform;animation:cdrift 120s linear infinite}
 .nx .clouds i:nth-child(1){background-image:radial-gradient(22% 14% at 12% 30%,rgba(150,162,196,.20),transparent 70%),radial-gradient(18% 10% at 34% 18%,rgba(150,162,196,.16),transparent 70%),radial-gradient(26% 12% at 62% 38%,rgba(150,162,196,.18),transparent 70%),radial-gradient(16% 9% at 86% 22%,rgba(150,162,196,.14),transparent 70%);filter:blur(14px)}
@@ -1462,18 +1491,18 @@ html.sky-light .nx .clouds i:nth-child(2){background-image:radial-gradient(30% 1
 .nx .s2 p .w{transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)!important;transform:translateY(4px)}
 @media (prefers-reduced-motion:reduce){.nx .clouds i{animation:none}}
 
-/* story cards settle before the next one arrives (27 Nov) */
+
 .site .stry .st-gap{height:60svh}
 .site .stry .st-gap2{height:35svh}
 .site .stry .st-b{z-index:1}
 
-/* Why Everl: Other apps brighter, still second (27 Nov, option A) */
+
 .site .cmp2 .side.them{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.12)!important}
 .site .cmp2 .side.them li{color:#eef0f6!important}
 .site .cmp2 .side.them h3{color:#c9cedb!important}
 .site .cmp2 .side.them .ic{flex:none;width:24px;height:24px;padding:3px;border-radius:50%;background:rgba(255,255,255,.12);stroke:#e4e7ee!important;stroke-width:2.2}
 
-/* picker: more groups + H&M-style group bar (27 Nov) */
+
 .acts-pop .ap-body>*{min-width:0}
 .acts-pop .ap-bar{flex:none;max-width:none;width:auto;contain:inline-size;position:sticky;top:-12px;z-index:3;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-12px -26px 0;padding:12px 26px 12px;background:linear-gradient(180deg,rgba(9,12,20,.96) 70%,rgba(9,12,20,0));scroll-snap-type:x proximity}
 .acts-pop .ap-bar::-webkit-scrollbar{display:none}
@@ -1486,7 +1515,7 @@ html.sky-light .nx .clouds i:nth-child(2){background-image:radial-gradient(30% 1
 .chip i svg.pdl{display:inline-block;vertical-align:-.15em}
 @media (max-width:700px){.acts-pop .ap-bar{margin:-12px -18px 0;padding:12px 18px}}
 
-/* picker v3: one group at a time, revealed (27 Nov) */
+
 .acts-pop .ap-bar{position:static!important;margin:6px 0 0!important;padding:4px 26px 14px!important;background:none!important;top:auto!important}
 .acts-pop .ap-bar::after{content:"";flex:none;width:12px}
 .acts-pop .ap-bt{height:38px}
@@ -1502,14 +1531,14 @@ html.sky-light .nx .clouds i:nth-child(2){background-image:radial-gradient(30% 1
 @media (min-width:701px){.acts-pop{height:fit-content!important;max-height:min(700px,calc(100svh - 32px))}.acts-pop.is-done{height:min(620px,calc(100svh - 32px))!important}.acts-pop .ap-in{height:auto}.acts-pop .ap-body{flex:none;min-height:296px}}
 .acts-pop .ap-bar{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 40px),transparent)}
 
-/* picker payoff privacy line (Eren 25:53) */
+
 .acts-pop .ad-priv{display:flex;align-items:flex-start;gap:10px;max-width:420px;margin:18px auto 0;padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);text-align:left;font-size:14.5px;line-height:1.45;color:#d7dbe6;text-wrap:pretty}
 .acts-pop .ad-priv svg{flex:none;width:18px;height:18px;margin-top:1px;fill:none;stroke:#5be07f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .acts-pop.is-done .ap-bar{display:none!important}
 
 .acts-pop .ad-em svg.pdl{width:26px;height:26px}
-/* picker option A: pill track + pill chips (27 Nov, board29) */
+
 .acts-pop .ap-bar{margin:12px 26px 0!important;padding:4px!important;gap:2px!important;border-radius:99px;background:rgba(255,255,255,.06)!important;-webkit-mask-image:none!important;mask-image:none!important}
 .acts-pop .ap-bar::after{display:none}
 .acts-pop .ap-bar .ap-bt{height:36px;padding:0 14px;border:0;background:none;color:#aab1c2}
@@ -1524,7 +1553,7 @@ html.sky-light .nx .clouds i:nth-child(2){background-image:radial-gradient(30% 1
 .acts-pop .ap-g .ap-c .ap-ck{display:none}
 .acts-pop .ap-g .ap-c[aria-pressed="true"]{background:#fff;border-color:#fff;color:#0b0f1c}
 .acts-pop .ap-g.on .ap-c{animation:apIn .35s ease both;animation-delay:calc(var(--k,0)*25ms)}
-/* picker track: no clipped names (27 Nov) */
+
 .acts-pop .ap-track{flex:none;margin:12px 26px 0;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden}
 .acts-pop .ap-track .ap-bar{margin:0!important;background:none!important;border-radius:0;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent)!important;padding:4px 40px 4px 4px!important}
 .acts-pop .ap-track .ap-bar.at-end{-webkit-mask-image:none!important;mask-image:none!important;padding-right:4px!important}
@@ -1533,15 +1562,15 @@ html.sky-light .nx .clouds i:nth-child(2){background-image:radial-gradient(30% 1
 @media (max-width:700px){.acts-pop .ap-track{margin:10px 18px 0}}
 @media (max-width:700px){.acts-pop .ap-bar{margin:10px 18px 0!important}.acts-pop .ap-body{padding:18px 18px 18px!important}.acts-pop .ap-g .ap-chips{gap:8px}.acts-pop .ap-g .ap-c{height:42px;font-size:14.5px;padding:0 14px 0 11px}}
 
-/* "Whatever you're into" fills the screen like the other sections (27 Nov) */
+
 .site .show{min-height:100svh;display:flex;align-items:center;padding-block:96px!important;box-sizing:border-box}
 .site .show>.in{width:100%}
 @media (max-width:700px){.site .show{min-height:auto;padding-block:88px 56px!important}}
-/* Switch on screen: the line under Get Everl as two clear lines (28 Nov, Aaron picked A). */
+
 .nx .s2 .note{font-size:14px!important;line-height:1.55;color:#9aa1b3!important;margin-top:16px!important}.nx .s2 .note span{display:block}
-/* Phones: Why Everl cards, the same gap between every point (one-line and two-line points used to get different spacing) (28 Nov). */
+
 @media (max-width:700px){.site .cmp2 .side li{min-height:0!important;padding:9px 0!important;align-items:flex-start!important}.site .cmp2 .side li svg{margin-top:1px}}
-/* Something more: the switch turns on as you scroll to it, like the other switches, with a purple pulse and a one-off lilac sheen on the second line (28 Nov, Aaron). */
+
 .site .umx .um-sw{background:#3a3f4d!important;box-shadow:none!important;transition:background .35s ease .1s,box-shadow .6s ease .1s}
 .site .umx .um-sw::after{right:auto!important;left:2px;transition:transform .5s cubic-bezier(.34,1.56,.64,1) .1s}
 .site .umx .um-sw::before{content:"";position:absolute;inset:-2px;border-radius:99px;border:2px solid rgba(167,139,250,.95);opacity:0;pointer-events:none}
@@ -1554,22 +1583,22 @@ html.sky-light .nx .clouds i:nth-child(2){background-image:radial-gradient(30% 1
 @keyframes umsheen{to{background-position:0 0}}
 @media (max-width:700px){.site .umx.on .um-sw::after{transform:translateX(14px)}}
 @media (prefers-reduced-motion:reduce){.site .umx .um-sw,.site .umx .um-sw::after,.site .umx .um-chip{transition:none}.site .umx.on .um-sw::before{animation:none}.site .umx.on .um-h .d{animation:none;background:none;color:#d6cbff}}
-/* dark glass tags */
-/* Carousel tags: dark glass, inset evenly with matching corners (28 Nov, Aaron picked B). */
+
+
 .site .wall .wn-bar{left:12px;right:12px;bottom:12px;padding:12px 12px 12px 14px!important;border-radius:14px;gap:8px 10px!important;background:rgba(14,18,28,.62);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.14);box-shadow:0 10px 28px rgba(0,0,0,.3);color:#fff}
 .site .wall .wn-t{font-size:15px!important;color:#fff}
 .site .wall .wn-w{font-size:13px!important;color:#c9cedb}
 .site .wall .wn-join{height:32px!important;padding:0 14px!important;font-size:13.5px!important;background:#fff;color:#0b0f1c}
 .site .wall .cf-card.on.in2 .wn-join{background:#34C759;color:#fff}
 
-/* unslop 30 Nov 2026: Aaron's approved picks (board GxT9skGNE3KKWsEazDrwaB). Declined, so NOT here: emoji chips, place tags, the purple heart, one-colour story headlines */
+
 .eyb{display:none!important}
 .fk{display:none!important}
 html body .site .cmp2 .side.them h3,html body footer b{text-transform:none!important;font:500 14px/1 Geist,system-ui,sans-serif!important;letter-spacing:0!important}
 .trust span{text-transform:none!important;font-family:Geist,system-ui,sans-serif!important;letter-spacing:0!important;font-size:14px!important}
 .dots{display:none!important}
 .head .h2,.sq-head .h2,.faqhead .h2,section.close h2,.fcard h3,.sq-chip h3,.cty-c h3{font-weight:600!important}
-/* Typography rules (Aaron 30 Nov, approved on board 9ipBE8GP): tabs, trimmed buttons, link offset, fluid section headlines, hyphens. Card-title clamp declined. */
+
 .hw-dot .tl{display:inline-grid}
 .hw-dot .tl>span,.hw-dot .tl::after{grid-area:1/1}
 .hw-dot .tl::after{content:attr(data-text);font-weight:600;visibility:hidden;height:0;overflow:hidden}
@@ -1587,7 +1616,7 @@ a{text-underline-offset:.2em}
 html .site .h2,html .site #get h2{font-size:clamp(2rem,1rem + 5vw,4rem)!important}
 .sq-chip p,.cmp2 .side li,.fcard p{-webkit-hyphens:auto;hyphens:auto}
 @media (max-width:600px){.lead,.faq details p{-webkit-hyphens:auto;hyphens:auto}}
-/*craft 30 Nov (charles-unreasonable-craft polish, laptop + phone): one heading voice, one gap, no orphans, fewer text sizes*/
+
 .nx .scr h3 .d{display:block;text-wrap:balance}
 .site .show .h2{font-weight:600}
 .site #get h2{letter-spacing:-.04em!important;line-height:1.04!important}
@@ -1596,13 +1625,13 @@ html .site .h2,html .site #get h2{font-size:clamp(2rem,1rem + 5vw,4rem)!importan
 .site .wn-j1,.site .wn-j2{font-size:13px}
 .site .sqx p:not(.lead),.site footer.f a,.site footer.f .fx-tag{font-size:15px}
 @media (max-width:760px){html .site .sqx .sq-wrap,html .site .umx .um-c{padding-left:20px!important;padding-right:20px!important}}
-/*/craft*/
+
 </style><style id="homeextra">.bgl{max-width:1100px;margin:0 auto;padding:96px 0 72px;color:#0b0f1c}.bgl-card{display:grid;grid-template-columns:5fr 6fr;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 1px 2px rgba(11,15,28,.04),0 18px 48px rgba(11,15,28,.08)}.bgl-ph{position:relative;min-height:100%}.bgl-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;display:block}.bgl-tx{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;min-height:400px}.bgl h2{margin:0;font-size:clamp(28px,2.6vw,36px);line-height:1.08;letter-spacing:-.04em;text-wrap:balance}.bgl-tx>p{margin:14px 0 0;font-size:18px;line-height:1.6;color:#4a5163;text-wrap:pretty}.bgl-tx ul{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}.bgl-tx li{position:relative;padding-left:32px;font-size:16.5px;line-height:1.45;color:#0b0f1c}.bgl-tx li::before{content:"";position:absolute;left:0;top:.12em;width:20px;height:20px;border-radius:50%;background:#34C759 url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 12.5l4 4 8-9%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") 50% 50%/13px no-repeat}.bgl-how{margin:88px auto 0;text-align:center}.bgl h3{margin:0;font-size:clamp(26px,2.6vw,34px);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}.bgl ol.bgl-st{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:left}.bgl ol.bgl-st li{padding:0}.bgl .v{position:relative;overflow:hidden;height:176px;border-radius:26px;background:linear-gradient(160deg,#0f1528,#1b2440);display:grid;place-items:center;padding:0 14px;box-shadow:0 18px 40px rgba(11,15,28,.16)}.bgl .v::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 75% at 50% 115%,rgba(52,199,89,.42),rgba(52,199,89,0) 70%);transition:opacity .8s ease}.bgl .v-row{position:relative;display:flex;align-items:center;gap:10px}.bgl .v-chip{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-size:15px;font-weight:600;white-space:nowrap;backdrop-filter:blur(6px)}.bgl .v-sw{position:relative;width:54px;height:33px;border-radius:99px;background:#34C759;flex:none;transition:background .35s ease .3s}.bgl .v-sw::after{content:"";position:absolute;top:3px;right:3px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.3,1.4,.5,1) .3s}.bgl .v-q{transition:opacity .4s ease .15s,transform .5s cubic-bezier(.2,.8,.2,1) .15s}.bgl .v-yes{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 17px 0 13px;border-radius:99px;background:#34C759;color:#fff;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(52,199,89,.35);transition:opacity .3s ease .65s,transform .5s cubic-bezier(.3,1.6,.5,1) .65s}.bgl .v-yes svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.bgl .v-pin{background:#fff;color:#0b0f1c;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:opacity .3s ease .25s,transform .6s cubic-bezier(.3,1.5,.5,1) .25s}.bgl .v-pin svg{width:18px;height:18px;fill:none;stroke:#34C759;stroke-width:2.4}.bgl ol.bgl-st li:nth-child(1) .v::before{transition-delay:.3s}.bgl ol.bgl-st li:nth-child(2) .v::before{transition-delay:.65s}.bgl ol.bgl-st li:nth-child(3) .v::before{transition-delay:.35s}.bgl-st li.pre .v::before{opacity:0}.bgl-st li.pre .v-sw{background:#3b4359}.bgl-st li.pre .v-sw::after{transform:translateX(-21px)}.bgl-st li.pre .v-q{opacity:0;transform:translateY(10px)}.bgl-st li.pre .v-yes{opacity:0;transform:scale(.5)}.bgl-st li.pre .v-pin{opacity:0;transform:translateY(-22px)}.bgl .bgl-st-tx{padding:22px 6px 0}.bgl .bgl-st-tx strong{display:flex;align-items:center;gap:10px;font-size:20px;line-height:1.2;letter-spacing:-.02em;color:#0b0f1c}.bgl .bgl-st-tx b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#34C759;color:#fff;font-size:13px;font-weight:700;flex:none}.bgl .bgl-st-tx span{display:block;margin-top:8px;padding-left:36px;font-size:16px;line-height:1.5;color:#4a5163;text-wrap:pretty}@media (prefers-reduced-motion:reduce){.bgl .v *,.bgl .v::before,.bgl .v-sw::after{transition:none!important}}.bgl-rel{margin:56px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}.bgl-rel span{font-size:15px;color:#5f6678;margin-right:4px}.bgl-rel a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:#0b0f1c;font-size:15.5px;font-weight:600;text-decoration:none!important;box-shadow:0 1px 2px rgba(11,15,28,.05),0 4px 14px rgba(11,15,28,.06)}.bgl-rel a:hover{box-shadow:0 2px 4px rgba(11,15,28,.08),0 8px 22px rgba(11,15,28,.1)}@media (max-width:900px){.bgl-tx{padding:40px 36px}}@media (max-width:760px){.bgl{padding:64px 0 48px}.bgl-card{grid-template-columns:1fr;border-radius:26px}.bgl-tx{min-height:0}.bgl-ph{min-height:0;aspect-ratio:4/3}.bgl-tx{padding:28px 22px 30px}.bgl-tx>p{font-size:16px}.bgl-tx li{font-size:16px}.bgl-how{margin-top:56px}.bgl ol.bgl-st{grid-template-columns:1fr;gap:26px;margin-top:24px}.bgl .v{height:116px;border-radius:22px}.bgl .bgl-st-tx{padding:14px 4px 0}.bgl .bgl-st-tx strong{font-size:19px}.bgl .bgl-st-tx span{margin-top:4px}.bgl-rel{margin-top:44px;gap:8px}.bgl-rel span{flex-basis:100%;text-align:center;margin:0 0 4px}.bgl-rel a{padding:0 15px;font-size:15px}}</style><style id="listmode">.nx .s1 .ljchip{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;margin:0 0 18px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font-size:14.5px;font-weight:600;backdrop-filter:blur(8px)}.ljdot{position:relative;width:8px;height:8px;border-radius:50%;background:#34C759}.ljdot::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid #34C759;opacity:0;animation:ljp 2.2s ease-out infinite}@keyframes ljp{0%{transform:scale(.5);opacity:.8}100%{transform:scale(1.6);opacity:0}}form.ljf{display:grid!important;grid-template-columns:1fr auto;gap:10px;width:100%;max-width:470px;margin:22px auto 0;text-align:left}form.ljf .inp{height:54px;border-radius:99px;border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.12);color:#fff;padding:0 22px;font-size:16px;width:100%;box-sizing:border-box;-webkit-appearance:none}form.ljf .inp::placeholder{color:rgba(255,255,255,.72)}form.ljf .inp:focus{outline:2px solid #fff;outline-offset:2px}form.ljf .btn{height:54px;border-radius:99px;background:#fff!important;color:#0b0f1c!important;font-size:16px;font-weight:700;padding:0 26px;border:0;cursor:pointer;white-space:nowrap}form.ljf .tick{grid-column:1/-1;display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;font-size:14px;line-height:1.45;color:#dfe3ee}form.ljf .tick input{flex:0 0 20px;width:20px;height:20px;margin:1px 0 0;accent-color:#34C759}form.ljf .tick a{color:#fff;text-decoration:underline}form.ljf .lf-msg{grid-column:1/-1;margin:0;font-size:14px;color:#ffb4a9}form.ljf .ts{grid-column:1/-1}.nx .s1 form.ljf .tick.upd{display:none}.badge.ljb{justify-content:center;padding:0 26px}.badge.ljb b{font-size:16px}.badges:has(.ljb){display:flex!important;justify-content:center!important}@media (min-width:761px){html .nx .skyw::after{background:radial-gradient(ellipse 46% 58% at 50% 52%,rgba(5,7,12,.62),rgba(5,7,12,0) 100%),linear-gradient(180deg,rgba(5,7,12,.8) 0,rgba(5,7,12,.62) 40%,rgba(5,7,12,.4) 64%,rgba(5,7,12,.6) 84%,rgba(5,7,12,.88) 100%)}}form.ljf .inp,form.ljf .btn,form.ljf .tick,form.ljf .tick.upd,form.ljf .lf-msg,form.ljf .ts{grid-row:auto!important}form.ljf .tick,form.ljf .tick.upd{grid-column:1/-1!important}@media (max-width:760px){form.ljf .inp{order:1}form.ljf .tick{order:2}form.ljf .tick.upd{order:3}form.ljf .btn{order:4}form.ljf .lf-msg{order:5}form.ljf .ts{order:6}html .nx .skyw::after{background:linear-gradient(180deg,rgba(5,7,12,.4) 0,rgba(5,7,12,.1) 14%,rgba(5,7,12,.45) 26%,rgba(5,7,12,.85) 40%,rgba(5,7,12,.96) 52%,#05070c 100%)}}@media (max-width:760px) and (max-height:700px){.nx .s1 .ljchip{display:none}}@media (max-width:760px) and (max-height:760px){.nx .s1 .cap h1{font-size:30px!important;line-height:1.04!important}.nx .s1 .cap p.lead{font-size:15.5px!important;margin-top:10px!important}form.ljf{gap:8px;margin-top:14px}form.ljf .inp,form.ljf .btn{height:50px}}@media (max-width:760px) and (max-height:600px){html .nx .s1.sky .cap h1{font-size:25px!important;line-height:1.04!important}html .nx .s1.sky .cap p.lead{font-size:14px!important;margin-top:8px!important}html .nx .s1.sky .cap2 p.trust,html .nx .s1.sky .cap2 p.nc{display:none!important}form.ljf .tick{font-size:13px}form.ljf{margin-top:12px}}@media (max-width:760px){form.ljf{grid-template-columns:1fr;margin-top:18px}form.ljf .btn{width:100%}.nx .s1 .ljchip{margin-bottom:12px;font-size:13.5px;height:30px}}</style><style id="homehero">.nx .s1.sky .cap p.lead{text-wrap:balance}@media (max-width:760px) and (max-height:620px){.nx .s1.sky .cap h1{font-size:27px!important;line-height:1.05!important}.nx .s1.sky .cap p.lead{font-size:14.5px!important;margin-top:8px!important}}</style><style id="homeheroimg">.nx .skyimg,html.sky-light .nx .skyimg{background-image:url(/everlweb/img/hero-w-boardgames-leeds-1129.webp)!important;animation:none!important;background-position:50% 50%!important}.nx .s1 .clouds,.nx .s1 canvas.spark{display:none!important}.nx .s1 .skyw::after{animation:none!important;transform:none!important}.nx .s1.sky,html.sky-light .nx .s1.sky{background:#05070c!important}.nx .s1 .skyw{top:0!important;bottom:0!important}.nx .skyw::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,7,12,.82) 0,rgba(5,7,12,.7) 38%,rgba(5,7,12,.35) 62%,rgba(5,7,12,.55) 82%,rgba(5,7,12,.85) 100%)}@media (max-width:760px){.nx .skyw::after{background:linear-gradient(180deg,rgba(5,7,12,.35) 0,rgba(5,7,12,0) 18%,rgba(5,7,12,0) 34%,rgba(5,7,12,.75) 50%,rgba(5,7,12,.95) 64%,#05070c 100%)}}@media (max-width:760px){.nx .skyimg,html.sky-light .nx .skyimg{background-image:url(/everlweb/img/hero-m-boardgames-leeds-1129.webp)!important;background-position:50% 30%!important}}</style><!--seo--><meta name="description" content="Love board games but no one to play with in Leeds? Find people nearby who are up for a game, party games to heavy strategy. Leeds opens next: join the list."><link rel="canonical" href="https://everl.com/leeds/board-games"><meta name="theme-color" content="#0e1322"><link rel="icon" href="/everlweb/favicon.ico" sizes="32x32"><link rel="icon" href="/everlweb/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/everlweb/apple-touch-icon.png"><link rel="manifest" href="/everlweb/site.webmanifest"><meta property="og:type" content="website"><meta property="og:site_name" content="Everl"><meta property="og:locale" content="en_GB"><meta property="og:title" content="Board game group near you in Leeds | Everl"><meta property="og:description" content="Love board games but no one to play with in Leeds? Find people nearby who are up for a game, party games to heavy strategy. Leeds opens next: join the list."><meta property="og:url" content="https://everl.com/leeds/board-games"><meta property="og:image" content="https://everl.com/og/everl-og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Three friends chatting at a climbing wall, with the Everl logo"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Board game group near you in Leeds | Everl"><meta name="twitter:description" content="Love board games but no one to play with in Leeds? Find people nearby who are up for a game, party games to heavy strategy. Leeds opens next: join the list."><meta name="twitter:image" content="https://everl.com/og/everl-og.jpg"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://everl.com/#org","name":"Everl","url":"https://everl.com/","alternateName":["Everl app","Everl UK"],"description":"Everl is a UK app for adults that helps you meet people near you in person: switch on when you are free, both say yes, then meet where you both choose.","disambiguatingDescription":"The UK meet-in-person app at everl.com.","logo":{"@type":"ImageObject","url":"https://everl.com/icon-512.png","width":512,"height":512},"sameAs":["https://www.instagram.com/everl.app","https://www.facebook.com/profile.php?id=61593360002124"],"areaServed":[{"@type":"City","name":"Manchester"},{"@type":"City","name":"Leeds"}]},{"@type":"WebPage","@id":"https://everl.com/leeds/board-games#page","url":"https://everl.com/leeds/board-games","name":"Board game group near you in Leeds | Everl","description":"Love board games but no one to play with in Leeds? Find people nearby who are up for a game, party games to heavy strategy. Leeds opens next: join the list.","inLanguage":"en-GB","isPartOf":{"@id":"https://everl.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://everl.com/"},{"@type":"ListItem","position":2,"name":"Leeds","item":"https://everl.com/cities"},{"@type":"ListItem","position":3,"name":"Board games","item":"https://everl.com/leeds/board-games"}]},{"@type":"FAQPage","@id":"https://everl.com/leeds/board-games#faq","mainEntity":[{"@type":"Question","name":"When does Everl open in Leeds?","acceptedAnswer":{"@type":"Answer","text":"Soon. We open each city once enough locals join, so the first night is actually busy. Join the Leeds list and we’ll email you once, when it opens."}},{"@type":"Question","name":"What kinds of games, and do I need to bring one?","acceptedAnswer":{"@type":"Answer","text":"Anything from party games to heavy strategy. Say what you’re into and Everl matches you with people who want the same. A café has games if you don’t."}},{"@type":"Question","name":"How is this different from a Meetup group?","acceptedAnswer":{"@type":"Answer","text":"Meetup is a fixed night run by an organiser. On Everl you switch on when you’re free and find people up for a game now, with no waiting for the next event."}},{"@type":"Question","name":"What if I’m new to board games?","acceptedAnswer":{"@type":"Answer","text":"Say so when you switch on. The people who say yes know to pick something quick to learn, and a café table is a relaxed place to pick up the rules."}},{"@type":"Question","name":"Is Everl for dating or for friends?","acceptedAnswer":{"@type":"Answer","text":"Everl starts on Social, for plans and new friends. Something more is a separate side for meeting someone, and you choose it yourself."}},{"@type":"Question","name":"Is Everl for straight people?","acceptedAnswer":{"@type":"Answer","text":"Everl is for everyone over 18, whoever you are and whoever you’re into. On Something more you say who you’re looking for, in private."}},{"@type":"Question","name":"Will there be anyone near me?","acceptedAnswer":{"@type":"Answer","text":"Everl is live in Manchester now, and Leeds is next. When you switch on, you see how many people nearby are up for the same thing. If nobody is yet, stay on and Everl tells you when someone is."}},{"@type":"Question","name":"How old do I need to be?","acceptedAnswer":{"@type":"Answer","text":"Everl is for over 18s only. The first time you switch on, an independent checker confirms your age with a quick selfie. Everl only gets a yes or no."}},{"@type":"Question","name":"Do I need a profile or a photo?","acceptedAnswer":{"@type":"Answer","text":"No. There are no profiles or photos, and no chat before you meet. You pick what you’re up for and Everl does the rest."}},{"@type":"Question","name":"Is there an app to meet people in person, not just text?","acceptedAnswer":{"@type":"Answer","text":"Yes, that’s what Everl is for. There’s no inbox and no profiles to chat through. You switch on when you’re free, and when someone nearby is up for the same thing and you both say yes, you agree where to meet and Everl guides you both there."}},{"@type":"Question","name":"What if it’s awkward?","acceptedAnswer":{"@type":"Answer","text":"You meet somewhere you both agree on, to do one thing you both chose. If it isn’t for you, you can leave. The other person is never told why."}},{"@type":"Question","name":"Who can see where I am?","acceptedAnswer":{"@type":"Answer","text":"Nobody can see where you are. Others only see how many people nearby are up for something. Where you meet is only shared once you’ve both said yes."}},{"@type":"Question","name":"Does Everl show how far away people are?","acceptedAnswer":{"@type":"Answer","text":"No. Everl never shows where anyone is or how far away they are. You see how many people nearby are up for the same thing, and you decide how far you’re happy to go. Once you’ve both said yes, you agree where to meet and Everl guides you both there."}},{"@type":"Question","name":"Is Everl free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Joining, switching on, matching and meeting are all free, with no card needed. Everl+ is optional, for lining up more than one at a time and planning ahead: £17.99 a month, £179 a year or £24 for 30 days. Monthly and yearly start with 3 days free. Cancel any time."}}]}]}</script><!--/seo--><!--ev:hook--><script>/*hook: match the ad's story (insights i24)*/(function(){try{var q=new URLSearchParams(location.search),k=((q.get('hook')||'')+' '+(q.get('utm_content')||'')).toLowerCase();
 var M=/\/men(\.html|\/)?$/.test(location.pathname)||document.documentElement.classList.contains('hero-gay');var H=[[/neutral_walkedpast|samestreet|same_street/,['Same street.','Same minute.']],[/sametable|same_table|twotables/,['The best night out','is two tables away.']],[/walkedpast|walked_past|walked-past|lookup/,['You&rsquo;ve probably already','walked past them.']],[/henoticed|he_noticed/,M?['He noticed','you first.']:['You noticed them.','Maybe they noticed you.']],[/didhethink|did_he_think/,M?['Did he think','it too?']:['You noticed them.','Maybe they noticed you.']],[/noticed|didthey/,['You noticed them.','Maybe they noticed you.']],[/nevermet|never_met/,['You&rsquo;ve never met.','You might <span class="tn">tonight</span>.']]];
 var hit=null;H.forEach(function(h){if(!hit&&h[0].test(k))hit=h[1]});if(!hit)return;
 var go=function(){var h1=document.querySelector('.hero h1,.nx .s1 h1');if(!h1)return;var nx=!!h1.closest('.nx');h1.innerHTML='<span class="l">'+hit[0]+'</span> <span class="l'+(nx?' dim':'')+'">'+hit[1]+'</span>';var ld=document.querySelector('.hero .lead,.nx .s1 .lead');if(ld)ld.innerHTML=(/walkedpast|walked_past|lookup/.test(k)&&!/neutral_walkedpast/.test(k)?'Look up. ':'')+'Everl quietly tells you when someone nearby is '+(M||document.documentElement.classList.contains('hero-18')?'looking too':'up for it too')+', and only when it&rsquo;s mutual.'};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()}catch(e){}})();</script><!--/ev:hook--><!--ev:polish--><style>.kick,.tag,.lbl{text-transform:none!important;letter-spacing:0!important}footer.f .in>a{padding-block:10px}.crumb{min-height:44px;display:flex!important;width:max-content;align-items:center}.pg-hero .kick,.kick{display:block}.tick a{display:inline-block;padding-block:2px}.how .st .n,.col .n{background:#7c3aed!important}.jcta h3+p{margin-top:10px}.hero .lf .tick{color:#e3e6f0!important}.hero .lf .tick a{color:#fff!important}.hero:has(#lform-hero) .ph::after{background:linear-gradient(0deg,rgba(7,9,15,.97) 0%,rgba(7,9,15,.9) 50%,rgba(7,9,15,.55) 75%,rgba(7,9,15,.25) 100%)!important}.hero:has(#lform-hero) .lf{max-width:460px}.hero .lf .btn{background:#fff!important;color:#0b0f1c!important}.fxin{display:grid!important;grid-template-columns:1fr;gap:28px!important;padding-top:44px!important;padding-bottom:28px!important;border-bottom:1px solid rgba(255,255,255,.1)}@container (min-width:760px){.fxin{grid-template-columns:1fr 1fr;gap:48px!important}}.fx{display:contents}.fx h3{font-size:15px;font-weight:600;color:#fff;margin:0 0 12px}.fx ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 18px}.fx a{display:inline-block;padding-block:6px;font-size:14px;color:inherit;text-decoration:none}.fx a:hover{color:#fff;text-decoration:underline}
-/* homepage carousel + cities block (25 Nov). Added by build/launch.py on every run, so rebuilds can't drop it. */
+
 .wall-head{text-align:center;margin:0 auto 36px;max-width:640px;display:grid;justify-items:center}
 .wall-head .h2,.wall-head .lead{text-align:center;margin-inline:auto}
 .wall-head .lead{max-width:46ch}
@@ -1625,7 +1654,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ccx-else{grid-column:1/-1;text-align:center;font-size:16px;color:var(--ink2);margin:10px 0 0}
 .ccx-else a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* Manchester "Live now" card: photo on top, text on solid dark below (homepage .ccx + cities page .cc2) */
+
 .ccx.live,.cc2.live{position:relative;overflow:hidden;justify-content:flex-start!important;min-height:0!important;
  background:var(--img) center top/100% auto no-repeat,#0e1322!important;padding:calc(50% + 24px) 28px 28px!important;color:#fff}
 .ccx.live::before,.ccx.live::after,.cc2.live::before,.cc2.live::after{display:none!important}
@@ -1633,7 +1662,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .ccx.live h3,.cc2.live h2{color:#fff}
 .ccx.live p,.cc2.live p{color:#c9cfdf!important}
 
-/* phone hero: fills the screen, text sits in the dark bottom area, clean line breaks (25 Nov) */
+
 @container (max-width:599px){
  .hero{min-height:100svh!important}
  .hero .body{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))!important}
@@ -1646,12 +1675,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  .hero .notcity{font-size:14px!important;margin-top:0!important}
 }
 
-/* Leeds "Next" card matches Manchester: photo on top, sign-up below (homepage .ccx + cities page .cc2) */
+
 .ccx.next,.cc2.next{position:relative;overflow:hidden;justify-content:flex-start!important;min-height:0!important;
  background:var(--img) center top/100% auto no-repeat,#f4f5f8!important;padding:calc(50% + 24px) 28px 28px!important}
 .ccx.next .tag,.cc2.next .tag{position:absolute!important;top:18px;left:18px;margin:0!important;padding:6px 12px!important;border-radius:99px!important;background:rgba(255,255,255,.88)!important;color:#0b0f1c!important;font-size:13px!important;font-weight:600!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 
-/* Cities page: one "pick your city" sign-up block in place of the numbered list */
+
 .notify{display:block!important;background:#f4f5f8;border-radius:26px;padding:clamp(22px,4cqi,40px)!important}
 .notify .cj-head{margin-bottom:18px}
 .notify .cj-head h2{font-size:clamp(28px,3.4cqi,40px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px}
@@ -1670,7 +1699,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #nform #nother{grid-column:1/-1}
 #nform .tick{font-size:13px}
 
-/* Safety page redesign (25 Nov): hero photo, alternating feature rows, three quiet points */
+
 .sfx-hero{display:grid;gap:28px;align-items:center}
 .sfx-hcopy{display:flex;flex-direction:column;gap:14px}
 .sfx-hph{border-radius:var(--r,28px);overflow:hidden;aspect-ratio:4/3;background:#e9ebf1}
@@ -1696,7 +1725,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .sfx-three p{color:var(--ink2);font-size:16px;line-height:1.55;margin:0}
 .sfx + .alert{margin-top:clamp(56px,8cqi,96px)}
 
-/* Cities page sign-up: heading left, picker + form right on wide screens */
+
 .notify{margin-top:clamp(48px,6cqi,80px)}
 @container (min-width:900px){
  .notify{display:grid!important;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:56px;align-items:start;padding:44px 48px!important}
@@ -1704,7 +1733,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  #nform{max-width:none}
 }
 
-/* insights pass (25 Nov) */
+
 .hook{font-size:17px;color:#d9d0ff;font-style:italic;margin:6px 0 2px}
 @container (max-width:699px){.steps3{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px!important;margin-inline:calc(-1 * max(20px,env(safe-area-inset-left,0px)));padding-inline:max(20px,env(safe-area-inset-left,0px));scrollbar-width:none}.steps3::-webkit-scrollbar{display:none}.steps3 .st{flex:0 0 84%;scroll-snap-align:center}}
 main p a:not(.btn):not(.badge):not(.cj),.lead a,.sub a,.faq p a{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -1719,23 +1748,23 @@ main p a:not(.btn):not(.badge):not(.cj),.lead a,.sub a,.faq p a{text-decoration:
 .share .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35)}
 a.back{display:inline-block;margin-top:6px;color:var(--ink2)}
 
-/* phones: the two store buttons share the width evenly (Eren: looked off-centre) */
+
 @container (max-width:599px){.badges{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;width:100%}.badges .badge{justify-content:center;min-width:0}}
 
-/* glance hero photo (25 Nov): keep both faces in frame */
+
 @container (min-width:1000px){.hero-b .hero .ph{background-position:96% 40%!important}}
 @container (max-width:999px){.hero-b .hero .ph{background-size:cover!important;background-position:50% 20%!important}}
 .badge b,.badge small{white-space:nowrap}
 @container (max-width:399px){.badges .badge b{font-size:17px}.badges .badge{padding-inline:10px}}
 
-/* about (26 Nov): why we made Everl, from the team */
+
 .about.sec .in{max-width:680px}
 .about .h2{margin-bottom:22px}
 .about p{font-size:19px;line-height:1.6;color:var(--ink2);margin-top:14px}
 .about p:first-of-type{color:var(--ink);font-size:21px;line-height:1.5}
 .about .sig{margin-top:24px;font-size:16px;font-weight:600;color:var(--ink)}
 
-/* phone hero bottom, calm version (26 Nov): one row of short ticks, one quiet line under it */
+
 .hero .nc-pre,.hero .nc-short{display:none}
 @container (max-width:599px){
  .hero .trust{display:flex!important;flex-wrap:nowrap!important;gap:16px!important;white-space:nowrap;margin-top:4px!important}
@@ -1750,7 +1779,7 @@ a.back{display:inline-block;margin-top:6px;color:var(--ink2)}
  .hero .hjoin .lf .tick{font-size:12.5px!important;line-height:1.35;margin-top:2px!important}
  .hero .hjoin .lf{row-gap:6px!important}
 }
-/* phone demo (second screen): switched off, a tap on the switch, then Everl on. CSS only, loops, clean frames */
+
 .scr.dmx{position:relative;overflow:hidden}
 .scr.dmx img{display:block;width:100%;height:auto}
 .scr.dmx .fb{position:absolute;inset:0;opacity:0;animation:dmxb 8s ease-in-out infinite}
@@ -1759,14 +1788,14 @@ a.back{display:inline-block;margin-top:6px;color:var(--ink2)}
 @keyframes dmxt{0%,20%{opacity:0;transform:scale(.6)}24%{opacity:1;transform:scale(1)}31%,100%{opacity:0;transform:scale(1.6)}}
 @media (prefers-reduced-motion:reduce){.scr.dmx .fb{animation:none;opacity:1;transform:none}.scr.dmx .tp{display:none}}
 
-/* 18+ hero (/b and dating-ad arrivals): small lead-in line, big two-line headline, Something more pill */
+
 .hero .pill18{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;font-size:14px;font-weight:600;padding:6px 14px 6px 8px;border-radius:99px;background:rgba(139,92,246,.18);color:#e4dbff;border:1px solid rgba(185,166,255,.25)}
 .hero .pill18 .sw18{width:32px;height:19px;border-radius:99px;background:#8b5cf6;position:relative}
 .hero .pill18 .sw18::after{content:"";position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#fff}
 .hero h1.h18 .pre{display:block;font-size:.5em;line-height:1.2;font-weight:600;letter-spacing:-.015em;color:#e3e6f0;margin-bottom:.18em}
 .hero h1.h18 .big{display:block;text-wrap:balance}
 @container (max-width:599px){.hero h1.h18 .pre{font-size:clamp(19px,5.6cqi,23px)}.hero h1.h18 .big{font-size:clamp(36px,11cqi,46px);line-height:1.02}}
-/* same 18+ hero and ad lines on the homepage-style hero (.nx .s1, since 27 Nov) */
+
 .nx .s1 .pill18{display:inline-flex;align-items:center;gap:10px;margin:0 auto 14px;font-size:14px;font-weight:600;padding:6px 14px 6px 8px;border-radius:99px;background:rgba(139,92,246,.22);color:#efe9ff;border:1px solid rgba(185,166,255,.3);text-shadow:none}
 .nx .s1 .pill18 .sw18{width:32px;height:19px;border-radius:99px;background:#8b5cf6;position:relative}
 .nx .s1 .pill18 .sw18::after{content:"";position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:#fff}
@@ -1774,14 +1803,14 @@ html.sky-light .nx .s1 .pill18{background:rgba(139,92,246,.14);color:#4c1d95;bor
 .nx .s1 h1.h18 .pre{display:block;font-size:.55em;line-height:1.25;font-weight:600;letter-spacing:-.015em;opacity:.85;margin-bottom:.15em}
 .nx .s1 h1.h18 .big{display:block;font-size:1.15em;line-height:1.05;text-wrap:balance}
 .nx .s1 h1 .l{display:block;text-wrap:balance}
-/* 18+ ad arrivals (/b, dating ad links): calm bar photo instead of the skyline, same centred layout, always night styling; two men for gay ad links (hero-gay) */
+
 html.hero-18.hero-b .nx .s1.sky{background:#05070c!important}
 html.hero-18.hero-b .nx .s1.sky .skyw{-webkit-mask-image:none!important;mask-image:none!important}
-/* full-screen photo like the skyline: words over the soft bar lights at the top, the two of them in the gap above the store buttons */
+
 html.hero-18.hero-b .nx .s1.sky .skyimg{background:url(/everlweb/img/hero-w-18bar2-1129.webp) 50% 24%/cover!important;animation:none!important;inset:0!important;width:100%!important;height:100%!important}
 html.hero-18.hero-b .nx .s1.sky .skyw canvas,html.hero-18.hero-b .nx .s1.sky .clouds{display:none!important}
 html.hero-18.hero-b .nx .s1.sky::after{background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.5) 36%,rgba(0,0,0,.15) 50%,rgba(0,0,0,0) 60%,rgba(0,0,0,0) 72%,rgba(0,0,0,.8) 100%)!important}
-html.hero-18.hero-b .nx .s1.sky .cap{left:0!important;right:0!important}/* Safari placed the words off-centre on load without explicit edges */
+html.hero-18.hero-b .nx .s1.sky .cap{left:0!important;right:0!important}
 html.hero-18.hero-b .nx .s1.sky h1{color:#fff!important}
 html.hero-18.hero-b .nx .s1.sky h1 .dim,html.hero-18.hero-b .nx .s1.sky h1 .pre{color:#c9cede!important}
 html.hero-18.hero-b .nx .s1.sky .cap p,html.hero-18.hero-b .nx .s1.sky .cap2 p,html.hero-18.hero-b .nx .s1.sky .cap2 p a{color:#e6e9f2!important}
@@ -1810,7 +1839,7 @@ html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/her
 .story.arm .built.shown .sw{background:#34C759}.story.arm .built.shown .sw::after{left:.48em}
 .story .sit p{text-align:left}
 
-/* story band E sizing pass (26 Nov): one scale, two clean lines per card, tappable switch */
+
 .story .s1{font-size:clamp(30px,4.6cqi,50px)}
 .story .sit{max-width:480px;gap:12px}
 .story .sit li{padding:16px 18px;gap:14px;transition:transform .25s ease,border-color .25s ease,background .25s ease}
@@ -1827,7 +1856,7 @@ html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/her
 .story .swb:focus-visible{outline:2px solid #34C759;outline-offset:4px}
 .story .swb.off .sw{background:#3a4155!important}.story .swb.off .sw::after{left:.05em!important;transition-delay:0s!important}
 
-/* story band E tidy (26 Nov): centred cards, side by side on laptops, smoother staged reveal, link into How it works */
+
 .story .sit li{flex-direction:column;align-items:center;text-align:center;gap:12px;padding:22px 20px}
 .story .sit p{text-align:center!important}
 @container (min-width:760px){.story .sit{grid-template-columns:1fr 1fr;max-width:640px;gap:14px}}
@@ -1842,7 +1871,7 @@ html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/her
 .story.arm .built.shown .sw::after{transition-delay:.7s}
 .story.arm .built.shown .sw{transition-delay:.6s}
 
-/* story band: night-page switch merged in (26 Nov) */
+
 .story .built{margin-top:clamp(64px,9cqi,96px);display:flex;flex-direction:column;align-items:center;gap:22px}
 .story .bsw{width:88px;height:52px;border-radius:99px;background:#34C759;position:relative;box-shadow:0 0 44px rgba(52,199,89,.32);transition:background .25s ease .5s,box-shadow .5s ease .5s}
 .story .bsw::after{content:"";position:absolute;top:4px;left:40px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:left .45s cubic-bezier(.34,1.56,.64,1) .5s}
@@ -1852,8 +1881,8 @@ html.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/her
 .story .bh .dim{display:block;color:#5d6478}
 .story .end{margin-top:22px;text-wrap:pretty}
 
-/* ===== 27 Nov: site-wide consistency with the new homepage ===== */
-/* Footer: grouped columns, no rule (26 Nov) */
+
+
 footer.f{border-top:0!important;background:#0e1322!important}
 footer.f .in.fx{display:grid!important;grid-template-columns:1.2fr 2fr;gap:40px 48px;padding-top:64px;padding-bottom:40px}
 footer.f .fx-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
@@ -1872,27 +1901,27 @@ footer.f .fx-bot .co{color:#6f7689;font-size:13px}
  footer.f .fx-cols{grid-template-columns:1fr 1fr;row-gap:32px}
  footer.f .fx-cols a{padding:4px 0!important}
 }
-/* Something more 18+ tag (menus and footer) */
+
 .t18{display:inline-block;margin-left:6px;padding:2px 6px;border-radius:6px;font:600 10px/1.2 "Geist Mono",ui-monospace,monospace;letter-spacing:.04em;color:#7c5ce0;background:rgba(139,92,246,.12);vertical-align:2px;font-style:normal}
 footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
-/* Article FAQs: soft cards and a circled plus, no divider lines */
+
 .abody details{border:0!important;border-radius:16px;background:#f4f5f8;padding:0 20px;margin:0 0 8px}
 .abody summary{padding:18px 0!important;font-size:17px!important;align-items:center;letter-spacing:-.01em;text-wrap:balance}
 .abody summary::after{content:""!important;flex:none;width:28px;height:28px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%230b0f1c%27 stroke-width=%272.2%27 stroke-linecap=%27round%27%3E%3Cpath d=%27M12 6v12M6 12h12%27/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .abody details[open] summary::after{transform:rotate(45deg)}
 .abody details p{padding-bottom:18px;margin:0}
-/* Blog download card: the homepage's night skyline */
+
 .jcta{position:relative;isolation:isolate;overflow:hidden;background:#05070c url(/everlweb/img/hero-w-skyline-1920.webp) 50% 78%/cover no-repeat!important}
 .jcta::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,7,12,.92) 0,rgba(5,7,12,.7) 45%,rgba(5,7,12,.35) 100%)}
 .jcta h3{color:#fff;text-wrap:balance}
 @media (max-width:700px){.jcta{background-image:url(/everlweb/img/hero-m-skyline-1116.webp)!important;background-position:50% 70%!important}.jcta::before{background:linear-gradient(180deg,rgba(5,7,12,.85) 0,rgba(5,7,12,.55) 60%,rgba(5,7,12,.75) 100%)}}
-/* Blog home intro: no lone word */
+
 .jhead p{text-wrap:balance}
 
-/* store badge logos never shrink */
+
 .badge svg{flex:none}
 
-/* Plain article pages (Delete, Terms, Privacy, Child safety) */
+
 
 .dl{background:var(--paper,#fff)}
 .dl .dl-a{max-width:680px;margin:0 auto;padding:88px 24px 120px}
@@ -1918,7 +1947,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
 .dl-legal section{margin-top:44px}
 .dl-legal section ul li{font-size:16.5px}
 
-/* Help: soft answer cards and a calm contact card (27 Nov) */
+
 .acc details{border:0!important;border-radius:16px;background:#f4f5f8;padding:0 20px;margin:0 0 8px;transition:background .2s}
 .acc details:hover{background:#eef0f4}
 .acc summary{padding:18px 0!important;letter-spacing:-.01em;text-wrap:balance}
@@ -1936,7 +1965,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
 .contact .chips span{background:#fff;color:var(--ink);border-color:rgba(11,15,28,.1)}
 .contact .chips input:checked+span{background:#0b0f1c!important;color:#fff!important;border-color:#0b0f1c!important}
 .contact .btn{background:#0b0f1c!important;color:#fff!important}
-/* check-your-inbox pop-up, new style (27 Nov) */
+
 .evib{padding:0;border:0;background:transparent;max-width:min(440px,calc(100vw - 32px));width:100%;color:#fff;overflow:visible}
 .evib::backdrop{background:rgba(5,7,12,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .evib-c{position:relative;text-align:center;padding:40px 32px 26px;border-radius:28px;background:radial-gradient(120% 90% at 50% 0%,#1b2236 0%,#0b0e16 60%,#07090f 100%);border:1px solid rgba(255,255,255,.1);box-shadow:0 40px 100px -20px rgba(0,0,0,.7);opacity:0;transform:translateY(14px) scale(.98);transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
@@ -1956,7 +1985,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
 .evib-again:focus-visible{text-decoration-thickness:2px}
 .evib-pv{margin:14px 0 0;font-size:12px;color:#5be07f}
 @media (prefers-reduced-motion:reduce){.evib-c,.evib-sw,.evib-sw::after{transition:none}}
-/* ---- Phone-only fixes (27 Nov review, approved m2-m10). Nothing here applies above 760px. ---- */
+
 @media (max-width:760px){
   .dock a{height:48px!important;font-size:16px!important;max-width:320px!important;transform:translateY(-62px)!important}
   .dock.evh a{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
@@ -1974,7 +2003,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   nav.hn{padding-top:10px!important}
   .nx .skyimg,.nx .skyw canvas{animation:none!important}
 }
-/* ---- Hero store buttons, option C (27 Nov pick): two white pills, logo left, your store first. Phones only. ---- */
+
 @media (max-width:760px){
   .s1 .cap2 .badges.sb{display:flex!important;flex-direction:column;align-items:stretch;gap:12px;max-width:360px;margin-inline:auto}
   .s1 .cap2 .badges.sb .badge{position:relative;width:100%;height:56px;box-sizing:border-box;justify-content:center;border-radius:99px;background:#fff;color:#0b0f1c;border:0;padding:0 52px}
@@ -1986,7 +2015,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .s1 .cap2 .badges.sb .badge small{display:none}
   .s1 .cap2 .badges.sb .badge b{font-size:inherit;font-weight:inherit}
 }
-/* ---- Working phone menu (approved 27 Nov): button in the top bar, pinned full screen, readable, Everl+ card. ---- */
+
 @media (max-width:760px){
   nav.hn .mnu,.nav .mnu{display:inline-grid!important;align-content:center;justify-items:center;gap:6px;width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);padding:0;margin-left:8px;cursor:pointer}
   nav.hn .mnu span,.nav .mnu span{display:block;width:18px;height:2px;border-radius:2px;background:#fff}
@@ -2006,21 +2035,21 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .dr-plus-l{font-size:15px;line-height:1.45;color:#c9cfdb}
   .dr-plus-b{margin-top:8px;display:flex;align-items:center;justify-content:center;height:44px;border-radius:99px;background:#fff;color:#0b0f1c;font-weight:600;font-size:16px}
 }
-/* ---- Phones: less dead scroll between stacked screens (27 Nov). Desktop unchanged. ---- */
+
 @media (max-width:760px){
   .nx .stk{height:112lvh}
   .nx .stk:last-of-type{height:100lvh}
-  /* each screen stays put while the next one slides over it: same 112lvh step, the next wrapper overlaps by 100lvh (27 Nov) */
-  .site .nx .stk{height:255lvh!important} /* 55lvh hold before the next screen starts covering (27 Nov: 12lvh cut off too early) */
+  
+  .site .nx .stk{height:255lvh!important} 
   .site .nx .stk+.stk{margin-top:-100lvh}
   .site .nx .stk:last-of-type{height:100lvh!important}
 }
 @media (min-width:761px){nav.hn .mnu{display:none!important}}
-/* ---- Story cards on phones rise with the scroll, like the hero screens (27 Nov). ---- */
+
 @media (max-width:760px){.stry .st-c{will-change:opacity,transform}}
-/* Phones: no Get Everl in the top bar (menu holds it). 27 Nov. */
+
 @media (max-width:760px){nav.hn .hget{display:none!important}}
-/* ---- Phone menu, simplified (27 Nov feedback: too much going on). One list, one offer, one button. ---- */
+
 @media (max-width:760px){
   .dr-row,.dr-soc,.dr-small,.dr-plus-l,.dr-plus-b{display:none!important}
   .dr-top{padding-block:16px 8px!important}
@@ -2035,13 +2064,13 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .dr-foot{margin-top:auto;padding-top:20px}
   .dr-get{height:56px;border-radius:99px;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center}
 }
-/* Phones: the Everl+ row is light with dark text; the floating Get Everl spans the screen like the store buttons. */
+
 @media (max-width:760px){
   .dr a.dr-plus{background:#f2f4f8!important;color:#0b0f1c!important}
   .dr-plus-t{color:#0b0f1c!important}
   .dock a{max-width:none!important;width:100%!important}
 }
-/* ---- Phone hero C (27 Nov pick): city on top, headline + one paragraph + two buttons together on the dark ground. ---- */
+
 @media (max-width:760px){
   .nx .s1.sky .cap{top:auto!important}
   .nx .s1.sky .cap h1{font-size:34px!important}
@@ -2053,13 +2082,13 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .s1 .cap2 .badges.sb .badge svg{position:static!important;transform:none!important;width:20px!important;height:20px!important;flex:none}
   .s1 .cap2 .badges.sb .badge .bl{font-size:17px!important;font-weight:600!important;letter-spacing:-.01em}
 }
-/* Phone hero C: short phones lift the city further and use a slightly smaller headline. */
+
 @media (max-width:760px) and (max-height:740px){
   .nx .s1.sky .skyimg,.nx .s1.sky .skyw canvas{transform:translateY(-32%)!important}
   .nx .s1.sky .cap h1{font-size:30px!important}
   .nx .s1.sky::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 14%,rgba(0,0,0,0) 26%,rgba(0,0,0,.8) 40%,#05070c 50%)!important}
 }
-/* Phone hero C in daytime: light ground under the words, dark buttons. */
+
 @media (max-width:760px){
   html.sky-light .nx .s1.sky::after{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,0) 18%,rgba(217,231,239,0) 34%,rgba(217,231,239,.9) 50%,#d9e7ef 62%)!important}
   html.sky-light .nx .s1.sky .cap .lead,html.sky-light .nx .s1.sky .cap p{color:#2b3245!important;text-shadow:none!important}
@@ -2073,12 +2102,12 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   html.sky-light nav.hn .mnu{border-color:rgba(11,15,28,.18)!important;background:rgba(255,255,255,.55)!important}
   html.sky-light nav.hn .mnu span{background:#0b0f1c!important}
 }
-/* ---- Phone hero trust lines, option A (27 Nov pick): the three approved points, sentence case, two rows under the buttons. No top banner. ---- */
+
 @media (max-width:760px){
   .nx .s1.sky .cap2 .trust{display:flex!important;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:16px 0 0;font-family:inherit!important;font-size:14px!important;font-weight:500;letter-spacing:0!important;text-transform:none!important;line-height:1.4;color:rgba(255,255,255,.82)}
   .nx .s1.sky .cap2 .trust span::before{content:"✓ ";color:#34C759}
 }
-/* ---- Phone menu: Everl+ as a compact premium card; Help matches the other links (27 Nov). ---- */
+
 @media (max-width:760px){
   .dr a.dr-plus{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;margin:16px 0 4px!important;padding:16px 18px!important;border-radius:18px;background:#0b0f1c!important;color:#fff!important;text-decoration:none}
   .dr a.dr-plus .dr-plus-top{grid-column:1;display:flex;align-items:center;gap:10px}
@@ -2089,34 +2118,34 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .dr-small{margin-top:4px!important}
   .dr-small a{font-size:24px!important;font-weight:600!important;letter-spacing:-.02em;color:#0b0f1c!important;padding:15px 0!important}
 }
-/* ---- Phone hero: same sheen as the Everl+ hero line, on "You just don't know it yet." (27 Nov). ---- */
+
 @media (max-width:760px){
   .nx .s1.sky h1 .dim{background:linear-gradient(100deg,#9aa1b3 0%,#9aa1b3 36%,#f4f6fb 47%,#ffffff 50%,#f4f6fb 53%,#9aa1b3 64%,#9aa1b3 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:evsheen 4.5s cubic-bezier(.4,0,.2,1) 1s infinite}
   html.sky-light .nx .s1.sky h1 .dim{background-image:linear-gradient(100deg,#5f6d8a 0%,#5f6d8a 36%,#2b3550 47%,#0b0f1c 50%,#2b3550 53%,#5f6d8a 64%,#5f6d8a 100%)}
 }
 @keyframes evsheen{0%{background-position:100% 0}45%,100%{background-position:0 0}}
-/* Phones: same sheen on the "And hundreds more" chip (28 Nov). */
+
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.site .show .acts-more .am-t{background:linear-gradient(100deg,#aab1c2 0%,#aab1c2 36%,#f4f6fb 47%,#ffffff 50%,#f4f6fb 53%,#aab1c2 64%,#aab1c2 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:evsheen 4.5s cubic-bezier(.4,0,.2,1) 1.6s infinite}}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.nx .s1.sky h1 .dim{animation:none;background:none;color:#9aa1b3!important}html.sky-light .nx .s1.sky h1 .dim{color:#5f6d8a!important}}
-/* Phones: switch screen content starts higher, less empty dark after the hero (27 Nov). */
+
 @media (max-width:760px){.nx .s2{justify-content:flex-start!important;padding-top:16svh!important}}
-/* ---- Story: the "You're on" switch turns on as the screen arrives, like the activity chips (27 Nov; all widths, Aaron's call). ---- */
+
 .site .stry .st-b .st-sw{background:#3a3f4d;box-shadow:none;transition:background .35s ease .15s,box-shadow .35s ease .15s}
 .site .stry .st-b .st-sw::after{right:auto;left:2px;transition:left .35s cubic-bezier(.2,.8,.2,1) .15s}
 .site .stry .st-b.arr .st-sw{background:#34C759;box-shadow:0 0 12px rgba(52,199,89,.45)}
 .site .stry .st-b.arr .st-sw::after{left:calc(100% - 20px)}
 @media (max-width:760px){.site .stry .st-b.arr .st-sw::after{left:calc(100% - 18px)}}
-/* ---- Phones: story screens move like the activity screens (same hold, same rise). ---- */
+
 @media (max-width:760px){
   .site .stry .st-scr{height:100lvh}
   .site .stry .st-gap,.site .stry .st-gap2{height:12lvh!important}
-  /* first screen holds longer so "New city. Nobody to call." is not covered straight away (27 Nov) */
+  
   .site .stry .st-gap{height:55lvh!important}
-  .site .stry .st-a .st-c{margin-bottom:28px} /* new city text sits a little higher, clear of the Get Everl button (28 Nov) */
+  .site .stry .st-a .st-c{margin-bottom:28px} 
 }
-/* Phones: city line under the Leeds card, question on one line and the link whole on the next (27 Nov). */
+
 @media (max-width:760px){.ccx-else a{display:block;width:max-content;margin:4px auto 0}}
-/* Phones: Leeds waiting-list card, form stacked full width, title on the dark part, easier tick boxes (27 Nov). */
+
 @media (max-width:760px){
   .site .cty:has(.lf){min-height:520px}
   .site .cty:has(.lf)::before{background:linear-gradient(180deg,rgba(5,7,12,.3) 0,rgba(5,7,12,0) 18%,rgba(5,7,12,.55) 34%,rgba(5,7,12,.88) 48%,rgba(5,7,12,.95) 100%)}
@@ -2124,23 +2153,23 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .site .cty .lf .inp{grid-column:1;grid-row:1;height:50px}
   .site .cty .lf .btn{grid-column:1;grid-row:4;width:100%;height:50px;margin-top:4px}
   .site .cty form.lf .tick{grid-column:1!important;grid-row:2!important;font-size:14px;line-height:1.4;gap:10px;margin-top:2px}
-  .site .cty form.lf .tick.upd{grid-row:3!important} /* ticks above the button (28 Nov, audit #6) */
+  .site .cty form.lf .tick.upd{grid-row:3!important} 
   .site .cty form.lf .ts{grid-row:5!important}
   .site .cty .lf .tick input{width:20px;height:20px;flex:0 0 20px}
 }
-/* Phones: screen-to-screen handover feels like cards (27 Nov): the arriving screen has rounded top corners and a soft shadow, the one underneath dims as it is covered (.evdim, set by MOB_JS). */
+
 .evdim{display:none}
 @media (max-width:760px){
   .site .nx .stk+.stk>.scr,.site .stry .st-b{border-radius:22px 22px 0 0!important;box-shadow:0 -14px 34px rgba(0,0,0,.55)}
   .evdim{display:block;position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:60}
 }
-/* Phones, day sky: trust lines in dark ink so they read on the pale sky (28 Nov, audit #1). */
+
 @media (max-width:760px){html.sky-light .s1 .cap2 .trust{color:#46536b!important}}
-/* Phones: no Get Everl button in any page header (menu + floating button cover it), like the homepage (28 Nov). */
+
 @media (max-width:760px){.site .jnav .btn.dark,.site nav.nav .in>a.btn,.site nav.nav .hget{display:none!important}}
-/* Phones: sheen on "Everl+" in the menu card (28 Nov). */
+
 @media (max-width:760px) and (prefers-reduced-motion:no-preference){.dr a.dr-plus .dr-plus-t{background:linear-gradient(100deg,#c9cfdb 0%,#c9cfdb 36%,#f4f6fb 47%,#ffffff 50%,#f4f6fb 53%,#c9cfdb 64%,#c9cfdb 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:evsheen 4.5s cubic-bezier(.4,0,.2,1) .6s infinite}}
-/* Phone menu fits short screens: the panel scrolls and rows tighten (28 Nov, audit-mobile #5) */
+
 @media (max-width:760px){
   .dr .dr-panel{overflow-y:auto!important;max-height:100dvh!important;overscroll-behavior:contain;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
 }
@@ -2149,7 +2178,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .dr a.dr-plus{margin-top:10px!important}
   .dr-foot{padding-top:12px!important}
 }
-/* Tablets 761-1000px: the top bar fits on one line (links were wrapping; homepage had no links). 28 Nov, audit-mobile #4 */
+
 @media (min-width:761px) and (max-width:1000px){
   nav.jnav .in{padding-inline:28px!important}
   nav.jnav .links,nav.hn .hlinks{gap:18px!important}
@@ -2162,38 +2191,38 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   nav.jnav .links,nav.hn .hlinks{gap:14px!important}
   nav.jnav .links a,nav.hn .hlinks a{font-size:14px!important}
 }
-/* ---- Phone polish batch, 28 Nov (audit-mobile #6 #9 #10 #12, contrast). Phones only; laptop untouched. ---- */
+
 @media (max-width:760px){
-  /* #6 no lone last words */
+  
   p,li,summary,dd,figcaption,label,blockquote{text-wrap:pretty}
   h1,h2,h3,h4,summary,.btn{text-wrap:balance}
   .tick a,.fnote a,.btn{white-space:nowrap}
-  /* #9 44pt taps */
+  
   nav.jnav .mnu,.mnu{min-width:44px!important;min-height:44px!important}
   .dr-x{width:44px!important;height:44px!important}
   .tabs button{min-height:44px!important}
   footer.f .soc a{width:44px!important;height:44px!important}
   .fq-more a,.ccx-else a,.notcity a,.rhead a,.cx-more a,a.back,.hs a[href^="mailto"],.dl section a[href^="mailto"],.fnote a{display:inline-block;padding-block:11px;margin-block:-11px}
-  /* #10 the closing card's line reads on the city-lights photo */
+  
   .jcta::before{background:linear-gradient(180deg,rgba(5,7,12,.9) 0,rgba(5,7,12,.8) 55%,rgba(5,7,12,.62) 78%,rgba(5,7,12,.82) 100%)!important}
   .jcta p{color:#e6e9f0!important}
-  /* #12 sentence case, no uppercase micro-labels */
+  
   footer.f .fx-cols b{text-transform:none!important;letter-spacing:0!important;font-size:13px!important}
   .fk{text-transform:none!important;letter-spacing:0!important;font-family:inherit!important;font-size:12.5px!important}
-  /* contrast: footer headings and copyright, legal 'Last updated' */
+  
   footer.f .fx-cols b,footer.f .copy{color:#8c93a6!important}
   .dl .dl-upd{color:#6b7284!important}
 }
-/* Short phones (iPhone SE size): the hero headline sits on the lit skyline, so give it a soft shadow and dim the city a touch (28 Nov, audit-mobile #14) */
+
 @media (max-width:760px) and (max-height:620px){
   html:not(.sky-light) .nx .s1.sky .cap h1,html:not(.sky-light) .nx .s1.sky .cap p{text-shadow:0 2px 14px rgba(0,0,0,.75),0 0 3px rgba(0,0,0,.45)}
   html:not(.sky-light) .nx .s1 .skyimg{filter:brightness(.72)}
 }
-/* Tablets: the hero trust line in sentence case, not mono capitals (rule 7) */
+
 @media (min-width:761px) and (max-width:1000px){
   .nx .s1 .trust,.nx .s1 .trust span{text-transform:none!important;letter-spacing:0!important;font-family:inherit!important;font-size:13px!important}
 }
-/* Something more page on phones: 64px section rhythm (was 96+96 of empty dark), no Home link over the hero photo (28 Nov, audit-mobile #15) */
+
 @media (max-width:760px){
   .site:has(.prom) section.sec{padding-top:64px!important;padding-bottom:64px!important}
   .site:has(.prom) section.sec.faq{padding-top:0!important}
@@ -2203,7 +2232,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   a.logo,nav.hn a.hl{min-height:44px;display:inline-flex!important;align-items:center}
   a[href^="mailto"],.notcity a{display:inline-block;padding-block:11px;margin-block:-11px}
 }
-/* Phones, homepage: the top bar comes back on scroll up (28 Nov). Dark glass bar, white logo and menu on both skies. */
+
 .hn-float{display:none}
 @media (max-width:760px){
   .site nav.hn.hn-float{display:flex;position:fixed!important;top:0!important;left:0;right:0;z-index:70;transform:translateY(-110%);transition:transform .28s ease;background:rgba(9,12,20,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding-top:env(safe-area-inset-top,0px);box-shadow:0 1px 0 rgba(255,255,255,.06)}
@@ -2219,7 +2248,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   .site nav.hn.hn-float .hsw::after{content:"";position:absolute;top:2px;left:16px;width:16px;height:16px;border-radius:50%;background:#fff}
   .site nav.hn.hn-float .mnu{display:inline-grid!important;width:44px;height:44px;border-radius:14px;margin-left:auto;align-content:center;justify-items:center;gap:6px;padding:0}
 }
-/* Phones: footer in two even columns. Everl on the left; Support then Legal on the right, so Help and Contact don't sit alone (28 Nov) */
+
 @media (max-width:760px){
   footer.f .fx-cols{grid-template-columns:1fr 1fr!important;grid-template-rows:auto 1fr;row-gap:20px!important;align-items:start}
   footer.f .fx-cols>div:nth-child(1){grid-column:1;grid-row:1/3}
@@ -2227,7 +2256,7 @@ footer.f .t18,.dr .t18,.dark .t18{color:#c9b8ff;background:rgba(139,92,246,.2)}
   footer.f .fx-cols>div:nth-child(3){grid-column:2;grid-row:2}
 }
 
-/* 18+ ad visitors: missed-moment story screens (story18 in launch.py). Grey switch = Everl off, purple = on */
+
 html.hero-18 .nx .ph .upchip .usw.off{background:#5b6170!important;box-shadow:none!important}
 html.hero-18 .nx .ph .c .upchip .usw.off::after,html.hero-18 .nx .ph.arr .c .upchip .usw.off::after{right:auto;left:2px!important}
 html.hero-18 .nx .s4{--img:url(/everlweb/img/hero-w-glance-1920.webp);background-position:60% 35%}
@@ -2241,20 +2270,19 @@ html.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/story18-yes-m-1129.w
 html.hero-18.hero-gay .nx .s4{--img:url(/everlweb/img/story18-canal-m-1129.webp)}
 }
 
-/* 18+ ad visitors: hide the friends/activities sections that break the ad's story (29 Nov audit).
-   How it works and the closer stay; they get 18+ versions next. */
+
 html.hero-18 section.show,html.hero-18 section.stry,html.hero-18 section.feat,html.hero-18 section.wall{display:none!important}
-/* 18+ ad visitors: the big "switch on" switch is purple (Something more), matching the story screens */
+
 html.hero-18 .nx .s2.on .bsw{background:#8b5cf6!important;box-shadow:0 0 0 1px rgba(139,92,246,.4),0 10px 40px rgba(139,92,246,.35)!important}
-/* 18+ ad visitors: Something more sits right after the story, so it goes text-only (no repeat of the story photos) */
+
 html.hero-18 .site #up-for-more .um-bg{display:none!important}
 html.hero-18 .site #up-for-more{padding:clamp(88px,10vw,150px) 0 clamp(72px,7vw,110px)!important}
-/* 18+ ad visitors: one purple pulse, the homepage's swpulse ring, on the hero pill (on load) and on the "you both said yes" switch (as the screen arrives) */
+
 .nx .s1 .pill18 .sw18::before,html.hero-18 .nx .ph.s5 .upchip .usw:not(.off)::before{content:"";position:absolute;inset:-2px;border-radius:99px;border:2px solid rgba(167,139,250,.95);opacity:0;pointer-events:none}
 .nx .s1 .pill18 .sw18::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .9s 1 both}
 html.hero-18 .nx .ph.s5.arr .upchip .usw:not(.off)::before{animation:swpulse 1.3s cubic-bezier(.2,.7,.2,1) .35s 1 both}
 @media (prefers-reduced-motion:reduce){.nx .s1 .pill18 .sw18::before,html.hero-18 .nx .ph.s5.arr .upchip .usw::before{animation:none!important}}
-/* 18+ ad visitors: the same couple through the story (29 Nov). Straight = one pair from the hero (bar, then wine). Gay = one pair of men (Canal Street, then the bar). */
+
 html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-bar-w-1129.webp);background-position:50% 40%}
 html.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/story18-yes-w-1129.webp);background-position:50% 35%}
 html.hero-18.hero-gay .nx .s4{--img:url(/everlweb/img/story18-gcanal-w-1129.webp);background-position:50% 40%}
@@ -2265,9 +2293,9 @@ html.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/story18-yes-m-1129.w
 html.hero-18.hero-gay .nx .s4{--img:url(/everlweb/img/story18-gcanal-m-1129.webp);background-position:50% 30%}
 html.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/story18-gyes-m-1129.webp);background-position:50% 30%}
 }
-/* 18+ straight hero on phones: couple and bar sit a little lower (29 Nov) */
+
 @media (max-width:700px){html.hero-18.hero-b:not(.hero-gay) .nx .s1.sky .skyimg{background-size:auto 112%!important;background-position:50% 0!important}}
-/* 18+ straight: each screen acts out its line with the hero couple (29 Nov): she leaves the bar, then the two of them a few people apart at the gig */
+
 html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-left-w-1129.webp);background-position:50% 40%}
 html.hero-18:not(.hero-gay) .nx .s3{--img:url(/everlweb/img/story18-gigpair-w-1129.webp);background-position:50% 40%}
 @media (max-width:700px){
@@ -2275,8 +2303,7 @@ html.hero-18:not(.hero-gay) .nx .s4{--img:url(/everlweb/img/story18-left2-m-1129
 html.hero-18:not(.hero-gay) .nx .s3{--img:url(/everlweb/img/story18-gigpair-m-1129.webp);background-position:50% 30%}
 }
 
-/* Daytime homepage hero (29 Nov, Aaron): clear daytime sky at the top, then a slow eased bleed into deep navy (#0c1426) at the bottom.
-   Not on 18+ ad pages (they always use their own night styling). Laptop keeps dark words on the sky; phone words sit on the navy and turn white. */
+
 html.sky-light:not(.hero-18) .nx .s1.sky{background:linear-gradient(180deg,#b1cbe1 0,#bcd2e5 12svh,#bcd2e5 40%,#0c1426 78%)!important}
 html.sky-light:not(.hero-18) .s1 .cap2 .badges.sb .badge{background:#fff!important;color:#0b0f1c!important}
 html.sky-light:not(.hero-18) .s1 .cap2 .badges.sb .badge svg:not(.gp){fill:#0b0f1c!important;color:#0b0f1c!important}
@@ -2292,14 +2319,13 @@ html.sky-light:not(.hero-18) .nx .s1.sky.m-day h1 .dim,html.sky-light:not(.hero-
 html.sky-light:not(.hero-18) .nx .s1.sky .cap .lead,html.sky-light:not(.hero-18) .nx .s1.sky .cap p{color:rgba(255,255,255,.88)!important}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){html.sky-light:not(.hero-18) .nx .s1.sky h1 .dim{color:#a0b0ce!important}}
-/* Phones, daytime: the stacked hero stays stuck at the top under the later screens, and Safari tints the status bar from its background colour.
-   Make that colour navy (the photo still covers it) and let the photo run to the very top, so no light blue shows after the first screen (29 Nov). */
+
 @media (max-width:760px){
 html.sky-light:not(.hero-18) .nx .s1.sky{background:#0c1426!important}
 html.sky-light:not(.hero-18) .nx .s1.sky .skyw{-webkit-mask-image:none!important;mask-image:none!important}
 }
 
-/* Northern Quarter page (29 Nov): its own photos, same couples as /b. Hero on Thomas Street, "said yes" on Stevenson Square. */
+
 html.nqpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/nq18-pass-w-1129.webp)!important;background-size:cover!important;background-position:50% 70%!important}
 html.nqpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/nq18-gpass-w-1129.webp)!important;background-position:50% 45%!important}
 html.nqpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/nq18-yes-w-1129.webp);background-position:50% 35%}
@@ -2312,7 +2338,7 @@ html.nqpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/nq18-yes-m-11
 html.nqpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/nq18-gyes-m-1129.webp);background-position:50% 0}
 }
 
-/* Gay Village page (30 Nov): same build as the Northern Quarter page, always the gay version; Canal Street photos with the /b gay couple */
+
 html.gvpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/gv18-pass-w-1130.webp)!important;background-size:cover!important;background-position:50% 30%!important}
 html.gvpage.hero-18 .nx .s5{--img:url(/everlweb/img/gv18-yes-w-1130.webp);background-position:50% 30%}
 @media (max-width:700px){
@@ -2321,7 +2347,7 @@ html.gvpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;an
 html.gvpage.hero-18 .nx .s5{--img:url(/everlweb/img/gv18-yes-m-1130.webp);background-position:50% 0}
 }
 
-/* Manchester dating page (30 Nov): same build as Northern Quarter; straight or gay by ad link. Hero = strangers at neighbouring tables in a Deansgate bar; said yes = same pair sharing one table */
+
 html.mdpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/md18-pass-w-1130.webp)!important;background-size:cover!important;background-position:50% 55%!important}
 html.mdpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/md18-gpass-w-1130.webp)!important;background-position:50% 50%!important}
 html.mdpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/md18-yes-w-1130.webp);background-position:50% 30%}
@@ -2334,7 +2360,7 @@ html.mdpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/md18-yes-m-11
 html.mdpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/md18-gyes-m-1130.webp);background-position:50% 0}
 }
 
-/* /men page (30 Nov): same build as Gay Village, always the gay version. Hero = the /b men catching each other's eye across a Piccadilly bar; said yes = laughing together at the bar */
+
 html.mnpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/mn18-saw-w-1130.webp)!important;background-size:cover!important;background-position:50% 20%!important}
 html.mnpage.hero-18 .nx .s5{--img:url(/everlweb/img/mn18-yes-w-1130.webp);background-position:50% 30%}
 @media (max-width:700px){
@@ -2343,7 +2369,7 @@ html.mnpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;an
 html.mnpage.hero-18 .nx .s5{--img:url(/everlweb/img/mn18-yes-m-1130.webp);background-position:50% 0}
 }
 
-/* Manchester dating app page (30 Nov): same build as Manchester dating; straight or gay by ad link. Hero = both swiping on the same Metrolink tram; said yes = Spinningfields terrace */
+
 html.dapage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/da18-tram-w-1130.webp)!important;background-size:cover!important;background-position:50% 40%!important}
 html.dapage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/da18-gtram-w-1130.webp)!important;background-position:50% 55%!important}
 html.dapage.hero-18 .nx .s1.sky .skyimg{filter:brightness(.68) saturate(.95)}
@@ -2357,7 +2383,7 @@ html.dapage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/da18-yes-m-11
 html.dapage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/da18-gyes-m-1130.webp);background-position:50% 0}
 }
 
-/* /m/manchester and /m/leeds (30 Nov): the gay ad pages. "Look up." line above the headline (Eren's opening, echoes the ads); Manchester uses the /men photos (html.mnpage), Leeds has Call Lane photos */
+
 .nx .s1 .lookup{margin:0 0 12px!important;font-size:clamp(24px,2.6vw,34px)!important;line-height:1.1!important;font-style:italic;font-weight:500;letter-spacing:-.015em;color:rgba(255,255,255,.82)!important;text-align:center}
 html.mlpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/ml18-saw-w-1130.webp)!important;background-size:cover!important;background-position:50% 20%!important}
 html.mlpage.hero-18 .nx .s5{--img:url(/everlweb/img/ml18-yes-w-1130.webp);background-position:50% 30%}
@@ -2368,7 +2394,7 @@ html.mlpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;an
 html.mlpage.hero-18 .nx .s5{--img:url(/everlweb/img/ml18-yes-m-1130.webp);background-position:50% 0}
 }
 
-/* unslop 30 Nov 2026, site-wide: Aaron's approved homepage picks carried to every page (board GxT9skGNE3KKWsEazDrwaB). Declined, so NOT here: emoji chips, place tags, the purple heart, one-colour story headlines */
+
 .eyb{display:none!important}
 .fk{display:none!important}
 .dots{display:none!important}
@@ -2404,7 +2430,7 @@ html body .site .cmp2 .side.them h3,html body footer b{text-transform:none!impor
   <div class="phonecol"><div class="iphone"><div class="bez"><div class="island"></div><div class="scr dmx"><img class="fa" src="/everlweb/img/demo-start-leeds1129-402.webp" width="402" height="933" alt="Everl: switching on, then plans happening nearby"><div class="lcard" aria-hidden="true"><div class="hid"><b>You’re hidden</b><span>Switch on when you’re in the mood</span></div><div class="onl"><b>You’re on</b><span>Live until 21:10, then you’re hidden</span></div><span class="pill">◷ Maybe later</span><span class="tg"></span></div><span class="ltap" aria-hidden="true"></span></div></div></div></div>
 </div></section><div id="allacts" class="acts-pop" popover aria-label="Whatever you’re into"><div class="ap-in"><div class="ap-h"><div class="ap-hd"><h3>Whatever you’re into</h3><p class="ap-sub">Tap what you’re up for. Everl finds people nearby who want the same.</p></div><button type="button" class="ap-x" popovertarget="allacts" popovertargetaction="hide" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="ap-track"><nav class="ap-bar" role="tablist" aria-label="Groups"><button type="button" role="tab" class="ap-bt on" data-g="active">Active</button><button type="button" role="tab" class="ap-bt" data-g="out-tonight">Out tonight</button><button type="button" role="tab" class="ap-bt" data-g="food-and-drink">Food and drink</button><button type="button" role="tab" class="ap-bt" data-g="laid-back">Laid-back</button><button type="button" role="tab" class="ap-bt" data-g="arts-and-making">Arts and making</button><button type="button" role="tab" class="ap-bt" data-g="outdoors">Outdoors</button><button type="button" role="tab" class="ap-bt" data-g="learn-and-chat">Learn and chat</button></nav></div><div class="ap-body"><div class="ap-g on" id="ag-active"><h4>Active</h4><div class="ap-chips"><button type="button" class="ap-c" style="--i:0;--k:0" data-p="padel" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true"><svg class="pdl" viewBox="0 0 32 32" aria-hidden="true"><path d="M17.4 17.4l9.6 9.6" stroke="#8b93a8" stroke-width="4.4" stroke-linecap="round"/><path d="M22.8 22.8l4.2 4.2" stroke="#f1f3f8" stroke-width="4.4" stroke-linecap="round"/><path d="M15.2 19.2l4-4 2 2-4 4z" fill="#1b3f8f"/><ellipse cx="12.4" cy="12.4" rx="10" ry="9.4" transform="rotate(-45 12.4 12.4)" fill="#2f6fe0" stroke="#1b3f8f" stroke-width="1.6"/><g fill="#dbe7ff"><circle cx="9" cy="10" r="1"/><circle cx="12.4" cy="8.2" r="1"/><circle cx="15.8" cy="9.6" r="1"/><circle cx="8.4" cy="13.6" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="15.6" cy="13.4" r="1"/><circle cx="10.4" cy="16.6" r="1"/><circle cx="13.8" cy="16.2" r="1"/></g></svg></i><span class="ap-t">Padel</span></button><button type="button" class="ap-c" style="--i:1;--k:1" data-p="a run" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏃</i><span class="ap-t">Running</span></button><button type="button" class="ap-c" style="--i:2;--k:2" data-p="climbing" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🧗</i><span class="ap-t">Climbing</span></button><button type="button" class="ap-c" style="--i:3;--k:3" data-p="five-a-side" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">⚽</i><span class="ap-t">Five-a-side</span></button><button type="button" class="ap-c" style="--i:4;--k:4" data-p="badminton" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏸</i><span class="ap-t">Badminton</span></button><button type="button" class="ap-c" style="--i:5;--k:5" data-p="a ride" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🚴</i><span class="ap-t">Cycling</span></button><button type="button" class="ap-c" style="--i:6;--k:6" data-p="a swim" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏊</i><span class="ap-t">Swimming</span></button><button type="button" class="ap-c" style="--i:7;--k:7" data-p="yoga" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🧘</i><span class="ap-t">Yoga</span></button><button type="button" class="ap-c" style="--i:8;--k:8" data-p="the gym" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏋️</i><span class="ap-t">Gym</span></button><button type="button" class="ap-c" style="--i:9;--k:9" data-p="golf" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">⛳</i><span class="ap-t">Golf</span></button><button type="button" class="ap-c" style="--i:10;--k:10" data-p="basketball" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏀</i><span class="ap-t">Basketball</span></button><button type="button" class="ap-c" style="--i:11;--k:11" data-p="tennis" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎾</i><span class="ap-t">Tennis</span></button></div></div><div class="ap-g" id="ag-out-tonight"><h4>Out tonight</h4><div class="ap-chips"><button type="button" class="ap-c" style="--i:12;--k:0" data-p="a drink" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍻</i><span class="ap-t">Drinks</span></button><button type="button" class="ap-c" style="--i:13;--k:1" data-p="a wine bar" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍷</i><span class="ap-t">Wine bar</span></button><button type="button" class="ap-c" style="--i:14;--k:2" data-p="dinner" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍽️</i><span class="ap-t">Dinner</span></button><button type="button" class="ap-c" style="--i:15;--k:3" data-p="a gig" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎸</i><span class="ap-t">Gigs</span></button><button type="button" class="ap-c" style="--i:16;--k:4" data-p="live music" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎷</i><span class="ap-t">Live music</span></button><button type="button" class="ap-c" style="--i:17;--k:5" data-p="comedy" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">😂</i><span class="ap-t">Comedy</span></button><button type="button" class="ap-c" style="--i:18;--k:6" data-p="karaoke" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎙️</i><span class="ap-t">Karaoke</span></button><button type="button" class="ap-c" style="--i:19;--k:7" data-p="dancing" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">💃</i><span class="ap-t">Dancing</span></button><button type="button" class="ap-c" style="--i:20;--k:8" data-p="a quiz" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🧠</i><span class="ap-t">Quiz night</span></button><button type="button" class="ap-c" style="--i:21;--k:9" data-p="bowling" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎳</i><span class="ap-t">Bowling</span></button><button type="button" class="ap-c" style="--i:22;--k:10" data-p="an escape room" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🔐</i><span class="ap-t">Escape rooms</span></button><button type="button" class="ap-c" style="--i:23;--k:11" data-p="something more" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">💜</i><span class="ap-t">Something more<span class="ap-18">18+</span></span></button></div></div><div class="ap-g" id="ag-food-and-drink"><h4>Food and drink</h4><div class="ap-chips"><button type="button" class="ap-c" style="--i:24;--k:0" data-p="a coffee" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">☕</i><span class="ap-t">Coffee</span></button><button type="button" class="ap-c" style="--i:25;--k:1" data-p="brunch" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🥞</i><span class="ap-t">Brunch</span></button><button type="button" class="ap-c" style="--i:26;--k:2" data-p="street food" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🌮</i><span class="ap-t">Street food</span></button><button type="button" class="ap-c" style="--i:27;--k:3" data-p="cocktails" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍸</i><span class="ap-t">Cocktails</span></button><button type="button" class="ap-c" style="--i:28;--k:4" data-p="ramen" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍜</i><span class="ap-t">Ramen</span></button><button type="button" class="ap-c" style="--i:29;--k:5" data-p="pizza" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍕</i><span class="ap-t">Pizza</span></button><button type="button" class="ap-c" style="--i:30;--k:6" data-p="a bakery run" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🥐</i><span class="ap-t">Bakery run</span></button><button type="button" class="ap-c" style="--i:31;--k:7" data-p="a supper club" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍲</i><span class="ap-t">Supper club</span></button><button type="button" class="ap-c" style="--i:32;--k:8" data-p="wine tasting" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍇</i><span class="ap-t">Wine tasting</span></button><button type="button" class="ap-c" style="--i:33;--k:9" data-p="tapas" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🥘</i><span class="ap-t">Tapas</span></button><button type="button" class="ap-c" style="--i:34;--k:10" data-p="afternoon tea" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🫖</i><span class="ap-t">Afternoon tea</span></button><button type="button" class="ap-c" style="--i:35;--k:11" data-p="sushi" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🍣</i><span class="ap-t">Sushi</span></button></div></div><div class="ap-g" id="ag-laid-back"><h4>Laid-back</h4><div class="ap-chips"><button type="button" class="ap-c" style="--i:36;--k:0" data-p="a film" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎬</i><span class="ap-t">Cinema</span></button><button type="button" class="ap-c" style="--i:37;--k:1" data-p="a museum" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏛️</i><span class="ap-t">Museums</span></button><button type="button" class="ap-c" style="--i:38;--k:2" data-p="book club" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">📚</i><span class="ap-t">Book club</span></button><button type="button" class="ap-c" style="--i:39;--k:3" data-p="board games" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎲</i><span class="ap-t">Board games</span></button><button type="button" class="ap-c" style="--i:40;--k:4" data-p="chess" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">♟️</i><span class="ap-t">Chess</span></button><button type="button" class="ap-c" style="--i:41;--k:5" data-p="gaming" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎮</i><span class="ap-t">Gaming</span></button><button type="button" class="ap-c" style="--i:42;--k:6" data-p="a dog walk" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🐕</i><span class="ap-t">Dog walks</span></button><button type="button" class="ap-c" style="--i:43;--k:7" data-p="a picnic" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🧺</i><span class="ap-t">Picnic</span></button><button type="button" class="ap-c" style="--i:44;--k:8" data-p="a market" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🛍️</i><span class="ap-t">Markets</span></button><button type="button" class="ap-c" style="--i:45;--k:9" data-p="the arcade" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🕹️</i><span class="ap-t">Arcade</span></button><button type="button" class="ap-c" style="--i:46;--k:10" data-p="a spa day" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🧖</i><span class="ap-t">Spa day</span></button><button type="button" class="ap-c" style="--i:47;--k:11" data-p="a bookshop browse" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">📕</i><span class="ap-t">Bookshops</span></button></div></div><div class="ap-g" id="ag-arts-and-making"><h4>Arts and making</h4><div class="ap-chips"><button type="button" class="ap-c" style="--i:48;--k:0" data-p="the theatre" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎭</i><span class="ap-t">Theatre</span></button><button type="button" class="ap-c" style="--i:49;--k:1" data-p="a gallery" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🖼️</i><span class="ap-t">Galleries</span></button><button type="button" class="ap-c" style="--i:50;--k:2" data-p="pottery" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏺</i><span class="ap-t">Pottery</span></button><button type="button" class="ap-c" style="--i:51;--k:3" data-p="a photo walk" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">📷</i><span class="ap-t">Photography</span></button><button type="button" class="ap-c" style="--i:52;--k:4" data-p="life drawing" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">✏️</i><span class="ap-t">Life drawing</span></button><button type="button" class="ap-c" style="--i:53;--k:5" data-p="a craft night" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🧶</i><span class="ap-t">Craft night</span></button><button type="button" class="ap-c" style="--i:54;--k:6" data-p="a poetry night" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">📝</i><span class="ap-t">Poetry night</span></button><button type="button" class="ap-c" style="--i:55;--k:7" data-p="painting" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎨</i><span class="ap-t">Painting</span></button><button type="button" class="ap-c" style="--i:56;--k:8" data-p="a dance class" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🩰</i><span class="ap-t">Dance class</span></button><button type="button" class="ap-c" style="--i:57;--k:9" data-p="film club" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎞️</i><span class="ap-t">Film club</span></button><button type="button" class="ap-c" style="--i:58;--k:10" data-p="a music jam" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎹</i><span class="ap-t">Music jam</span></button><button type="button" class="ap-c" style="--i:59;--k:11" data-p="choir" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎼</i><span class="ap-t">Choir</span></button></div></div><div class="ap-g" id="ag-outdoors"><h4>Outdoors</h4><div class="ap-chips"><button type="button" class="ap-c" style="--i:60;--k:0" data-p="a walk" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🚶</i><span class="ap-t">Walks</span></button><button type="button" class="ap-c" style="--i:61;--k:1" data-p="a hike" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🥾</i><span class="ap-t">Hiking</span></button><button type="button" class="ap-c" style="--i:62;--k:2" data-p="a wild swim" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🌊</i><span class="ap-t">Wild swimming</span></button><button type="button" class="ap-c" style="--i:63;--k:3" data-p="paddleboarding" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏄</i><span class="ap-t">Paddleboarding</span></button><button type="button" class="ap-c" style="--i:64;--k:4" data-p="kayaking" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🛶</i><span class="ap-t">Kayaking</span></button><button type="button" class="ap-c" style="--i:65;--k:5" data-p="stargazing" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🔭</i><span class="ap-t">Stargazing</span></button><button type="button" class="ap-c" style="--i:66;--k:6" data-p="a day trip" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🚆</i><span class="ap-t">Day trip</span></button><button type="button" class="ap-c" style="--i:67;--k:7" data-p="gardening" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🌱</i><span class="ap-t">Gardening</span></button><button type="button" class="ap-c" style="--i:68;--k:8" data-p="birdwatching" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🐦</i><span class="ap-t">Birdwatching</span></button><button type="button" class="ap-c" style="--i:69;--k:9" data-p="camping" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">⛺</i><span class="ap-t">Camping</span></button><button type="button" class="ap-c" style="--i:70;--k:10" data-p="fishing" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎣</i><span class="ap-t">Fishing</span></button><button type="button" class="ap-c" style="--i:71;--k:11" data-p="a sunset walk" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🌇</i><span class="ap-t">Sunset walk</span></button></div></div><div class="ap-g" id="ag-learn-and-chat"><h4>Learn and chat</h4><div class="ap-chips"><button type="button" class="ap-c" style="--i:72;--k:0" data-p="a language swap" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🗣️</i><span class="ap-t">Language swap</span></button><button type="button" class="ap-c" style="--i:73;--k:1" data-p="a talk" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🎓</i><span class="ap-t">Talks</span></button><button type="button" class="ap-c" style="--i:74;--k:2" data-p="co-working" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">💻</i><span class="ap-t">Co-working</span></button><button type="button" class="ap-c" style="--i:75;--k:3" data-p="a book swap" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">📖</i><span class="ap-t">Book swap</span></button><button type="button" class="ap-c" style="--i:76;--k:4" data-p="a cooking class" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🧑‍🍳</i><span class="ap-t">Cooking class</span></button><button type="button" class="ap-c" style="--i:77;--k:5" data-p="coding club" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🧑‍💻</i><span class="ap-t">Coding club</span></button><button type="button" class="ap-c" style="--i:78;--k:6" data-p="a science talk" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🔬</i><span class="ap-t">Science talks</span></button><button type="button" class="ap-c" style="--i:79;--k:7" data-p="a debate night" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">💬</i><span class="ap-t">Debate night</span></button><button type="button" class="ap-c" style="--i:80;--k:8" data-p="a history walk" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🏰</i><span class="ap-t">History walks</span></button><button type="button" class="ap-c" style="--i:81;--k:9" data-p="a money chat" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">📈</i><span class="ap-t">Money chat</span></button><button type="button" class="ap-c" style="--i:82;--k:10" data-p="mindfulness" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🌿</i><span class="ap-t">Mindfulness</span></button><button type="button" class="ap-c" style="--i:83;--k:11" data-p="volunteering" aria-pressed="false"><span class="ap-ck" aria-hidden="true"></span><i aria-hidden="true">🤝</i><span class="ap-t">Volunteering</span></button></div></div></div><div class="ap-foot"><p class="ap-count" aria-live="polite">Pick a few to see what happens.</p><button type="button" class="ap-cta">See what happens</button></div><div class="ap-done" aria-live="polite"><h3>You won’t be doing it alone.</h3><p class="ad-sub">Switch on when you’re free, and Everl tells you when someone nearby is up for the same thing.</p><div class="ad-stack"></div><p class="ad-note">An example of what you’ll see when you switch on.</p><p class="ad-priv"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>Nobody knows you’re on Everl unless you both say yes. Done with it? Delete it, and it’s gone.</span></p><div class="ad-act"><div class="badges"><a class="badge ljb" href="#get"><span><b>Join the Leeds list</b></span></a></div></div></div></div></div>
 
-<!-- STORY (Eren 13:08): four hours free in a new city -->
+
 <section class="stry" aria-label="Four hours free in a new city">
   <div class="st-scr st-a"><div class="st-c"><div class="st-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Four hours free</div><h2 class="st-h">New city. Nobody to call. <span class="d">What do you do?</span></h2><p class="st-sub">You’re in a coffee shop on your own, and your friends are miles away. Normally you’d scroll until it’s time to go.</p></div></div>
   <div class="st-gap" aria-hidden="true"></div>
@@ -2412,7 +2438,7 @@ html body .site .cmp2 .side.them h3,html body footer b{text-transform:none!impor
   <div class="st-gap2" aria-hidden="true"></div>
 </section>
 
-<!-- 3 HOW (Eren's steps, real screens) -->
+
 <section class="how2 sec" id="how"><div class="in">
   <div class="head rv"><span class="eyb">How it works</span><h2 class="h2">How Everl works</h2><p class="lead">Not a feed of strangers to swipe through. Not endless chats to get through. Switch on when you’re free. Everl tells you when someone nearby is up for the same thing as you.</p></div>
   <div class="hw" aria-roledescription="carousel"><div class="hw-stage"><div class="hw-dots hw-seg" role="tablist" aria-label="How Everl works steps"><span class="hw-thumb" aria-hidden="true"><i></i></span><button type="button" class="hw-dot" data-i="0"><span class="hw-dn">1</span>Switch on</button><button type="button" class="hw-dot" data-i="1"><span class="hw-dn">2</span>Join a room</button><button type="button" class="hw-dot" data-i="2"><span class="hw-dn">3</span>Meet</button></div><button type="button" class="hw-ph" data-i="0" aria-label="Step 1: Switch on when you’re free"><span class="hw-dev"><span class="hw-glass"><span class="hw-island"></span><img src="/everlweb/img/step1-start-leeds1129-402.webp" alt="" decoding="async"><div class="lcard" aria-hidden="true"><div class="hid"><b>You’re hidden</b><span>Switch on when you’re in the mood</span></div><div class="onl"><b>You’re on</b><span>Live until 21:10, then you’re hidden</span></div><span class="pill">◷ Maybe later</span><span class="tg"></span></div></span></span><span class="hw-shadow"></span></button><button type="button" class="hw-ph" data-i="1" aria-label="Step 2: Join a room, or start your own"><span class="hw-dev"><span class="hw-glass"><span class="hw-island"></span><img src="/everlweb/img/s-rooms-v2.jpg" alt="" decoding="async" loading="lazy" decoding="async"></span></span><span class="hw-shadow"></span></button><button type="button" class="hw-ph" data-i="2" aria-label="Step 3: Both say yes, then meet"><span class="hw-dev"><span class="hw-glass"><span class="hw-island"></span><img src="/everlweb/img/s-route-leeds1129.jpg" alt="" decoding="async" loading="lazy" decoding="async"></span></span><span class="hw-shadow"></span></button><span class="hw-floor"></span></div><div class="hw-caps" aria-live="polite"><div class="hw-cap" data-i="0"><h3><span class="hw-n">1</span>Switch on when you’re free</h3><p>Pick what you’re into, like a drink, a run or board games. When you’re free, switch on and people nearby who want the same can find you.</p></div><div class="hw-cap" data-i="1" hidden><h3><span class="hw-n">2</span>Join a room, or start your own</h3><p>Plans pop up at real places near you, like padel at six or drinks at eight. Join one, or open your own for as many people as it needs.</p></div><div class="hw-cap" data-i="2" hidden><h3><span class="hw-n">3</span>Both say yes, then meet</h3><p>When someone’s up for the same thing, you both get a quiet ping. If it’s mutual, you agree where to meet and Everl guides you both there.</p></div></div></div>
@@ -2428,7 +2454,7 @@ html body .site .cmp2 .side.them h3,html body footer b{text-transform:none!impor
   </div>
 </div></section>
 
-<!-- COMPARISON (Eren's pairs, Swap style) -->
+
 <section class="cmp2 sec" id="compare"><div class="in">
   <div class="head rv"><span class="eyb dk">Why Everl</span><h2 class="h2">The app that gets you off your phone.</h2><p class="lead">Other apps keep you chatting for weeks and you never meet. Everl skips straight to the hello.</p></div>
   <div class="vs rv">
@@ -2516,7 +2542,7 @@ html body .site .cmp2 .side.them h3,html body footer b{text-transform:none!impor
   document.getElementById('closeOv').onclick=function(){ov.hidden=true};ov.onclick=function(e){if(e.target===ov)ov.hidden=true};
   document.addEventListener('keydown',function(e){if(e.key==='Escape')ov.hidden=true});
   // on phones, store buttons go straight to the store link instead of scrolling
-  if(matchMedia('(pointer:coarse)').matches){ document.querySelectorAll('a.store, .badge:not([data-store])').forEach(function(a){ a.href='https://everl.com/app'; }); }
+  if(matchMedia('(pointer:coarse)').matches){ var evs=/Android/i.test(navigator.userAgent)?'https://play.google.com/store/apps/details?id=com.everl.app':/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)?'https://apps.apple.com/gb/app/id6839644477':''; if(evs)document.querySelectorAll('a.store, .badge:not([data-store])').forEach(function(a){ if(!/list/i.test(a.textContent))a.href=evs; }); }
   // photo row on phones: start centred on the tallest photo so the wave is balanced
   (function(){ var r=document.querySelector('.photos2'); if(!r) return;
     function c(){ if(r.scrollWidth<=r.clientWidth) return; var m=r.children[Math.floor(r.children.length/2)]; r.scrollLeft=m.offsetLeft-(r.clientWidth-m.offsetWidth)/2; }
@@ -2630,11 +2656,11 @@ bts.forEach(function(b){b.addEventListener('click',function(){show(b.dataset.g)}
 var x0=null;body.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});body.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)<60)return;var i=bts.findIndex(function(b){return b.classList.contains('on')});var n=i+(dx<0?1:-1);if(n>=0&&n<bts.length)show(bts[n].dataset.g)},{passive:true});
 p.addEventListener('toggle',function(e){if(e.newState==='open')show('active')})})();</script><script>(function(){var b=document.querySelector('#allacts .ap-bar');if(!b)return;function f(){b.classList.toggle('at-end',b.scrollLeft+b.clientWidth>=b.scrollWidth-2)}b.addEventListener('scroll',f,{passive:true});addEventListener('resize',f);var p=document.getElementById('allacts');p&&p.addEventListener('toggle',function(){setTimeout(f,50)});f()})();</script><script>/*um-toggle*/(function(){var u=document.getElementById('up-for-more');if(!u)return;function on(){u.classList.add('on')}
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){on();return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(on,200);io.disconnect()}})},{threshold:0,rootMargin:'0px 0px -38% 0px'});io.observe(u.querySelector('.um-chip')||u)})();</script><script>/*typo (Aaron 30 Nov): tab labels get a hidden bold copy so they never shift; button and chip labels are wrapped so text-box-trim can apply. Runs after the 18+ label swaps.*/(function(){var go=function(){
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){setTimeout(on,200);io.disconnect()}})},{threshold:0,rootMargin:'0px 0px -38% 0px'});io.observe(u.querySelector('.um-chip')||u)})();</script><script>(function(){var go=function(){
 document.querySelectorAll('.hw-dot').forEach(function(b){[].slice.call(b.childNodes).forEach(function(n){var t=n.nodeType===3&&n.textContent.trim();if(!t)return;var w=document.createElement('span');w.className='tl tt';w.setAttribute('data-text',t);var i=document.createElement('span');i.textContent=t;w.appendChild(i);n.replaceWith(w)})});
 document.querySelectorAll('.um-go,.btn.dark,.upchip,.st-chip,.um-chip').forEach(function(b){[].slice.call(b.childNodes).forEach(function(n){if(n.nodeType===3&&n.textContent.trim()){var s=document.createElement('span');s.className='tt';s.textContent=n.textContent;n.replaceWith(s)}})})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script>
-<script>/*city-forms*/(function(){var RX=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;function msg(f){var em=f.querySelector("input[type=email]"),co=f.querySelector("input[name=consent]"),v=em.value.trim();return !v?["Enter your email address.",em]:!RX.test(v)?["Check your email. It should look like name@example.com.",em]:!co.checked?["Tick the 18+ box to join the list.",co]:["",null]}function paint(f){var m=msg(f),p=f.querySelector(".lf-msg");if(!p){p=document.createElement("p");p.className="lf-msg";p.setAttribute("role","alert");f.appendChild(p)}p.textContent=m[0];p.hidden=!m[0];[].forEach.call(f.querySelectorAll("input[type=email],input[name=consent]"),function(i){i.setAttribute("aria-invalid",i===m[1]?"true":"false")});return m}document.addEventListener("input",function(e){var f=e.target.form;if(f&&/^lform-/.test(f.id||"")&&f.dataset.tried)paint(f)},true);document.addEventListener("change",function(e){var f=e.target.form;if(f&&/^lform-/.test(f.id||"")&&f.dataset.tried)paint(f)},true);document.addEventListener("submit",function(e){var f=e.target;if(!f||!/^lform-/.test(f.id||""))return;e.preventDefault();e.stopImmediatePropagation();f.dataset.tried="1";var m=paint(f);if(m[1]){m[1].focus();return}delete f.dataset.tried;if(window.evInbox){evInbox("Leeds",f)}else{location.href="/everlweb/thank-you?from=cities&city=Leeds"}},true)})();</script><!--ev:bigstore--><style>/*30 Nov: desktop only. Bigger store buttons (hero, Get Everl) and a footer download strip with white buttons. Phones unchanged.*/@media (min-width:761px){
+<script>/*city-forms*/(function(){var RX=/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;function msg(f){var em=f.querySelector("input[type=email]"),co=f.querySelector("input[name=consent]"),v=em.value.trim();return !v?["Enter your email address.",em]:!RX.test(v)?["Check your email. It should look like name@example.com.",em]:!co.checked?["Tick the 18+ box to join the list.",co]:["",null]}function paint(f){var m=msg(f),p=f.querySelector(".lf-msg");if(!p){p=document.createElement("p");p.className="lf-msg";p.setAttribute("role","alert");f.appendChild(p)}p.textContent=m[0];p.hidden=!m[0];[].forEach.call(f.querySelectorAll("input[type=email],input[name=consent]"),function(i){i.setAttribute("aria-invalid",i===m[1]?"true":"false")});return m}document.addEventListener("input",function(e){var f=e.target.form;if(f&&/^lform-/.test(f.id||"")&&f.dataset.tried)paint(f)},true);document.addEventListener("change",function(e){var f=e.target.form;if(f&&/^lform-/.test(f.id||"")&&f.dataset.tried)paint(f)},true);document.addEventListener("submit",function(e){var f=e.target;if(!f||!/^lform-/.test(f.id||""))return;e.preventDefault();e.stopImmediatePropagation();f.dataset.tried="1";var m=paint(f);if(m[1]){m[1].focus();return}delete f.dataset.tried;if(window.evInbox){evInbox("Leeds",f)}else{location.href="/everlweb/thank-you?from=cities&city=Leeds"}},true)})();</script><!--ev:bigstore--><style>@media (min-width:761px){
 html body .nx .s1 .cap2 .badges.sb{gap:14px!important;margin-top:4px!important}
 html body .nx .s1 .cap2 .badges.sb .badge,html body .close .badges .badge,html body footer.f .fx-strip .badge{display:inline-flex!important;flex-direction:row!important;align-items:center!important;height:62px!important;min-width:200px!important;padding:0 24px 0 20px!important;gap:12px!important;border-radius:14px!important;justify-content:center!important;text-decoration:none!important;box-sizing:border-box!important}
 html body .nx .s1 .cap2 .badges.sb .badge svg,html body .close .badges .badge svg,html body footer.f .fx-strip .badge svg{width:28px!important;height:28px!important;flex:none!important}
@@ -2665,7 +2691,7 @@ new MutationObserver(sync).observe(d,{attributes:true,attributeFilter:['hidden']
 d.addEventListener('keydown',function(e){if(e.key!=='Tab')return;var f=[].slice.call(d.querySelectorAll('a[href],button:not([disabled])')).filter(function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});})();
 ;(function(){window.evInbox=function(city,f){var em='';try{em=(f&&f.querySelector('input[type=email]')||{}).value||''}catch(e){}
 var d=document.getElementById('evinbox');if(!d){d=document.createElement('dialog');d.id='evinbox';d.className='evib';d.setAttribute('aria-labelledby','evib-h');
-d.innerHTML='<div class="evib-c"><span class="evib-sw" aria-hidden="true"></span><h2 id="evib-h">Check your inbox.</h2><p class="evib-p"></p><p class="evib-s">Nothing there after a minute? Check junk, or <button type="button" class="evib-again">send it again</button>.</p><button type="button" class="evib-ok" autofocus>Done</button></div>';
+d.innerHTML='<div class="evib-c"><span class="evib-sw" aria-hidden="true"></span><h2 id="evib-h">Check your inbox.</h2><p class="evib-p"></p><p class="evib-s">Nothing there after a minute? Check junk, or <button type="button" class="evib-again">send it again</button>. Already confirmed this email? Then you’re on the list.</p><button type="button" class="evib-ok" autofocus>Done</button></div>';
 (document.querySelector('.site')||document.body).appendChild(d);
 d.querySelector('.evib-ok').addEventListener('click',function(){d.close()});
 d.querySelector('.evib-again').addEventListener('click',function(){d.close();var i=f&&f.querySelector('input[type=email]');i&&i.focus()});
@@ -2684,7 +2710,7 @@ try{f&&f.reset&&f.reset();f&&[].forEach.call(f.querySelectorAll('button[aria-bus
 ;(function(){function blk(){var g=document.getElementById('get');return g&&(g.querySelector('.in')||g)}
 function centre(smooth){var b=blk();if(!b)return false;var r=b.getBoundingClientRect(),vh=innerHeight,y=scrollY+r.top+r.height/2-vh/2;if(r.height>vh-40)y=scrollY+r.top-20;scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});return true}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!/#get$/.test(h))return;if(a.pathname!==location.pathname||!document.getElementById('get'))return;e.preventDefault();var d=document.getElementById('drawer');if(d&&!d.hidden){var x=d.querySelector('.dr-x');x&&x.click();setTimeout(function(){centre(true)},360)}else centre(true);history.replaceState(null,'','#get')},true);
-if(location.hash==='#get')addEventListener('load',function(){setTimeout(function(){centre(false)},60)})})();</script><!--/ev:polishjs--><!--ev:laws--><style>/*design laws 30 Nov 2026, PHONES ONLY, site-wide (Aaron's approved picks, board DqZ9Neoj): one store-pill style (law of similarity), safety points as plain rows (Pragnanz), join-the-list agreement line instead of a required tick (Tesler). Everl+ checkout keeps its tick on purpose*/
+if(location.hash==='#get')addEventListener('load',function(){setTimeout(function(){centre(false)},60)})})();</script><!--/ev:polishjs--><!--ev:laws--><style>
 @media (max-width:760px){
 html body .badges:not(.sb){display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;max-width:none!important;align-items:stretch!important;align-self:stretch!important}
 html body .badges:not(.sb) .badge{width:100%!important;height:56px!important;border-radius:99px!important;padding:0 24px!important;justify-content:center!important;gap:10px!important;background:#fff!important;color:#0b0f1c!important;border:0!important;box-shadow:none!important}
@@ -2710,7 +2736,7 @@ function lum(el){while(el&&el!==document.documentElement){var c=getComputedStyle
 function go(){var android=/Android/.test(navigator.userAgent);
 document.querySelectorAll('.badges:not(.sb)').forEach(function(w){if(lum(w.parentElement)>.6)w.classList.add('lw-light');w.querySelectorAll('.badge').forEach(function(b){var gp=!!b.querySelector('svg.gp');if(android===gp)b.classList.add('own');var t=b.querySelector('b');if(t)t.textContent=gp?'Get it on Google Play':'Download on the App Store'})});
 document.querySelectorAll('form:not(#pform) input[type=checkbox][name=consent][required]').forEach(function(c){var f=c.form,l=c.closest('.tick')||c.closest('label');if(!f||!l||f.querySelector('.lw-agree'))return;var btn=f.querySelector('button[type=submit],button:not([type])');if(!btn)return;c.checked=true;c.required=false;l.classList.add('lw-hid');var p=document.createElement('p');p.className='lw-agree';var lc=getComputedStyle(l);p.style.color=lc.color;p.style.order=lc.order;p.style.gridColumn='1 / -1';p.appendChild(document.createTextNode('By joining, you confirm you’re 18+ and agree to the '));var a=l.querySelectorAll('a');if(a.length>1){p.appendChild(a[0].cloneNode(true));p.appendChild(document.createTextNode(' and '));p.appendChild(a[1].cloneNode(true))}else{p.appendChild(document.createTextNode('Terms and Privacy policy'))}p.appendChild(document.createTextNode('.'));btn.insertAdjacentElement('afterend',p)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script><!--/ev:laws--><!--ev:colourfix--><style>/* colour check 30 Nov 2026 (board 6pgiTZ4A): contrast fixes, sitewide */
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script><!--/ev:laws--><!--ev:colourfix--><style>
 footer.f .fx-cols b,footer.f .fx-bot .copy,footer.f .fx-bot .co,footer.f .copy{color:#abb3c7!important}
 footer.f .fx-tag{color:#c5ccdf!important}
 .nx .s2 .note,.nx .s2 .note span{color:#c5ccdf!important}
@@ -2742,7 +2768,7 @@ var hn=document.querySelector('.s1 nav.hn');if(hn){var fl=hn.cloneNode(true);fl.
 var om=hn.querySelector('.mnu'),cm=fl.querySelector('.mnu');if(cm&&om)cm.addEventListener('click',function(e){e.preventDefault();om.click()});
 (document.querySelector('.site')||document.body).appendChild(fl);var ly=scrollY,tk=false,setOn=function(on){fl.classList.toggle('on',on);fl.setAttribute('aria-hidden',on?'false':'true');fl.querySelectorAll('a,button').forEach(function(x){x.tabIndex=on?0:-1})};
 addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){tk=false;var y=scrollY;if(y<innerHeight*.9)setOn(false);else if(y<ly-6)setOn(true);else if(y>ly+6)setOn(false);if(Math.abs(y-ly)>6)ly=y})},{passive:true})}
-})();</script><!--/ev:mobjs--><!--ev:cue--><style>.cue{display:none}@media (max-width:700px){.cue-on .cue{display:flex;justify-content:center;height:36px;align-items:flex-end;color:#fff;transition:opacity .3s}.cue-on .cue a{color:inherit;display:flex;padding:4px 14px;filter:drop-shadow(0 0 4px rgba(0,0,0,.35))}.cue-on .cue svg{width:22px;height:22px;animation:cueb 2s ease-in-out infinite}@keyframes cueb{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(4px);opacity:.7}}.nx .s1.has-cue .cap{transform:translateY(-36px)}.cue-on .cue.gone{opacity:0;pointer-events:none}}@media (prefers-reduced-motion:reduce){.cue-on .cue svg{animation:none}}</style><script>/*cue: phone scroll chevron*/(function(){var s=document.querySelector(".nx .s1"),c=s&&s.querySelector(".cap2");if(!c){s=document.querySelector("header.hero");c=s&&s.querySelector(".in.body .copy");if(c&&s.offsetHeight<innerHeight*.85)c=null}if(!c||c.querySelector(".cue"))return;var d=document.createElement("div");d.className="cue";d.innerHTML='<a href="#" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';d.firstChild.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:s.getBoundingClientRect().bottom+scrollY,behavior:"smooth"})});c.appendChild(d);s.classList.add("has-cue","cue-on");addEventListener("scroll",function(){d.classList.toggle("gone",scrollY>40)},{passive:true})})();</script><!--/ev:cue--><!--ev:qrpop--><style>/* store QR pop-up v3 (30 Nov): calmer. One heading, one line, the store switch, the code, one fallback link. Same night card as the check-your-inbox pop-up */
+})();</script><!--/ev:mobjs--><!--ev:cue--><style>.cue{display:none}@media (max-width:700px){.cue-on .cue{display:flex;justify-content:center;height:36px;align-items:flex-end;color:#fff;transition:opacity .3s}.cue-on .cue a{color:inherit;display:flex;padding:4px 14px;filter:drop-shadow(0 0 4px rgba(0,0,0,.35))}.cue-on .cue svg{width:22px;height:22px;animation:cueb 2s ease-in-out infinite}@keyframes cueb{0%,100%{transform:translateY(0);opacity:.95}50%{transform:translateY(4px);opacity:.7}}.nx .s1.has-cue .cap{transform:translateY(-36px)}.cue-on .cue.gone{opacity:0;pointer-events:none}}@media (prefers-reduced-motion:reduce){.cue-on .cue svg{animation:none}}</style><script>/*cue: phone scroll chevron*/(function(){var s=document.querySelector(".nx .s1"),c=s&&s.querySelector(".cap2");if(!c){s=document.querySelector("header.hero");c=s&&s.querySelector(".in.body .copy");if(c&&s.offsetHeight<innerHeight*.85)c=null}if(!c||c.querySelector(".cue"))return;var d=document.createElement("div");d.className="cue";d.innerHTML='<a href="#" aria-label="Scroll down"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>';d.firstChild.addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:s.getBoundingClientRect().bottom+scrollY,behavior:"smooth"})});c.appendChild(d);s.classList.add("has-cue","cue-on");addEventListener("scroll",function(){d.classList.toggle("gone",scrollY>40)},{passive:true})})();</script><!--/ev:cue--><!--ev:qrpop--><style>
 dialog.qrp{border:0;padding:0;margin:auto;background:transparent;color:#fff;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:visible;font-family:Geist,system-ui,sans-serif}
 dialog.qrp::backdrop{background:rgba(5,7,12,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 dialog.qrp[open] .qrp-c{animation:qrpIn .32s cubic-bezier(.2,.8,.2,1)}
@@ -2788,7 +2814,7 @@ d.querySelector('.qrp-x').addEventListener('click',function(){d.close()});
 d.addEventListener('click',function(e){if(e.target===d)d.close()});
 d.addEventListener('close',function(){if(last&&last.focus)last.focus()});
 })()</script><!--/ev:qrpop--><!--ev:send--><style>.ev-err{margin:12px 0 0;font:500 14px/1.45 Geist,system-ui,sans-serif;color:#ff8a80;text-align:center}.ev-err:empty{display:none}</style>
-<script>/*send (30 Nov): on everl.com, sign-ups go to Eren's /api/waitlist and Help messages to /api/support, in the same format as his own form, before the pop-up shows. mockups94 and the local preview have no back-end, so they stay preview-only.*/
+<script>
 (function(){var h=location.hostname,W=window;if(/(^|\.)mockups94\.xyz$/.test(h)||location.port==='8877'||location.protocol==='file:')return;
 function btn(f,on){var b=f&&f.querySelector('button[type=submit],button:not([type])');if(!b)return;if(on){if(!b.dataset.evLabel)b.dataset.evLabel=b.textContent;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent='Sending…'}else{b.disabled=false;b.removeAttribute('aria-busy');if(b.dataset.evLabel)b.textContent=b.dataset.evLabel}}
 function src(){if(/[?&]utm_/.test(location.search))return location.search.slice(0,500);try{var a=JSON.parse(sessionStorage.getItem('ev_attr')||'{}'),q=new URLSearchParams(a).toString();return q?('?'+q).slice(0,500):''}catch(e){return ''}}
@@ -2805,7 +2831,7 @@ function go(){
  var SE=W.evSent;if(SE&&!SE._ev){W.evSent=function(f){var g=function(n){var x=f.querySelector('[name="'+n+'"]');return x?x.value.trim():''},t=f.querySelector('input[name=topic]:checked'),M={'Account':'account','Billing & membership':'billing','Refund':'refund','Safety':'safety','Something else':'other'};say(f,'');btn(f,true);
   post('/api/support',{email:g('email'),message:g('message'),category:M[t?t.value:'']||'other'}).then(function(d){btn(f,false);if(d.ok){SE(f)}else{say(f,(d.error||'That didn’t send.')+(d.error?'':' Please try again, or email hello@everl.com.'))}})};W.evSent._ev=1}
 }
-go();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);addEventListener('load',go)})();</script><!--/ev:send--><!--ev:closefit--><style>@media (min-width:900px){.site .close{padding-bottom:clamp(230px,19vw,300px)!important}.site .close::before{height:min(44vw,600px)!important;background-position:50% 46%!important}}</style><!--/ev:closefit--><!--ev:soon--><style>/* store buttons, coming soon (30 Nov, approved board 1MiDtrsD): night card with an email list for this page's city; shown until STORES_LIVE */
+go();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);addEventListener('load',go)})();</script><!--/ev:send--><!--ev:closefit--><style>@media (min-width:900px){.site .close{padding-bottom:clamp(230px,19vw,300px)!important}.site .close::before{height:min(44vw,600px)!important;background-position:50% 46%!important}}</style><!--/ev:closefit--><!--ev:soon--><style>
 .qsoon .qrp-c{padding:32px 28px 28px;text-align:left}
 .qsoon .qs-sw{display:block;width:44px;height:26px;border-radius:99px;background:#34C759;position:relative;margin:0 0 20px}
 .qsoon .qs-sw::after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:#fff}
@@ -2842,7 +2868,7 @@ var slot=d.querySelector('.qs-ts'),KEY=slot&&slot.getAttribute('data-key'),LIVE=
 function gotTok(x){tok=x||'';if(pend){var q=pend;pend=null;clearTimeout(tmo);q()}}
 function ts(){if(!LIVE||!KEY||wid!==null)return;var r=function(){if(wid!==null||!W.turnstile)return;try{wid=W.turnstile.render(slot,{sitekey:KEY,size:'flexible',appearance:'interaction-only',theme:'auto',callback:gotTok,'expired-callback':function(){tok=''},'error-callback':function(){tok='';if(pend){var q=pend;pend=null;clearTimeout(tmo);q()}}})}catch(_){}};
  if(W.turnstile)r();else{var o=W.evQsTs;W.evQsTs=function(){o&&o();r()};if(!document.querySelector('script[src*="turnstile/v0/api.js"]')){var sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=evQsTs';sc.async=true;document.head.appendChild(sc)}else{var iv=setInterval(function(){if(W.turnstile){clearInterval(iv);r()}},300);setTimeout(function(){clearInterval(iv)},15000)}}}
-function done(em){h.textContent='You’re on the '+C+' list.';t.innerHTML='We’ve sent a link to<br><b></b>.<br>Tap it to confirm, and we’ll email you the day Everl is out.';t.querySelector('b').textContent=em;f.hidden=true;bk.hidden=false;d.querySelector('.qrp-c').focus();tr('store_soon_join',{store:store,city:C.toLowerCase(),page:location.pathname})}
+function done(em){h.textContent='You’re on the '+C+' list.';t.innerHTML='We’ve sent a link to<br><b></b>.<br>Tap it to confirm, and we’ll email you the day Everl is out. Already confirmed? You’re on the list.';t.querySelector('b').textContent=em;f.hidden=true;bk.hidden=false;d.querySelector('.qrp-c').focus();tr('store_soon_join',{store:store,city:C.toLowerCase(),page:location.pathname})}
 document.addEventListener('submit',function(e){if(e.target!==f)return;e.preventDefault();e.stopImmediatePropagation();var i=f.querySelector('#qsem');if(!f.checkValidity()){i.reportValidity();return}
  var em=i.value.trim();if(!/(^|\.)everl\.com$/.test(location.hostname)){done(em);return}
  var a=new Uint8Array(8),q='';try{crypto.getRandomValues(a)}catch(x){}
@@ -2853,4 +2879,5 @@ document.addEventListener('submit',function(e){if(e.target!==f)return;e.preventD
  .then(function(r){return r.json().catch(function(){return {}}).then(function(j){return (r.ok&&j&&j.ok)?j:{ok:false,error:j&&j.error}})},function(){return {ok:false}})
  .then(function(j){go.disabled=false;go.removeAttribute('aria-busy');go.textContent='Tell me when it’s out';if(j.ok)done(em);else{err.textContent=j.error||'That didn’t go through. Please try again.';tr('join_failed',{error:String(j.error||'network').slice(0,80),page:location.pathname})}if(wid!==null&&W.turnstile){try{W.turnstile.reset(wid)}catch(_){}tok=''}})};
  if(tok||!KEY||!LIVE){send()}else{ts();pend=send;tmo=setTimeout(function(){if(pend){pend=null;tr('join_blocked',{reason:'turnstile_timeout',form:'qsform',page:location.pathname});send()}},8000)}
-},true)})();</script><!--/ev:soon--><!--ev:stsw--><script>(function(){var b=document.querySelector('.stry .st-b');if(!b)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('arr');return}var f=function(){b.classList.toggle('arr',b.getBoundingClientRect().top<innerHeight*.35)};addEventListener('scroll',f,{passive:true});f()})();</script><!--/ev:stsw--></body></html>
+},true)})();</script><!--/ev:soon--><!--ev:stsw--><script>(function(){var b=document.querySelector('.stry .st-b');if(!b)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('arr');return}var f=function(){b.classList.toggle('arr',b.getBoundingClientRect().top<innerHeight*.35)};addEventListener('scroll',f,{passive:true});f()})();</script><!--/ev:stsw--><style>p.why{grid-template-columns:minmax(0,1fr)!important}@media (max-width:760px){.site .wall .wn-join{padding:0 9px!important}.site .wall .wn-bar{gap:8px 6px!important}}.sq-chip p,.cmp2 .side li,.fcard p{-webkit-hyphens:manual!important;hyphens:manual!important}@media (max-width:600px){.lead,.faq details p{-webkit-hyphens:manual!important;hyphens:manual!important}}</style>
+</body></html>
