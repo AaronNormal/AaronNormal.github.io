@@ -2879,7 +2879,7 @@ function go(){
  var SE=W.evSent;if(SE&&!SE._ev){W.evSent=function(f){var g=function(n){var x=f.querySelector('[name="'+n+'"]');return x?x.value.trim():''},t=f.querySelector('input[name=topic]:checked'),M={'Account':'account','Billing & membership':'billing','Refund':'refund','Safety':'safety','Something else':'other'};say(f,'');btn(f,true);
   post('/api/support',{email:g('email'),message:g('message'),category:M[t?t.value:'']||'other'}).then(function(d){btn(f,false);if(d.ok){SE(f)}else{say(f,(d.error||'That didn’t send.')+(d.error?'':' Please try again, or email hello@everl.com.'))}})};W.evSent._ev=1}
 }
-go();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);addEventListener('load',go)})();</script><!--/ev:send--><!--ev:soon--><style>/* store buttons, coming soon (30 Nov, approved board 1MiDtrsD): night card with an email list for this page's city; shown until STORES_LIVE */
+go();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);addEventListener('load',go)})();</script><!--/ev:send--><!--ev:closefit--><style>@media (min-width:900px){.site .close{padding-bottom:clamp(230px,19vw,300px)!important}.site .close::before{height:min(44vw,600px)!important;background-position:50% 46%!important}}</style><!--/ev:closefit--><!--ev:soon--><style>/* store buttons, coming soon (30 Nov, approved board 1MiDtrsD): night card with an email list for this page's city; shown until STORES_LIVE */
 .qsoon .qrp-c{padding:32px 28px 28px;text-align:left}
 .qsoon .qs-sw{display:block;width:44px;height:26px;border-radius:99px;background:#34C759;position:relative;margin:0 0 20px}
 .qsoon .qs-sw::after{content:"";position:absolute;top:3px;left:21px;width:20px;height:20px;border-radius:50%;background:#fff}
