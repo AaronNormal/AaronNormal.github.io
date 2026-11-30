@@ -1294,7 +1294,33 @@ try{f&&f.reset&&f.reset();f&&[].forEach.call(f.querySelectorAll('button[aria-bus
 ;(function(){function blk(){var g=document.getElementById('get');return g&&(g.querySelector('.in')||g)}
 function centre(smooth){var b=blk();if(!b)return false;var r=b.getBoundingClientRect(),vh=innerHeight,y=scrollY+r.top+r.height/2-vh/2;if(r.height>vh-40)y=scrollY+r.top-20;scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});return true}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href');if(!/#get$/.test(h))return;if(a.pathname!==location.pathname||!document.getElementById('get'))return;e.preventDefault();var d=document.getElementById('drawer');if(d&&!d.hidden){var x=d.querySelector('.dr-x');x&&x.click();setTimeout(function(){centre(true)},360)}else centre(true);history.replaceState(null,'','#get')},true);
-if(location.hash==='#get')addEventListener('load',function(){setTimeout(function(){centre(false)},60)})})();</script><!--/ev:polishjs--><!--ev:mobjs--><script>(function(){if(!matchMedia('(max-width:760px)').matches)return;
+if(location.hash==='#get')addEventListener('load',function(){setTimeout(function(){centre(false)},60)})})();</script><!--/ev:polishjs--><!--ev:laws--><style>/*design laws 30 Nov 2026, PHONES ONLY, site-wide (Aaron's approved picks, board DqZ9Neoj): one store-pill style (law of similarity), safety points as plain rows (Pragnanz), join-the-list agreement line instead of a required tick (Tesler). Everl+ checkout keeps its tick on purpose*/
+@media (max-width:760px){
+html body .badges:not(.sb){display:flex!important;flex-direction:column!important;gap:10px!important;width:100%!important;max-width:none!important;align-items:stretch!important;align-self:stretch!important}
+html body .badges:not(.sb) .badge{width:100%!important;height:56px!important;border-radius:99px!important;padding:0 24px!important;justify-content:center!important;gap:10px!important;background:#fff!important;color:#0b0f1c!important;border:0!important;box-shadow:none!important}
+html body .badges:not(.sb).lw-light .badge{background:#0b0f1c!important;color:#fff!important}
+html body .badges:not(.sb) .badge.own{order:-1}
+html body .badges:not(.sb) .badge small{display:none!important}
+html body .badges:not(.sb) .badge span{display:block!important}
+html body .badges:not(.sb) .badge b{font:600 17px/1.1 Geist,system-ui,sans-serif!important;color:inherit!important;letter-spacing:0!important;text-transform:none!important}
+html body .badges:not(.sb) .badge svg{width:20px!important;height:20px!important;fill:currentColor}
+html body .cities3 .badges{margin-top:14px!important}
+html body .sq-cta{display:block!important;width:100%!important;max-width:none!important}
+html body .sqx .sq-chips{gap:26px!important}
+html body .sqx .sq-chip{background:none!important;border:0!important;padding:0!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;gap:14px!important;align-items:flex-start!important}
+html body .sqx .sq-ic{background:none!important;width:22px!important;height:22px!important;border-radius:0!important;margin-top:2px}
+html body .sqx .sq-ic svg{width:22px!important;height:22px!important}
+html body form .tick.lw-hid{display:none!important}
+html body form .lw-agree{display:block!important;font:400 13px/1.45 Geist,system-ui,sans-serif;opacity:.8;margin:2px 0 0;text-wrap:pretty}
+html body form .lw-agree a{color:inherit;text-decoration:underline;text-underline-offset:.2em}
+}
+.lw-agree{display:none}
+</style><script>/*laws: phones only. Store pills: full labels, own store first, black on light grounds. Join forms: agreement line replaces the required 18+/Terms tick (not the Everl+ checkout)*/(function(){if(!matchMedia('(max-width:760px)').matches)return;
+function lum(el){while(el&&el!==document.documentElement){var c=getComputedStyle(el);if(c.backgroundImage&&c.backgroundImage!=='none'&&c.backgroundImage.indexOf('url(')>-1)return 0;var m=c.backgroundColor.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5)){return (0.2126*m[0]+0.7152*m[1]+0.0722*m[2])/255}el=el.parentElement}return 1}
+function go(){var android=/Android/.test(navigator.userAgent);
+document.querySelectorAll('.badges:not(.sb)').forEach(function(w){if(lum(w.parentElement)>.6)w.classList.add('lw-light');w.querySelectorAll('.badge').forEach(function(b){var gp=!!b.querySelector('svg.gp');if(android===gp)b.classList.add('own');var t=b.querySelector('b');if(t)t.textContent=gp?'Get it on Google Play':'Download on the App Store'})});
+document.querySelectorAll('form:not(#pform) input[type=checkbox][name=consent][required]').forEach(function(c){var f=c.form,l=c.closest('.tick')||c.closest('label');if(!f||!l||f.querySelector('.lw-agree'))return;var btn=f.querySelector('button[type=submit],button:not([type])');if(!btn)return;c.checked=true;c.required=false;l.classList.add('lw-hid');var p=document.createElement('p');p.className='lw-agree';var lc=getComputedStyle(l);p.style.color=lc.color;p.style.order=lc.order;p.style.gridColumn='1 / -1';p.appendChild(document.createTextNode('By joining, you confirm you’re 18+ and agree to the '));var a=l.querySelectorAll('a');if(a.length>1){p.appendChild(a[0].cloneNode(true));p.appendChild(document.createTextNode(' and '));p.appendChild(a[1].cloneNode(true))}else{p.appendChild(document.createTextNode('Terms and Privacy policy'))}p.appendChild(document.createTextNode('.'));btn.insertAdjacentElement('afterend',p)})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()</script><!--/ev:laws--><!--ev:mobjs--><script>(function(){if(!matchMedia('(max-width:760px)').matches)return;
 var dock=document.getElementById('dock'),seen=new Set();
 if(dock&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});dock.classList.toggle('evh',seen.size>0)});document.querySelectorAll('.badges,a.req,a.hget,.close .btn,footer.f,#cform').forEach(function(el){if(!el.closest('#dock'))io.observe(el)})}
 document.querySelectorAll('.scr .loc').forEach(function(l){l.innerHTML=l.innerHTML.replace(/[A-Z][A-Z\u2019']+/g,function(w){return w[0]+w.slice(1).toLowerCase()})});
