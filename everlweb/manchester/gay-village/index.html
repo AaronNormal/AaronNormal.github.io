@@ -1626,6 +1626,15 @@ var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And shared 
 var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; DEANSGATE, MANCHESTER';
 var c=document.querySelector('#get h2');if(c)c.textContent='Next time at the next table, you’ll both know.';
 var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-md]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-md','1');n.querySelector('summary').textContent='Where’s good for a first date in Manchester?';n.querySelector('p').textContent='Anywhere busy and easy to leave: a bar off Deansgate, a wine bar in the Northern Quarter or a canal-side pub in Castlefield. You always choose where you meet.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
+},0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>/*mn18: /men page wording on the 18+ homepage copy, always the gay version (30 Nov). Runs after the other 18+ scripts.*/(function(){if(!/\/men\/?$/.test(location.pathname))return;var R=document.documentElement;R.classList.add('mnpage');
+var go=function(){setTimeout(function(){if(!R.classList.contains('hero-18'))return;var G=R.classList.contains('hero-gay');
+var h=document.querySelector('.nx .s1 h1');var pl=document.querySelector('.nx .s1 .pill18');if(pl)pl.parentNode.removeChild(pl);if(h&&h.querySelector('.l')){h.className=''}else if(h&&h.classList.contains('h18')){h.className='';h.innerHTML='Meet the guy '+'<span class="dim">who&rsquo;s looking too.</span>'}var ld=document.querySelector('.nx .s1 .lead');if(ld){ld.innerHTML=ld.innerHTML.replace('when someone nearby is','when a guy nearby is').replace('who&rsquo;s near and up','which guy nearby is up').replace('who’s near and up','which guy nearby is up')}
+var t=document.querySelector('.nx .s4 h3');if(t)t.innerHTML='You saw him. He saw you.'+'<br><span class="d">'+'Neither of you said hi.'+'</span>';
+var l4=document.querySelector('.nx .s4 .loc');if(l4)l4.innerHTML='&#x1F4CD; PICCADILLY, MANCHESTER';
+var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And finally said hi.';
+var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; PICCADILLY, MANCHESTER';
+var c=document.querySelector('#get h2');if(c)c.textContent='Next time, you’ll both say hi.';
+var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-mn]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-mn','1');n.querySelector('summary').textContent='Can I use it if I’m not out?';n.querySelector('p').textContent='Yes. There’s no profile, no photo and no name, and nobody sees what you’re looking for unless you both say yes.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
 },0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><!--/ev:story18--><!--ev:hook--><script>/*hook: match the ad's story (insights i24)*/(function(){try{var q=new URLSearchParams(location.search),k=((q.get('hook')||'')+' '+(q.get('utm_content')||'')).toLowerCase();
 var M=/\/men(\.html|\/)?$/.test(location.pathname)||document.documentElement.classList.contains('hero-gay');var H=[[/neutral_walkedpast|samestreet|same_street/,['Same street.','Same minute.']],[/sametable|same_table|twotables/,['The best night out','is two tables away.']],[/walkedpast|walked_past|walked-past|lookup/,['You&rsquo;ve probably already','walked past them.']],[/henoticed|he_noticed/,M?['He noticed','you first.']:['You noticed them.','Maybe they noticed you.']],[/didhethink|did_he_think/,M?['Did he think','it too?']:['You noticed them.','Maybe they noticed you.']],[/noticed|didthey/,['You noticed them.','Maybe they noticed you.']],[/nevermet|never_met/,['You&rsquo;ve never met.','You might <span class="tn">tonight</span>.']]];
 var hit=null;H.forEach(function(h){if(!hit&&h[0].test(k))hit=h[1]});if(!hit)return;
@@ -2361,6 +2370,15 @@ html.mdpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/
 html.mdpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
 html.mdpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/md18-yes-m-1130.webp);background-position:50% 0}
 html.mdpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/md18-gyes-m-1130.webp);background-position:50% 0}
+}
+
+/* /men page (30 Nov): same build as Gay Village, always the gay version. Hero = the /b men catching each other's eye across a Piccadilly bar; said yes = laughing together at the bar */
+html.mnpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/mn18-saw-w-1130.webp)!important;background-size:cover!important;background-position:50% 20%!important}
+html.mnpage.hero-18 .nx .s5{--img:url(/everlweb/img/mn18-yes-w-1130.webp);background-position:50% 30%}
+@media (max-width:700px){
+html.mnpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/mn18-saw-m-1130b.webp)!important;background-size:cover!important;background-position:50% 0!important}
+html.mnpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
+html.mnpage.hero-18 .nx .s5{--img:url(/everlweb/img/mn18-yes-m-1130.webp);background-position:50% 0}
 }
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
