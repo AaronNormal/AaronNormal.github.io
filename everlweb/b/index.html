@@ -1598,7 +1598,16 @@ var who=by('Is Everl for straight');if(who&&G){who.querySelector('summary').text
 var far=by('Does Everl show how far');if(far)far.parentNode.removeChild(far);
 var order=[first,mk('Will anyone know I’m on it?','No. There are no profiles or photos, and you’re a codename until you both say yes. Nothing on your phone or bank says Everl.'),mk('What happens when it’s mutual?','You both get a quiet ping. You agree where to meet, and Everl guides you both there. If it isn’t mutual, nobody ever knows you looked.'),who,by('Do I need a profile'),by('How old'),by('Who can see where'),by('What if it'),by('Will there be anyone'),by('Is it free')];
 order.forEach(function(d){if(d){d.removeAttribute('open');F.appendChild(d)}});if(first)first.setAttribute('open','');var sc=F.querySelector('p.more,a.more,.help');}};
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><!--/ev:story18--><!--ev:hook--><script>/*hook: match the ad's story (insights i24)*/(function(){try{var q=new URLSearchParams(location.search),k=((q.get('hook')||'')+' '+(q.get('utm_content')||'')).toLowerCase();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>/*nq18: Northern Quarter page wording on the 18+ homepage copy (29 Nov). Runs after the other 18+ scripts.*/(function(){if(location.pathname.indexOf('northern-quarter')<0)return;var R=document.documentElement;R.classList.add('nqpage');
+var go=function(){setTimeout(function(){if(!R.classList.contains('hero-18'))return;var G=R.classList.contains('hero-gay');
+var h=document.querySelector('.nx .s1 h1');var pl=document.querySelector('.nx .s1 .pill18');if(pl)pl.parentNode.removeChild(pl);if(h&&h.querySelector('.l')){h.className=''}else if(h&&h.classList.contains('h18')){h.className='';h.innerHTML=(G?'You&rsquo;ve walked past him in the Northern Quarter. ':'You&rsquo;ve walked past them in the Northern Quarter. ')+'<span class="dim">You just didn&rsquo;t know it.</span>'}var ld=document.querySelector('.nx .s1 .lead');if(ld){ld.innerHTML=ld.innerHTML.replace('when someone nearby is','when someone in the Northern Quarter is').replace('who&rsquo;s near and up','who in the Northern Quarter is up').replace('who’s near and up','who in the Northern Quarter is up')}
+var t=document.querySelector('.nx .s4 h3');if(t)t.innerHTML=(G?'You caught his eye on Thomas Street.':'You swapped a smile at a bar on Thomas Street.')+'<br><span class="d">'+(G?'Then the night moved on.':'Then one of you left.')+'</span>';
+var l4=document.querySelector('.nx .s4 .loc');if(l4)l4.innerHTML='&#x1F4CD; THOMAS STREET, MANCHESTER';
+var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And met in the Northern Quarter that night.';
+var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; NORTHERN QUARTER, MANCHESTER';
+var c=document.querySelector('#get h2');if(c)c.textContent='Next time in the Northern Quarter, you’ll both know.';
+var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-nq]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-nq','1');n.querySelector('summary').textContent='Is the Northern Quarter good for a first meet?';n.querySelector('p').textContent='It’s one of the best: busy, central and full of places where you can have one drink and leave, or stay all evening.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
+},0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><!--/ev:story18--><!--ev:hook--><script>/*hook: match the ad's story (insights i24)*/(function(){try{var q=new URLSearchParams(location.search),k=((q.get('hook')||'')+' '+(q.get('utm_content')||'')).toLowerCase();
 var M=/\/men(\.html|\/)?$/.test(location.pathname)||document.documentElement.classList.contains('hero-gay');var H=[[/neutral_walkedpast|samestreet|same_street/,['Same street.','Same minute.']],[/sametable|same_table|twotables/,['The best night out','is two tables away.']],[/walkedpast|walked_past|walked-past|lookup/,['You&rsquo;ve probably already','walked past them.']],[/henoticed|he_noticed/,M?['He noticed','you first.']:['You noticed them.','Maybe they noticed you.']],[/didhethink|did_he_think/,M?['Did he think','it too?']:['You noticed them.','Maybe they noticed you.']],[/noticed|didthey/,['You noticed them.','Maybe they noticed you.']],[/nevermet|never_met/,['You&rsquo;ve never met.','You might <span class="tn">tonight</span>.']]];
 var hit=null;H.forEach(function(h){if(!hit&&h[0].test(k))hit=h[1]});if(!hit)return;
 var go=function(){var h1=document.querySelector('.hero h1,.nx .s1 h1');if(!h1)return;var nx=!!h1.closest('.nx');h1.innerHTML='<span class="l">'+hit[0]+'</span> <span class="l'+(nx?' dim':'')+'">'+hit[1]+'</span>';var ld=document.querySelector('.hero .lead,.nx .s1 .lead');if(ld)ld.innerHTML=(/walkedpast|walked_past|lookup/.test(k)&&!/neutral_walkedpast/.test(k)?'Look up. ':'')+'Everl quietly tells you when someone nearby is '+(M||document.documentElement.classList.contains('hero-18')?'looking too':'up for it too')+', and only when it&rsquo;s mutual.'};
@@ -2298,6 +2307,19 @@ html.sky-light:not(.hero-18) .nx .s1.sky .cap .lead,html.sky-light:not(.hero-18)
 @media (max-width:760px){
 html.sky-light:not(.hero-18) .nx .s1.sky{background:#0c1426!important}
 html.sky-light:not(.hero-18) .nx .s1.sky .skyw{-webkit-mask-image:none!important;mask-image:none!important}
+}
+
+/* Northern Quarter page (29 Nov): its own photos, same couples as /b. Hero on Thomas Street, "said yes" on Stevenson Square. */
+html.nqpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/nq18-pass-w-1129.webp)!important;background-size:cover!important;background-position:50% 70%!important}
+html.nqpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/nq18-gpass-w-1129.webp)!important;background-position:50% 45%!important}
+html.nqpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/nq18-yes-w-1129.webp);background-position:50% 35%}
+html.nqpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/nq18-gyes-w-1129.webp);background-position:50% 35%}
+@media (max-width:700px){
+html.nqpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/nq18-pass-m-1129.webp)!important;background-size:cover!important;background-position:50% 0!important}
+html.nqpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/nq18-gpass-m-1129.webp)!important;background-size:cover!important;background-position:50% 0!important}
+html.nqpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
+html.nqpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/nq18-yes-m-1129.webp);background-position:50% 0}
+html.nqpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/nq18-gyes-m-1129.webp);background-position:50% 0}
 }
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
