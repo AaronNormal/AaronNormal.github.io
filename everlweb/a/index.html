@@ -1570,7 +1570,7 @@ else{try{v=S&&S.getItem('ev_hero')}catch(e){}if(v!=='a'&&v!=='b')v=Math.random()
 try{S&&S.setItem('ev_hero',v)}catch(e){}
 window.EV_HERO=v;if(v==='b')document.documentElement.classList.add('hero-b');
 var adult=v==='b'&&(window.EV_HERO_FORCE==='b'||q.get('hero')==='b'||/dating|walkedpast|lookup|sametable|samestreet|nevermet|m4m|gay|village|henoticed|he_noticed|didhethink|did_he_think/.test(k));if(adult){document.documentElement.classList.add('hero-18');var nd=function(){document.documentElement.classList.remove('sky-light');var sk=document.querySelector('.s1.sky');if(sk)sk.classList.remove('m-day','m-dawn')};nd();document.addEventListener('DOMContentLoaded',nd);window.addEventListener('load',nd)}
-if(adult&&/m4m|gay|village|henoticed|he_noticed|didhethink|did_he_think|feedlads/.test(k))document.documentElement.classList.add('hero-gay');
+if(adult&&(window.EV_GAY_FORCE||/m4m|gay|village|henoticed|he_noticed|didhethink|did_he_think|feedlads/.test(k)))document.documentElement.classList.add('hero-gay');
 var apply=function(){var h=document.querySelector('header.hero'),nx=!h&&document.querySelector('.nx .s1');if(h&&v==='b'){h.style.setProperty('--hm','url(/everlweb/img/hero-m-glance-1116.webp)');h.style.setProperty('--hw','url(/everlweb/img/hero-w-glance-1920.webp)')}
  if((h||nx)&&adult){var t=(h||nx).querySelector('h1');if(t){t.className='h18';t.innerHTML='<span class="pre">The person you&rsquo;d have</span> <span class="big">walked right past <span class="tn">tonight</span>.</span>';var pl=document.createElement('span');pl.className='pill18';pl.innerHTML='<span class="sw18"></span>Something more, 18+';t.parentNode.insertBefore(pl,t)}}
  try{window.everlTrack&&window.everlTrack('hero_view',{hero:v})}catch(e){}};
@@ -1607,6 +1607,16 @@ var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And met in 
 var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; NORTHERN QUARTER, MANCHESTER';
 var c=document.querySelector('#get h2');if(c)c.textContent='Next time in the Northern Quarter, you’ll both know.';
 var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-nq]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-nq','1');n.querySelector('summary').textContent='Is the Northern Quarter good for a first meet?';n.querySelector('p').textContent='It’s one of the best: busy, central and full of places where you can have one drink and leave, or stay all evening.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
+},0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>/*gv18: Gay Village page wording on the 18+ homepage copy, always the gay version (30 Nov). Runs after the other 18+ scripts.*/(function(){if(location.pathname.indexOf('gay-village')<0)return;var R=document.documentElement;R.classList.add('gvpage');
+var go=function(){setTimeout(function(){if(!R.classList.contains('hero-18'))return;var G=R.classList.contains('hero-gay');
+var h=document.querySelector('.nx .s1 h1');var pl=document.querySelector('.nx .s1 .pill18');if(pl)pl.parentNode.removeChild(pl);if(h&&h.querySelector('.l')){h.className=''}else if(h&&h.classList.contains('h18')){h.className='';h.innerHTML='You&rsquo;ve walked past him on Canal Street. '+'<span class="dim">You just didn&rsquo;t know it.</span>'}var ld=document.querySelector('.nx .s1 .lead');if(ld){ld.innerHTML=ld.innerHTML.replace('when someone nearby is','when someone in the Village is').replace('who&rsquo;s near and up','who in the Village is up').replace('who’s near and up','who in the Village is up')}
+var t=document.querySelector('.nx .s4 h3');if(t)t.innerHTML='You caught his eye on Canal Street.'+'<br><span class="d">'+'Then the night moved on.'+'</span>';
+var l4=document.querySelector('.nx .s4 .loc');if(l4)l4.innerHTML='&#x1F4CD; CANAL STREET, MANCHESTER';
+var l3=document.querySelector('.nx .s3 .loc');if(l3)l3.innerHTML='&#x1F4CD; THE GAY VILLAGE, MANCHESTER';
+var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And met in the Village that night.';
+var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; THE GAY VILLAGE, MANCHESTER';
+var c=document.querySelector('#get h2');if(c)c.textContent='Next time on Canal Street, you’ll both know.';
+var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-gv]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-gv','1');n.querySelector('summary').textContent='Is the Gay Village good for a first meet?';n.querySelector('p').textContent='It’s one of the easiest: Canal Street and the streets around it are full of bars where you can have one drink and leave, or stay all night.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
 },0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><!--/ev:story18--><!--ev:hook--><script>/*hook: match the ad's story (insights i24)*/(function(){try{var q=new URLSearchParams(location.search),k=((q.get('hook')||'')+' '+(q.get('utm_content')||'')).toLowerCase();
 var M=/\/men(\.html|\/)?$/.test(location.pathname)||document.documentElement.classList.contains('hero-gay');var H=[[/neutral_walkedpast|samestreet|same_street/,['Same street.','Same minute.']],[/sametable|same_table|twotables/,['The best night out','is two tables away.']],[/walkedpast|walked_past|walked-past|lookup/,['You&rsquo;ve probably already','walked past them.']],[/henoticed|he_noticed/,M?['He noticed','you first.']:['You noticed them.','Maybe they noticed you.']],[/didhethink|did_he_think/,M?['Did he think','it too?']:['You noticed them.','Maybe they noticed you.']],[/noticed|didthey/,['You noticed them.','Maybe they noticed you.']],[/nevermet|never_met/,['You&rsquo;ve never met.','You might <span class="tn">tonight</span>.']]];
 var hit=null;H.forEach(function(h){if(!hit&&h[0].test(k))hit=h[1]});if(!hit)return;
@@ -2320,6 +2330,15 @@ html.nqpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/
 html.nqpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
 html.nqpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/nq18-yes-m-1129.webp);background-position:50% 0}
 html.nqpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/nq18-gyes-m-1129.webp);background-position:50% 0}
+}
+
+/* Gay Village page (30 Nov): same build as the Northern Quarter page, always the gay version; Canal Street photos with the /b gay couple */
+html.gvpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/gv18-pass-w-1130.webp)!important;background-size:cover!important;background-position:50% 30%!important}
+html.gvpage.hero-18 .nx .s5{--img:url(/everlweb/img/gv18-yes-w-1130.webp);background-position:50% 30%}
+@media (max-width:700px){
+html.gvpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/gv18-pass-m-1130.webp)!important;background-size:cover!important;background-position:50% 0!important}
+html.gvpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
+html.gvpage.hero-18 .nx .s5{--img:url(/everlweb/img/gv18-yes-m-1130.webp);background-position:50% 0}
 }
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
