@@ -1617,6 +1617,15 @@ var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And met in 
 var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; THE GAY VILLAGE, MANCHESTER';
 var c=document.querySelector('#get h2');if(c)c.textContent='Next time on Canal Street, you’ll both know.';
 var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-gv]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-gv','1');n.querySelector('summary').textContent='Is the Gay Village good for a first meet?';n.querySelector('p').textContent='It’s one of the easiest: Canal Street and the streets around it are full of bars where you can have one drink and leave, or stay all night.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
+},0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><script>/*md18: Manchester dating page wording on the 18+ homepage copy, straight or gay by ad link (30 Nov). Runs after the other 18+ scripts.*/(function(){if(!/\/manchester\/dating\/?$/.test(location.pathname))return;var R=document.documentElement;R.classList.add('mdpage');
+var go=function(){setTimeout(function(){if(!R.classList.contains('hero-18'))return;var G=R.classList.contains('hero-gay');
+var h=document.querySelector('.nx .s1 h1');var pl=document.querySelector('.nx .s1 .pill18');if(pl)pl.parentNode.removeChild(pl);if(h&&h.querySelector('.l')){h.className=''}else if(h&&h.classList.contains('h18')){h.className='';h.innerHTML='Manchester dating, at the next table. '+'<span class="dim">Not the next town.</span>'}var ld=document.querySelector('.nx .s1 .lead');if(ld){ld.innerHTML=ld.innerHTML.replace('when someone nearby is','when someone in Manchester is').replace('who&rsquo;s near and up','who in Manchester is up').replace('who’s near and up','who in Manchester is up')}
+var t=document.querySelector('.nx .s4 h3');if(t)t.innerHTML=(G?'He was at the next table on Deansgate.':'They were at the next table on Deansgate.')+'<br><span class="d">'+'Neither of you said a word.'+'</span>';
+var l4=document.querySelector('.nx .s4 .loc');if(l4)l4.innerHTML='&#x1F4CD; DEANSGATE, MANCHESTER';
+var d5=document.querySelector('.nx .s5 h3 .d');if(d5)d5.textContent='And shared a table that night.';
+var l5=document.querySelector('.nx .s5 .loc');if(l5)l5.innerHTML='&#x1F4CD; DEANSGATE, MANCHESTER';
+var c=document.querySelector('#get h2');if(c)c.textContent='Next time at the next table, you’ll both know.';
+var F=document.querySelector('#faq .rv:not(.faqhead)');if(F&&!F.querySelector('[data-md]')){var d=F.querySelector('details');if(d){var n=d.cloneNode(true);n.removeAttribute('open');n.setAttribute('data-md','1');n.querySelector('summary').textContent='Where’s good for a first date in Manchester?';n.querySelector('p').textContent='Anywhere busy and easy to leave: a bar off Deansgate, a wine bar in the Northern Quarter or a canal-side pub in Castlefield. You always choose where you meet.';var two=F.querySelectorAll('details')[1];F.insertBefore(n,two||null)}}
 },0)};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();</script><!--/ev:story18--><!--ev:hook--><script>/*hook: match the ad's story (insights i24)*/(function(){try{var q=new URLSearchParams(location.search),k=((q.get('hook')||'')+' '+(q.get('utm_content')||'')).toLowerCase();
 var M=/\/men(\.html|\/)?$/.test(location.pathname)||document.documentElement.classList.contains('hero-gay');var H=[[/neutral_walkedpast|samestreet|same_street/,['Same street.','Same minute.']],[/sametable|same_table|twotables/,['The best night out','is two tables away.']],[/walkedpast|walked_past|walked-past|lookup/,['You&rsquo;ve probably already','walked past them.']],[/henoticed|he_noticed/,M?['He noticed','you first.']:['You noticed them.','Maybe they noticed you.']],[/didhethink|did_he_think/,M?['Did he think','it too?']:['You noticed them.','Maybe they noticed you.']],[/noticed|didthey/,['You noticed them.','Maybe they noticed you.']],[/nevermet|never_met/,['You&rsquo;ve never met.','You might <span class="tn">tonight</span>.']]];
 var hit=null;H.forEach(function(h){if(!hit&&h[0].test(k))hit=h[1]});if(!hit)return;
@@ -2339,6 +2348,19 @@ html.gvpage.hero-18 .nx .s5{--img:url(/everlweb/img/gv18-yes-w-1130.webp);backgr
 html.gvpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/gv18-pass-m-1130.webp)!important;background-size:cover!important;background-position:50% 0!important}
 html.gvpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
 html.gvpage.hero-18 .nx .s5{--img:url(/everlweb/img/gv18-yes-m-1130.webp);background-position:50% 0}
+}
+
+/* Manchester dating page (30 Nov): same build as Northern Quarter; straight or gay by ad link. Hero = strangers at neighbouring tables in a Deansgate bar; said yes = same pair sharing one table */
+html.mdpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/md18-pass-w-1130.webp)!important;background-size:cover!important;background-position:50% 55%!important}
+html.mdpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/md18-gpass-w-1130.webp)!important;background-position:50% 50%!important}
+html.mdpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/md18-yes-w-1130.webp);background-position:50% 30%}
+html.mdpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/md18-gyes-w-1130.webp);background-position:50% 30%}
+@media (max-width:700px){
+html.mdpage.hero-18.hero-b .nx .s1.sky .skyimg{background-image:url(/everlweb/img/md18-pass-m-1130b.webp)!important;background-size:cover!important;background-position:50% 0!important}
+html.mdpage.hero-18.hero-gay .nx .s1.sky .skyimg{background-image:url(/everlweb/img/md18-gpass-m-1130b.webp)!important}
+html.mdpage.hero-18 .nx .s1.sky .skyimg{transform:translateY(-11vh)!important;animation:none!important}
+html.mdpage.hero-18:not(.hero-gay) .nx .s5{--img:url(/everlweb/img/md18-yes-m-1130.webp);background-position:50% 0}
+html.mdpage.hero-18.hero-gay .nx .s5{--img:url(/everlweb/img/md18-gyes-m-1130.webp);background-position:50% 0}
 }
 </style><!--/ev:polish--></head><body><!--ev:skip--><a class="skip" href="#main">Skip to content</a><!--/ev:skip-->
 
