@@ -34,7 +34,7 @@ a{color:inherit;text-decoration:none}
 .btn:hover{background:#E6CFA4}
 .acts{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--straw);outline-offset:4px}
-.ai{position:absolute;right:12px;bottom:10px;font:500 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.ai{position:absolute;right:12px;bottom:10px;font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(20,22,14,.5);padding:5px 8px 4px}
 .ph{position:relative;overflow:hidden;background:#d9d5ca}
 
 .review{background:#ECEAE3;color:#2A2B26;font:13px/1.5 -apple-system,system-ui,sans-serif;padding:11px var(--pad);text-align:center}
@@ -46,7 +46,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .top nav{display:flex;align-items:center;gap:34px}
 .top nav.r{justify-content:flex-end}
 .top nav a:not(.book):hover{color:#EBD7B0}
-.top .book{border:1px solid var(--straw);padding:13px 20px 12px;transition:background .2s,color .2s}
+.top .book{border:1px solid var(--straw);padding:13px 24px 12px;transition:background .2s,color .2s}
 .top .book:hover{background:var(--straw);color:var(--olive)}
 .lock{text-align:center;line-height:1}
 .lock small{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.5em;margin:0 0 9px .5em}
@@ -57,7 +57,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,16,10,0) 45%,rgba(14,16,10,.66))}
 .hero .in{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:72px;max-width:1320px}
 .hero .kick{margin:0 0 22px}
-.hero h1{font:500 clamp(44px,5.6vw,88px)/1 var(--head);letter-spacing:-.035em;margin:0 0 34px;max-width:20ch}
+.hero h1{font:500 clamp(44px,5.6vw,88px)/1.1 var(--head);letter-spacing:-.035em;margin:0 0 34px;max-width:20ch}
 .hero h1 i{font-family:var(--serif);font-style:italic;font-size:.86em}
 @media (max-width:860px){.hero>img{object-position:12% 50%}.top{padding:12px var(--pad)}.top nav.l,.top nav .hide-s{display:none}.lock{text-align:left}.top{grid-template-columns:auto 1fr}.lock b{font-size:24px}.top .book{padding:10px 14px 9px}.hero{height:calc(100svh - 110px);min-height:520px}.hero .in{bottom:44px}.cta+.cta{margin-left:22px}}
 
@@ -93,7 +93,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .chap.flip .txt{grid-column:1/5}
 .chap .ph img{aspect-ratio:4/5;object-fit:cover}
 .num{font:500 13px var(--head);color:var(--muted);letter-spacing:.08em}
-.chap h2{font:500 clamp(40px,4.2vw,64px)/1.1 var(--head);letter-spacing:-.035em;margin:14px 0 16px}
+.chap h2{font:500 clamp(40px,4.2vw,64px)/1.1 var(--head);letter-spacing:-.035em;margin:0 0 16px}
 .chap h2 i{font-family:var(--serif);font-size:.82em}
 .chap p{margin:0 0 18px}
 .chap .cta{margin-top:18px}
@@ -121,14 +121,15 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .band figcaption:empty{display:none}
 @media (max-width:860px){.band .ov{padding:110px var(--pad) 30px}.band .ov p{font-size:24px}}
 /* sample menu: option D, the menu card */
-.menu{background:var(--oat);padding:110px 0 120px}
+.menu{background:var(--oat);padding:110px 0 120px;--muted:#545746}
 .menu .mhead{text-align:center;max-width:640px;margin:0 auto 40px}
+.menu .mhead h2{font:500 clamp(32px,3.2vw,44px)/1.15 var(--head);letter-spacing:-.03em;margin:0 0 12px}
 .menu .mhead p{color:var(--muted);max-width:46ch;margin:0 auto}
  .menu .mtabs{display:flex;justify-content:center;gap:34px;margin:0 0 28px;flex-wrap:wrap}
  .menu .mtabs button{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);background:none;border:0;padding:6px 0 10px;border-bottom:1px solid transparent;cursor:pointer}
  .menu .mtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
  .menu .mtabs button:focus-visible{outline:2px solid #B08D4C;outline-offset:4px}
-.mcard{max-width:900px;margin:0 auto;background:#FFFDF7;padding:72px 40px 56px;box-shadow:0 0 0 1px rgba(44,53,28,.07),0 2px 4px rgba(44,53,28,.05),0 22px 40px -14px rgba(44,53,28,.2)}
+.mcard{max-width:900px;margin:0 auto;background:#FFFDF7;padding:72px 40px 56px;box-shadow:0 0 0 1px rgba(44,53,28,.07),0 2px 4px rgba(44,53,28,.06),0 12px 28px -6px rgba(44,53,28,.16)}
 .mcard .min{max-width:580px;margin:0 auto}
 .mcard .mmast{text-align:center;margin:0 0 48px}
 .mcard .mmast small{display:block;font:500 10px/1 var(--sans);letter-spacing:.5em;margin:0 0 9px .5em}
@@ -139,7 +140,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .mcard h4:first-child{margin-top:0}
 .mcard .mr{display:grid;grid-template-columns:1fr auto;column-gap:32px;margin:0 0 16px}
 .mcard .mr b{font:400 18px/1.35 var(--serif)}
-.mcard .mr i{font-style:normal;font:400 17px/1.35 var(--serif)}
+.mcard .mr i{font-style:normal;font:400 17px/1.35 var(--serif);font-variant-numeric:tabular-nums lining-nums;text-align:right}
 .mcard .mr span{grid-column:1;font:400 14px/1.45 var(--head);color:var(--muted);margin-top:2px}
 .mcard .mnote{font:400 15px/1.55 var(--serif);color:var(--muted);margin:0 0 18px}
 .mcard .mfoot{margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)}
@@ -182,7 +183,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .done{font:500 22px/1.4 var(--head);color:#fff;margin:0 auto;max-width:34ch}
 @media(max-width:560px){.form{grid-template-columns:1fr}.form .btn{justify-self:start}}
 .form input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid rgba(237,231,213,.5);color:#fff;font:17px var(--head);padding:12px 2px}
-.form input::placeholder{color:#A9A592}
+.form input::placeholder{color:#C0BCA8}
 .form input:focus{outline:none;border-bottom-color:var(--straw)}
 .form button{border:0;cursor:pointer}
 .fine{font:14px var(--head);color:#EDE7D5;margin-top:18px}
@@ -196,7 +197,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .foot .lock small{margin-left:0}
 .foot h4{margin:0 0 14px;color:var(--straw)}
 .foot p{margin:0 0 4px}
-.foot .small{margin-top:64px;font:13px/1.6 var(--sans);color:#8F8C7B}
+.foot .small{margin-top:64px;font:13px/1.6 var(--sans);color:#BEBBA9}
 @media (max-width:760px){.foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div:first-child{grid-column:1/-1}}
 
 /* picks */
@@ -216,7 +217,7 @@ textarea{width:100%;min-height:100px;font:15px/1.5 -apple-system,system-ui,sans-
 <div class="strip caps">Opening July 2029</div>
 
 <header class="top">
-  <nav class="caps l" aria-label="Main"><a href="#eat">Eat</a><a href="#drink">Drink</a><a href="#find">Find us</a></nav>
+  <nav class="caps l" aria-label="Main"><a href="#eat">Eat</a><a href="#drink">Drink</a><a href="#menu">Menu</a></nav>
   <div class="lock"><small>THE</small><b>Lucky Pheasant</b></div>
   <nav class="caps r" aria-label="Register"><a class="book" href="#register">Register</a></nav>
 </header>
@@ -245,7 +246,6 @@ textarea{width:100%;min-height:100px;font:15px/1.5 -apple-system,system-ui,sans-
   <section class="chap" id="eat">
     <div class="ph"><img src="img/eat-fixed-2.jpg" alt="Gravy poured from a white jug over roast beef, Yorkshire pudding and greens, with a second plate half eaten across the table, cauliflower cheese, horseradish and a pint of ale"><span class="ai">Impression</span></div>
     <div class="txt">
-      <span class="num">01</span>
       <h2>Eat</h2>
       <p>Beef and lamb from the estate farm, which is up the lane. Vegetables from as near as we can grow them. If something comes from further away, the menu will say where, and who.</p>
       <a class="cta" href="#menu">Read the sample menu</a>
@@ -254,7 +254,6 @@ textarea{width:100%;min-height:100px;font:15px/1.5 -apple-system,system-ui,sans-
   <section class="chap flip" id="drink">
     <div class="ph"><img src="img/cider-noflowers-1.jpg" alt="A hand pulling a pint of cloudy cider from a brass tap at a busy oak bar, people chatting behind"><span class="ai">Impression</span></div>
     <div class="txt">
-      <span class="num">02</span>
       <h2>Drink</h2>
       <p>This is the best cider county in England, so it would be rude to pour anything else first. Ale from as close as we can manage, and wine chosen by the vintner down the lane.</p>
     </div>
@@ -302,7 +301,7 @@ textarea{width:100%;min-height:100px;font:15px/1.5 -apple-system,system-ui,sans-
       const mast=el('div','mmast');mast.appendChild(el('small',null,'THE'));mast.appendChild(el('b',null,'Lucky Pheasant'));mast.appendChild(el('h3',null,m.title));mast.appendChild(el('span',null,m.date));card.appendChild(mast);
       if(m.note)card.appendChild(el('p','mnote',m.note));
       m.secs.forEach(([h,ds])=>{card.appendChild(el('h4',null,h));ds.forEach(([n,f,p])=>{const r=el('div','mr');r.appendChild(el('b',null,n));r.appendChild(el('i',null,p));if(f)r.appendChild(el('span',null,f));card.appendChild(r);});});
-      card.appendChild(el('div','mfoot','Game may contain shot. Tell us about any allergies before you order and we’ll sort it. Sample menu and prices: the kitchen opens in July 2029.'));
+      card.appendChild(el('div','mfoot','Game may contain shot. Tell us about any allergies when you order. A sample menu: the kitchen opens in July 2029.'));
     }
     Object.keys(D).forEach(k=>{const b=el('button',null,k);b.dataset.k=k;b.setAttribute('role','tab');b.addEventListener('click',()=>show(k));tabs.appendChild(b);});
     show('Lunch');
