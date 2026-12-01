@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>Privacy · The Lucky Pheasant</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@400;500&display=swap">
+<style>
+:root{--ink:#2C351C;--muted:#6A6E5C;--page:#FBFAF6;--straw:#DCC08E;--olive:#2B321F;--line:rgba(44,53,28,.16);--pad:max(28px,env(safe-area-inset-left,0px));
+--sans:"Jost","Avenir Next",Avenir,"Helvetica Neue",sans-serif;--head:"Hanken Grotesk","Helvetica Neue",sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 var(--head)}
+a{color:inherit}
+.top{background:var(--olive);padding:16px var(--pad)}
+.lock{display:inline-block;text-decoration:none;color:var(--straw)}
+.lock small{display:block;font:500 10px/1 var(--sans);letter-spacing:.5em;margin:0 0 6px}
+.lock b{font:600 24px/1 var(--head);letter-spacing:-.02em}
+main{max-width:680px;margin:0 auto;padding:96px var(--pad) 120px}
+h1{font:500 clamp(40px,5vw,60px)/1.1 var(--head);letter-spacing:-.035em;margin:0 0 16px}
+.lead{color:var(--muted);margin:0 0 56px}
+h2{font:500 22px/1.3 var(--head);letter-spacing:-.01em;margin:48px 0 8px}
+p{margin:0 0 14px}
+.rm{margin:56px 0 0;padding:32px 0 0;border-top:1px solid var(--line)}
+.rm form{display:grid;grid-template-columns:1fr auto;gap:8px 20px;align-items:end;margin:18px 0 0}
+.rm label{grid-column:1/-1;font:500 14px/1.4 var(--head)}
+.rm input{min-width:0;border:0;border-bottom:1px solid var(--ink);background:transparent;font:17px var(--head);padding:10px 2px;color:var(--ink)}
+.rm input:focus{outline:none;border-bottom-color:#B08D4C}
+.rm button{font:500 15px/1.4 var(--head);background:var(--olive);color:#fff;border:0;padding:11px 22px;cursor:pointer}
+.rm button:focus-visible{outline:2px solid #B08D4C;outline-offset:2px}
+#rmmsg{margin:14px 0 0;color:var(--muted)}
+.back{display:inline-block;margin-top:64px;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;padding-bottom:9px;border-bottom:1px solid currentColor}
+@media(max-width:560px){.rm form{grid-template-columns:1fr}.rm button{justify-self:start}}
+</style></head><body>
+<header class="top"><a class="lock" href="../"><small>THE</small><b>Lucky Pheasant</b></a></header>
+<main>
+  <h1>Privacy</h1>
+  <p class="lead">What happens to your email address when you register your interest in the Lucky Pheasant.</p>
+
+  <h2>What we keep</h2>
+  <p>Your email address and the date you gave it to us. Nothing else.</p>
+
+  <h2>What we use it for</h2>
+  <p>To tell you when the pub opens and when the first tables can be booked. One email when there’s news, and nothing in between. We don’t sell it, and we don’t give it to anyone to market to you.</p>
+
+  <h2>Why we’re allowed to</h2>
+  <p>Because you asked us to, by registering. You can change your mind at any time.</p>
+
+  <h2>Where it’s kept</h2>
+  <p>With Cloudflare, who host our sign-up list for us and only store it on our behalf.</p>
+
+  <h2>How long we keep it</h2>
+  <p>Until we’ve told you the pub is open, or until you ask us to remove it, whichever comes first.</p>
+
+  <h2>This page</h2>
+  <p>No cookies and no tracking. The typefaces come from Google Fonts, which means Google sees your IP address when the page loads.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct or delete your email address. If you’re unhappy with how we’ve handled it, you can complain to the Information Commissioner’s Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk</a>.</p>
+
+  <section class="rm" aria-labelledby="rmh">
+    <h2 id="rmh" style="margin-top:0">Take me off the list</h2>
+    <p>Enter the email address you registered with and we’ll delete it straight away.</p>
+    <form novalidate>
+      <label for="rmem">Email address</label>
+      <input id="rmem" type="email" autocomplete="email" required>
+      <button type="submit">Remove my email</button>
+    </form>
+    <p id="rmmsg" role="status"></p>
+  </section>
+
+  <a class="back" href="../">Back to the Lucky Pheasant</a>
+</main>
+<script>
+document.querySelector('.rm form').addEventListener('submit',async e=>{e.preventDefault();
+const inp=document.getElementById('rmem'),btn=e.target.querySelector('button'),msg=document.getElementById('rmmsg');
+const em=inp.value.trim(); if(!em||!inp.checkValidity()){msg.textContent='Please check your email address.';inp.focus();return;}
+btn.disabled=true;msg.textContent='Removing…';
+try{const r=await fetch('https://lucky-pheasant-register.aaron-5fa.workers.dev/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em})});
+if(!r.ok)throw 0;msg.textContent='Done. '+em+' is no longer on our list.';inp.value='';}
+catch(_){msg.textContent='That didn’t go through. Please try again in a moment.';}
+btn.disabled=false;});
+</script>
+</body></html>
