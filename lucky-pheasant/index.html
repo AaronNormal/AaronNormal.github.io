@@ -237,16 +237,57 @@ textarea{width:100%;min-height:100px;font:15px/1.5 -apple-system,system-ui,sans-
 .foot .cols p{margin:0 0 10px}
 .foot .small{margin-top:48px}
 }
+
+/*side nav 1 Dec*/
+.burger,.dclose{position:relative;width:44px;height:44px;margin:0 0 0 -11px;background:none;border:0;cursor:pointer;color:var(--straw)}
+.burger span,.dclose span{position:absolute;left:11px;width:22px;height:1.5px;background:currentColor}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
+.dclose span{top:21px}.dclose span:nth-child(1){transform:rotate(45deg)}.dclose span:nth-child(2){transform:rotate(-45deg)}
+.burger:hover,.dclose:hover{color:#EBD7B0}
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(14,16,10,.5)}
+.drawer{position:fixed;z-index:41;top:0;left:0;bottom:0;width:min(440px,100%);background:var(--olive);color:var(--straw);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.7,.2,1)}
+.drawer.on{transform:none}
+.drawer .dtop{display:flex;align-items:center;gap:16px;padding:16px var(--pad)}
+.drawer .lock{text-align:left}
+.drawer .dbody{padding:32px var(--pad) 48px}
+.drawer .dlab{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#A9A48C;margin:0 0 8px}
+.drawer .dl{list-style:none;margin:0 0 40px;padding:0}
+.drawer .dl a,.drawer .dl li>span{display:block;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:15px 0}
+.drawer .dl a:hover{color:#EBD7B0}
+.drawer .soon li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;color:#A9A48C}
+.drawer .soon em{font:500 10px/1 var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#A9A48C}
+.drawer .dfoot{border-top:1px solid rgba(220,192,142,.22);padding-top:20px;margin:0;font:15px var(--head);color:#CFC9B6}
+.drawer .dfoot a{display:inline-block;padding:10px 0}
+body.dopen{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+@media (max-width:860px){.top{grid-template-columns:1fr auto 1fr}.top nav.l{display:flex}.top nav.l a{display:none}.lock{text-align:center}.top .lock b{font-size:21px}.top .book{padding:9px 9px 8px;font-size:10.5px;letter-spacing:.14em}}
+.strip{display:block;transition:background .2s}.strip:hover{background:#E6CFA4}.strip span{display:inline-block;margin-left:6px;transition:transform .2s}.strip:hover span{transform:translateX(3px)}.strip:focus-visible{outline:2px solid var(--olive);outline-offset:-4px}
 </style>
 </head><body>
 
-<div class="strip caps">Opening July 2029</div>
+<a class="strip caps" href="#register">Register your interest <span aria-hidden="true">→</span></a>
 
 <header class="top">
-  <nav class="caps l" aria-label="Main"><a href="#eat">Eat</a><a href="#drink">Drink</a><a href="#menu">Menu</a></nav>
+  <nav class="caps l" aria-label="Main"><button class="burger" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button><a href="#eat">Eat</a><a href="#drink">Drink</a><a href="#menu">Menu</a></nav>
   <div class="lock"><small>THE</small><b>Lucky Pheasant</b></div>
-  <nav class="caps r" aria-label="Register"><a class="book" href="#register">Register</a></nav>
+  <span aria-hidden="true"></span>
 </header>
+<div class="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="Site" hidden>
+  <div class="dtop"><button class="dclose" type="button" aria-label="Close menu"><span></span><span></span></button><div class="lock"><small>THE</small><b>Lucky Pheasant</b></div></div>
+  <div class="dbody">
+    <p class="dlab">The Lucky Pheasant</p>
+    <ul class="dl">
+      <li><a href="#eat">Eat</a></li><li><a href="#drink">Drink</a></li><li><a href="#menu">Sample menu</a></li><li><a href="#rules">House rules</a></li><li><a href="#faq">Good to know</a></li><li><a href="#register">Register your interest</a></li>
+    </ul>
+    <p class="dlab">Also on the estate</p>
+    <ul class="dl soon">
+      <li><span>The estate</span><em>Soon</em></li><li><span>The gardens</span><em>Soon</em></li><li><span>Things to do</span><em>Soon</em></li><li><span>The farm shop</span><em>Soon</em></li><li><span>Your place on the estate</span><em>Soon</em></li>
+    </ul>
+    <p class="dfoot"><a href="privacy/">Privacy</a></p>
+  </div>
+</nav>
+
 
 <section class="hero">
   <img src="img/exterior-estate-x10.jpg" alt="The Lucky Pheasant on a warm spring evening, inside old estate grounds: a pair of weathered stone gate piers either side of the drive further down, one topped with a carved grouse, and a small stone chapel on the hill beyond. a sandstone and dark weatherboard barn with white roses, clipped box in terracotta pots, cream parasols and the bar lit through open doors, a family wandering down the old gravel drive with a scooter and a Labrador past the painted pheasant sign on a new oak post and old parkland oaks, and a stoneware dog bowl by the terrace">
@@ -343,7 +384,7 @@ textarea{width:100%;min-height:100px;font:15px/1.5 -apple-system,system-ui,sans-
   <figcaption><span>The courtyard, with the fire pit lit.</span></figcaption>
 </figure>
 
-<section class="rules wrap">
+<section class="rules wrap" id="rules">
   <div class="grid">
     <div class="side">
       <h2>House rules, in draft</h2>
@@ -412,5 +453,15 @@ try{
   d.textContent='Thank you. We\u2019ll write to '+em+' when there\u2019s news, and not before.';f.replaceWith(d);
 }catch(err){btn.disabled=false;btn.textContent='Register your interest';msg.hidden=false;msg.textContent='That didn\u2019t go through. Please try again in a moment.';}
 }));
+</script>
+<script>
+(function(){
+  const b=document.querySelector('.burger'),d=document.getElementById('drawer'),s=document.querySelector('.scrim'),x=d.querySelector('.dclose');
+  function open(){d.hidden=false;s.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));b.setAttribute('aria-expanded','true');document.body.classList.add('dopen');x.focus();}
+  function close(back){d.classList.remove('on');b.setAttribute('aria-expanded','false');document.body.classList.remove('dopen');s.hidden=true;setTimeout(()=>{if(!d.classList.contains('on'))d.hidden=true;},340);if(back)b.focus();}
+  b.addEventListener('click',open);x.addEventListener('click',()=>close(true));s.addEventListener('click',()=>close(true));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)close(true);});
+  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close(false)));
+})();
 </script>
 </body></html>
