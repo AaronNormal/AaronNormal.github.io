@@ -211,6 +211,32 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .opts button:focus-visible,textarea:focus-visible{outline:2px solid #5c6b2c;outline-offset:2px}
 textarea{width:100%;min-height:100px;font:15px/1.5 -apple-system,system-ui,sans-serif;padding:12px;border:1px solid #BDBAB0;border-radius:8px;background:#fff}
 #status{font-size:13px;color:#62645E}
+
+/*phone 1 Dec*/
+@media (max-width:560px){
+.hero::after{background:linear-gradient(rgba(14,16,10,0) 28%,rgba(14,16,10,.74))}
+.hero .kick{font-size:10.5px;letter-spacing:.16em;line-height:1.5;margin-bottom:16px}
+.hero h1{margin-bottom:28px}
+.hero .acts{display:flex;align-items:center;flex-wrap:wrap;gap:20px 24px}
+.hero .acts .btn{flex:1 1 100%;text-align:center}
+.cta+.cta,.hero .acts .cta{margin-left:0}
+.top .book,.cta,.foot .cols a,.fine a,.foot .small a{position:relative}
+.top .book::after,.cta::after,.foot .cols a::after,.fine a::after,.foot .small a::after{content:"";position:absolute;inset:-12px -8px}
+.band .ov .caps{font-size:11px;letter-spacing:.16em;line-height:1.5}
+.menu .mtabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:24px;margin:0 calc(-1*var(--pad)) 24px;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.menu .mtabs::-webkit-scrollbar{display:none}
+.menu .mtabs button{white-space:nowrap;padding:14px 0 12px;flex:none}
+.menu .mtabs::after{content:"";flex:0 0 1px}
+.mcard .mr{column-gap:18px}
+.mcard .mfoot{text-align:left}
+.reg{padding:96px 0 84px;text-align:left}
+.reg p{margin:0 0 32px}
+.form .btn{justify-self:stretch;text-align:center;margin-top:14px}
+.reg .fine{margin:18px 0 0;font-size:14px;line-height:1.5}
+.foot .cols{padding-top:56px;row-gap:36px}
+.foot .cols p{margin:0 0 10px}
+.foot .small{margin-top:48px}
+}
 </style>
 </head><body>
 
