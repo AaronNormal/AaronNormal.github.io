@@ -81,6 +81,11 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 @media (max-width:760px){.intro-ink{padding:84px 22px 76px}.intro-ink .barn{margin:-20px auto 40px}.intro-ink .rose{display:none}}
 
 /* full band */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:140px 0 0}
+.rooms figure{margin:0}
+.rooms .ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.rooms figcaption{font:14px var(--head);color:var(--muted);margin-top:12px}
+@media (max-width:860px){.rooms{grid-template-columns:1fr;gap:40px;padding:96px 0 0}}
 .band{position:relative}
 .band img{height:min(86vh,860px);min-height:460px;object-fit:cover}
 .band figcaption{max-width:1320px;margin:16px auto 0;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;font:14px var(--head);color:var(--muted)}
@@ -305,7 +310,7 @@ body.dopen{overflow:hidden}
 </section>
 
 <figure class="band" style="margin:0">
-  <div class="ph"><img src="img/dining-bar-k4.jpg" alt="The dining room: warm sandstone walls, oak beams, a log fire at the end, a dad laughing on the red banquette with his arm round his son and his daughter opposite, colas for the children and a pint for him, and along the right a long oak bar with brass taps and a well-stocked back bar, where two women serve a mum ordering"><span class="ai">Impression</span>
+  <div class="ph"><img src="img/lp-bar-fire-r19.jpg" alt="The main bar on a winter evening: a dark green panelled back bar full of bottles under the gilt pub sign, a barmaid in a white shirt and brown apron at the white pheasant pump handles, men at the bar with pints, a family over a Sunday roast, couples by the stone fireplace with the pheasant painting above, and a black Labrador asleep on the rug by the fire"><span class="ai">Impression</span>
     <div class="ov"><p>One room, with the bar and the fire.</p><span class="caps">Lunch every day. Dinner Wed to Sat.</span></div></div>
   <figcaption><span></span><span></span></figcaption>
 </figure>
@@ -320,11 +325,16 @@ body.dopen{overflow:hidden}
     </div>
   </section>
   <section class="chap flip" id="drink">
-    <div class="ph"><img src="img/cider-noflowers-1.jpg" alt="A hand pulling a pint of cloudy cider from a brass tap at a busy oak bar, people chatting behind"><span class="ai">Impression</span></div>
+    <div class="ph"><img src="img/lp-pumps-r20.jpg" style="object-position:30% 50%" alt="The barmaid in a white shirt and brown apron pulling a pint on a white pheasant pump handle, the back bar stocked with bottles and glasses, a couple talking by the fire beyond"><span class="ai">Impression</span></div>
     <div class="txt">
       <h2>Drink</h2>
       <p>This is the best cider county in England, so it would be rude to pour anything else first. Ale from as close as we can manage, and wine chosen by the vintner down the lane.</p>
     </div>
+  </section>
+  <section class="rooms" aria-label="Inside the pub">
+    <figure><div class="ph"><img src="img/lp-dining-r19.jpg" loading="lazy" alt="The dining room: a family at Sunday lunch by the window, roast beef and Yorkshires, a pint for dad, red wine for mum and cola for the children, the bar and the fire beyond"><span class="ai">Impression</span></div><figcaption>The dining room</figcaption></figure>
+    <figure><div class="ph"><img src="img/lp-bar-wide-r19.jpg" loading="lazy" alt="The bar from further back: the barmaid at the pumps, men at the bar, a family eating by the fire with the Labrador on the rug, and two friends laughing over red wine"><span class="ai">Impression</span></div><figcaption>The bar</figcaption></figure>
+    <figure><div class="ph"><img src="img/lp-snug-r21.jpg" loading="lazy" alt="The snug: a couple in leather wingback chairs by the fire, a red wine and a stout on a small round table, under a pheasant print on green panelling"><span class="ai">Impression</span></div><figcaption>The snug</figcaption></figure>
   </section>
 </div>
 <div style="height:140px"></div>
