@@ -24,6 +24,28 @@
   .hw-vh a{color:#1f3a2e;font-size:14px}
   #village-frame{display:block;width:100%;height:calc(100vh - 48px);min-height:560px;border:1px solid #e6e5df;border-radius:14px;background:#F6F2EA}
 </style>
+<style>
+#ig-tiles{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}.ig-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.ig-seg{display:inline-flex;background:var(--hw-card);border:1px solid var(--hw-line);border-radius:999px;padding:3px}
+.ig-seg button{border:0;background:none;padding:7px 13px;border-radius:999px;font:inherit;font-size:13.5px;color:var(--hw-text);cursor:pointer}
+.ig-seg button[aria-pressed=true]{background:var(--hw-forest);color:#fff}
+.ig-why{background:var(--hw-card);border:1px solid var(--hw-line);border-radius:14px;padding:18px 20px}
+.ig-why h3{margin:0 0 8px}.ig-why ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:80ch}
+#ig-fun{width:100%;border-collapse:collapse;font-size:14px}#ig-fun th,#ig-fun td{padding:8px 10px;border-bottom:1px solid var(--hw-line);text-align:right;font-variant-numeric:tabular-nums}#ig-fun th:first-child,#ig-fun td:first-child{text-align:left}#ig-fun th{font-size:12px;color:var(--hw-muted);font-weight:600}
+.ig-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.ig-m{background:var(--hw-card);border:1px solid var(--hw-line);border-radius:14px;padding:16px 18px}
+.ig-m h3{margin:0 0 10px}
+.ig-g{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.ig-dow{font-size:11px;color:var(--hw-muted);text-align:center;padding-bottom:2px}
+.ig-d{aspect-ratio:1/0.9;border-radius:8px;padding:5px 6px;display:flex;flex-direction:column;justify-content:space-between;font-size:11px;line-height:1.1;background:var(--hw-grey-soft);color:var(--hw-muted);min-width:0}
+.ig-d.has{color:var(--hw-ink)}.ig-d.dark{color:#fff}
+.ig-d b{font-size:15px;font-weight:650;font-variant-numeric:tabular-nums}
+.ig-d .t{font-size:10.5px;opacity:.8;font-variant-numeric:tabular-nums}
+.ig-d.pre{background:transparent;border:1px dashed var(--hw-line)}
+.ig-d.part{outline:2px dashed var(--hw-amber);outline-offset:-2px}
+.ig-d.blank{visibility:hidden}.ig-d.fut{background:transparent;opacity:.45}
+@media (max-width:520px){.ig-d .t{display:none}.ig-d b{font-size:13px}.ig-m{padding:12px}}
+</style>
 </head>
 <body>
 <div class="gate" id="gate">
@@ -49,7 +71,7 @@
     <p class="hw-lead" data-draw="takeaway">—</p>
     <p class="hw-updated">Families update live every time this page opens. Ad spend and visitors are refreshed each morning, last up to <span data-draw="through" data-source="spend" data-field="through" data-row="0">—</span>.</p>
     <nav class="hw-jump" aria-label="Jump to">
-      <a href="#ads">Ads</a><a href="#map-section">Map and sites</a><a href="#answers-section">Answers</a><a href="#suggestions">Suggestions</a><a href="#estate">Estate charge</a><a href="#timeline-section">Each day</a><a href="#regions-section">Areas</a><a href="#notes">Notes</a><a href="#village">Village map</a>
+      <a href="#ads">Ads</a><a href="#map-section">Map and sites</a><a href="#answers-section">Answers</a><a href="#suggestions">Suggestions</a><a href="#estate">Estate charge</a><a href="#timeline-section">Each day</a><a href="#instagram">Social</a><a href="#regions-section">Areas</a><a href="#notes">Notes</a><a href="#village">Village map</a>
     </nav>
   </header>
 
@@ -330,6 +352,15 @@
     <p class="hw-muted">▲ up or ▼ down on the day before. Visitors and quiz opens come from the 9am Slack digest for the whole site; families and confirmations are live and follow the quiz switch at the top. Open rate = opened ÷ visitors, join rate = families ÷ opened, confirmed = families who confirmed their email.</p>
   </section>
 
+  <section class="hw-sec" id="instagram">
+    <div class="hw-head"><span class="hw-eyebrow">Social</span><h2>Instagram and Facebook, day by day</h2></div>
+    <div class="hw-tiles" id="ig-tiles"></div>
+    <div class="ig-why" id="ig-why"></div>
+    <div class="ig-bar"><div class="ig-seg" role="group" aria-label="Which account" id="ig-pf"></div><div class="ig-seg" role="group" aria-label="What to show" id="ig-ms"></div></div>
+    <div class="ig-cal" id="ig-cal"></div>
+    <div class="hw-tablewrap"><table id="ig-fun"></table></div>
+    <p class="hw-muted" id="ig-foot"></p>
+  </section>
   <section class="hw-sec" id="regions-section">
     <div class="hw-head"><span class="hw-eyebrow">Areas</span><h2>Where the most families live</h2></div>
     <div class="hw-tablewrap">
@@ -354,9 +385,73 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1119b"></script>
+<script src="dash-shim.js?v=1206i"></script>
 <script src="uk.js"></script>
 <script src="app.js?v=1127a"></script>
+<script>
+window.HW_IG = () => {
+  const csv = (window.HW_FILES || {}).social; const sec = document.getElementById('instagram');
+  if (!csv) { sec.hidden = true; return; } sec.hidden = false;
+  const K = ['views', 'reach', 'interactions', 'link_clicks', 'visits', 'follows', 'total'];
+  const rows = csv.trim().split('\n').slice(1).map((l) => { const c = l.split(','); const r = {date: c[0], pf: c[1], part: c[10] === 'yes'}; K.forEach((k, i) => { r[k] = c[2 + i] === '' ? null : +c[2 + i]; }); return r; });
+  const dates = [...new Set(rows.map((r) => r.date))].sort();
+  const get = (pf, d) => { const a = rows.filter((r) => r.date === d && (pf === 'both' || r.pf === pf)); if (!a.length) return null; const o = {date: d, part: a.some((r) => r.part)}; K.forEach((k) => { const v = a.map((r) => r[k]).filter((x) => x != null); o[k] = v.length ? v.reduce((x, y) => x + y, 0) : null; }); return o; };
+  const fam = new Map(); (window.HW_ALL || []).forEach((r) => { const d = String(r.joined || '').slice(0, 10); fam.set(d, (fam.get(d) || 0) + 1); });
+  const full = dates.filter((d) => !get('both', d).part), wk = full.slice(-7), before = full.slice(0, -7);
+  const sum = (pf, ds, k) => ds.reduce((a, d) => a + (get(pf, d)[k] || 0), 0), avg = (pf, ds, k) => sum(pf, ds, k) / Math.max(ds.length, 1);
+  const per1k = (pf, ds, k = 'follows') => sum(pf, ds, k) / Math.max(sum(pf, ds, 'views'), 1) * 1000;
+  const lastD = dates[dates.length - 1], igNow = get('instagram', lastD).total, fbNow = get('facebook', lastD).total;
+  const f0 = (n) => Math.round(n).toLocaleString('en-GB'), f1 = (n) => n.toFixed(1), x = (a, b) => (b ? (a / b).toFixed(1) + '×' : '—');
+  document.getElementById('ig-tiles').innerHTML =
+    `<div class="hw-tile"><span class="hw-lbl">Followers now</span><span class="hw-big">${igNow + fbNow}</span><span class="hw-sub">Instagram ${igNow} · Facebook ${fbNow}</span></div>` +
+    `<div class="hw-tile"><span class="hw-lbl">New followers, last 7 days</span><span class="hw-big">+${f0(sum('both', wk, 'follows'))}</span><span class="hw-sub">${f1(avg('both', wk, 'follows'))} a day, against ${f1(avg('both', before, 'follows'))} before</span></div>` +
+    `<div class="hw-tile"><span class="hw-lbl">Views, last 7 days</span><span class="hw-big">${f0(sum('both', wk, 'views'))}</span><span class="hw-sub">${f0(avg('both', wk, 'views'))} a day, against ${f0(avg('both', before, 'views'))} before</span></div>` +
+    `<div class="hw-tile"><span class="hw-lbl">Link clicks, last 7 days</span><span class="hw-big">${f0(sum('both', wk, 'link_clicks'))}</span><span class="hw-sub">to the website</span></div>` +
+    `<div class="hw-tile"><span class="hw-lbl">Followers per 1,000 views</span><span class="hw-big">${f1(per1k('both', wk))}</span><span class="hw-sub">${f1(per1k('both', before))} before</span></div>`;
+  // what the numbers say: only facts worked out from the figures
+  const pts = full.map((d) => ({v: get('both', d).views, f: get('both', d).follows, c: get('both', d).link_clicks, n: fam.get(d) || 0}));
+  const top = (k) => [...pts].sort((a, b) => b[k] - a[k]), q = Math.max(3, Math.round(pts.length / 4));
+  const hiV = top('v').slice(0, q), loV = top('v').slice(q), hiC = top('c').slice(0, q), loC = top('c').slice(q);
+  const m = (a, k) => a.reduce((s, p) => s + p[k], 0) / Math.max(a.length, 1);
+  const ig = per1k('instagram', full), fb = per1k('facebook', full), igc = per1k('instagram', full, 'link_clicks'), fbc = per1k('facebook', full, 'link_clicks');
+  const igv = per1k('instagram', full, 'visits'), igvf = sum('instagram', full, 'follows') / Math.max(sum('instagram', full, 'visits'), 1) * 100;
+  const L = [
+    `<b>Views drive followers.</b> On the ${q} days with the most views, ${f1(m(hiV, 'f'))} people followed a day; on the other days, ${f1(m(loV, 'f'))}. More views is the main way to grow followers.`,
+    `<b>${ig >= fb ? 'Instagram' : 'Facebook'} turns views into followers better.</b> ${f1(ig)} followers per 1,000 views on Instagram against ${f1(fb)} on Facebook. ${fbc > igc ? 'Facebook' : 'Instagram'} sends more people to the website: ${f1(fbc)} link clicks per 1,000 views on Facebook against ${f1(igc)} on Instagram.`,
+    `<b>The profile is where people decide.</b> About ${f0(igvf)} in every 100 people who open the Instagram profile follow it, so the bio, pinned posts and the first row of posts matter.`,
+    (window.HW_ALL ? `<b>Clicks bring families.</b> On the ${q} days with the most link clicks, ${f1(m(hiC, 'n'))} families joined a day; on the other days, ${f1(m(loC, 'n'))}.` : '')
+  ].filter(Boolean);
+  document.getElementById('ig-why').innerHTML = `<h3>What this tells us</h3><ul>${L.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+  // funnel table
+  const fr = (pf, nm) => { const v = sum(pf, wk, 'views'), vi = sum(pf, wk, 'visits'), fo = sum(pf, wk, 'follows'), c = sum(pf, wk, 'link_clicks'); return `<tr><td>${nm}</td><td>${f0(v)}</td><td>${f0(vi)}</td><td>${f0(fo)}</td><td>${vi ? f0(fo / vi * 100) + '%' : '—'}</td><td>${f0(c)}</td><td>${v ? f1(c / v * 1000) : '—'}</td></tr>`; };
+  const famWk = wk.reduce((a, d) => a + (fam.get(d) || 0), 0);
+  document.getElementById('ig-fun').innerHTML = `<thead><tr><th>Last 7 full days</th><th>Views</th><th>Profile visits</th><th>New followers</th><th>Visits that follow</th><th>Link clicks</th><th>Clicks per 1,000 views</th></tr></thead><tbody>${fr('instagram', 'Instagram')}${fr('facebook', 'Facebook')}${fr('both', '<b>Both</b>')}</tbody>` + (window.HW_ALL ? `<tfoot><tr><td colspan="7" style="text-align:left;color:var(--hw-muted)">Families who joined in the same 7 days (all channels): <b style="color:var(--hw-ink)">${famWk}</b></td></tr></tfoot>` : '');
+  // calendar with account + measure switches
+  const MS = [['follows', 'New followers'], ['views', 'Views'], ['link_clicks', 'Link clicks'], ['visits', 'Profile visits']], PF = [['both', 'Both'], ['instagram', 'Instagram'], ['facebook', 'Facebook']];
+  let pf = window.HW_IG_PF || 'both', ms = window.HW_IG_MS || 'follows';
+  const seg = (id, list, cur, set) => { const el = document.getElementById(id); el.innerHTML = list.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === cur}">${l}</button>`).join(''); el.querySelectorAll('button').forEach((b) => b.onclick = () => { set(b.dataset.k); window.HW_IG(); }); };
+  seg('ig-pf', PF, pf, (k) => { window.HW_IG_PF = k; }); seg('ig-ms', MS, ms, (k) => { window.HW_IG_MS = k; });
+  const vals = dates.map((d) => get(pf, d)).filter((r) => r && r[ms] != null), max = Math.max(...vals.map((r) => r[ms]), 1);
+  const shade = (v) => { const k = v / max; return k > .55 ? ['#1f3a2e', 1] : k > .3 ? ['#4f7a63', 1] : k > .12 ? ['#a9c4b3', 0] : ['#e7efe9', 0]; };
+  const nice = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'});
+  const lab = MS.find((q) => q[0] === ms)[1].toLowerCase(), first = new Date(dates[0] + 'T12:00:00'), end = new Date(lastD + 'T12:00:00');
+  let html = '';
+  for (let mo = new Date(first.getFullYear(), first.getMonth(), 1); mo <= end; mo = new Date(mo.getFullYear(), mo.getMonth() + 1, 1)) {
+    const days = new Date(mo.getFullYear(), mo.getMonth() + 1, 0).getDate(), lead = (mo.getDay() + 6) % 7;
+    let g = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => `<div class="ig-dow">${d}</div>`).join('') + '<div class="ig-d blank"></div>'.repeat(lead), tot = 0;
+    for (let d = 1; d <= days; d++) {
+      const key = `${mo.getFullYear()}-${String(mo.getMonth() + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, r = get(pf, key);
+      if (!r || r[ms] == null) { const after = new Date(key + 'T12:00:00') > end; g += `<div class="ig-d ${after || r ? 'fut' : 'pre'}"><span>${d}</span></div>`; continue; }
+      tot += r[ms]; const [bg, dk] = shade(r[ms]); const small = ms === 'follows' ? r.total : (r.follows != null ? '+' + r.follows : '');
+      g += `<div class="ig-d has${dk ? ' dark' : ''}${r.part ? ' part' : ''}" style="background:${bg}" title="${nice(key)}: ${f0(r[ms])} ${lab}${r.part ? ' so far today' : ''}${ms !== 'follows' && r.follows != null ? ', ' + r.follows + ' new followers' : ''}${r.total != null ? ', ' + r.total + ' followers in all' : ''}"><span>${d}</span><b>${ms === 'follows' ? '+' : ''}${r[ms] >= 1000 ? f1(r[ms] / 1000) + 'k' : r[ms]}</b><span class="t">${small}</span></div>`;
+    }
+    html += `<div class="ig-m"><h3>${mo.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'})} <span class="hw-muted" style="font-weight:400">· ${ms === 'follows' ? '+' : ''}${f0(tot)} ${lab}</span></h3><div class="ig-g">${g}</div></div>`;
+  }
+  document.getElementById('ig-cal').innerHTML = html;
+  document.getElementById('ig-foot').textContent = `${ms === 'follows' ? 'Big number: new followers that day. Small number: followers in all by the end of that day.' : 'Big number: ' + lab + ' that day. Small number: new followers that day.'} Darker means more. Figures come from Meta Business Suite Insights and may include people who saw the ads. Today (outlined) only has followers so far, from the profile totals. Unfollows aren't shown day by day, so earlier follower totals are close, not exact.`;
+};
+</script>
+
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
@@ -368,6 +463,7 @@
       document.getElementById('gate').hidden = true;
       document.getElementById('dash-root').hidden = false;
       window.HW_RENDER();
+      try { window.HW_IG && window.HW_IG(); } catch (e) { console.error(e); }
       const vf = document.getElementById('village-frame'); if (vf && !vf.src) vf.src = 'village.html?embed=1';
     } catch (e) {
       try { sessionStorage.removeItem('hw-pw'); } catch (x) {}

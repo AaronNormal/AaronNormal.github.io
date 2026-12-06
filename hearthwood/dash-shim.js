@@ -94,6 +94,7 @@
       if (!quiet) render();
     };
     window.HW_SET_QUIZ(window.HW_QUIZ || 'all', true);
+    window.HW_FILES = body.files;
     for (const [id, text] of Object.entries(body.files)) {
       const {rows, cols} = parseCsv(text);
       raw[id] = {status: 'ok', data: rows, columns: cols, message: '', refreshing: false, truncated: false, meta: null};
