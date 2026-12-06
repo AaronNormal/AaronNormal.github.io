@@ -127,6 +127,46 @@ svg.drag{cursor:grabbing}
 .pl2 small{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
 .pl2:hover .n,.pl2:focus-visible .n{background:var(--amber)}
 .pl2.beyond .n{background:#fff;color:var(--forest);box-shadow:inset 0 0 0 2px var(--forest)}
+.xsec{margin-top:56px}
+.note{color:var(--muted);font-size:15px;margin:-4px 0 16px;max-width:76ch;text-wrap:pretty}.note.small{font-size:13px;margin-top:14px}
+.sub3{font:600 11px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:30px 0 8px}
+.nbt td.l{text-align:left;white-space:normal;min-width:120px}.nbt th.l{text-align:left}
+.nbt tr.fm{cursor:pointer}.nbt tr.fm:hover td,.nbt tr.fm:focus-visible td{background:#EFE9DC;outline:none}
+.nbt td b.nm{font-weight:600;color:var(--forest)}.nbt td small{display:block;color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:999px;background:#EFE9DC;color:var(--ink);margin:0 4px 2px 0}.tag.g{background:#DCE8D9;color:#24452F}.tag.a{background:#F5E6C6;color:#6E5212}
+.nbt tr.free td{color:var(--muted)}.nbt .pc{color:var(--muted);font-size:13px;display:inline-block;min-width:36px}
+.more{margin-top:14px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:10px 18px;font:600 14px "DM Sans",sans-serif;color:var(--forest);cursor:pointer}
+.schtop{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}.schtop .note{flex:1 1 380px}
+.schk{display:flex;gap:34px;flex-wrap:wrap;margin:6px 0 10px}.schk div b{display:block;font:500 40px/1 "Cormorant Garamond",Georgia,serif;color:var(--forest)}.schk div span{font-size:13.5px;color:var(--muted)}
+.stg{margin-top:26px}.stg h3{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 6px;font:500 24px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--forest)}.stg h3 small{font:400 14px "DM Sans",sans-serif;color:var(--muted)}
+.yr{display:grid;grid-template-columns:150px 1fr 112px;gap:16px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.yr .yl{font-size:14.5px}.yr .yl small{display:block;color:var(--muted);font-size:12.5px}
+.yr .yc{text-align:right;font-variant-numeric:tabular-nums;font-size:14.5px}.yr .yc small{display:block;color:var(--muted);font-size:12.5px}
+.seats{display:grid;grid-template-columns:repeat(57,minmax(0,1fr));gap:2px}.seats i{aspect-ratio:1;border-radius:2px;background:#E4DDCD}.seats i.f{background:var(--forest)}.seats i.n{background:var(--amber)}
+.yr.pre .seats i{background:transparent;box-shadow:inset 0 0 0 1px #CFC6B3}.yr.pre .seats i.f{background:#8FA88A;box-shadow:none}
+.skey{display:flex;gap:18px;font-size:13px;color:var(--muted);margin-top:12px;flex-wrap:wrap}.skey i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+@media (max-width:759px){.yr{grid-template-columns:1fr 84px}.yr .seats{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(29,minmax(0,1fr))}.schk{gap:20px}.schk div b{font-size:32px}.sbars{--bs:58%}.sbars .row{grid-template-columns:86px 1fr}.sbars .row .n small{display:block;margin-left:0}}
+.why{margin-top:16px;background:var(--panel);border-radius:18px;padding:22px 26px;box-shadow:0 1px 0 var(--line)}
+.why h3{font:500 28px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--forest);margin:0 0 6px}
+.why .rule{color:var(--muted);font-size:15px;margin:0 0 18px;max-width:80ch}
+.why .wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 28px}
+.why .wg div b{display:block;font:500 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--forest)}.why .wg div span{font-size:14px;color:var(--ink)}.why .wg div small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.why .wl{margin-top:18px;display:flex;gap:10px 26px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.why .wl b{color:var(--ink);font-weight:600}
+.why .go2{margin-top:16px;border:0;background:var(--forest);color:#fff;border-radius:999px;padding:10px 18px;font:600 14px "DM Sans",sans-serif;cursor:pointer}
+.schwrap{position:relative;margin-top:10px;background:#E7E3C8;border-radius:18px;overflow:hidden}
+#schMap{display:block;width:100%;height:auto}
+#schMap .room{cursor:pointer}#schMap .room:hover .rbg,#schMap .room.on .rbg{stroke:var(--amber);stroke-width:3}
+#schTip{position:absolute;pointer-events:none;background:var(--panel);border-radius:12px;padding:10px 12px;box-shadow:0 10px 30px rgba(31,58,46,.2);font-size:13.5px;max-width:240px;z-index:3}#schTip b{display:block;font-size:15px;color:var(--forest)}
+.sbars{margin-top:12px;--bs:82%}
+.sbars .sg{font:500 13px "DM Sans",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px;display:flex;justify-content:space-between}
+.sbars .sg:first-child{margin-top:4px}
+.sbars .row{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px;padding:3px 6px;cursor:pointer;border-radius:8px}
+.sbars .row:hover{background:rgba(31,58,46,.05)}
+.sbars .row .yl{font-size:14px;color:var(--ink)}.sbars .row .yl small{display:block;font-size:12px;color:var(--muted)}
+.sbars .bt{display:flex;align-items:center;justify-content:flex-start;gap:10px;min-width:0;padding:0;margin:0}.sbars .bar{display:flex;height:22px;border-radius:6px;overflow:hidden;flex:none}
+.sbars .bar i{display:block;height:100%}
+.sbars .row .n{font:600 15px "DM Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}.sbars .row .n small{font-weight:400;font-size:13px;color:var(--muted);margin-left:6px}
+.sbars .row.soon{background:#EEF2E6;padding:8px 6px;margin-bottom:4px}.sbars .row.soon .yl{font-weight:600}
 .private{max-width:var(--mw);margin:36px auto 0;padding:18px 24px 40px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 .modal{position:fixed;inset:0;background:rgba(20,28,24,.38);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
 .card{background:var(--panel);border-radius:18px}
@@ -193,10 +233,34 @@ html.embed .back,html.embed header .eyebrow,html.embed header h1,html.embed head
     <div class="ov ctl"><button class="rb" id="zin" type="button" aria-label="Zoom in">+</button><button class="rb" id="zout" type="button" aria-label="Zoom out">−</button><button class="rb" id="zfit" type="button" aria-label="Show the whole village"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 6V1h5M12 1h5v5M17 12v5h-5M6 17H1v-5"/></svg></button></div>
     <div class="ov key" id="key"></div>
   </div>
+  <div class="why" id="why" hidden></div>
 </div>
 <section class="legend nbonly">
   <h2>Neighbourhoods</h2>
   <div class="nbt" id="nbs"></div>
+</section>
+<section class="legend nbonly xsec" id="best">
+  <h2>Best leads</h2>
+  <p class="note" id="bestNote"></p>
+  <div class="nbt" id="bestT"></div>
+  <button type="button" class="more" id="bestMore" hidden></button>
+</section>
+<section class="legend nbonly xsec" id="srcs">
+  <h2>Where hot 4 and 5-bed families come from</h2>
+  <p class="note" id="srcNote"></p>
+  <div class="nbt" id="srcT"></div>
+  <h3 class="sub3">Best ads</h3>
+  <div class="nbt" id="adT"></div>
+</section>
+<section class="legend nbonly xsec" id="school">
+  <h2>School places</h2>
+  <div class="schtop"><p class="note" id="schNote"></p>
+  <div class="seg" role="group" aria-label="Whose children to count"><button type="button" data-s="all" aria-pressed="true">All families</button><button type="button" data-s="good" aria-pressed="false">Good leads</button><button type="button" data-s="qual" aria-pressed="false">Qualified only</button></div></div>
+  <div id="schK" class="schk"></div>
+  <div class="skey" id="schKey"></div>
+  <div class="sbars" id="schBars"></div>
+  <div class="nbt" id="schT"></div>
+  <p class="note small" id="schFoot"></p>
 </section>
 <p class="private">Private: names, areas and money answers from the quiz. No emails or phone numbers. Saved copy from the database on <span id="asof"></span>; test sign-ups left out. Each family sits in the home its budget buys, or the one it picked in Quiz 2. Can afford uses Eren's calculator (the live Quiz 2 rule) and is only known for Quiz 2 families. The real village has 385 homes.</p>
 </div>
@@ -447,6 +511,7 @@ const lastDay=days[days.length-1];const dnum=d=>new Date(2026,+d.slice(0,2)-1,+d
 const NEWCUT=dnum(lastDay)-6*864e5;
 // filters: OR inside a group, AND across groups
 const FILTERS=[
+ {g:'Quick',items:[{k:'best',l:'Best leads',dot:'#B9772E',f:f=>f.score==='hot'&&f.type>=4}]},
  {g:'Lead',items:[{k:'hot',l:'Hot',dot:'#C2502E',f:f=>f.score==='hot'},{k:'warm',l:'Warm',dot:'#D99A3C',f:f=>f.score==='warm'},{k:'cold',l:'Cold',dot:'#8FA3AD',f:f=>f.score==='cold'}]},
  {g:'Money',items:[{k:'afford',l:'Can afford',f:f=>f.aff==='yes'},{k:'stretch',l:'A stretch',f:f=>f.aff==='mid'},{k:'equity',l:'£500k+ equity',f:f=>/over £500,000/i.test(f.own)}]},
  {g:'Family',items:[{k:'indep',l:'Pays school fees',f:f=>f.school==='Independent school'||f.school==='A mix of both'},{k:'new',l:'New this week',f:f=>dnum(f.day)>=NEWCUT},{k:'q2',l:'Quiz 2',f:f=>f.q==='q2'}]}];
@@ -464,13 +529,100 @@ const PAL={
  aff:{title:'Can afford (Quiz 2)',items:[['#2E6B45','Yes'],['#E0A800','A stretch'],['#B4553A','Unlikely'],['#D8D2C4','Not known']],col:f=>({yes:'#2E6B45',mid:'#E0A800',no:'#B4553A'}[f.aff]||'#D8D2C4')}};
 function applyColour(){const P=PAL[mode];for(const h of H)h.g.style.setProperty('--c',h.f?P.col(h.f):TYPES[h.t].col);
   document.getElementById('key').innerHTML=`<span class="eyebrow">${P.title}</span>`+P.items.map(([c,l])=>`<span><i style="background:${c}"></i>${l}</span>`).join('')}
-document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyColour()}));
-function applyDim(){const ft=hover!==null?hover:zoomT;let n=0;
+document.querySelectorAll('.seg button[data-m]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;document.querySelectorAll('.seg button[data-m]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));applyColour()}));
+function applyDim(){if(typeof renderWhy==="function")try{renderWhy()}catch(e){};const ft=hover!==null?hover:zoomT;let n=0;
   for(const h of H){let ok=ft===null||h.t===ft;if(found)ok=ok&&found.has(h.f);if(on.size)ok=ok&&passes(h.f);if(ok&&h.f)n++;h.g.classList.toggle('dim',!ok);h.g.classList.toggle('found',!!found&&found.has(h.f))}
   const filtered=on.size||found||ft!==null;document.getElementById('clr').hidden=!on.size;
   const c=document.getElementById('count');c.hidden=!filtered||!document.getElementById('zoombar').hidden;
   c.innerHTML=`<span>Showing <b>${n}</b> of ${fam.length} families</span>${on.size?'<button type="button" id="clr2">Clear</button>':''}`;
   const c2=document.getElementById('clr2');if(c2)c2.onclick=()=>setFilters([])}
+
+/* ---------- best leads, where they come from, school places ---------- */
+const isIndep=f=>f.school==='Independent school'||f.school==='A mix of both';
+const eq5=f=>/over £500,000/i.test(f.own);
+const budgetFloor=f=>{const b=f.budget||'';if(/^Under/i.test(b))return 0;const m=b.match(/£([\d.,]+)\s*(million|m)?/i);if(m){let v=parseFloat(m[1].replace(/,/g,''));if(m[2])v*=1e6;return /^Over/i.test(b)?v+1:v}
+  return {3:714000,4:995000,5:1472400,2:522000}[f.type]||0};
+const isQual=f=>isIndep(f)&&budgetFloor(f)>=700000; // same rule as the live QualifiedLead pixel
+const isBest=f=>f.score==='hot'&&f.type>=4;
+const rankOf=f=>(f.aff==='yes'?6:f.aff==='mid'?3:0)+(eq5(f)?4:0)+(isIndep(f)?3:0)+(f.type===5?1:0);
+const SRC={launch:'Launch',launch_q2:'Quiz 2',christmas:'Christmas',reel:'Reel',areas:'Areas',top:'Top towns',big:'Big houses',ig:'Instagram (not paid)',facebook:'Facebook (not paid)',direct:'Direct or typed in',share:'Shared link',chat:'ChatGPT search',chatads:'ChatGPT ads'};
+const srcKey=c=>{c=(c||'direct').split('/')[0];if(c.startsWith('areas_'))return 'top';if(c.startsWith('bighouses'))return 'big';if(c.startsWith('cmpn_'))return 'chatads';if(c.startsWith('chatgpt'))return 'chat';return SRC[c]?c:'other'};
+const spendRows=(()=>{const t=(DATA.spend||'').trim();if(!t)return [];const L=t.split('\n');const h=L[0].split(',');return L.slice(1).map(l=>{const v=l.split(',');const o={};h.forEach((k,i)=>o[k]=v[i]);return o})})();
+const spendBy={},adName={},adSpend={};spendRows.forEach(r=>{const k=srcKey(r.campaign);spendBy[k]=(spendBy[k]||0)+(+r.spend||0);const ak=r.campaign+'/'+r.ad;adSpend[ak]=(adSpend[ak]||0)+(+r.spend||0);adName[ak]=r.ad_name});
+const through=(spendRows.find(r=>r.channel==='Meta ads')||{}).through||'';
+const gbp=v=>'£'+Math.round(v).toLocaleString('en-GB');
+const shortSrc=f=>{const k=srcKey(f.src),c=SRC[k]||'Other';let a=adName[f.src];if(!a||k==='top'||k==='big')return c;a=a.replace(/^(Quiz 2|Reserve) · /,'').replace(/ · carousel$/,'');if(a.startsWith(c)){a=a.split(' · ')[0];return a===c?c:a}return c+' · '+a};
+const goFam=f=>{const h=houseOf(f);document.getElementById('mapwrap').scrollIntoView({behavior:'smooth',block:'start'});if(h){zoomHouse(h);showFam(f,h)}};
+let bestAll=false;
+function renderBest(){
+  const L=fam.filter(isBest).sort((a,b)=>rankOf(b)-rankOf(a)||dnum(b.day)-dnum(a.day));
+  const n4=L.filter(f=>f.type===4).length;
+  document.getElementById('bestNote').textContent=`${L.length} hot families want a 4 or 5-bed home (${n4} four-bed, ${L.length-n4} five-bed). Best first: can afford it on Eren's calculator, £500k+ equity, already pays school fees. Click a family to see them on the map.`;
+  const S=bestAll?L:L.slice(0,12);
+  document.getElementById('bestT').innerHTML=`<table><thead><tr><th class="l">Family</th><th class="l">Home</th><th class="l">Where</th><th class="l">Why they're good</th><th class="l">Children</th><th>Joined</th><th class="l">Came from</th></tr></thead><tbody>${S.map(f=>`<tr class="fm" tabindex="0" data-i="${f.i}"><td class="l"><b class="nm">${esc(((f.fn||'')+' '+(f.famname||'')).trim()||'A family')}</b>${f.q==='q2'?'<small>Quiz 2</small>':''}</td><td class="l">${TYPES[f.type].short}</td><td class="l">${esc(f.area||f.oc||'—')}${f.county&&f.county!==f.area?`<small>${esc(f.county)}</small>`:''}</td><td class="l">${f.aff==='yes'?'<span class="tag g">Can afford</span>':f.aff==='mid'?'<span class="tag a">A stretch</span>':''}${eq5(f)?'<span class="tag">£500k+ equity</span>':''}${isIndep(f)?'<span class="tag">Pays school fees</span>':''}</td><td class="l">${esc(f.kids||'—')}${f.ages.length?`<small>${esc(f.ages.join(', '))}</small>`:''}</td><td>${dayName(f.day)}</td><td class="l"><small style="color:inherit">${esc(shortSrc(f))}</small></td></tr>`).join('')}</tbody></table>`;
+  document.querySelectorAll('#bestT tr.fm').forEach(r=>{const f=fam[+r.dataset.i];r.addEventListener('click',()=>goFam(f));r.addEventListener('keydown',e=>{if(e.key==='Enter')goFam(f)})});
+  const m=document.getElementById('bestMore');m.hidden=L.length<=12;m.textContent=bestAll?'Show the top 12':`Show all ${L.length}`;m.onclick=()=>{bestAll=!bestAll;renderBest()};
+}
+function renderSrc(){
+  const G={};fam.forEach(f=>{const k=srcKey(f.src);const g=G[k]=G[k]||{all:0,big:0,hot:0,qual:0};g.all++;if(f.type>=4)g.big++;if(isBest(f))g.hot++;if(isQual(f))g.qual++});
+  const keys=Object.keys(G).filter(k=>k!=='other'||G[k].all);
+  const paid=k=>spendBy[k]>0;
+  keys.sort((a,b)=>{const ca=paid(a)&&G[a].hot?spendBy[a]/G[a].hot:1e9,cb=paid(b)&&G[b].hot?spendBy[b]/G[b].hot:1e9;return (paid(b)-paid(a))||ca-cb||G[b].hot-G[a].hot});
+  const T=keys.reduce((t,k)=>{for(const x in G[k])t[x]=(t[x]||0)+G[k][x];return t},{});const TS=Object.values(spendBy).reduce((a,b)=>a+b,0);
+  const best=keys.filter(k=>paid(k)&&G[k].hot).sort((a,b)=>spendBy[a]/G[a].hot-spendBy[b]/G[b].hot)[0];
+  document.getElementById('srcNote').textContent=`Paid campaigns are sorted by cost for each hot 4 or 5-bed family, cheapest first. Spend is everything up to ${through?dayName(through.slice(5,7)+through.slice(8,10)):'the last refresh'}.${best?` ${SRC[best]} finds them cheapest right now, at ${gbp(spendBy[best]/G[best].hot)} each.`:''}`;
+  const row=(k,g)=>`<tr class="${paid(k)?'':'free'}"><td>${SRC[k]||'Other'}</td><td>${g.all}</td><td>${g.big} <span class="pc">${g.all?Math.round(g.big/g.all*100):0}%</span></td><td><b>${g.hot}</b></td><td>${g.qual}</td><td>${paid(k)?gbp(spendBy[k]):'—'}</td><td>${paid(k)&&g.hot?'<b>'+gbp(spendBy[k]/g.hot)+'</b>':'—'}</td></tr>`;
+  document.getElementById('srcT').innerHTML=`<table><thead><tr><th>Campaign</th><th>Families</th><th>Want 4–5 bed</th><th>Hot 4–5 bed</th><th>Qualified</th><th>Spend</th><th>Each hot 4–5 bed</th></tr></thead><tbody>${keys.map(k=>row(k,G[k])).join('')}<tr class="tot"><td>All</td><td>${T.all}</td><td>${T.big} <span class="pc">${Math.round(T.big/T.all*100)}%</span></td><td>${T.hot}</td><td>${T.qual}</td><td>${gbp(TS)}</td><td>${T.hot?gbp(TS/T.hot):'—'}</td></tr></tbody></table>`;
+  const A={};fam.filter(isBest).forEach(f=>{if(!adName[f.src])return;A[f.src]=(A[f.src]||0)+1});
+  const ads=Object.keys(A).sort((a,b)=>A[b]-A[a]||adSpend[a]/A[a]-adSpend[b]/A[b]).slice(0,8);
+  document.getElementById('adT').innerHTML=`<table><thead><tr><th>Ad</th><th>Campaign</th><th>Hot 4–5 bed</th><th>Spend</th><th>Each</th></tr></thead><tbody>${ads.map(a=>`<tr><td>${esc(adName[a].replace(/^(Quiz 2|Reserve) · /,''))}</td><td>${SRC[srcKey(a)]}</td><td><b>${A[a]}</b></td><td>${gbp(adSpend[a])}</td><td>${gbp(adSpend[a]/A[a])}</td></tr>`).join('')}</tbody></table>`;
+}
+// school: 800 places, Reception to Year 13 (14 year groups), so about 57 a year
+const PER=57;
+const YEARS=[['pre','Under 4s','join Reception in the next few years'],['R','Reception','age 4 to 5'],['Y1','Year 1','age 5 to 6'],['Y2','Year 2','age 6 to 7'],['Y3','Year 3','age 7 to 8'],['Y4','Year 4','age 8 to 9'],['Y5','Year 5','age 9 to 10'],['Y6','Year 6','age 10 to 11'],['Y7','Year 7','age 11 to 12'],['Y8','Year 8','age 12 to 13'],['Y9','Year 9','age 13 to 14'],['Y10','Year 10','age 14 to 15'],['Y11','Year 11','age 15 to 16'],['Y12','Year 12','age 16 to 17'],['Y13','Year 13','age 17 to 18']];
+const BAND={'Under 4':['pre'],'4 to 6':['R','Y1','Y2'],'7 to 10':['Y3','Y4','Y5','Y6'],'11 to 12':['Y7','Y8'],'13 to 15':['Y9','Y10','Y11'],'16 to 17':['Y12','Y13'],'18 or over':[]};
+const STAGES=[['Pre-prep','Reception to Year 2',['R','Y1','Y2']],['Prep','Years 3 to 6',['Y3','Y4','Y5','Y6']],['Senior','Years 7 to 11',['Y7','Y8','Y9','Y10','Y11']],['Sixth Form','Years 12 and 13',['Y12','Y13']]];
+const kidsN=f=>{const k=f.kids||'';if(/^5/.test(k))return 5;const n=parseInt(k);return isNaN(n)?0:n};
+function childrenOf(list){const Y={},N={};YEARS.forEach(y=>{Y[y[0]]=0;N[y[0]]=0});
+  list.forEach(f=>{const bands=f.ages.filter(b=>BAND[b]);if(!bands.length)return;let n=Math.max(kidsN(f),bands.length);const per=bands.map(()=>1);let extra=n-bands.length,i=0;while(extra-->0){per[i%per.length]++;i++}
+    const nw=dnum(f.day)>=NEWCUT;bands.forEach((b,j)=>{const ys=BAND[b];ys.forEach(y=>{Y[y]+=per[j]/ys.length;if(nw)N[y]+=per[j]/ys.length})})});
+  return {Y,N}}
+let schMode='all';
+const famsIn=(list,y)=>list.filter(f=>f.ages.some(b=>(BAND[b]||[]).includes(y)));
+const SC={q:'#1F3A2E',h:'#B9772E',o:'#A9B79C'};
+function renderSchool(){
+  const Q=fam.filter(isQual),H=fam.filter(f=>f.score==='hot'&&!isQual(f)),O=fam.filter(f=>!isQual(f)&&f.score!=='hot');
+  const cq=childrenOf(Q).Y,ch=childrenOf(H).Y,co=childrenOf(O).Y;
+  const segs=schMode==='qual'?['q']:schMode==='good'?['q','h']:['q','h','o'];
+  const C={q:cq,h:ch,o:co};const tot=y=>segs.reduce((a,k)=>a+C[k][y],0);
+  const list=schMode==='qual'?Q:schMode==='good'?Q.concat(H):fam;
+  const ys=YEARS.slice(1).map(y=>y[0]);const inSchool=ys.reduce((a,y)=>a+tot(y),0);
+  const who={all:'all families',good:'good leads',qual:'qualified families'}[schMode];
+  document.getElementById('schNote').textContent='How many children we have in each school year, and how many come from good leads. Good leads are qualified families plus other hot leads. Under 4s at the top will fill the next four Reception years. Click a year to see the families.';
+  const big=Math.max(1,tot('pre')/4,...ys.map(tot));
+  const good=ys.reduce((a,y)=>a+cq[y]+ch[y],0),qn=ys.reduce((a,y)=>a+cq[y],0);
+  document.getElementById('schK').innerHTML=`<div><b>${Math.round(inSchool)}</b><span>children of school age${schMode==='all'?'':', '+who}</span></div>`+(schMode==='qual'?'':`<div><b>${Math.round(schMode==='all'?good:qn)}</b><span>${schMode==='all'?'from good leads':'from qualified families'} (${Math.round((schMode==='all'?good:qn)/inSchool*100)}%)</span></div>`)+`<div><b>${Math.round(tot('pre'))}</b><span>under 4s, about ${Math.round(tot('pre')/4)} a year coming up</span></div>`;
+  const key={q:'Qualified: pay school fees now, budget £700k+',h:'Hot lead, not qualified',o:'Other families'};
+  document.getElementById('schKey').innerHTML=segs.map(k=>`<span><i style="background:${SC[k]}"></i>${key[k]}</span>`).join('');
+  const row=(y,lbl,sub,cls='',div=1)=>{const t=tot(y);const g=segs.length>1?Math.round((C.q[y]+C.h[y])/div):0;return `<div class="row ${cls}" data-y="${y}" tabindex="0"><div class="yl">${lbl}${sub?`<small>${sub}</small>`:''}</div><div class="bt"><div class="bar" style="width:calc(var(--bs) * ${(t/div/big).toFixed(4)})">${segs.map(k=>`<i style="width:${C[k][y]/t*100}%;background:${SC[k]}" title="${key[k]}: ${Math.round(C[k][y]/div)}"></i>`).join('')}</div><div class="n">${Math.round(t/div)}${div>1?' a year':''}${schMode==='all'?`<small>${g} good</small>`:schMode==='good'?`<small>${Math.round(C.q[y]/div)} qualified</small>`:''}${div>1?`<small>${Math.round(t)} in all</small>`:''}</div></div></div>`};
+  let h=`<div class="sg"><span>Coming up</span></div>`+row('pre','Under 4s','next 4 Reception years','soon',4);
+  STAGES.forEach(([nm,sub,yy])=>{h+=`<div class="sg"><span>${nm} · ${sub}</span><span>${Math.round(yy.reduce((a,y)=>a+tot(y),0))} children</span></div>`;yy.forEach(y=>{const d=YEARS.find(q=>q[0]===y);h+=row(y,d[1],d[2])})});
+  const box=document.getElementById('schBars');box.innerHTML=h;
+  box.querySelectorAll('.row').forEach(r=>{const y=r.dataset.y,d=YEARS.find(q=>q[0]===y);const open=()=>{const fams=famsIn(list,y);openModal(`<h2 id="famName">${d[1]}</h2><div class="meta">${d[2]} · ${fams.length} ${who} with a child this age</div><div class="nbt"><table><tbody>${fams.sort((a,b)=>rankOf(b)-rankOf(a)).map(x=>`<tr class="fm" tabindex="0" data-i="${x.i}"><td class="l"><b class="nm">${esc(((x.fn||'')+' '+(x.famname||'')).trim()||'A family')}</b><small>${esc(x.area||x.oc||'')}</small></td><td class="l">${TYPES[x.type].short}${isQual(x)?' <span class="pill" style="margin-left:6px">qualified</span>':x.score==='hot'?' <span class="pill hot" style="margin-left:6px">hot</span>':''}</td><td class="l"><small style="color:inherit">${esc(x.ages.join(', '))}</small></td></tr>`).join('')}</tbody></table></div>`,null,'wide');document.querySelectorAll('#fam tr.fm').forEach(t=>t.addEventListener('click',()=>{document.getElementById('modal').hidden=true;goFam(fam[+t.dataset.i])}))};r.addEventListener('click',open);r.addEventListener('keydown',e=>{if(e.key==='Enter')open()})});
+  document.getElementById('schT').innerHTML='';
+  document.getElementById('schFoot').textContent='The quiz asks children\'s ages in bands (4 to 6, 7 to 10 and so on), so each child is spread evenly across the years in their band. Stage totals are exact; single years are a close estimate. Children 18 or over are left out.';
+}
+document.querySelectorAll('#school .seg button').forEach(b=>b.addEventListener('click',()=>{schMode=b.dataset.s;document.querySelectorAll('#school .seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));renderSchool()}));
+
+function renderWhy(){const box=document.getElementById('why');if(!on.has('best')){box.hidden=true;return}
+  const L=fam.filter(isBest);const n=L.length;const c=fn=>L.filter(fn).length;const q2=L.filter(f=>f.aff!=='unk');
+  const top=(fn,k=3)=>{const m={};L.forEach(f=>{const v=fn(f);if(v)m[v]=(m[v]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,k).map(([a,b])=>`<b>${esc(a)}</b> ${b}`).join(', ')};
+  box.innerHTML=`<h3>Why these ${n} are your best leads</h3><p class="rule">Each one is a <b>hot lead</b> (their budget covers a home, and they rarely need to be in the city, so they could really live here) who wants a <b>4 or 5-bed home</b>, the homes that matter most to the village.</p>
+  <div class="wg"><div><b>${c(f=>f.type===4)} · ${c(f=>f.type===5)}</b><span>want a 4-bed · a 5-bed</span></div><div><b>${c(eq5)}</b><span>have over £500k equity</span><small>so they can sell and buy</small></div><div><b>${c(isIndep)}</b><span>already pay school fees</span><small>the school is a real draw</small></div><div><b>${c(f=>f.aff==='yes')}${q2.length?` of ${q2.length}`:''}</b><span>can afford it on Eren's calculator</span><small>only Quiz 2 asks income</small></div></div>
+  <div class="wl"><span>Came from: ${top(f=>SRC[srcKey(f.src)]||'Other')}</span><span>Where: ${top(f=>f.county||f.area)}</span></div>
+  <button type="button" class="go2" id="toBest">See them in a list</button>`;
+  box.hidden=false;document.getElementById('toBest').onclick=()=>document.getElementById('best').scrollIntoView({behavior:'smooth',block:'start'})}
+function renderExtra(){renderBest();renderSrc();renderSchool()}
 function render(){
   for(const h of H){h.g.classList.toggle('empty',!h.f)}
   const hot=fam.filter(f=>f.score==='hot').length,aff=fam.filter(f=>f.aff==='yes').length,nw=fam.filter(f=>dnum(f.day)>=NEWCUT).length;
@@ -482,7 +634,7 @@ function render(){
   document.getElementById('nbs').innerHTML=`<table><thead><tr><th>Neighbourhood</th>${cols.map(c=>`<th>${c[0]}</th>`).join('')}<th></th></tr></thead><tbody>${[5,4,3,2,0].map(k=>{const L=zone[k];return `<tr class="nb" data-t="${k}" tabindex="0"><td><i style="background:${TYPES[k].col}"></i>${TYPES[k].plural}</td>${cols.map(c=>`<td>${c[1](L)}</td>`).join('')}<td class="go">Zoom in ›</td></tr>`}).join('')}<tr class="tot"><td>All families</td>${cols.map(c=>`<td>${c[1](fam)}</td>`).join('')}<td></td></tr></tbody></table>`;
   document.querySelectorAll('tr.nb').forEach(b=>{const k=+b.dataset.t;const go=()=>{document.getElementById('mapwrap').scrollIntoView({behavior:'smooth',block:'start'});zoomTo(k)};b.addEventListener('click',go);b.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
     b.addEventListener('mouseenter',()=>{hover=k;applyDim()});b.addEventListener('mouseleave',()=>{hover=null;applyDim()})});
-  applyColour();applyDim();
+  applyColour();applyDim();renderExtra();
 }
 const phone=()=>window.innerWidth<760;
 function onBadge(t){zoomTo(t)}
@@ -588,11 +740,11 @@ let started=false;
 async function load(p,quiet){go.disabled=true;err.textContent=quiet?'':'Loading…';
   try{
     let data;
-    if(/[?&]test=1/.test(location.search)&&location.hostname==='localhost'){data=await fetch('families-test.json').then(r=>r.json());if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null)}
+    if(/[?&]test=1/.test(location.search)&&location.hostname==='localhost'){data=await fetch('families-test.json').then(r=>r.json());if(Array.isArray(data))data=toData(data,null)}
     else{const res=await fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:p})});
       const b=await res.json().catch(()=>({}));if(!res.ok)throw new Error(b.error||'Could not load data');
       if(!Array.isArray(b.village))throw new Error('The village data is not there yet');
-      data=toData(b.village,b.ran_at);try{sessionStorage.setItem('hw-pw',p)}catch(x){}}
+      data=toData(b.village,b.ran_at);data.spend=(b.files||{}).spend||'';try{sessionStorage.setItem('hw-pw',p)}catch(x){}}
     gate.hidden=true;document.getElementById('page').hidden=false;
     if(!started){started=true;START(data)}
   }catch(x){try{sessionStorage.removeItem('hw-pw')}catch(y){}err.textContent=quiet?'':x.message;go.disabled=false;pw.focus()}
