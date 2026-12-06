@@ -32,6 +32,14 @@
 .ig-why{background:var(--hw-card);border:1px solid var(--hw-line);border-radius:14px;padding:18px 20px}
 .ig-why h3{margin:0 0 8px}.ig-why ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:80ch}
 #ig-fun{width:100%;border-collapse:collapse;font-size:14px}#ig-fun th,#ig-fun td{padding:8px 10px;border-bottom:1px solid var(--hw-line);text-align:right;font-variant-numeric:tabular-nums}#ig-fun th:first-child,#ig-fun td:first-child{text-align:left}#ig-fun th{font-size:12px;color:var(--hw-muted);font-weight:600}
+.cv-why{background:var(--hw-card);border:1px solid var(--hw-line);border-radius:14px;padding:18px 20px}.cv-why h3{margin:0 0 8px}.cv-why ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;max-width:80ch}
+.cv-fun{background:var(--hw-card);border:1px solid var(--hw-line);border-radius:14px;padding:14px 18px}
+.cv-r{display:grid;grid-template-columns:200px 1fr 250px;gap:12px;align-items:center;padding:4px 0}
+.cv-r .l{font-size:14px}.cv-r .b{height:18px;border-radius:5px;background:var(--hw-forest-2)}.cv-r .n{font-size:13px;color:var(--hw-muted);font-variant-numeric:tabular-nums}.cv-r .n b{color:var(--hw-ink)}
+.cv-r.hi .b{background:var(--hw-amber)}.cv-r.hi .n{color:var(--hw-amber)}.cv-r.top .b{background:var(--hw-forest)}.cv-r.sep{border-top:1px solid var(--hw-line);margin-top:4px;padding-top:8px}
+.cv-t{width:100%;border-collapse:collapse;font-size:14px}.cv-t th,.cv-t td{padding:8px 10px;border-bottom:1px solid var(--hw-line);text-align:right;font-variant-numeric:tabular-nums}.cv-t th:first-child,.cv-t td:first-child{text-align:left}.cv-t th{font-size:12px;color:var(--hw-muted);font-weight:600}
+.cv-t td .bar{display:inline-block;height:8px;border-radius:4px;background:var(--hw-forest-2);vertical-align:middle;margin-right:8px}
+@media (max-width:640px){.cv-r{grid-template-columns:110px 1fr;}.cv-r .n{grid-column:1/-1;margin-top:-2px}}
 .ig-cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
 .ig-m{background:var(--hw-card);border:1px solid var(--hw-line);border-radius:14px;padding:16px 18px}
 .ig-m h3{margin:0 0 10px}
@@ -71,7 +79,7 @@
     <p class="hw-lead" data-draw="takeaway">—</p>
     <p class="hw-updated">Families update live every time this page opens. Ad spend and visitors are refreshed each morning, last up to <span data-draw="through" data-source="spend" data-field="through" data-row="0">—</span>.</p>
     <nav class="hw-jump" aria-label="Jump to">
-      <a href="#ads">Ads</a><a href="#map-section">Map and sites</a><a href="#answers-section">Answers</a><a href="#suggestions">Suggestions</a><a href="#estate">Estate charge</a><a href="#timeline-section">Each day</a><a href="#instagram">Social</a><a href="#regions-section">Areas</a><a href="#notes">Notes</a><a href="#village">Village map</a>
+      <a href="#ads">Ads</a><a href="#map-section">Map and sites</a><a href="#answers-section">Answers</a><a href="#suggestions">Suggestions</a><a href="#estate">Estate charge</a><a href="#timeline-section">Each day</a><a href="#instagram">Social</a><a href="#conversion">Drop-off</a><a href="#regions-section">Areas</a><a href="#notes">Notes</a><a href="#village">Village map</a>
     </nav>
   </header>
 
@@ -361,6 +369,17 @@
     <div class="hw-tablewrap"><table id="ig-fun"></table></div>
     <p class="hw-muted" id="ig-foot"></p>
   </section>
+  <section class="hw-sec" id="conversion">
+    <div class="hw-head"><span class="hw-eyebrow">Website</span><h2>Where people drop off</h2></div>
+    <p class="hw-muted" id="cv-note"></p>
+    <div class="cv-why" id="cv-why"></div>
+    <div class="ig-bar"><div class="ig-seg" role="group" aria-label="Which quiz" id="cv-q"></div></div>
+    <div class="cv-fun" id="cv-fun"></div>
+    <div class="hw-head" style="margin-top:8px"><h2>Which sources bring families</h2></div>
+    <div class="hw-tablewrap"><table class="cv-t" id="cv-src"></table></div>
+    <div class="hw-head" style="margin-top:8px"><h2>Week by week</h2></div>
+    <div class="hw-tablewrap"><table class="cv-t" id="cv-wk"></table></div>
+  </section>
   <section class="hw-sec" id="regions-section">
     <div class="hw-head"><span class="hw-eyebrow">Areas</span><h2>Where the most families live</h2></div>
     <div class="hw-tablewrap">
@@ -388,6 +407,47 @@
 <script src="dash-shim.js?v=1206i"></script>
 <script src="uk.js"></script>
 <script src="app.js?v=1127a"></script>
+<script>
+window.HW_CV = () => {
+  const csv = (window.HW_FILES || {}).conversion, sec = document.getElementById('conversion');
+  if (!csv) { sec.hidden = true; return; } sec.hidden = false;
+  const R = csv.trim().split('\n').slice(1).map((l) => { const c = l.split(','); return {kind: c[0], q: c[1], key: c[2], label: c[3], n: [c[4], c[5], c[6], c[7]].map((v) => (v === '' ? null : +v)), from: c[8], to: c[9]}; });
+  const pc = (a, b) => (b ? Math.round(a / b * 100) : 0), nice = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+  const r0 = R[0];
+  document.getElementById('cv-note').textContent = `From PostHog, ${nice(r0.from)} to ${nice(r0.to)}. PostHog only counts visitors who accept cookies, so the totals are lower than the real ones (lead counts come from Slack). The percentages between steps are what to read.`;
+  let q = window.HW_CV_Q || '1';
+  const seg = document.getElementById('cv-q'); seg.innerHTML = [['1', 'Quiz 1'], ['2', 'Quiz 2']].map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === q}">${l}</button>`).join('');
+  seg.querySelectorAll('button').forEach((b) => b.onclick = () => { window.HW_CV_Q = b.dataset.k; window.HW_CV(); });
+  // funnel for the chosen quiz: visit, opened, started, each step, joined
+  const top = R.find((r) => r.kind === 'top' && r.q === q), steps = R.filter((r) => r.kind === 'step' && r.q === q).sort((a, b) => a.n[1] - b.n[1]);
+  const rows = [['Visited the site', top.n[0], 'top'], ['Opened the quiz', top.n[1], 'top'], ['Started it', top.n[2], 'top'], ...steps.map((s) => [s.label, s.n[0], 'step']), ['Joined the founding families', top.n[3], 'top']];
+  const drops = rows.map((r, i) => (i ? pc(rows[i - 1][1] - r[1], rows[i - 1][1]) : 0));
+  // biggest drop inside the quiz itself (after Started)
+  let worst = -1; rows.forEach((r, i) => { if (i > 3 && (worst < 0 || drops[i] > drops[worst])) worst = i; });
+  document.getElementById('cv-fun').innerHTML = rows.map((r, i) => `<div class="cv-r${r[2] === 'top' ? ' top' : ''}${i === worst ? ' hi' : ''}${i === 3 || i === rows.length - 1 ? ' sep' : ''}"><div class="l">${r[0]}</div><div><div class="b" style="width:${Math.max(1, r[1] / rows[0][1] * 100)}%"></div></div><div class="n"><b>${r[1]}</b> · ${pc(r[1], rows[0][1])}% of visitors${i > 0 && drops[i] >= 3 ? ` · ${drops[i]}% lost here` : ''}</div></div>`).join('');
+  // sources grouped into plain names
+  const grp = (k) => k === 'launch' ? 'Launch ads' : k === 'launch_q2' ? 'Quiz 2 ads' : k === 'christmas' ? 'Christmas ads' : k === 'reel' ? 'Reel ad' : /^areas/.test(k) ? 'Top towns ads' : /^bighouses/.test(k) ? 'Big houses ads' : /chatgpt|^cmpn_/.test(k) ? 'ChatGPT ads' : /instagram/.test(k) ? 'Instagram (bio and posts)' : /facebook/.test(k) ? 'Facebook (page and posts)' : /google|bing|duckduckgo|yahoo/.test(k) ? 'Search engines' : /mumsnet/.test(k) ? 'Mumsnet' : /hearthwoodvillage/.test(k) ? 'Hearthwood pages' : 'Direct or shared link';
+  const G = new Map(); R.filter((r) => r.kind === 'src').forEach((r) => { const g = grp(r.key); const o = G.get(g) || [0, 0, 0, 0]; r.n.forEach((v, i) => { o[i] += v || 0; }); G.set(g, o); });
+  const src = [...G.entries()].sort((a, b) => b[1][0] - a[1][0]), bestR = Math.max(...src.filter(([, n]) => n[0] >= 30).map(([, n]) => n[3] / n[0]), .01);
+  document.getElementById('cv-src').innerHTML = `<thead><tr><th>Source (first visit)</th><th>Visitors</th><th>Opened quiz</th><th>Joined</th><th>Visitors who join</th></tr></thead><tbody>${src.map(([g, n]) => `<tr><td>${g}</td><td>${n[0]}</td><td>${n[1]} <span class="hw-muted">(${pc(n[1], n[0])}%)</span></td><td>${n[3]}</td><td><span class="bar" style="width:${Math.round(n[3] / n[0] / bestR * 60)}px"></span><b>${pc(n[3], n[0])}%</b></td></tr>`).join('')}</tbody>`;
+  const W = R.filter((r) => r.kind === 'week'), wks = [...new Set(W.map((r) => r.key))].sort();
+  const cell = (r) => (r && r.n[0] >= 20 ? `${pc(r.n[3], r.n[0])}% <span class="hw-muted">(${r.n[3]} of ${r.n[0]})</span>` : '<span class="hw-muted">—</span>');
+  document.getElementById('cv-wk').innerHTML = `<thead><tr><th>Week starting</th><th>Quiz 1: visitors who join</th><th>Quiz 2: visitors who join</th></tr></thead><tbody>${wks.map((w) => `<tr><td>${nice(w)}</td><td>${cell(W.find((r) => r.key === w && r.q === '1'))}</td><td>${cell(W.find((r) => r.key === w && r.q === '2'))}</td></tr>`).join('')}</tbody>`;
+  // what this tells us: computed for both quizzes, whichever is selected
+  const worstOf = (qq) => { const st = R.filter((r) => r.kind === 'step' && r.q === qq).sort((a, b) => a.n[1] - b.n[1]); let w = null; st.forEach((s, i) => { if (i) { const d = pc(st[i - 1].n[0] - s.n[0], st[i - 1].n[0]); if (!w || d > w.d) w = {d, from: st[i - 1].label, to: s.label, a: st[i - 1].n[0], b: s.n[0]}; } }); return w; };
+  const w1 = worstOf('1'), w2 = worstOf('2'), t1 = R.find((r) => r.kind === 'top' && r.q === '1'), t2 = R.find((r) => r.kind === 'top' && r.q === '2');
+  const big = src.filter(([g, n]) => n[0] >= 40 && g !== 'Hearthwood pages'), hi = [...big].sort((a, b) => b[1][3] / b[1][0] - a[1][3] / a[1][0]), lo = hi[hi.length - 1];
+  const D = R.filter((r) => r.kind === 'dev'), mob = D.filter((r) => r.key === 'Mobile').reduce((a, r) => a + r.n[0], 0), all = D.reduce((a, r) => a + r.n[0], 0);
+  const L = [
+    `<b>Opening the quiz is the biggest leak.</b> Only ${pc(t1.n[1] + t2.n[1], t1.n[0] + t2.n[0])}% of visitors open it. Of those who start, ${pc(t1.n[3], t1.n[2])}% join on Quiz 1 and ${pc(t2.n[3], t2.n[2])}% on Quiz 2.`,
+    w2 ? `<b>Quiz 2 loses ${w2.d}% straight after “${w2.from}”.</b> ${w2.a} people reached it and ${w2.b} went on to “${w2.to}”. This is the biggest single drop in Quiz 2.` : '',
+    w1 ? `<b>Quiz 1 has no big leak inside the quiz:</b> its biggest drop is ${w1.d}%, after “${w1.from}” (${w1.a} to ${w1.b}).` : '',
+    hi.length ? `<b>${hi[0][0]} converts best:</b> ${pc(hi[0][1][3], hi[0][1][0])}% of its visitors join, against ${pc(lo[1][3], lo[1][0])}% from ${lo[0]}.` : '',
+    `<b>${pc(mob, all)}% of visitors are on a phone,</b> so every change should be checked on a phone first.`
+  ].filter(Boolean);
+  document.getElementById('cv-why').innerHTML = `<h3>What this tells us</h3><ul>${L.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+};
+</script>
 <script>
 window.HW_IG = () => {
   const csv = (window.HW_FILES || {}).social; const sec = document.getElementById('instagram');
@@ -464,6 +524,7 @@ window.HW_IG = () => {
       document.getElementById('dash-root').hidden = false;
       window.HW_RENDER();
       try { window.HW_IG && window.HW_IG(); } catch (e) { console.error(e); }
+      try { window.HW_CV && window.HW_CV(); } catch (e) { console.error(e); }
       const vf = document.getElementById('village-frame'); if (vf && !vf.src) vf.src = 'village.html?embed=1';
     } catch (e) {
       try { sessionStorage.removeItem('hw-pw'); } catch (x) {}
