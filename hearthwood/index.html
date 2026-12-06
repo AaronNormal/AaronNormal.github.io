@@ -19,6 +19,10 @@
   .gate button{font:inherit;font-weight:600;padding:11px;border:0;border-radius:8px;background:#1f3a2e;color:#fff;cursor:pointer}
   .gate button:disabled{opacity:.6;cursor:default}
   .gate .err{color:#a8432f;min-height:1.2em}
+  .hw-vh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .hw-vh h2{margin:0}
+  .hw-vh a{color:#1f3a2e;font-size:14px}
+  #village-frame{display:block;width:100%;height:calc(100vh - 48px);min-height:560px;border:1px solid #e6e5df;border-radius:14px;background:#F6F2EA}
 </style>
 </head>
 <body>
@@ -45,9 +49,14 @@
     <p class="hw-lead" data-draw="takeaway">—</p>
     <p class="hw-updated">Families update live every time this page opens. Ad spend and visitors are refreshed each morning, last up to <span data-draw="through" data-source="spend" data-field="through" data-row="0">—</span>.</p>
     <nav class="hw-jump" aria-label="Jump to">
-      <a href="#ads">Ads</a><a href="#map-section">Map and sites</a><a href="#answers-section">Answers</a><a href="#suggestions">Suggestions</a><a href="#estate">Estate charge</a><a href="#timeline-section">Each day</a><a href="#regions-section">Areas</a><a href="#notes">Notes</a><a href="village.html">Village map</a>
+      <a href="#ads">Ads</a><a href="#map-section">Map and sites</a><a href="#answers-section">Answers</a><a href="#suggestions">Suggestions</a><a href="#estate">Estate charge</a><a href="#timeline-section">Each day</a><a href="#regions-section">Areas</a><a href="#notes">Notes</a><a href="#village">Village map</a>
     </nav>
   </header>
+
+  <section class="hw-sec" id="village">
+    <div class="hw-vh"><h2>Village map</h2><a href="village.html">Open full page</a></div>
+    <iframe id="village-frame" title="Village map: one house per founding family" loading="lazy"></iframe>
+  </section>
 
   <section class="hw-sec" id="headline">
     <div class="hw-tiles">
@@ -359,6 +368,7 @@
       document.getElementById('gate').hidden = true;
       document.getElementById('dash-root').hidden = false;
       window.HW_RENDER();
+      const vf = document.getElementById('village-frame'); if (vf && !vf.src) vf.src = 'village.html?embed=1';
     } catch (e) {
       try { sessionStorage.removeItem('hw-pw'); } catch (x) {}
       err.textContent = quiet ? '' : e.message; go.disabled = false; pw.focus();

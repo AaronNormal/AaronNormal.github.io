@@ -158,9 +158,11 @@ svg.drag{cursor:grabbing}
 .gate button{font:inherit;font-weight:600;padding:11px;border:0;border-radius:8px;background:#1f3a2e;color:#fff;cursor:pointer}
 .gate button:disabled{opacity:.6}.gate .err{color:#a8432f;min-height:1.2em}
 .back{display:inline-block;color:var(--forest);font-size:14px;text-decoration:none;margin-bottom:8px}.back:hover{text-decoration:underline}
+html.embed .back,html.embed header .eyebrow,html.embed header h1,html.embed header .sub{display:none}html.embed header{padding-top:14px}html.embed .gate{min-height:60vh}
 </style>
 </head>
 <body>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.classList.add("embed")</script>
 <div class="gate" id="gate">
   <form id="gate-form" autocomplete="on">
     <h1>Village map</h1>
@@ -586,7 +588,7 @@ let started=false;
 async function load(p,quiet){go.disabled=true;err.textContent=quiet?'':'Loading…';
   try{
     let data;
-    if(/[?&]test=1/.test(location.search)&&location.hostname==='localhost'){data=await fetch('families-test.json').then(r=>r.json());if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null)}
+    if(/[?&]test=1/.test(location.search)&&location.hostname==='localhost'){data=await fetch('families-test.json').then(r=>r.json());if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null);if(Array.isArray(data))data=toData(data,null)}
     else{const res=await fetch(FN,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:p})});
       const b=await res.json().catch(()=>({}));if(!res.ok)throw new Error(b.error||'Could not load data');
       if(!Array.isArray(b.village))throw new Error('The village data is not there yet');
