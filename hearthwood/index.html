@@ -151,7 +151,7 @@
     <p class="hw-muted">Free channels so far: <span data-draw="free">—</span>. Ads that are switched off with no spend aren't listed.</p>
 
     <div class="hw-head" style="margin-top:18px"><h3>When Meta spends your money</h3></div>
-    <p class="hw-muted">Spend per hour across 13 to 15 Nov (UK time), with the Meta families who joined in that hour. Hover over a bar for the numbers.</p>
+    <p class="hw-muted">Spend per hour across <span data-range="hourly">the whole campaign</span> (UK time), with the Meta families who joined in that hour. Hover over a bar for the numbers.</p>
     <div class="hw-card hw-chart" id="hourly-chart" data-draw="hourly" data-source="byhour"></div>
     <div class="hw-tablewrap">
       <table data-source="hourblocks" data-row-key="block">
@@ -162,7 +162,7 @@
     <p class="hw-muted">Meta spends more in the early morning and late evening because that's when people scroll most, and it does bring families then. The one gap is midnight to 5am: <b data-draw="blk" data-block="Midnight to 5am" data-f="spend_txt" data-source="hourblocks" data-field="spend_txt" data-where="block=Midnight%20to%205am">—</b> spent and <b data-draw="blk" data-block="Midnight to 5am" data-f="families" data-source="hourblocks" data-field="families" data-where="block=Midnight%20to%205am">—</b> families. Daily budgets can't be switched off for set hours. A lifetime budget can, so that's the fix if the pattern holds. It's only 3 days of data, so give it a week before changing anything.</p>
 
     <div class="hw-head" style="margin-top:18px"><h3>Who's seeing the ads</h3></div>
-    <p class="hw-muted">Meta's split of spend by gender and age group, all campaigns, 13 to 15 Nov. "Families (Meta count)" is what Meta could see: it only counts people who accept cookies, so it finds about two in three of the real families. Use it to compare groups, not as a total.</p>
+    <p class="hw-muted">Meta's split of spend by gender and age group, all campaigns, <span data-range="demo">since launch</span>. "Families (Meta count)" is what Meta could see: it only counts people who accept cookies, so it finds about two in three of the real families. Use it to compare groups, not as a total.</p>
     <div class="hw-demo">
       <div class="hw-tablewrap">
         <table data-source="demo_gender" data-row-key="group">
@@ -449,6 +449,18 @@ window.HW_CV = () => {
 };
 </script>
 <script>
+window.HW_RANGES = () => {
+  const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const fmt = (d) => { const [y, m, day] = d.split('-').map(Number); return day + ' ' + M[m - 1]; };
+  document.querySelectorAll('[data-range]').forEach((el) => {
+    const csv = (window.HW_FILES || {})[el.dataset.range]; if (!csv) return;
+    const rows = csv.trim().split('\n'); const h = rows[0].split(','); const fi = h.indexOf('from'), ti = h.indexOf('to');
+    if (fi < 0 || ti < 0) return;
+    let f = '', t = '';
+    rows.slice(1).forEach((r) => { const c = r.split(','); if (c[fi] && (!f || c[fi] < f)) f = c[fi]; if (c[ti] && c[ti] > t) t = c[ti]; });
+    if (/^\d{4}-\d\d-\d\d$/.test(f) && /^\d{4}-\d\d-\d\d$/.test(t)) el.textContent = fmt(f) + ' to ' + fmt(t);
+  });
+};
 window.HW_IG = () => {
   const csv = (window.HW_FILES || {}).social; const sec = document.getElementById('instagram');
   if (!csv) { sec.hidden = true; return; } sec.hidden = false;
@@ -525,6 +537,7 @@ window.HW_IG = () => {
       window.HW_RENDER();
       try { window.HW_IG && window.HW_IG(); } catch (e) { console.error(e); }
       try { window.HW_CV && window.HW_CV(); } catch (e) { console.error(e); }
+      try { window.HW_RANGES && window.HW_RANGES(); } catch (e) { console.error(e); }
       const vf = document.getElementById('village-frame'); if (vf && !vf.src) vf.src = 'village.html?embed=1';
     } catch (e) {
       try { sessionStorage.removeItem('hw-pw'); } catch (x) {}
