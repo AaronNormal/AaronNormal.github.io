@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wildlife · Blythemere</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="What lives in the woods, river, orchards and meadows around the estate: otters, dormice, kingfishers, salmon, bluebells and old oaks. Real records, drawn for children.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body class="over">
+<header class="top"><div class="in">
+<details class="menu"><summary>Menu</summary><nav aria-label="Main (phone)"><a href="index.html">The estate</a><a href="hide.html">How a Hide works</a><a href="money.html">Your money</a><a href="lp/">The Lucky Pheasant</a><a href="join.html">Register your family</a></nav></details>
+<nav class="nav l" aria-label="Main"><a href="index.html">The estate</a><a href="hide.html">How a Hide works</a></nav>
+<a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-ink.png" class="c-ink" alt=""><img src="img/crest-chalk.png" class="c-chalk" alt=""><span class="word">Blythemere</span></a>
+<nav class="nav r" aria-label="More"><a href="money.html">Your money</a><a class="reg" href="join.html">Register<span class="lg"> your family</span></a></nav>
+</div></header>
+<main>
+<style>
+/* Wildlife, 10 Dec 2026. Layout after wildernessreserve.com/plants + /mammals. Drawings: Arcads (nano-banana-3), our own. */
+.wl-intro{padding:clamp(64px,9vw,120px) var(--pad) 24px;text-align:center}
+.wl-intro h2{font:400 clamp(30px,3.2vw,44px)/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0 auto 22px;max-width:22ch}
+.wl-intro p{max-width:60ch;margin:0 auto 14px;font:400 19px/1.6 var(--serif);color:var(--ink-2)}
+.wl-intro .small{font:13px/1.5 var(--sans);color:var(--mute)}
+.wl-hab{display:grid;gap:28px;max-width:1180px;margin:40px auto 0;padding:0 var(--pad)}
+@media(min-width:860px){.wl-hab{grid-template-columns:repeat(3,1fr)}}
+.wl-hab a{display:block;text-decoration:none;color:inherit;text-align:center;padding:8px 10px 24px;border-bottom:1px solid var(--rule)}
+.wl-hab img{width:220px;height:220px;object-fit:contain;mix-blend-mode:multiply;margin:0 auto 6px;display:block}
+.wl-hab h3{font:400 24px/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
+.wl-hab p{font:16px/1.55 var(--serif);color:var(--ink-2);max-width:34ch;margin:0 auto 12px}
+.wl-hab span{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--claret)}
+.wl-sec{padding:clamp(56px,8vw,110px) 0 10px}
+.wl-sec>header{text-align:center;padding:0 var(--pad);margin-bottom:10px}
+.wl-sec>header .kicker{margin-bottom:10px}
+.wl-sec>header h2{font:400 clamp(32px,3.6vw,52px)/1.05 var(--display);margin:0}
+.sp{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--pad) 0}
+.sp-fig{display:grid;align-items:center;gap:8px 0;margin:0 auto}
+.sp-fig img{width:min(420px,78vw);height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;margin:0 auto;display:block}
+.sp-fig ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(26px,5vw,70px)}
+.n{font:400 17px/1.35 var(--serif);color:var(--ink);position:relative;max-width:24ch}
+@media(min-width:860px){
+  .sp-fig{grid-template-columns:1fr auto 1fr}
+  .sp-fig ul.l{justify-items:end;text-align:right}
+  .n::after{content:"";position:absolute;top:.7em;width:clamp(30px,5vw,80px);height:1px;background:var(--ink);opacity:.55}
+  .n.l::after{left:calc(100% + 14px)}
+  .n.r::after{right:calc(100% + 14px)}
+  .n.l{margin-right:clamp(44px,6.4vw,96px)}
+  .n.r{margin-left:clamp(44px,6.4vw,96px)}
+  .sp-fig ul.l li:nth-child(2){transform:translateX(-18px)}
+  .sp-fig ul.r li:nth-child(1){transform:translateX(18px)}
+}
+@media(max-width:859px){
+  .sp-fig ul{grid-template-columns:1fr 1fr;gap:12px 18px;order:2;margin-top:6px}
+  .sp-fig ul.l{order:2}.sp-fig ul.r{order:3}
+  .sp-fig img{order:1}
+  .n{font-size:15px;padding-left:16px}
+  .n::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--ink);opacity:.6}
+}
+.sp-card{background:var(--lime);text-align:center;padding:clamp(28px,4vw,46px) clamp(22px,5vw,80px);margin-top:clamp(20px,3vw,34px)}
+.sp-card h3{font:400 clamp(26px,2.6vw,36px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.05em;margin:0 0 16px}
+.sp-card p{font:400 17px/1.65 var(--serif);color:var(--ink-2);max-width:78ch;margin:0 auto}
+.sp-card .when{display:inline-block;margin-top:18px;font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--claret)}
+.wl-keep{background:var(--ink);color:var(--chalk);margin-top:clamp(70px,10vw,140px);padding:clamp(70px,9vw,130px) var(--pad)}
+.wl-keep .in{max-width:880px;margin:0 auto;text-align:center}
+.wl-keep .kicker{color:var(--chalk);opacity:.8}
+.wl-keep h2{font:400 clamp(34px,4vw,58px)/1.05 var(--display);margin:0 0 26px}
+.wl-keep p{font:400 19px/1.65 var(--serif);opacity:.92;margin:0 auto 18px;max-width:62ch}
+.wl-keep .stat{display:grid;gap:18px;margin:40px auto;max-width:880px;text-align:left}
+@media(min-width:760px){.wl-keep .stat{grid-template-columns:repeat(3,1fr)}}
+.wl-keep .stat div{border-top:1px solid rgba(243,239,230,.3);padding-top:16px}
+.wl-keep .stat b{display:block;font:400 22px/1.2 var(--display);margin-bottom:8px}
+.wl-keep .stat span{font:15px/1.5 var(--sans);opacity:.8}
+.wl-plan{padding:clamp(70px,9vw,120px) var(--pad);text-align:center}
+.wl-plan h2{font:400 clamp(32px,3.6vw,50px)/1.08 var(--display);margin:0 auto 14px;max-width:20ch}
+.wl-plan .lede{max-width:58ch;margin:0 auto 36px;font:19px/1.6 var(--serif);color:var(--ink-2)}
+.wl-plan ol{list-style:none;counter-reset:p;padding:0;margin:0 auto;max-width:760px;text-align:left;display:grid;gap:0}
+.wl-plan li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;gap:6px 14px;padding:20px 0;border-top:1px solid var(--rule)}
+.wl-plan li::before{content:counter(p,upper-roman);font:400 20px/1.3 var(--display);color:var(--claret)}
+.wl-plan li b{font:500 19px/1.35 var(--serif);display:block;margin-bottom:4px}
+.wl-plan li span{font:16px/1.55 var(--serif);color:var(--ink-2)}
+.wl-who{background:var(--lime);padding:clamp(60px,8vw,110px) var(--pad);text-align:center}
+.wl-who h2{font:400 clamp(30px,3.2vw,44px)/1.1 var(--display);margin:0 0 14px}
+.wl-who .lede{max-width:56ch;margin:0 auto 34px;font:18px/1.6 var(--serif);color:var(--ink-2)}
+.wl-who ul{list-style:none;padding:0;margin:0 auto;max-width:1080px;display:grid;gap:14px}
+@media(min-width:760px){.wl-who ul{grid-template-columns:repeat(3,1fr)}}
+.wl-who li{background:var(--chalk);padding:24px 22px;text-align:left}
+.wl-who li b{display:block;font:500 18px/1.3 var(--serif);margin-bottom:6px}
+.wl-who li span{font:15px/1.55 var(--sans);color:var(--mute)}
+.wl-end{padding:clamp(70px,9vw,120px) var(--pad);text-align:center}
+.wl-end h2{font:400 clamp(30px,3.4vw,48px)/1.1 var(--display);max-width:22ch;margin:0 auto 26px}
+.wl-src{max-width:820px;margin:0 auto;padding:0 var(--pad) 60px;font:13px/1.6 var(--sans);color:var(--mute);text-align:center}
+</style>
+<section class="full head">
+  <img src="img/o-woods.jpg" alt="A family exploring an old oak wood on a misty autumn morning" fetchpriority="high">
+  <div class="words">
+    <p class="kicker">On the estate</p>
+    <h1>Wildlife</h1>
+  </div>
+  <span class="cap">AI picture</span>
+</section>
+<section class="wl-intro">
+  <h2>What lives here</h2>
+  <p>Old oak woods on a hill, a protected river at its foot, lakes along the valley and orchards on the slopes. Some of the rarest and most loved wildlife in England lives here. These are the ones your children are most likely to spot, and a few they will be lucky to.</p>
+  <p class="small">Everything on this page is on record: from Natural England’s listings for the woods and river, the county wildlife trust, and local recorders. Drawings are our own.</p>
+</section>
+<nav class="wl-hab" aria-label="Wildlife by place">
+<a href="#woods"><img src="img/wl/oak.jpg" alt="" loading="lazy"><h3>The old woods</h3><p>Old oak woods on the hill, and woods on the same ridge with records going back about 800 years. Bluebells in spring, deer in the autumn, and dormice asleep through the winter.</p><span>See what lives there</span></a>
+<a href="#river"><img src="img/wl/otter.jpg" alt="" loading="lazy"><h3>The river and the lakes</h3><p>A protected river at the foot of the hill, and lakes along the valley. Otters, kingfishers and salmon, with ospreys passing through.</p><span>See what lives there</span></a>
+<a href="#orchards"><img src="img/wl/mistletoe.jpg" alt="" loading="lazy"><h3>Orchards and meadows</h3><p>Old apple trees heavy with mistletoe, and wild meadows along the river where rare spring flowers still grow.</p><span>See what lives there</span></a>
+</nav>
+<section class="wl-sec" id="woods"><header><p class="kicker">Wildlife</p><h2>The old woods</h2></header>
+<article class="sp" id="oak">
+  <div class="sp-fig"><ul class="l"><li class="n l">Acorns sit straight on the twig, with no stalk</li><li class="n l">Can live for many hundreds of years</li></ul><img src="img/wl/oak.jpg" alt="Drawing of a sessile oak" loading="lazy"><ul class="r"><li class="n r">Leaves have longer stalks than the English oak’s</li><li class="n r">Supports more wildlife than any other native tree</li></ul></div>
+  <div class="sp-card"><h3>Sessile oak</h3><p>The tree the hill is made of. Most of the high ground is old sessile oak wood, and a wood on the same ridge has written records going back to the twelfth century. Old oaks are homes in themselves: bats roost in the cracks, beetles live in the dead wood and birds nest in the holes.</p><span class="when">Best time: All year. Acorns in October</span></div>
+</article>
+<article class="sp" id="wildservice">
+  <div class="sp-fig"><ul class="l"><li class="n l">Rare, and a sign the wood is very old</li><li class="n l">Old country name: the chequers tree</li></ul><img src="img/wl/wildservice.jpg" alt="Drawing of a wild service tree" loading="lazy"><ul class="r"><li class="n r">Leaves turn deep red in autumn</li><li class="n r">Small brown speckled berries</li></ul></div>
+  <div class="sp-card"><h3>Wild service tree</h3><p>A shy, uncommon tree that grows almost only in woods that have stood for centuries. The official listing for the woods on the hill names it as one of their special plants. Find it in October, when its leaves go red before anything else.</p><span class="when">Best time: October, for the colour</span></div>
+</article>
+<article class="sp" id="bluebell">
+  <div class="sp-fig"><ul class="l"><li class="n l">A carpet of them means old woodland</li><li class="n l">Flowers hang down one side of the stem</li></ul><img src="img/wl/bluebell.jpg" alt="Drawing of a bluebell" loading="lazy"><ul class="r"><li class="n r">About half the world’s bluebells grow in Britain</li><li class="n r">Protected: wild bulbs can’t be dug up and sold</li></ul></div>
+  <div class="sp-card"><h3>Bluebell</h3><p>In spring the floor of the old woods turns blue. Bluebells spread so slowly that a thick carpet of them is one of the surest signs a wood has been there a very long time. Keep to the paths: a trampled leaf can take years to recover.</p><span class="when">Best time: Late April to May</span></div>
+</article>
+<article class="sp" id="dormouse">
+  <div class="sp-fig"><ul class="l"><li class="n l">Sleeps through the winter, about October to April</li><li class="n l">Golden fur and a thick, fluffy tail</li></ul><img src="img/wl/dormouse.jpg" alt="Drawing of a hazel dormouse" loading="lazy"><ul class="r"><li class="n r">Lives up in hazel and bramble, rarely on the ground</li><li class="n r">Leaves a smooth round hole in the hazelnuts it eats</li></ul></div>
+  <div class="sp-card"><h3>Hazel dormouse</h3><p>A golden, sleepy mouse that lives in the woods on the hill. Herefordshire is one of its strongholds in England, and it is protected by law. You will almost never see one, but you can find its clues: hazelnuts with a neat round hole and tiny tooth marks around the rim.</p><span class="when">Best time: Summer. Look for nibbled nuts in autumn</span></div>
+</article>
+<article class="sp" id="deer">
+  <div class="sp-fig"><ul class="l"><li class="n l">Bucks grow broad, flat antlers</li><li class="n l">Antlers fall off each spring and grow back</li></ul><img src="img/wl/deer.jpg" alt="Drawing of a fallow deer" loading="lazy"><ul class="r"><li class="n r">Spotted coat in summer, darker in winter</li><li class="n r">Bucks groan in the October rut</li></ul></div>
+  <div class="sp-card"><h3>Fallow deer</h3><p>Spotted deer that move through the hill woods in small groups. They are named in the official listing for the woods here. On an autumn evening you may hear the bucks before you see them: a deep, rattling groan from the trees.</p><span class="when">Best time: Autumn, at dawn or dusk</span></div>
+</article>
+<article class="sp" id="woodpecker">
+  <div class="sp-fig"><ul class="l"><li class="n l">Drums on dead branches to claim its patch</li><li class="n l">Stiff tail feathers prop it against the trunk</li></ul><img src="img/wl/woodpecker.jpg" alt="Drawing of a great spotted woodpecker" loading="lazy"><ul class="r"><li class="n r">Red under the tail</li><li class="n r">Males have a red patch on the back of the head</li></ul></div>
+  <div class="sp-card"><h3>Great spotted woodpecker</h3><p>Listen for it before you look for it. In late winter the woods ring with a fast drumming, too quick to count, as each bird claims its own patch of oaks. Rarer cousins live on this hill too: the green woodpecker and the tiny lesser spotted.</p><span class="when">Best time: February to May, for the drumming</span></div>
+</article>
+<article class="sp" id="buzzard">
+  <div class="sp-fig"><ul class="l"><li class="n l">Britain’s most common bird of prey</li><li class="n l">Broad wings held in a shallow V</li></ul><img src="img/wl/buzzard.jpg" alt="Drawing of a buzzard" loading="lazy"><ul class="r"><li class="n r">Listen for a mewing “pee-yow” call</li><li class="n r">Often sits on fence posts watching the grass</li></ul></div>
+  <div class="sp-card"><h3>Buzzard</h3><p>Our big brown hawk breeds in the hill woods and circles over the fields on warm days. Children usually hear it first: a high, cat-like mewing from somewhere up in the sky.</p><span class="when">Best time: All year. Spring for the display flights</span></div>
+</article>
+<article class="sp" id="silverwashed">
+  <div class="sp-fig"><ul class="l"><li class="n l">Britain’s largest fritillary</li><li class="n l">Loves bramble flowers in sunny clearings</li></ul><img src="img/wl/silverwashed.jpg" alt="Drawing of a silver-washed fritillary" loading="lazy"><ul class="r"><li class="n r">Silvery streaks under the back wings</li><li class="n r">Caterpillars feed on violets</li></ul></div>
+  <div class="sp-card"><h3>Silver-washed fritillary</h3><p>A big orange butterfly that glides through sunny gaps in the oak woods in high summer. It lays its eggs in the bark of trees near patches of woodland violets, which its caterpillars eat. More sunlit clearings would mean more of them.</p><span class="when">Best time: July and August</span></div>
+</article>
+</section>
+<section class="wl-sec" id="river"><header><p class="kicker">Wildlife</p><h2>The river and the lakes</h2></header>
+<article class="sp" id="otter">
+  <div class="sp-fig"><ul class="l"><li class="n l">Thick tail works as a rudder</li><li class="n l">Out mostly at dawn and dusk</li></ul><img src="img/wl/otter.jpg" alt="Drawing of a otter" loading="lazy"><ul class="r"><li class="n r">Whiskers find fish in murky water</li><li class="n r">Webbed feet for swimming</li></ul></div>
+  <div class="sp-card"><h3>Otter</h3><p>Otters swim in the river at the foot of the hill, one of the reasons it is protected. Night cameras at a nature reserve along the valley film them often. In daylight look for their tracks in the mud: five toes, with a smudge of web between.</p><span class="when">Best time: Dawn or dusk, all year</span></div>
+</article>
+<article class="sp" id="kingfisher">
+  <div class="sp-fig"><ul class="l"><li class="n l">Dives head-first for small fish</li><li class="n l">Electric blue above, orange below</li></ul><img src="img/wl/kingfisher.jpg" alt="Drawing of a kingfisher" loading="lazy"><ul class="r"><li class="n r">Nests at the end of a tunnel in a sandy bank</li><li class="n r">Often seen only as a blue flash</li></ul></div>
+  <div class="sp-card"><h3>Kingfisher</h3><p>A flash of blue low over the water is usually all you get. Kingfishers live along the river and the lakes of the valley all year, and a nature reserve nearby has built them a sandy bank to nest in.</p><span class="when">Best time: All year. Easiest in winter</span></div>
+</article>
+<article class="sp" id="salmon">
+  <div class="sp-fig"><ul class="l"><li class="n l">Born in river gravel, grows up at sea</li><li class="n l">Comes home to the river it was born in</li></ul><img src="img/wl/salmon.jpg" alt="Drawing of a atlantic salmon" loading="lazy"><ul class="r"><li class="n r">Can leap weirs and small waterfalls</li><li class="n r">Silver at sea, darker when it spawns</li></ul></div>
+  <div class="sp-card"><h3>Atlantic salmon</h3><p>Salmon swim all the way from the Atlantic to lay their eggs in this river. Old weirs blocked them for years; fish passes built since 2003 have opened the way again. They are struggling, which is why the river needs careful neighbours.</p><span class="when">Best time: Autumn and winter, when they run</span></div>
+</article>
+<article class="sp" id="osprey">
+  <div class="sp-fig"><ul class="l"><li class="n l">Dives feet-first to catch fish</li><li class="n l">White underneath, dark brown above</li></ul><img src="img/wl/osprey.jpg" alt="Drawing of a osprey" loading="lazy"><ul class="r"><li class="n r">Spends the winter in West Africa</li><li class="n r">Carries fish head-first, like a torpedo</li></ul></div>
+  <div class="sp-card"><h3>Osprey</h3><p>A fish-catching eagle that passes over the lakes of the valley every year, on its way north in spring and south again in late summer. Look for a big pale bird hovering over the water, then a crash and a fish in its claws.</p><span class="when">Best time: April, and August to September</span></div>
+</article>
+</section>
+<section class="wl-sec" id="orchards"><header><p class="kicker">Wildlife</p><h2>Orchards and meadows</h2></header>
+<article class="sp" id="mistletoe">
+  <div class="sp-fig"><ul class="l"><li class="n l">Herefordshire’s county flower</li><li class="n l">Grows high on the branches of old apple trees</li></ul><img src="img/wl/mistletoe.jpg" alt="Drawing of a mistletoe" loading="lazy"><ul class="r"><li class="n r">Its seeds are spread by birds</li><li class="n r">White berries in winter</li></ul></div>
+  <div class="sp-card"><h3>Mistletoe</h3><p>Old orchards on the lower slopes of the hill are heavy with it. Those orchards are protected too: their old trees hold rare beetles that live in dead wood, including one that lives only on mistletoe and was found in Britain only recently.</p><span class="when">Best time: November to March</span></div>
+</article>
+<article class="sp" id="fritillary">
+  <div class="sp-fig"><ul class="l"><li class="n l">Chequered purple, sometimes white</li><li class="n l">One nodding bell on each stem</li></ul><img src="img/wl/fritillary.jpg" alt="Drawing of a snake’s-head fritillary" loading="lazy"><ul class="r"><li class="n r">Grows in damp meadows that flood in winter</li><li class="n r">Meadows cut for hay the old way</li></ul></div>
+  <div class="sp-card"><h3>Snake’s-head fritillary</h3><p>Downstream on the same river, old hay meadows hold more than 1,500 of these strange chequered flowers, one of the few wild populations left in the UK. They only survive where meadows are cut late and left alone in spring.</p><span class="when">Best time: April</span></div>
+</article>
+</section>
+<section class="wl-keep">
+  <div class="in">
+    <p class="kicker">Looked after, not just looked at</p>
+    <h2>Protected is not the same as healthy.</h2>
+    <p>Much of this is protected by law. The woods on the hill and the river below are Sites of Special Scientific Interest, and the river is part of a Special Area of Conservation. Dormice, otters and bats are protected species.</p>
+    <p>But Natural England, which checks these places, does not rate them as well. The river carries too much phosphate, most of it washed off farmland, and its salmon are struggling.</p>
+    <div class="stat">
+      <div><b>The hill’s oak woods</b><span>Rated “unfavourable, declining” by Natural England.</span></div>
+      <div><b>The neighbouring lime wood</b><span>Rated “unfavourable, no change”.</span></div>
+      <div><b>The river</b><span>Rated “unfavourable, declining”, confirmed again in July 2026.</span></div>
+    </div>
+    <p>That is the honest starting point. It is also why a place like this needs keepers who will stay for generations.</p>
+  </div>
+</section>
+<section class="wl-plan">
+  <p class="kicker">How we hope to keep it <span class="tbc">plan, to confirm</span></p>
+  <h2>Count it, care for it, and tell you every year.</h2>
+  <p class="lede">The estates people trust are the ones that publish real numbers. This is what careful keeping could look like here. None of it is promised until it is agreed with Natural England and the charities below.</p>
+  <ol>
+    <li><div><b>Count what is here, and publish it.</b><span>A proper wildlife count with local recorders before anything changes, then the same count every year, shared with every family.</span></div></li>
+    <li><div><b>Bring the woods back to health.</b><span>Work with Natural England to move the hill’s woods from “declining” to “recovering”: sunny rides and clearings, old trees left standing, slow removal of planted conifers.</span></div></li>
+    <li><div><b>Give the river room.</b><span>Wide wild strips along the bank, no fertiliser near the water, and fewer nutrients leaving our own fields.</span></div></li>
+    <li><div><b>Keep the old orchards.</b><span>Look after the old apple trees and their mistletoe, and plant new orchards of local varieties.</span></div></li>
+    <li><div><b>Build gently.</b><span>Surveys for bats and dormice before any repair to an old building or hedge, and the licences the law requires.</span></div></li>
+  </ol>
+</section>
+<section class="wl-who">
+  <h2>Who we would like to work with</h2>
+  <p class="lede">The people who already know this land best. These are hopes, not agreements: we have not spoken to them yet.</p>
+  <ul>
+    <li><b>Herefordshire Wildlife Trust</b><span>Already looks after nature reserves on this hill and along this river.</span></li>
+    <li><b>People’s Trust for Endangered Species</b><span>Runs the national count of hazel dormice, with nest boxes checked by trained volunteers.</span></li>
+    <li><b>Herefordshire Ornithological Club</b><span>Has kept the county’s bird records since 1950.</span></li>
+    <li><b>Herefordshire Mammal Group and bat groups</b><span>Survey bats and other mammals across the county.</span></li>
+    <li><b>Herefordshire Biological Records Centre</b><span>Holds more than 900,000 wildlife records for the county.</span></li>
+    <li><b>A farmer-led river recovery plan</b><span>Local farmers and charities planning wetlands, hedges and riverside meadows for the next 30 years.</span></li>
+  </ul>
+</section>
+<section class="wl-end">
+  <h2>Woods, river and wildlife, kept for your children’s children.</h2>
+  <div class="acts"><a class="btn" href="join.html">Register your family</a></div>
+</section>
+<p class="wl-src">Sources: Natural England site citations and condition records for the woods and river (2026); Herefordshire Wildlife Trust; Natural England river catchment assessment, 7 July 2026; Plantlife county flowers; People’s Trust for Endangered Species.</p>
+</main>
+<footer class="foot"><div class="in">
+<a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-chalk.png" alt=""><span class="word">Blythemere</span></a>
+<p class="motto">England, at its heart.</p>
+<p class="where">Herefordshire. Enrolment opens October 2027. Opening July 2029.</p>
+<ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="join.html">Register your family</a></li><li>Holders’ Charter <span class="tbc">to come</span></li><li>Terms and privacy <span class="tbc">to come</span></li><li><a href="notes.html">Preview notes</a></li></ul>
+<p class="credits">Landscape photographs: Philip Halling via Geograph, licensed CC BY-SA 2.0. The estate, the families and the inn are AI pictures standing in until our own photographs are taken.</p>
+</div></footer>
+<a class="pin" href="join.html">Register your family</a>
+<script>{const p=document.querySelector('.pin'),h=document.querySelector('.hero,.head,.pagehead');if(p&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>p.classList.toggle('show',!e[0].isIntersecting)).observe(h)}else if(p)p.classList.add('show')}</script>
+</body></html>
