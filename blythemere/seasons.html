@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blythemere · The English year</title>
+<meta name="description" content="Spring to winter on the estate: lambing and May Day, haymaking and the summer fair, harvest and Bonfire Night, carols, Christmas on the lawn and wassailing.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head><body class="over e f g z sz">
+<header class="top"><div class="in">
+<details class="menu"><summary>Menu</summary><nav aria-label="Main (phone)"><a href="index.html">The estate</a><a href="hide.html">How a Hide works</a><a href="money.html">Your money</a><a href="join.html">Register your family</a></nav></details>
+<nav class="nav l" aria-label="Main"><a href="index.html">The estate</a><a href="hide.html">How a Hide works</a></nav>
+<a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-ink.png" class="c-ink" alt=""><img src="img/crest-chalk.png" class="c-chalk" alt=""><span class="word">Blythemere</span></a>
+<nav class="nav r" aria-label="More"><a href="money.html">Your money</a><a class="reg" href="join.html">Register<span class="lg"> your family</span></a></nav>
+</div></header>
+<main>
+<style>
+/* Home Z, 9 Dec (slideshow animates: every picture slowly zooms and pans while it shows, then cross-fades): Home G's page with hero Z from the Hero styles board (R2-F, River Cottage style, as a slideshow): Menu / crest / Register header, 'Welcome to Blythemere.' centred, one underlined link, six-photo cross-fade.
+   Home G hero = C-style cross-fading carousel (user prefers it to the moving loop, 9 Dec).
+   Home G, 9 Dec: the best of A to F. Hero from F (Newt Caslon type, loop) with D's sub-line and one solid button; A's belief line heads What we keep; D's carousel and estate-year band; E/F's order for the rest.
+   Home F, 9 Dec: Home E with The Newt's real type (measured on thenewtinsomerset.com: hero h1 Adobe Caslon Pro Italic 60px/1, -1px, Title Case, 2 lines, centred; sub 16px sans; CTAs are uppercase 14px text links with a 1px underline, 6px gap; section h2 Caslon roman 32px/500, +1px). Free stand-in: Libre Caslon Text.
+   Built from Home E. Built from the inspiration board (brief: research/visual/home-e-board-brief-9dec.md).
+   Order from Estelle 345 (Aaron's favourite page): lineage, what we keep, people, place in one sentence, the jewel, the Hide, beliefs, worries, the ask, farewell.
+   "Big quiet photographs, few words, one clear next step. Calm like Daylesford, clear like the National Trust."
+   One signature motion: a gamebird feather drifts down as you scroll and lands at the button. Crest first, then the land (Grantley). */
+body.e{background:var(--chalk)}
+.e-arrive{position:fixed;inset:0;z-index:60;background:var(--chalk);display:grid;place-items:center;transition:opacity 1s ease .2s,visibility 0s linear 1.3s}
+.e-arrive img{width:96px;height:auto;opacity:0;transform:translateY(8px);animation:e-in 1s ease forwards}
+.e-arrive.gone{opacity:0;visibility:hidden}
+@keyframes e-in{to{opacity:1;transform:none}}
+.e-hero{height:calc(100svh - 34px);min-height:620px;max-height:1000px;place-items:center}
+.e-hero>img{animation:e-drift 28s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes e-drift{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1%,-1%)}}
+.e-hero::after{background:linear-gradient(rgba(8,14,11,.38),rgba(8,14,11,.05) 32%,rgba(8,14,11,.08) 60%,rgba(8,14,11,.55))}
+.e-hero .words{padding:0 0 clamp(90px,14vh,150px)}
+.e-hero h1{font:400 clamp(44px,6vw,96px)/1 var(--display);font-style:italic;letter-spacing:-.01em;margin:0 0 16px}
+.e-hero .sub{font:400 clamp(18px,1.5vw,22px)/1.45 var(--serif);max-width:40ch;margin:0 auto 26px}
+.e-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 26px;background:var(--claret);color:#fff;font:600 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.e-btn:hover{background:#561A26}
+.e-btn.light{background:var(--chalk);color:var(--ink)}
+.e-s{padding:clamp(80px,11vw,150px) 0}
+.e-n{max-width:760px;margin:0 auto;padding:0 var(--pad);text-align:center}
+.e-k{font:600 11.5px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--claret);margin:0 0 20px}
+.e-h{font:400 clamp(34px,3.4vw,54px)/1.1 var(--display);margin:0 0 24px;text-wrap:balance}
+.e-h em{font-style:italic}
+.e-p{font:400 19px/1.75 var(--serif);color:#34423B;margin:0 auto 18px;max-width:58ch}
+.e-orn{display:block;width:44px;height:auto;margin:0 auto 26px;opacity:.85}
+/* lineage: a short list of years */
+.e-years{list-style:none;margin:44px auto 0;padding:0;max-width:640px;text-align:left}
+.e-years li{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--rule)}
+.e-years li:last-child{border-bottom:1px solid var(--rule)}
+.e-years b{font:400 22px/1.2 var(--display);color:var(--claret)}
+.e-years span{font:17px/1.55 var(--serif);color:#34423B}
+/* what we keep: faint leaf pattern behind */
+.e-keep{position:relative;background:var(--lime)}
+.e-keep::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M20 100 C40 60 70 50 100 20 M40 72 C34 60 36 50 44 44 M58 58 C58 46 64 38 74 36 M70 44 C82 46 90 52 92 62 M50 66 C60 70 66 78 66 88' fill='none' stroke='%231D3028' stroke-width='1.2'/%3E%3C/svg%3E");background-size:120px}
+.e-keep .in{position:relative}
+.e-list{list-style:none;padding:0;margin:40px auto 0;max-width:640px}
+.e-list li{font:400 clamp(21px,1.8vw,26px)/1.4 var(--display);padding:16px 0;border-top:1px solid var(--rule)}
+.e-list li:last-child{border-bottom:1px solid var(--rule)}
+/* people: paired opposites over two offset photos */
+.e-people{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);max-width:1240px;margin:0 auto;padding:0 var(--pad);align-items:center}
+.e-ph{position:relative}
+.e-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;position:relative;z-index:1}
+.e-ph::before{content:"";position:absolute;inset:28px -22px -22px 28px;background:var(--lime)}
+.e-pairs{list-style:none;padding:0;margin:0}
+.e-pairs li{font:400 clamp(26px,2.4vw,38px)/1.25 var(--display);padding:12px 0}
+.e-pairs li i{color:var(--claret)}
+/* place in one sentence, then a strip */
+.e-sentence{font:400 clamp(28px,2.8vw,44px)/1.3 var(--display);max-width:26ch;margin:0 auto;text-align:center;text-wrap:balance}
+.e-strip{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:16px;max-width:1320px;margin:clamp(48px,6vw,80px) auto 0;padding:0 var(--pad)}
+.e-strip img{width:100%;height:clamp(260px,30vw,440px);object-fit:cover}
+/* the jewel */
+.e-jewel{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,80px);max-width:1240px;margin:0 auto;padding:0 var(--pad);align-items:center}
+.e-jewel img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.e-jewel .e-p{margin-left:0}
+/* the Hide, one clear tile */
+.e-ink{background:var(--ink);color:var(--chalk)}
+.e-ink .e-p{color:rgba(243,239,230,.84)}
+.e-ink .e-k{color:#D9B9A0}
+.e-hide{max-width:980px;margin:44px auto 0;padding:0 var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(243,239,230,.28)}
+.e-hide>div{padding:clamp(26px,3.4vw,44px)}
+.e-hide>div+div{border-left:1px solid rgba(243,239,230,.28)}
+.e-price b{display:block;font:400 clamp(52px,5vw,76px)/1 var(--display)}
+.e-price span{display:block;font:600 11.5px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin:10px 0 22px}
+.e-price p{font:16px/1.6 var(--sans);opacity:.85;margin:0 0 8px}
+.e-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.e-two h3{font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px;opacity:.85}
+.e-two ul{list-style:none;margin:0;padding:0}
+.e-two li{font:16px/1.5 var(--serif);padding:7px 0;border-top:1px solid rgba(243,239,230,.18)}
+.e-fine{font:14px/1.55 var(--sans);opacity:.75;max-width:760px;margin:22px auto 0;padding:0 var(--pad);text-align:center}
+/* belief cards */
+.e-cards{max-width:760px;margin:44px auto 0;padding:0 var(--pad)}
+.e-card{background:#fff;border:1px solid var(--rule);padding:clamp(34px,5vw,64px) clamp(26px,5vw,72px);min-height:300px;display:grid;align-content:center;text-align:center;position:relative}
+.e-card .no{position:absolute;top:20px;left:24px;font:600 11.5px var(--sans);letter-spacing:.18em;color:var(--mute)}
+.e-card h3{font:400 clamp(28px,2.6vw,40px)/1.15 var(--display);margin:0 0 16px}
+.e-card p{font:18px/1.65 var(--serif);color:#34423B;margin:0 auto;max-width:44ch}
+.e-cnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.e-cnav button{background:none;border:0;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding:10px 0}
+.e-cnav button:hover{color:var(--ink)}
+.e-cnav .dots{display:flex;gap:8px}
+.e-cnav .dots i{width:6px;height:6px;border-radius:50%;background:var(--rule)}
+.e-cnav .dots i.on{background:var(--claret)}
+/* three worries */
+.e-worries{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);max-width:1180px;margin:48px auto 0;padding:0 var(--pad);text-align:left}
+.e-worries h3{font:400 24px/1.2 var(--display);margin:0 0 12px}
+.e-worries p{font:16.5px/1.65 var(--sans);color:#3F4C45;margin:0}
+.e-dates{list-style:none;padding:0;margin:44px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1000px}
+.e-dates b{display:block;font:600 11.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--claret);margin-bottom:8px}
+.e-dates span{font:16px/1.5 var(--serif)}
+/* the ask, after a pause */
+.e-ask{padding:clamp(160px,22vh,260px) 0 clamp(120px,16vh,200px);text-align:center}
+.e-ask .note{font:14px/1.55 var(--sans);color:var(--mute);margin:20px auto 0;max-width:46ch}
+/* farewell */
+.e-bye{height:88svh;min-height:520px;max-height:900px;place-items:start center}.e-bye .words{padding-top:clamp(90px,14vh,150px)}
+.e-bye .say{font:400 italic clamp(36px,4.4vw,68px)/1.1 var(--display);max-width:18ch;margin:0 auto}
+/* the feather */
+.e-feather{position:fixed;z-index:15;right:clamp(14px,4vw,64px);top:0;width:34px;height:auto;pointer-events:none;opacity:0;transition:opacity .6s}
+.e-feather.show{opacity:.9}
+@media(max-width:860px){
+  .e-people,.e-jewel{grid-template-columns:1fr}
+  .e-ph::before{inset:18px -10px -14px 18px}
+  .e-strip{grid-template-columns:1fr 1fr}.e-strip img:first-child{grid-column:span 2}
+  .e-hide{grid-template-columns:1fr}.e-hide>div+div{border-left:0;border-top:1px solid rgba(243,239,230,.28)}
+  .e-worries{grid-template-columns:1fr}
+  .e-dates{grid-template-columns:1fr 1fr}
+  .e-years li{grid-template-columns:96px 1fr;gap:16px}
+  .e-feather{width:24px;right:10px}
+  .e-hero .words{padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){.e-hero>img{animation:none}.e-arrive{display:none}.e-feather{display:none}}
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+body.f{--caslon:"Libre Caslon Text","Adobe Caslon Pro",Georgia,serif}
+body.f .e-hero{place-items:start center}
+body.f .e-hero .words{padding:clamp(118px,16vh,170px) 0 0}body.f .e-hero::after{background:linear-gradient(rgba(8,14,11,.5),rgba(8,14,11,.26) 38%,rgba(8,14,11,0) 58%,rgba(8,14,11,0) 85%,rgba(8,14,11,.18))}body.f .e-hero>img{animation:none;transform:none}
+body.f .e-hero h1{font:400 italic clamp(46px,4.9vw,74px)/1 var(--caslon);letter-spacing:-.012em;max-width:none;margin:0 auto 18px}
+body.f .e-hero .sub{font:400 17px/1.55 var(--sans);max-width:48ch;margin:0 auto 26px;opacity:.95}
+.f-links{display:flex;gap:34px;justify-content:center}
+.f-link{color:inherit;text-decoration:none;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:0 0 6px;border-bottom:1px solid currentColor}
+.f-link:hover{opacity:.75}
+body.f .e-h,body.f .e-sentence,body.f .e-pairs li,body.f .e-card h3,body.f .e-worries h3,body.f .e-list li{font-family:var(--caslon);letter-spacing:.01em}
+body.f .e-h{font-size:clamp(30px,2.7vw,42px);font-weight:400;line-height:1.18}
+body.f .e-sentence{font-size:clamp(24px,2.3vw,36px);line-height:1.35}
+body.f .e-list li{font-size:clamp(19px,1.6vw,23px)}
+body.f .e-pairs li{font-size:clamp(23px,2.1vw,32px)}
+body.f .e-bye .say{font-family:var(--caslon);font-style:italic;letter-spacing:-.01em}
+body.f .e-price b{font-family:var(--caslon)}
+body.f .e-years b{font-family:var(--caslon);font-style:italic}
+body.f .e-k{letter-spacing:.2em}
+@media(max-width:860px){body.f .e-hero .words{padding-top:22svh}body.f .e-hero h1{font-size:46px}.f-links{gap:24px}}
+.full>video.hero-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media(prefers-reduced-motion:reduce){.full>video.hero-loop{display:none}}
+
+/* G additions: D's carousel and estate-year cards, CTA pair */
+.g-ctas{align-items:center;gap:30px}
+.d-car{position:relative;margin-top:clamp(48px,6vw,72px)}
+.d-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad);scroll-padding-inline:var(--pad)}
+.d-track::-webkit-scrollbar{display:none}
+.d-track figure{margin:0;scroll-snap-align:start}
+.d-track img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.d-track figcaption{font:14px/1.4 var(--sans);color:var(--mute);padding-top:10px}
+.d-arrows{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.d-arrows button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font:16px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.d-arrows button:hover{background:var(--ink);color:var(--chalk)}
+@media(min-width:960px){.d-track{padding:0 56px;scroll-padding-inline:56px}}
+.d-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1320px;margin:clamp(44px,5vw,64px) auto 0;padding:0 var(--pad)}
+.d-cards figure{margin:0;position:relative}
+.d-cards img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.d-cards figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(8,14,11,.65));text-align:center;font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+@media(min-width:960px){.d-cards{padding:0 56px}}
+@media(max-width:860px){.d-track{grid-auto-columns:86%}.d-cards{grid-template-columns:1fr 1fr}.g-ctas{flex-direction:column;gap:18px}}
+
+/* Z header: Menu left, crest and name centre, Register right, at every width */
+body.z .top .nav.l{display:none}
+body.z .top .menu{display:block;grid-column:1;grid-row:1;position:relative}
+body.z .top .menu summary{list-style:none;cursor:pointer;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:12px 0}
+body.z .top .menu summary::-webkit-details-marker{display:none}
+body.z .top .menu nav{position:absolute;left:0;top:46px;background:var(--chalk);color:var(--ink);border:1px solid var(--rule);padding:8px 0;min-width:240px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+body.z .top .menu nav a{display:block;padding:12px 18px;text-decoration:none;font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+body.z .top .nav.r a:not(.reg){display:none}
+body.z .top .nav.r a.reg{border:0;padding:12px 0;font-size:12px;letter-spacing:.18em;background:none}
+body.z .top .nav.r a.reg .lg{display:none}
+/* Z hero */
+.zh{height:calc(100svh - 34px);min-height:600px;max-height:980px;background:var(--ink);display:block}
+.zh::after{background:linear-gradient(rgba(8,14,11,.38),rgba(8,14,11,0) 24%,rgba(8,14,11,0) 74%,rgba(8,14,11,.45))}
+.zh-slides{position:absolute;inset:0}
+.zh-slides{overflow:hidden}
+.zh-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;will-change:transform,opacity}
+/* each picture drifts while it shows: a slow zoom with a gentle pan, a different way each time */
+.zh-slides img.on,.zh-slides img.was{animation:zh-drift 9s linear forwards}
+.zh-slides img.on{opacity:1}
+.zh-slides img:nth-child(1){--x0:0%;--y0:0%;--x1:-2%;--y1:-1.5%}
+.zh-slides img:nth-child(2){--x0:-2%;--y0:0%;--x1:1.5%;--y1:-1%}
+.zh-slides img:nth-child(3){--x0:1.5%;--y0:-1%;--x1:-1.5%;--y1:1%}
+.zh-slides img:nth-child(4){--x0:0%;--y0:1%;--x1:2%;--y1:-1.5%}
+.zh-slides img:nth-child(5){--x0:-1.5%;--y0:-1%;--x1:1%;--y1:1%}
+.zh-slides img:nth-child(6){--x0:1%;--y0:0%;--x1:-1.5%;--y1:-1.5%}
+.zh-slides img:nth-child(7){--x0:-1%;--y0:1%;--x1:1.5%;--y1:-1%}
+.zh-slides img:nth-child(8){--x0:1.5%;--y0:-1%;--x1:-1%;--y1:1.5%}
+@keyframes zh-drift{from{transform:scale(1.02) translate(var(--x0),var(--y0))}to{transform:scale(1.14) translate(var(--x1),var(--y1))}}
+.zh-mid{position:absolute;inset:0;z-index:2;display:grid;place-items:center}
+.zh-cta{position:relative;display:grid;justify-items:center;gap:22px;padding:0 24px;color:#fff;text-align:center}
+.zh-cta::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:140%;height:160%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(14,20,17,.34),rgba(14,20,17,.16) 55%,rgba(14,20,17,0));pointer-events:none}
+.zh h1{font:400 clamp(32px,2.8vw,44px)/1.2 var(--display);margin:0;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.zh-sub{font:400 17px/1.55 var(--sans);max-width:46ch;margin:-6px auto 0;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.zh-link{color:#fff;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.zh-bar{position:absolute;z-index:2;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:18px;font:italic 17px var(--display);color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.zh-dots{display:flex;gap:8px}
+.zh-dots i{width:26px;height:2px;background:rgba(255,255,255,.45);cursor:pointer;transition:background .4s}
+.zh-dots i.on{background:#fff}
+.zh .cap{z-index:3;left:auto!important;right:20px!important;bottom:16px;font-size:12.5px!important;text-align:right!important;opacity:.8;max-width:none}
+@media(max-width:960px){.zh-sub{font-size:16px;padding:0 6px}.zh-bar{flex-direction:column;gap:10px;bottom:44px;font-size:15px}.zh .cap{bottom:14px}}
+@media(prefers-reduced-motion:reduce){.zh-slides img{transition:none;animation:none!important;transform:none}}
+
+/* Z: quiet floating Register, in the hero's own style (no claret block) */
+@media(max-width:960px){
+body.z .pin{left:0;right:0;bottom:0;min-height:56px;padding-bottom:env(safe-area-inset-bottom);background:rgba(243,239,230,.97);color:var(--ink);border-top:1px solid rgba(29,48,40,.14);box-shadow:none;font:600 12px var(--sans);letter-spacing:.16em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.z .pin::after{content:none}
+body.z .pin{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+body:has(.pin.show) .hlbar{bottom:68px!important}
+}
+
+/* The English year, v3 (9 Dec): built only from Home Z's parts (hero, full-bleed picture, What we keep list,
+   picture + words, the ask). Aaron: one type style throughout, like Z's "Welcome to Blythemere."; no Caslon,
+   no italic halves. Every season in the same order: the landscape, what we keep, how families take part. */
+body.sz .e-h,body.sz .e-list li b,body.sz .s-land h2{font:400 clamp(30px,2.8vw,44px)/1.2 var(--display);letter-spacing:0;font-style:normal}
+body.sz .e-h em{font-style:normal}
+body.sz .e-list li b{display:block;font-size:clamp(22px,1.8vw,26px);margin:0 0 6px}
+body.sz .e-list li span{display:block;font:17px/1.6 var(--sans);color:#3F4C45}
+body.sz .e-list li{padding:20px 0}
+.s-land{height:88svh;min-height:520px;max-height:900px}
+.s-land::after{background:radial-gradient(ellipse 55% 45% at 50% 50%,rgba(8,14,11,.42),rgba(8,14,11,.08) 70%),linear-gradient(rgba(8,14,11,.2),rgba(8,14,11,.05) 40%,rgba(8,14,11,.3))}
+.s-land .words{display:grid;justify-items:center;gap:18px;color:#fff}
+.s-land .when{font:600 11.5px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;margin:0;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.s-land h2{margin:0;max-width:22ch;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.s-land p.l{font:400 17px/1.55 var(--sans);max-width:46ch;margin:-4px auto 0;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.s-land .cap{z-index:3;left:auto!important;right:20px!important;bottom:16px;font-size:12.5px!important;opacity:.8}
+.s-care{padding:clamp(56px,7vw,90px) 0}
+body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:var(--ink);max-width:40ch;margin:0 auto}
+.s-days{padding-top:clamp(64px,8vw,110px)}
+.s-trad{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1320px;margin:8px auto 0;padding:0 var(--pad)}
+@media(min-width:960px){.s-trad{padding:0 56px}}
+.s-trad figure{margin:0}
+.s-trad img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.s-trad figcaption{padding-top:14px}
+.s-trad b{display:block;font:400 22px/1.25 var(--display);margin:0 0 6px}
+.s-trad span{display:block;font:15.5px/1.55 var(--sans);color:#3F4C45}
+.s-fam{margin-top:clamp(56px,7vw,90px)}
+.s-fam .e-h{text-align:center;max-width:26ch;margin:0 auto 18px}
+@media(max-width:860px){.s-trad{display:grid;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.s-trad::-webkit-scrollbar{display:none}.s-trad figure{scroll-snap-align:start}}
+.s-dots{list-style:none;display:flex;justify-content:center;gap:26px;margin:0;padding:22px var(--pad);font:600 11.5px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+.s-dots a{color:var(--mute);text-decoration:none}.s-dots a:hover{color:var(--ink)}
+@media(max-width:860px){.s-land .cap{left:20px!important;right:auto!important;text-align:left!important}.s-dots{gap:16px;font-size:10.5px;letter-spacing:.16em}}
+</style>
+
+<section class="full zh" aria-label="The English year">
+  <div class="zh-slides" aria-hidden="true">
+    <img class="on" src="img/y-spring.jpg" alt="" fetchpriority="high" data-l="Spring">
+    <img src="img/y-summer.jpg" alt="" loading="lazy" data-l="Summer">
+    <img src="img/c-lawn.jpg" alt="" loading="lazy" data-l="Autumn">
+    <img src="img/y-winter-view.jpg" alt="" loading="lazy" data-l="Winter">
+  </div>
+  <div class="zh-mid"><div class="zh-cta">
+    <h1>The English year.</h1>
+    <p class="zh-sub">One estate, kept through the whole English year: the land looked after season by season, and the old days honoured, from lambing and May Day to the harvest, the bonfire and the wassail.</p>
+    <a class="zh-link" href="#spring">Walk through the year</a>
+  </div></div>
+  <div class="zh-bar"><span class="zh-l">Spring</span><span class="zh-dots"><i class="on"></i><i></i><i></i><i></i></span></div>
+  <span class="cap">AI pictures</span>
+</section>
+
+<nav aria-label="Seasons"><ul class="s-dots"><li><a href="#spring">Spring</a></li><li><a href="#summer">Summer</a></li><li><a href="#autumn">Autumn</a></li><li><a href="#winter">Winter</a></li></ul></nav>
+
+<section class="full s-land" id="spring" aria-labelledby="h-spring">
+  <img src="img/y-spring.jpg" alt="" loading="lazy">
+  <div class="words"><p class="when">Spring · March to May</p><h2 id="h-spring">The lambs arrive and the gardens wake.</h2><p class="l">Lambs in the low fields, bluebells under the old trees, and the cloister garden coming into leaf.</p></div>
+  <span class="cap">AI picture</span>
+</section>
+<section class="e-s e-keep s-care"><div class="in"><div class="e-n">
+  <p class="e-k">How we look after it in spring</p>
+  <p class="e-p">The shepherd lambs the flock in the old barns, the hedges are left alone for nesting birds, and the walled garden is dug and sown.</p>
+</div></div></section>
+<section class="e-s s-days"><div class="e-n">
+  <p class="e-k">What we keep in spring</p>
+</div>
+<div class="s-trad">
+    <figure><img src="img/c-lamb.jpg" style="object-position:45% 50%" alt="Lambing, on the estate" loading="lazy"><figcaption><b>Lambing</b><span>The farm barns open, and the shepherd shows the children how it’s done.</span></figcaption></figure>
+    <figure><img src="img/c-cloister.jpg" style="object-position:72% 50%" alt="The Easter egg hunt, on the estate" loading="lazy"><figcaption><b>The Easter egg hunt</b><span>In the cloister garden, with a shorter trail for the little ones.</span></figcaption></figure>
+    <figure><img src="img/y-mayday.jpg" style="object-position:50% 50%" alt="May Day on the green, on the estate" loading="lazy"><figcaption><b>May Day on the green</b><span>A maypole and ribbons, morris dancers, and the first picnic of the year.</span></figcaption></figure>
+</div>
+<div class="e-n s-fam">
+  <p class="e-k">How families take part</p>
+  <h3 class="e-h">Children help bottle-feed the lambs and dance round the maypole.</h3>
+  <p class="small">AI pictures standing in until our own photographs are taken.</p>
+</div></section>
+
+<section class="full s-land" id="summer" aria-labelledby="h-summer">
+  <img src="img/y-summer.jpg" alt="" loading="lazy">
+  <div class="words"><p class="when">Summer · June to August</p><h2 id="h-summer">Long days, cut hay and the summer fair.</h2><p class="l">The meadows stand tall, then fall to the mower, and the evenings stay light long past bedtime.</p></div>
+  <span class="cap">AI picture</span>
+</section>
+<section class="e-s e-keep s-care"><div class="in"><div class="e-n">
+  <p class="e-k">How we look after it in summer</p>
+  <p class="e-p">The meadows stay uncut until July so the wildflowers can set seed. Then the hay is made the old way and stored for the winter.</p>
+</div></div></section>
+<section class="e-s s-days"><div class="e-n">
+  <p class="e-k">What we keep in summer</p>
+</div>
+<div class="s-trad">
+    <figure><img src="img/h-2.jpg" style="object-position:50% 50%" alt="Midsummer evening, on the estate" loading="lazy"><figcaption><b>Midsummer evening</b><span>Supper on the lawn on the longest day, then up the hill to watch the sun go down.</span></figcaption></figure>
+    <figure><img src="img/y-haymaking.jpg" style="object-position:50% 50%" alt="Haymaking, on the estate" loading="lazy"><figcaption><b>Haymaking</b><span>The meadows are cut and turned the old way, and everyone lends a hand to bring it in.</span></figcaption></figure>
+    <figure><img src="img/c-fair.jpg" style="object-position:50% 50%" alt="The summer fair, on the estate" loading="lazy"><figcaption><b>The summer fair</b><span>Bell tents and bunting, a tug of war, the dog show, and cakes judged far too seriously.</span></figcaption></figure>
+</div>
+<div class="e-n s-fam">
+  <p class="e-k">How families take part</p>
+  <h3 class="e-h">Children ride home on the hay cart, and every family brings a picnic to the fair.</h3>
+  <p class="small">AI pictures standing in until our own photographs are taken.</p>
+</div></section>
+
+<section class="full s-land" id="autumn" aria-labelledby="h-autumn">
+  <img src="img/c-lawn.jpg" alt="" loading="lazy">
+  <div class="words"><p class="when">Autumn · September to November</p><h2 id="h-autumn">The harvest comes in and the woods turn gold.</h2><p class="l">The orchard hangs heavy, the beeches turn, and mist sits in the valley until the sun burns it off.</p></div>
+  <span class="cap">AI picture</span>
+</section>
+<section class="e-s e-keep s-care"><div class="in"><div class="e-n">
+  <p class="e-k">How we look after it in autumn</p>
+  <p class="e-p">The orchard’s old varieties are picked by hand, the woods are walked and surveyed, and new oaks go in where old ones have fallen.</p>
+</div></div></section>
+<section class="e-s s-days"><div class="e-n">
+  <p class="e-k">What we keep in autumn</p>
+</div>
+<div class="s-trad">
+    <figure><img src="img/y-applepress.jpg" style="object-position:50% 50%" alt="Apple picking and pressing, on the estate" loading="lazy"><figcaption><b>Apple picking and pressing</b><span>The orchard is picked and pressed: juice for the children, cider for the grown-ups.</span></figcaption></figure>
+    <figure><img src="img/c-hall.jpg" style="object-position:50% 50%" alt="Harvest festival, on the estate" loading="lazy"><figcaption><b>Harvest festival</b><span>In the chapel, as it has been for centuries, then a harvest supper in the hall.</span></figcaption></figure>
+    <figure><img src="img/y-bonfire.jpg" style="object-position:50% 50%" alt="Bonfire Night, on the estate" loading="lazy"><figcaption><b>Bonfire Night</b><span>A bonfire on the hill, fireworks over the valley, and soup in mugs.</span></figcaption></figure>
+</div>
+<div class="e-n s-fam">
+  <p class="e-k">How families take part</p>
+  <h3 class="e-h">Bring a basket for the apples and a warm coat for the bonfire.</h3>
+  <p class="small">AI pictures standing in until our own photographs are taken.</p>
+</div></section>
+
+<section class="full s-land" id="winter" aria-labelledby="h-winter">
+  <img src="img/y-winter-view.jpg" alt="" loading="lazy">
+  <div class="words"><p class="when">Winter · December to February</p><h2 id="h-winter">Frost on the park, lanterns up the chapel path.</h2><p class="l">Bare oaks against a low sun, frost until noon, and lights in the manor windows by four o’clock.</p></div>
+  <span class="cap">AI picture</span>
+</section>
+<section class="e-s e-keep s-care"><div class="in"><div class="e-n">
+  <p class="e-k">How we look after it in winter</p>
+  <p class="e-p">The hedges are laid by hand, the hazel in the woods is coppiced, and the orchard is pruned and wassailed for the year ahead.</p>
+</div></div></section>
+<section class="e-s s-days"><div class="e-n">
+  <p class="e-k">What we keep in winter</p>
+</div>
+<div class="s-trad">
+    <figure><img src="img/y-carols.jpg" style="object-position:50% 50%" alt="Carols in the chapel, on the estate" loading="lazy"><figcaption><b>Carols in the chapel</b><span>Lanterns up the path, and the old walls full of singing.</span></figcaption></figure>
+    <figure><img src="img/c-xmas.jpg" style="object-position:66% 50%" alt="Christmas on the lawn, on the estate" loading="lazy"><figcaption><b>Christmas on the lawn</b><span>The tree lit on the lawn, hot chocolate, and Father Christmas for the little ones.</span></figcaption></figure>
+    <figure><img src="img/y-winter.jpg" style="object-position:50% 50%" alt="The Boxing Day walk, on the estate" loading="lazy"><figcaption><b>The Boxing Day walk</b><span>Boots on, round the park and through the woods, then lunch by the fire.</span></figcaption></figure>
+    <figure><img src="img/y-wassail.jpg" style="object-position:50% 50%" alt="Wassailing the orchard, on the estate" loading="lazy"><figcaption><b>Wassailing the orchard</b><span>On Twelfth Night, toast and song for the apple trees, so next year’s crop comes good.</span></figcaption></figure>
+</div>
+<div class="e-n s-fam">
+  <p class="e-k">How families take part</p>
+  <h3 class="e-h">Children carry the lanterns, and everyone sings to the apple trees.</h3>
+  <p class="small">AI pictures standing in until our own photographs are taken.</p>
+</div></section>
+
+<section class="e-ask" id="e-ask">
+  <img class="e-orn" src="img/crest-ink.png" alt="">
+  <p class="e-k">And round again</p>
+  <h2 class="e-h">Every year, the same good days.</h2>
+  <p class="e-p">Hide holders get first call on the big days of the year, and the quiet ones in between. Most of it needs nothing booked: just come.</p>
+  <a class="e-btn" id="e-cta" href="join.html" style="margin-top:12px">Register your family</a>
+  <p class="note">Nothing to pay today. When you do, it’s held in escrow and comes back in full if the purchase doesn’t complete.</p>
+</section>
+
+<script>
+window.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('.pin'),h=document.querySelector('.zh');if(!p||!h)return;const t=()=>p.classList.toggle('show',scrollY>h.offsetTop+h.offsetHeight*.8);addEventListener('scroll',t,{passive:true});t();setTimeout(t,50)});{const f=document.querySelector('.zh');if(f){const im=[...f.querySelectorAll('.zh-slides img')],d=[...f.querySelectorAll('.zh-dots i')],l=f.querySelector('.zh-l');let i=0;
+const go=n=>{im.forEach(x=>x.classList.remove('was'));im[i].classList.remove('on');im[i].classList.add('was');d[i].classList.remove('on');i=n;im[i].style.animation='none';void im[i].offsetWidth;im[i].style.animation='';im[i].classList.add('on');d[i].classList.add('on');l.textContent=im[i].dataset.l};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>go((i+1)%im.length),7000);
+d.forEach((x,n)=>x.addEventListener('click',()=>go(n)))}}
+
+</script>
+</main>
+<footer class="foot"><div class="in">
+<a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-chalk.png" alt=""><span class="word">Blythemere</span></a>
+<p class="motto">England, at its heart.</p>
+<p class="where">Enrolment opens October 2027. Opening July 2029.</p>
+<ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="join.html">Register your family</a></li><li>Holders’ Charter <span class="tbc">to come</span></li><li>Terms and privacy <span class="tbc">to come</span></li></ul>
+<p class="credits">Landscape photographs: Philip Halling via Geograph, licensed CC BY-SA 2.0. The estate, the families and the inn are AI pictures standing in until our own photographs are taken.</p>
+</div></footer>
+<a class="pin" href="join.html">Register your family</a>
+<script>{const p=document.querySelector('.pin'),h=document.querySelector('.hero,.head,.pagehead');if(p&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>p.classList.toggle('show',!e[0].isIntersecting)).observe(h)}else if(p)p.classList.add('show')}</script>
+
+</body></html>
