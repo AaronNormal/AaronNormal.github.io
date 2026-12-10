@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@400;500&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 :root{
   --ink:#2C351C;      /* deep olive: all type */
@@ -268,15 +268,103 @@ body.dopen{overflow:hidden}
 @media (max-width:860px){.top{grid-template-columns:1fr auto 1fr}.top nav.l{display:flex}.top nav.l a{display:none}.lock{text-align:center}.top .lock b{font-size:21px}.top .book{padding:9px 9px 8px;font-size:10.5px;letter-spacing:.14em}}
 .strip{display:block;transition:background .2s}.strip:hover{background:#E6CFA4}.strip span{display:inline-block;margin-left:6px;transition:transform .2s}.strip:hover span{transform:translateX(3px)}.strip:focus-visible{outline:2px solid var(--olive);outline-offset:-4px}
 /*phone hero 1 Dec*/.hero>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media (max-width:860px){.hero>picture>img{object-position:12% 50%}}@media (max-width:560px){.hero>picture>img{object-position:50% 40%}}
+
+/* ===== Blythemere consistency layer (10 Dec): same type, colours, header and hero as mockups94.xyz/blythemere ===== */
+:root{--ink:#1D3028;--olive:#1D3028;--muted:#56625B;--page:#F7F4EC;--oat:#F3EFE6;--straw:#EAD9B0;--brass:#A9853F;--claret:#6C2231;--line:rgba(29,48,40,.16);
+--display:"Newsreader",Georgia,serif;--serif:"Newsreader",Georgia,serif;--head:"Source Sans 3",system-ui,-apple-system,sans-serif;--sans:"Source Sans 3",system-ui,-apple-system,sans-serif;--mono:"Source Sans 3",system-ui,sans-serif}
+body{font:17px/1.55 var(--sans)}
+.caps{font:600 12px/1 var(--sans);letter-spacing:.18em}
+h1,h2,h3,.lock b{font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.01em!important}
+h2{line-height:1.12!important}
+.intro p.lead i,.intro-ink .lead i,.intro-words .lead i,.hero h1 i,.sig{font-style:normal}
+/* header: transparent over the hero, Menu left, name centre, Register right; turns ink after the hero */
+.top{position:fixed;left:0;right:0;top:0;background:transparent;color:#fff;padding:0 56px;height:136px;padding-top:14px;transition:background .3s,height .3s,padding .3s}
+.top.solid{background:var(--ink);height:84px;padding-top:0}
+.top .lock small{font:600 11px/1 var(--sans);letter-spacing:.32em;color:#EAD9B0;margin:0 0 8px .32em}
+.top .lock b{font-size:32px;line-height:1.05;color:#fff}
+.top nav.r{display:flex;justify-content:flex-end}
+.top .burger{all:unset;cursor:pointer;color:#fff;padding:14px 0 15px;width:auto;height:auto}
+.top .burger,.top .reglink{text-shadow:0 1px 2px rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.5)}
+.top .reglink{display:inline-flex;align-items:center;min-height:44px}
+.top.solid .burger,.top.solid .reglink{text-shadow:none}
+.top .lock{text-shadow:0 1px 2px rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.45)}
+.top.solid .lock{text-shadow:none}
+/* hero: full screen, centred words, one way in */
+.hero{height:100svh;min-height:600px;max-height:none}
+.hero::after{background:linear-gradient(rgba(8,14,11,.72),rgba(8,14,11,.36) 13%,rgba(8,14,11,.08) 26%,rgba(8,14,11,0) 34%,rgba(8,14,11,0) 66%,rgba(8,14,11,.5))}
+.hero .in{left:0;right:0;top:0;bottom:auto;max-width:none;height:62%;display:grid;place-items:center;align-content:center;justify-items:center;text-align:center;gap:20px;padding:120px 24px 0}
+.hero .in::before{content:"";position:absolute;z-index:-1;left:50%;top:58%;width:min(900px,96vw);height:420px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(10,16,12,.5),rgba(10,16,12,.22) 60%,rgba(10,16,12,0));pointer-events:none}
+.hero .kick{margin:0;font-size:12px;letter-spacing:.2em;color:#F3E7CB;text-shadow:0 1px 2px rgba(0,0,0,.5),0 1px 14px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(34px,3.2vw,50px)!important;line-height:1.16;margin:0;max-width:none;text-shadow:0 1px 18px rgba(0,0,0,.4)}
+.hero .sub{margin:-4px 0 2px;font:400 17px/1.55 var(--sans);max-width:46ch;text-shadow:0 1px 2px rgba(0,0,0,.4),0 1px 14px rgba(0,0,0,.55)}
+.hlink{position:relative;color:#fff;font:600 14px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:6px;text-shadow:0 1px 2px rgba(0,0,0,.4),0 1px 14px rgba(0,0,0,.55)}
+.hlink::after{content:"";position:absolute;inset:-12px -14px}
+.hbar{position:absolute;z-index:2;left:56px;right:56px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#fff;font:400 16px/1.3 var(--display);text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.hbar .hai{justify-self:end;font-size:12.5px;opacity:.85}
+.hdown{all:unset;cursor:pointer;display:grid;place-items:center;width:48px;height:48px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.55));animation:hnudge 2.6s ease-in-out infinite}
+.hdown:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:50%}
+@keyframes hnudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.hdown{animation:none}}
+/* AI labels: plain words, no box, as on Blythemere */
+.ai{background:none;font:400 12.5px/1 var(--display);letter-spacing:0;text-transform:none;padding:0;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+/* buttons become Blythemere's quiet underlined links */
+.btn{background:none;color:inherit;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:0 0 6px;border:0;border-bottom:1px solid currentColor;cursor:pointer}
+.btn:hover{background:none;opacity:.8}
+.cta{font:600 12px/1 var(--sans);letter-spacing:.16em}
+.reg .btn{color:#fff;margin-top:6px}
+.reg input[type=email]{background:transparent!important;border:0!important;border-bottom:1px solid rgba(243,239,230,.5)!important;border-radius:0!important;color:#fff!important}
+.reg .caps,.foot h4,.foot .lock{color:#EAD9B0}
+.foot a[href^="../blythemere"]{text-decoration:underline;text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#EAD9B0}
+.menu .tabs button,.menu [role=tab]{font-family:var(--sans)}
+@media(max-width:860px){
+ .top{padding:0 20px;height:92px;padding-top:6px;grid-template-columns:1fr auto 1fr}
+ .top.solid{height:68px}
+ .top .lock{text-align:center}.top .lock b{font-size:24px}.top .lock small{font-size:10px;margin-bottom:6px}
+ .top nav.l{display:flex!important}
+ .hero{height:100svh}
+ .hero .in{height:auto;top:auto;bottom:96px;padding:0 22px}
+ .hero .in::before{display:none}
+ .hero::after{background:linear-gradient(rgba(8,14,11,.72),rgba(8,14,11,.36) 12%,rgba(8,14,11,0) 24%,rgba(8,14,11,0) 36%,rgba(8,14,11,.62) 60%,rgba(8,14,11,.86))}
+ .hero h1{font-size:30px!important}
+ .hero .sub{font-size:16px}
+ .hbar{left:20px;right:20px;bottom:18px;font-size:14px;grid-template-columns:1fr 1fr}
+ .hdown{display:none}
+}
+.ov p{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+.ov p.caps{font:600 11px/1.3 var(--sans);letter-spacing:.18em}
+
+/* v2 10 Dec: one type system with Blythemere, Clarkson-style note, solid button */
+:root{--head:"Newsreader",Georgia,serif}
+h1,h2,h3,.hero h1,.reg h2,.chap h2,.menu .t,.rules h2,.faq h2{font-family:"Newsreader",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em!important}
+.hero h1{font-size:clamp(44px,5vw,76px)!important;line-height:1.04!important}
+h2,.reg h2{font-size:clamp(34px,3.4vw,52px)!important;line-height:1.08!important}
+.lead,.intro-ink .lead{font-family:"Newsreader",Georgia,serif!important;font-weight:400!important;font-style:normal!important}
+i,em,.sig{font-style:normal!important}
+.ai,.intro-ink .ai,.mcard .mmast small,.drawer .soon em{font-size:11px!important;font-family:"Source Sans 3",system-ui,sans-serif!important}
+body,p,dd,li{font-family:"Source Sans 3",system-ui,sans-serif}
+.caps,.kick{font:600 12px/1.4 "Source Sans 3",system-ui,sans-serif!important;letter-spacing:.16em!important}
+.note{background:linear-gradient(#F3EFE6 62%,#1D3028 62%);padding:110px 24px 0}
+.note .paper{max-width:620px;margin:0 auto;background:#FBF8F1;border:1px solid rgba(29,48,40,.14);padding:52px 56px 46px;color:#1D3028}
+.note .caps{color:#A9853F;margin:0 0 22px}
+.note p{font:400 20px/1.6 "Newsreader",Georgia,serif;margin:0 0 18px}
+.note .sig{margin:30px 0 0;font:400 22px/1.3 "Newsreader",Georgia,serif;color:#1D3028}
+.note .sig span{display:block;font:600 12px/1.6 "Source Sans 3",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6A746E;margin-top:6px}
+.reg{background:#1D3028!important;margin-top:-1px}
+.note+.reg{padding-top:90px}
+.reg .btn{background:#F3EFE6!important;color:#1D3028!important;border:0!important;padding:16px 26px!important;font:600 13px/1 "Source Sans 3",sans-serif!important;letter-spacing:.14em!important}
+.reg .btn:hover{background:#fff!important}
+.reg .form{margin-bottom:26px!important}.reg .fine{margin-top:22px!important;font:400 14px/1.5 "Source Sans 3",sans-serif!important;color:#CFC9B6}
+.reg label,.reg input{font-family:"Source Sans 3",system-ui,sans-serif!important}
+@media(max-width:560px){.note{padding:70px 16px 0}.note .paper{padding:34px 24px 30px}.note p{font-size:18px}.hero h1{font-size:40px!important}}
 </style>
 </head><body>
 
-<a class="strip caps" href="#register">Register your interest <span aria-hidden="true">→</span></a>
 
 <header class="top">
-  <nav class="caps l" aria-label="Main"><button class="burger" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button><a href="#eat">Eat</a><a href="#drink">Drink</a><a href="#menu">Menu</a></nav>
+  <nav class="caps l" aria-label="Main"><button class="burger caps" type="button" aria-controls="drawer" aria-expanded="false">Menu</button></nav>
   <div class="lock"><small>THE</small><b>Lucky Pheasant</b></div>
-  <span aria-hidden="true"></span>
+  <nav class="caps r" aria-label="Register"><a class="reglink" href="#register">Register</a></nav>
 </header>
 <div class="scrim" hidden></div>
 <nav class="drawer" id="drawer" aria-label="Site" hidden>
@@ -288,7 +376,7 @@ body.dopen{overflow:hidden}
     </ul>
     <p class="dlab">Also on the estate</p>
     <ul class="dl soon">
-      <li><span>The estate</span><em>Soon</em></li><li><span>The gardens</span><em>Soon</em></li><li><span>Things to do</span><em>Soon</em></li><li><span>The farm shop</span><em>Soon</em></li><li><span>Your place on the estate</span><em>Soon</em></li>
+      <li><a href="../blythemere/">Blythemere, the estate</a></li><li><span>The gardens</span><em>Soon</em></li><li><span>Things to do</span><em>Soon</em></li><li><span>The farm shop</span><em>Soon</em></li><li><span>Your place on the estate</span><em>Soon</em></li>
     </ul>
     <p class="dfoot"><a href="privacy/">Privacy</a></p>
   </div>
@@ -296,28 +384,29 @@ body.dopen{overflow:hidden}
 
 
 <section class="hero">
-  <picture><source media="(max-width:560px)" srcset="img/hero-phone-s3.jpg"><img src="img/exterior-estate-x10.jpg" alt="The Lucky Pheasant on a warm spring evening, inside old estate grounds: a pair of weathered stone gate piers either side of the drive further down, one topped with a carved grouse, and a small stone chapel on the hill beyond. a sandstone and dark weatherboard barn with white roses, clipped box in terracotta pots, cream parasols and the bar lit through open doors, a family wandering down the old gravel drive with a scooter and a Labrador past the painted pheasant sign on a new oak post and old parkland oaks, and a stoneware dog bowl by the terrace"></picture>
+  <picture><source media="(max-width:560px)" srcset="img/lp-front-dusk-r108-phone.jpg"><img src="img/lp-front-dusk-r108.jpg" alt="The Lucky Pheasant at dusk: a long honey-stone inn with dormers and a tall glazed oak gable, warm light in every window, a family of four walking up the flagstone path to the door"></picture>
   <div class="in">
     <p class="caps kick">A country pub on the Blythemere estate</p>
     <h1>A proper pub.<br>A warm fire, better chips.</h1>
-    <div class="acts"><a class="btn" href="#register">Register your interest</a><a class="cta" href="#menu">Sample menu</a></div>
+    <p class="sub">Lunch every day by the fire, dinner Wednesday to Saturday, and muddy dogs welcome.</p>
+    <a class="hlink" href="#register">Register your interest</a>
   </div>
-  <span class="ai">Impression</span>
+  <div class="hbar"><span>Walking up at dusk</span><button class="hdown" type="button" aria-label="Scroll down"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l7 7 7-7"/></svg></button><span class="hai">AI picture</span></div>
 </section>
 
 <section class="intro-ink intro-words">
-  <p class="lead">A bar with a fire. A dining room in a barn that was here before any of us. Somewhere to sit when the walk home looks long. <i>We’ve tried very hard not to ruin it.</i></p>
+  <p class="lead">A bar with a fire. A dining room in a barn that was here before any of us. Somewhere to sit when the walk home looks long. We’ve tried very hard not to ruin it.</p>
 </section>
 
 <figure class="band" style="margin:0">
-  <div class="ph"><img src="img/lp-bar-fire-r19.jpg" alt="The main bar on a winter evening: a dark green panelled back bar full of bottles under the gilt pub sign, a barmaid in a white shirt and brown apron at the white pheasant pump handles, men at the bar with pints, a family over a Sunday roast, couples by the stone fireplace with the pheasant painting above, and a black Labrador asleep on the rug by the fire"><span class="ai">Impression</span>
+  <div class="ph"><img src="img/lp-bar-fire-r19.jpg" alt="The main bar on a winter evening: a dark green panelled back bar full of bottles under the gilt pub sign, a barmaid in a white shirt and brown apron at the white pheasant pump handles, men at the bar with pints, a family over a Sunday roast, couples by the stone fireplace with the pheasant painting above, and a black Labrador asleep on the rug by the fire"><span class="ai">AI picture</span>
     <div class="ov"><p>One room, with the bar and the fire.</p><span class="caps">Lunch every day. Dinner Wed to Sat.</span></div></div>
   <figcaption><span></span><span></span></figcaption>
 </figure>
 
 <div class="wrap">
   <section class="chap" id="eat">
-    <div class="ph"><img src="img/eat-fixed-2.jpg" alt="Gravy poured from a white jug over roast beef, Yorkshire pudding and greens, with a second plate half eaten across the table, cauliflower cheese, horseradish and a pint of ale"><span class="ai">Impression</span></div>
+    <div class="ph"><img src="img/eat-fixed-2.jpg" alt="Gravy poured from a white jug over roast beef, Yorkshire pudding and greens, with a second plate half eaten across the table, cauliflower cheese, horseradish and a pint of ale"><span class="ai">AI picture</span></div>
     <div class="txt">
       <h2>Eat</h2>
       <p>Beef and lamb from the estate farm, which is up the lane. Vegetables from as near as we can grow them. If something comes from further away, the menu will say where, and who.</p>
@@ -325,16 +414,16 @@ body.dopen{overflow:hidden}
     </div>
   </section>
   <section class="chap flip" id="drink">
-    <div class="ph"><img src="img/lp-pumps-r20.jpg" style="object-position:30% 50%" alt="The barmaid in a white shirt and brown apron pulling a pint on a white pheasant pump handle, the back bar stocked with bottles and glasses, a couple talking by the fire beyond"><span class="ai">Impression</span></div>
+    <div class="ph"><img src="img/lp-pumps-r20.jpg" style="object-position:30% 50%" alt="The barmaid in a white shirt and brown apron pulling a pint on a white pheasant pump handle, the back bar stocked with bottles and glasses, a couple talking by the fire beyond"><span class="ai">AI picture</span></div>
     <div class="txt">
       <h2>Drink</h2>
       <p>This is the best cider county in England, so it would be rude to pour anything else first. Ale from as close as we can manage, and wine chosen by the vintner down the lane.</p>
     </div>
   </section>
   <section class="rooms" aria-label="Inside the pub">
-    <figure><div class="ph"><img src="img/lp-dining-r19.jpg" loading="lazy" alt="The dining room: a family at Sunday lunch by the window, roast beef and Yorkshires, a pint for dad, red wine for mum and cola for the children, the bar and the fire beyond"><span class="ai">Impression</span></div><figcaption>The dining room</figcaption></figure>
-    <figure><div class="ph"><img src="img/lp-bar-wide-r19.jpg" loading="lazy" alt="The bar from further back: the barmaid at the pumps, men at the bar, a family eating by the fire with the Labrador on the rug, and two friends laughing over red wine"><span class="ai">Impression</span></div><figcaption>The bar</figcaption></figure>
-    <figure><div class="ph"><img src="img/lp-snug-r21.jpg" loading="lazy" alt="The snug: a couple in leather wingback chairs by the fire, a red wine and a stout on a small round table, under a pheasant print on green panelling"><span class="ai">Impression</span></div><figcaption>The snug</figcaption></figure>
+    <figure><div class="ph"><img src="img/lp-dining-r19.jpg" loading="lazy" alt="The dining room: a family at Sunday lunch by the window, roast beef and Yorkshires, a pint for dad, red wine for mum and cola for the children, the bar and the fire beyond"><span class="ai">AI picture</span></div><figcaption>The dining room</figcaption></figure>
+    <figure><div class="ph"><img src="img/lp-bar-wide-r19.jpg" loading="lazy" alt="The bar from further back: the barmaid at the pumps, men at the bar, a family eating by the fire with the Labrador on the rug, and two friends laughing over red wine"><span class="ai">AI picture</span></div><figcaption>The bar</figcaption></figure>
+    <figure><div class="ph"><img src="img/lp-snug-r21.jpg" loading="lazy" alt="The snug: a couple in leather wingback chairs by the fire, a red wine and a stout on a small round table, under a pheasant print on green panelling"><span class="ai">AI picture</span></div><figcaption>The snug</figcaption></figure>
   </section>
 </div>
 <div style="height:140px"></div>
@@ -391,8 +480,8 @@ body.dopen{overflow:hidden}
 
 
 <figure class="band" style="margin:0">
-  <div class="ph"><img src="img/terrace-warm-3.jpg" alt="Two families with tartan blankets on oak benches round a stone fire pit on the terrace in late afternoon light, a labrador in front, festoon lights overhead, the ivy-covered stone end of the barn and fields behind"><span class="ai">Impression</span></div>
-  <figcaption><span>The courtyard, with the fire pit lit.</span></figcaption>
+  <div class="ph"><img src="img/lp-terrace-aerial-r107.jpg" loading="lazy" alt="The terrace from above on a summer evening: families at oak tables under green parasols, the glazed oak gable and stone inn behind, fields all round"><span class="ai">AI picture</span></div>
+  <figcaption><span>The terrace on a summer evening.</span></figcaption>
 </figure>
 
 <section class="rules wrap" id="rules">
@@ -424,11 +513,19 @@ body.dopen{overflow:hidden}
 </section>
 
 
-<div style="height:20px"></div>
+<section class="note" id="note">
+  <div class="paper">
+    <p class="caps">A note from the pub</p>
+    <p>We’re not open yet. We open in July 2029, and until then the pub is drawings, a field and a lot of opinions about chips.</p>
+    <p>If you’d like to know when the doors open, leave your email below. We’ll write when there’s real news, and not in between. There isn’t much to say about a pub that hasn’t been built, and we’d rather not pretend otherwise.</p>
+    <p>Muddy dogs will be welcome. That rule is already decided.</p>
+    <p class="sig">The Lucky Pheasant<br><span>On the Blythemere estate</span></p>
+  </div>
+</section>
 <section class="reg" id="register">
   <div class="wrap">
-    <h2>Be first through the door</h2>
-    <p>Opening dates and the first tables. One email when there’s news, and nothing in between.</p>
+    <h2>Hear when we open</h2>
+    <p>One email when the doors open, and a few before that if there’s something worth telling you.</p>
     <form class="form" novalidate aria-label="Register your interest">
       <label for="em">Email address</label>
       <input id="em" type="email" autocomplete="email" placeholder="name@example.com" required>
@@ -443,11 +540,11 @@ body.dopen{overflow:hidden}
 <footer class="foot" id="find">
   <div class="wrap">
     <div class="cols">
-      <div><div class="lock"><small>THE</small><b>Lucky Pheasant</b></div><p style="margin-top:20px">Deep in the countryside,<br>just off the A49.</p></div>
+      <div><div class="lock"><small>THE</small><b>Lucky Pheasant</b></div><p style="margin-top:20px">Deep in the English countryside,<br>on the <a href="../blythemere/">Blythemere estate</a>.</p></div>
       <div><h4 class="caps">Opening</h4><p>July 2029</p><p>Lunch every day</p><p>Dinner Wed to Sat</p></div>
       <div><h4 class="caps">Visit</h4><p><a href="#eat">Eat</a></p><p><a href="#drink">Drink</a></p><p><a href="#menu">Sample menu</a></p></div>
     </div>
-    <p class="small">The Lucky Pheasant is planned and not built yet. Dates, hours and menus may change. The pictures are impressions of how it could look, not photographs. <a href="privacy/">Privacy</a></p>
+    <p class="small">The Lucky Pheasant is planned and not built yet. Dates, hours and menus may change. The pictures are AI pictures of how it could look, not photographs. <a href="privacy/">Privacy</a></p>
   </div>
 </footer>
 
@@ -474,5 +571,10 @@ try{
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)close(true);});
   d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close(false)));
 })();
+</script>
+<script>
+(()=>{const h=document.querySelector('.hero'),t=document.querySelector('.top'),d=document.querySelector('.hdown');
+const on=()=>t.classList.toggle('solid',scrollY>h.offsetHeight-t.offsetHeight-8);addEventListener('scroll',on,{passive:true});on();
+d&&d.addEventListener('click',()=>{const n=h.nextElementSibling;while(n&&n.tagName==='SCRIPT')break;(h.nextElementSibling).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})})();
 </script>
 </body></html>
