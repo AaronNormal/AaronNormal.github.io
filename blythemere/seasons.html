@@ -298,7 +298,7 @@ body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:v
 
 
 <section class="nw" id="now" aria-labelledby="h-now"><div class="nw-in">
-<img id="nw-img" src="img/ink/keeper-winter.png" alt="">
+<img id="nw-img" src="img/ink/emblem-winter.png" alt="">
 <div><p class="e-k" id="nw-k">This season · Winter</p>
 <h2 class="e-h" id="h-now">Frost on the park, lanterns up the chapel path.</h2>
 <p class="e-p" id="nw-p">Carols in the chapel, the tree lit on the lawn, the Boxing Day walk, and the orchard wassailed on Twelfth Night.</p>
@@ -309,12 +309,12 @@ body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:v
 
 <section class="kp" aria-labelledby="h-kp">
 <div class="kp-head"><p class="e-k">Follow the year</p><h2 class="e-h" id="h-kp">The Keepers of the year.</h2>
-<p class="e-p">Each season has a Keeper: one of the estate team who knows that time of year best. Follow them, and they will show your children how it is done.</p></div>
+<p class="e-p">Each season has a Keeper: one of the estate team who knows that time of year best, and the tools of their trade. Follow them, and they will show your children how it is done.</p></div>
 <div class="kp-grid">
-<a href="#spring"><img src="img/ink/keeper-spring.png" alt="The Shepherd, carrying a lamb"><span class="s">Spring</span><h3>The Shepherd</h3><p>Up before light at lambing time, and never too busy to show a child how to hold the bottle.</p><span class="go">Follow the Shepherd</span></a>
-<a href="#summer"><img src="img/ink/keeper-summer.png" alt="The Haymaker, with a hay rake"><span class="s">Summer</span><h3>The Haymaker</h3><p>Watches the sky, cuts when the weather holds, and saves the last ride home on the cart for the children.</p><span class="go">Follow the Haymaker</span></a>
-<a href="#autumn"><img src="img/ink/keeper-autumn.png" alt="The Orchard Keeper, with a basket of apples"><span class="s">Autumn</span><h3>The Orchard Keeper</h3><p>Knows every old apple by name and taste. Ask, and you will go home with a basket and a story.</p><span class="go">Follow the Orchard Keeper</span></a>
-<a href="#winter"><img src="img/ink/keeper-winter.png" alt="The Lamplighter, holding up a lantern"><span class="s">Winter</span><h3>The Lamplighter</h3><p>Lights the chapel path when the dark comes early, and leads the wassail round the orchard on Twelfth Night.</p><span class="go">Follow the Lamplighter</span></a>
+<a href="#spring"><img src="img/ink/emblem-spring.png" alt="A shepherd’s crook by a hurdle, with a newborn lamb in the straw"><span class="s">Spring</span><h3>The Shepherd</h3><p>Up before light at lambing time, and never too busy to show a child how to hold the bottle.</p><span class="go">Follow the Shepherd</span></a>
+<a href="#summer"><img src="img/ink/emblem-summer.png" alt="A hay rake and a sheaf of wheat"><span class="s">Summer</span><h3>The Haymaker</h3><p>Watches the sky, cuts when the weather holds, and saves the last ride home on the cart for the children.</p><span class="go">Follow the Haymaker</span></a>
+<a href="#autumn"><img src="img/ink/emblem-autumn.png" alt="A basket of apples by a ladder"><span class="s">Autumn</span><h3>The Orchard Keeper</h3><p>Knows every old apple by name and taste. Ask, and you will go home with a basket and a story.</p><span class="go">Follow the Orchard Keeper</span></a>
+<a href="#winter"><img src="img/ink/emblem-winter.png" alt="A lantern glowing in the snow, with holly"><span class="s">Winter</span><h3>The Lamplighter</h3><p>Lights the chapel path when the dark comes early, and leads the wassail round the orchard on Twelfth Night.</p><span class="go">Follow the Lamplighter</span></a>
 </div></section>
 <section class="full s-land" id="spring" aria-labelledby="h-spring">
   <img src="img/y-spring.jpg" alt="" loading="lazy">
@@ -444,7 +444,7 @@ body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:v
 {const S=[['spring','Spring','The lambs arrive and the gardens wake.','Lambing in the barns, the Easter egg hunt in the cloister garden, and May Day on the green.'],['summer','Summer','Long days, cut hay and the summer fair.','Supper on the lawn at midsummer, haymaking the old way, and the summer fair.'],['autumn','Autumn','The harvest comes in and the woods turn gold.','Apple picking and pressing, harvest festival in the chapel, and Bonfire Night on the hill.'],['winter','Winter','Frost on the park, lanterns up the chapel path.','Carols in the chapel, the tree lit on the lawn, the Boxing Day walk, and the orchard wassailed on Twelfth Night.']];
 const m=new Date().getMonth(),s=S[m<2||m==11?3:m<5?0:m<8?1:2];
 document.getElementById('nw-k').textContent='This season · '+s[1];document.getElementById('h-now').textContent=s[2];document.getElementById('nw-p').textContent=s[3];
-const g=document.getElementById('nw-go');g.href='#'+s[0];g.textContent='See '+s[1].toLowerCase()+' on the estate';document.getElementById('nw-img').src='img/ink/keeper-'+s[0]+'.png';}
+const g=document.getElementById('nw-go');g.href='#'+s[0];g.textContent='See '+s[1].toLowerCase()+' on the estate';document.getElementById('nw-img').src='img/ink/emblem-'+s[0]+'.png';}
 </script>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('.pin'),h=document.querySelector('.zh');if(!p||!h)return;const t=()=>p.classList.toggle('show',scrollY>h.offsetTop+h.offsetHeight*.8);addEventListener('scroll',t,{passive:true});t();setTimeout(t,50)});{const f=document.querySelector('.zh');if(f){const im=[...f.querySelectorAll('.zh-slides img')],d=[...f.querySelectorAll('.zh-dots i')],l=f.querySelector('.zh-l');let i=0;
@@ -456,7 +456,7 @@ d.forEach((x,n)=>x.addEventListener('click',()=>go(n)))}}
 </main>
 <footer class="foot"><div class="in">
 <a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-chalk.png" alt=""><span class="word">Blythemere</span></a>
-<img class="foot-dog" src="img/ink/ink-spaniel-chalk-s.png" alt=""><p class="motto">England, at its heart.</p>
+<img class="foot-dog" src="img/ink/chalk-pheasant-s.png" alt=""><p class="motto">England, at its heart.</p>
 <p class="where">Enrolment opens October 2027. Opening July 2029.</p>
 <ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="estate.html">Estate map</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="join.html">Register your family</a></li><li>Holders’ Charter <span class="tbc">to come</span></li><li>Terms and privacy <span class="tbc">to come</span></li></ul>
 <p class="credits">Landscape photographs: Philip Halling via Geograph, licensed CC BY-SA 2.0. The estate, the families and the inn are AI pictures standing in until our own photographs are taken.</p>

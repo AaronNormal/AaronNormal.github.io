@@ -497,5 +497,5 @@ figure.o::after{content:"";position:absolute;inset:0;background:linear-gradient(
 .old-band figcaption{font:400 italic 16px/1.4 var(--display);color:var(--mute);margin-top:10px;display:flex;justify-content:space-between;gap:16px}
 .old-band figcaption span{font:400 normal 12px/1.4 var(--sans);letter-spacing:.04em}
 .ink-orn{display:block;height:96px;width:auto;margin:0 auto 18px}
-.foot-dog{display:block;width:120px;height:auto;margin:20px auto 4px;opacity:.92}
+.foot-dog{display:block;width:170px;height:auto;margin:22px auto 6px}
 @media(max-width:700px){.ways-in{grid-template-columns:1fr;gap:44px}.ways img{height:100px}.old-band img{aspect-ratio:4/3}.foot-dog{width:96px}}
