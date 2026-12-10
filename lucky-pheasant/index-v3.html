@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lucky Pheasant · a country pub on the Blythemere estate</title>
+<meta name="description" content="A country pub on the Blythemere estate. Lunch every day by the fire, dinner Wednesday to Saturday. Opening July 2029.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--ink:#1D3028;--chalk:#F3EFE6;--paper:#FBF8F1;--oat:#E9E2D3;--claret:#6C2231;--brass:#A9853F;--rule:rgba(29,48,40,.16);--muted:#56625B;
+--display:"Newsreader",Georgia,serif;--sans:"Source Sans 3",system-ui,-apple-system,sans-serif;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--chalk);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.caps{font:600 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.tl{text-decoration:none;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid currentColor;padding-top:2px}
+.tl:hover{border-bottom-color:transparent}
+.ai{position:absolute;right:12px;bottom:10px;font:400 12px var(--display);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+
+/* header: same parts as the Blythemere homepage */
+.top{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .25s,color .25s}
+.top .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:96px;padding:0 var(--pad)}
+.top.solid{background:var(--ink)}
+.menu{position:relative;justify-self:start}
+.menu summary{list-style:none;cursor:pointer;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:14px 0}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.menu nav{position:absolute;left:-8px;top:50px;min-width:270px;padding:10px 0;border-radius:2px;background:rgba(243,239,230,.98);box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 32px rgba(0,0,0,.22);opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+.menu[open] nav{opacity:1;transform:none}
+.menu nav a{display:block;font:400 19px/1.3 var(--display);padding:11px 22px;color:var(--ink);text-decoration:none}
+.menu nav a:hover{background:rgba(29,48,40,.06)}
+.menu nav .sep{height:1px;background:var(--rule);margin:8px 22px}
+.menu nav a.go{color:var(--claret)}
+.lock{justify-self:center;text-align:center;text-decoration:none;color:inherit;line-height:1}
+.lock small{display:block;font:600 10.5px var(--sans);letter-spacing:.4em;margin:0 0 6px .4em}
+.lock b{font:400 28px/1 var(--display);letter-spacing:-.005em}
+.top .reg{justify-self:end;text-decoration:none;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:14px 0}
+.top .reg:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#0d1310}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,10,.72),rgba(8,12,10,.25) 22%,rgba(8,12,10,0) 40%,rgba(8,12,10,0) 62%,rgba(8,12,10,.55))}
+.hero .in::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1000px,130%);height:170%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(8,12,10,.62),rgba(8,12,10,.25) 65%,rgba(8,12,10,0))}
+.hero .in{position:absolute;z-index:2;left:0;right:0;top:20vh;text-align:center;padding:0 var(--pad)}
+.hero .k{margin:0 0 18px;color:#F1E3C4}
+.hero h1{font:400 clamp(42px,4.6vw,70px)/1.04 var(--display);letter-spacing:-.01em;margin:0 auto 18px;max-width:16ch;text-shadow:0 2px 22px rgba(0,0,0,.35)}
+.hero .sub{font:400 17px/1.55 var(--sans);max-width:44ch;margin:0 auto 22px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hbar{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;align-items:center;font:400 16px var(--display);text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.hbar .ai{position:static}
+
+/* open strip */
+.facts{background:var(--ink);color:#EDE6D6}
+.facts ul{list-style:none;margin:0 auto;padding:18px var(--pad);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;max-width:1200px}
+.facts li{font:600 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.facts li b{font-weight:600;color:#E1C68E}
+
+/* eat, drink, the fire: Farmer's Dog shape */
+.edf{padding:110px 0 120px;text-align:center}
+.edf h2{font:400 clamp(34px,3.2vw,48px)/1.1 var(--display);margin:0 0 20px}
+.edf .lede{font:400 20px/1.6 var(--display);max-width:40ch;margin:0 auto 26px}
+.trio{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:22px;margin:64px auto 0;max-width:1200px;padding:0 var(--pad);align-items:start;text-align:left}
+.trio figure{margin:0}
+.trio .ph{position:relative;overflow:hidden}
+.trio .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.trio figure:nth-child(2){margin-top:-28px}.trio figure:nth-child(2) .ph img{aspect-ratio:4/5.6}
+.trio h3{font:400 26px/1.2 var(--display);margin:20px 0 8px}
+.trio p{margin:0;color:#34433C;max-width:36ch}
+
+/* sample menu */
+.smenu{background:var(--oat);padding:110px 0 120px}
+.smenu .head{text-align:center;margin:0 auto 34px;max-width:46ch}
+.smenu h2{font:400 clamp(34px,3.2vw,48px)/1.1 var(--display);margin:0 0 14px}
+.smenu .head p{margin:0;color:#3E4B44}
+.mtabs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin:0 0 30px}
+.mtabs button{all:unset;cursor:pointer;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:12px 2px;color:#56625B;border-bottom:1px solid transparent}
+.mtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.mtabs button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.mcard{background:var(--paper);max-width:600px;margin:0 auto;padding:52px 56px 40px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px rgba(60,48,20,.12)}
+.mmast{text-align:center;margin-bottom:30px}.mmast small{display:block;font:600 10.5px var(--sans);letter-spacing:.4em;margin-left:.4em}.mmast b{display:block;font:400 22px var(--display);margin-top:6px}
+.mmast h3{font:400 34px/1.1 var(--display);margin:18px 0 6px}.mmast span{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.mnote{text-align:center;margin:0 0 18px;color:#3E4B44}
+.mcard h4{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin:26px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.mr{display:grid;grid-template-columns:1fr auto;column-gap:18px;padding:9px 0}
+.mr b{font:400 18px/1.35 var(--display)}.mr i{font:400 17px var(--display);font-style:normal;font-variant-numeric:tabular-nums}
+.mr span{grid-column:1;font-size:14px;color:var(--muted)}
+.mfoot{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted);text-align:center}
+
+/* the terrace, with a note from the pub */
+.yard{position:relative}
+.yard>img{width:100%;height:min(86svh,820px);object-fit:cover}
+.note{position:relative;z-index:2;max-width:640px;margin:-180px auto 0;background:var(--paper);padding:52px 58px 44px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px rgba(60,48,20,.14)}
+.note .caps{color:var(--brass);margin:0 0 20px}
+.note p{font:400 20px/1.6 var(--display);margin:0 0 16px}
+.note .ps{font:400 17px/1.6 var(--sans);color:#3E4B44;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
+.note .sig{margin:26px 0 0;font:400 22px/1.3 var(--display)}
+.note .sig span{display:block;font:600 11px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.yardcap{max-width:640px;margin:14px auto 0;font:400 14px var(--display);color:var(--muted);text-align:center}
+
+/* visiting */
+.visit{padding:110px 0}
+.visit .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.visit h2{font:400 clamp(34px,3.2vw,48px)/1.1 var(--display);margin:0 0 14px}
+.visit .side p{margin:0;color:#3E4B44;max-width:30ch}
+.visit dl{margin:0}
+.visit .qa{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;padding:20px 0;border-top:1px solid var(--rule)}
+.visit .qa:last-child{border-bottom:1px solid var(--rule)}
+.visit dt{font:400 20px/1.35 var(--display)}.visit dd{margin:0;color:#34433C}
+
+/* footer with the sign-up, like the Farmer's Dog */
+.foot{background:var(--ink);color:#E7E0D0;padding:90px 0 40px}
+.foot .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:56px}
+.foot h2{font:400 clamp(32px,3vw,44px)/1.1 var(--display);color:#fff;margin:0 0 12px}
+.foot .intro{margin:0 0 26px;color:#CFC9B6;max-width:40ch}
+.foot h4{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#E1C68E;margin:8px 0 16px}
+.foot .col p{margin:0 0 8px}
+.foot a{text-decoration:none}.foot .col a:hover{text-decoration:underline;text-underline-offset:4px}
+.form{display:grid;grid-template-columns:1fr auto;gap:0;max-width:460px}
+.form label{grid-column:1/-1;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:#CFC9B6}
+.form input[type=email]{font:400 17px var(--sans);color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(243,239,230,.5);padding:14px 2px;border-radius:0;min-width:0}
+.form input::placeholder{color:#9DA39A}
+.form input:focus{outline:none;border-bottom-color:#fff}
+.form button{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--chalk);color:var(--ink);border:0;padding:0 22px;cursor:pointer;min-height:48px}
+.form button:hover{background:#fff}
+.hp{position:absolute;left:-9999px}
+.fine{font-size:14px;color:#B9B4A3;margin:14px 0 0}.fine a{text-decoration:underline}
+.done{font:400 20px/1.5 var(--display);color:#fff;margin:0}
+.foot .base{margin-top:70px;padding-top:22px;border-top:1px solid rgba(243,239,230,.16);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px;color:#A9A592}
+.foot .base .lock b{font-size:22px;color:#fff}
+
+@media(max-width:860px){
+ .top .in{height:76px}.lock b{font-size:23px}.lock small{font-size:9.5px}
+ .top .reg{display:none}
+ .hero .in{top:auto;bottom:96px}.hero h1{font-size:40px}.hero .sub{font-size:16px}
+ .hero::after{background:linear-gradient(rgba(8,12,10,.6),rgba(8,12,10,0) 22%,rgba(8,12,10,0) 40%,rgba(8,12,10,.78))}
+ .hbar{font-size:14px;bottom:16px}
+ .facts ul{justify-content:flex-start;gap:8px 22px}
+ .edf{padding:80px 0 90px}.edf .lede{font-size:18px;padding:0 6px}
+ .trio{grid-template-columns:1fr;gap:44px;margin-top:44px}.trio figure:nth-child(2){margin-top:0}.trio .ph img,.trio figure:nth-child(2) .ph img{aspect-ratio:4/4.4}
+ .smenu{padding:80px 0 90px}.mcard{padding:34px 22px 28px}
+ .yard>img{height:62svh}.note{margin:-90px 16px 0;padding:34px 24px 30px}.note p{font-size:18px}
+ .visit{padding:80px 0}.visit .grid{grid-template-columns:1fr;gap:26px}.visit .qa{grid-template-columns:1fr;gap:6px}
+ .foot .cols{grid-template-columns:1fr;gap:44px}.form{grid-template-columns:1fr}.form button{margin-top:14px}
+}
+</style></head>
+<body>
+<header class="top" id="top"><div class="in">
+ <details class="menu"><summary>Menu</summary><nav aria-label="Main">
+  <a href="#pub">The pub</a><a href="#menu">Sample menu</a><a href="#note">A note from the pub</a><a href="#visit">Good to know</a>
+  <div class="sep"></div><a href="../blythemere/">Blythemere, the estate</a><a class="go" href="#hear">Hear when we open</a></nav></details>
+ <a class="lock" href="#top" aria-label="The Lucky Pheasant, top of the page"><small>THE</small><b>Lucky Pheasant</b></a>
+ <a class="reg" href="#hear">Hear when<span class="lg"> we</span> open</a>
+</div></header>
+
+<section class="hero">
+ <picture><source media="(max-width:560px)" srcset="img/lp-front-dusk-r108-phone.jpg"><img src="img/lp-front-dusk-r108.jpg" alt="The Lucky Pheasant at dusk: a long honey-stone inn with dormers and a tall glazed oak gable, warm light in every window, a family of four walking up the flagstone path to the door"></picture>
+ <div class="in">
+  <p class="caps k">A country pub on the Blythemere estate</p>
+  <h1>A proper pub. A warm fire, better chips.</h1>
+  <p class="sub">Lunch every day by the fire, dinner Wednesday to Saturday, and muddy dogs welcome. Opening July 2029.</p>
+  <a class="tl" href="#menu">See the sample menu</a>
+ </div>
+ <div class="hbar"><span>Walking up at dusk</span><span class="ai">AI picture</span></div>
+</section>
+
+<div class="facts"><ul><li><b>Opening</b> July 2029</li><li>Lunch every day</li><li>Dinner Wednesday to Saturday</li><li>Dogs and children welcome</li></ul></div>
+
+<section class="edf" id="pub">
+ <p class="caps" style="color:var(--brass);margin:0 0 18px">Eat · Drink · Sit by the fire</p>
+ <h2>One room, with the bar and the fire</h2>
+ <p class="lede">A bar with a fire. A dining room in a barn that was here before any of us. Somewhere to sit when the walk home looks long. We’ve tried very hard not to ruin it.</p>
+ <a class="tl" href="#menu">Read the sample menu</a>
+ <div class="trio">
+  <figure><div class="ph"><img src="img/eat-fixed-2.jpg" alt="Gravy poured from a white jug over roast beef, Yorkshire pudding and greens, with a pint of ale"><span class="ai">AI picture</span></div><h3>Eat</h3><p>Beef and lamb from the estate farm, which is up the lane. If something comes from further away, the menu says where, and who.</p></figure>
+  <figure><div class="ph"><img src="img/lp-pumps-r20.jpg" style="object-position:30% 50%" alt="The barmaid pulling a pint on a white pheasant pump handle, the back bar stocked with bottles"><span class="ai">AI picture</span></div><h3>Drink</h3><p>The best cider county in England, so cider gets poured first. Ale from as close as we can manage, and wine from the vintner down the lane.</p></figure>
+  <figure><div class="ph"><img src="img/lp-snug-r21.jpg" alt="The snug: a couple in leather wingback chairs by the fire, a red wine and a stout on a small round table"><span class="ai">AI picture</span></div><h3>The fire</h3><p>Lit from October to April. Wellies by the door, dogs on the rug, and nobody hurrying you out.</p></figure>
+ </div>
+</section>
+
+<section class="smenu" id="menu">
+ <div class="wrap">
+  <div class="head"><h2>What’s on today</h2><p>A sample of a day in October. It changes when the farm does, which is rather the point.</p></div>
+  <div class="mtabs" role="tablist" aria-label="Menus" id="menu-tabs"></div>
+  <div class="mcard"><div id="menu-card" aria-live="polite"></div></div>
+ </div>
+</section>
+
+<section class="yard" id="note">
+ <img src="img/lp-terrace-aerial-r107.jpg" alt="The terrace from above on a summer evening: families at oak tables under green parasols, the glazed oak gable and stone inn behind, fields all round">
+ <div class="note">
+  <p class="caps">A note from the pub</p>
+  <p>We’re not open yet. We open in July 2029, and until then the pub is drawings, a field and a lot of opinions about chips.</p>
+  <p>We want a pub you can walk into in wet boots with a dog and a pushchair, sit by the fire for as long as you like, and eat something that came from up the lane.</p>
+  <p class="ps">The house rules, in draft: muddy dogs welcome, within reason. Muddy boots are fine too. The fire is not a phone charger.</p>
+  <p class="sig">The Lucky Pheasant<span>On the Blythemere estate</span></p>
+ </div>
+ <p class="yardcap">The terrace on a summer evening. AI picture.</p>
+</section>
+
+<section class="visit" id="visit"><div class="wrap grid">
+ <div class="side"><h2>Good to know</h2><p>The questions people ask before they set off.</p></div>
+ <dl>
+  <div class="qa"><dt>Do I need to book?</dt><dd>For the dining room at the weekend, yes. For a drink at the bar, never.</dd></div>
+  <div class="qa"><dt>Are children welcome?</dt><dd>Yes, everywhere and all day. There’s a children’s menu, high chairs, and room to run about outside.</dd></div>
+  <div class="qa"><dt>Can I bring the dog?</dt><dd>Yes, in the bar and on the terrace. There’s water by the door.</dd></div>
+  <div class="qa"><dt>Is there food for vegetarians?</dt><dd>Yes, on every menu. Tell us about any allergies when you order and we’ll sort it.</dd></div>
+ </dl>
+</div></section>
+
+<footer class="foot" id="hear"><div class="wrap">
+ <div class="cols">
+  <div>
+   <h2>Hear when we open</h2>
+   <p class="intro">One email when the doors open in July 2029, and a few before that if there’s something worth telling you.</p>
+   <form class="form" novalidate aria-label="Hear when we open">
+    <label for="em">Email address</label>
+    <input id="em" type="email" autocomplete="email" placeholder="name@example.com" required>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Keep me posted</button>
+   </form>
+   <p class="fine" id="regmsg" role="status" hidden></p>
+   <p class="fine">We only use your email to tell you about the pub. <a href="privacy/">Privacy</a></p>
+  </div>
+  <div class="col"><h4>Opening</h4><p>July 2029</p><p>Lunch every day</p><p>Dinner Wednesday to Saturday</p></div>
+  <div class="col"><h4>Also here</h4><p><a href="../blythemere/">Blythemere, the estate</a></p><p><a href="#menu">Sample menu</a></p><p><a href="privacy/">Privacy</a></p></div>
+ </div>
+ <div class="base"><a class="lock" href="#top"><small>THE</small><b>Lucky Pheasant</b></a><span>On the Blythemere estate. The pub is planned and not built yet; dates, hours and menus may change. The pictures are AI pictures of how it could look.</span></div>
+</div></footer>
+
+<script>
+(function(){
+    const D={
+      'Lunch':{title:'Lunch',date:'Sample · Tuesday 14 October',secs:[
+        ['At the bar',[['Pork pie and piccalilli','Pigs from the estate farm','6'],['Scotch egg and brown sauce','Eggs from the farm shop hens','7'],['Cheddar, apple chutney and bread','Bread from the bakery on the green','9']]],
+        ['Plates',[['Leek and potato soup','From the walled garden','8'],['Beef and ale pie, mash, greens','Beef from the estate farm','19'],['Roast pheasant, bread sauce, game chips','Shot on the estate, October to January','22'],['Squash, sage, spelt and brown butter','From the walled garden','17']]],
+        ['Puddings',[['Apple crumble and custard','Apples from the orchard','8'],['Sticky toffee pudding, clotted cream','','8'],['Three cheeses, oatcakes, chutney','Chutney made in the kitchen','12']]]]},
+      'Dinner':{title:'Dinner',date:'Sample · Wednesday to Saturday, from 6',secs:[
+        ['To start',[['Leek and potato soup','From the walled garden','8'],['Ham hock terrine, piccalilli, toast','Pigs from the estate farm','10'],['Garden beetroot, goat’s curd, hazelnuts','From the walled garden','9']]],
+        ['Mains',[['Roast pheasant, bread sauce, game chips','Shot on the estate, October to January','24'],['Estate beef sirloin, chips, watercress','Beef from the estate farm','32'],['Beef and ale pie, mash, greens','Beef from the estate farm','21'],['Hake, mussels, cider and leeks','Cider from the orchard','23'],['Squash, sage, spelt and brown butter','From the walled garden','18']]],
+        ['Puddings',[['Apple crumble and custard','Apples from the orchard','8'],['Sticky toffee pudding, clotted cream','','8'],['Three cheeses, oatcakes, chutney','Chutney made in the kitchen','12']]]]},
+      'Sunday':{title:'Sunday lunch',date:'Sample · Sunday 19 October',secs:[
+        ['To start',[['Leek and potato soup','Bread from the bakery on the green','8'],['Ham hock terrine, piccalilli, toast','Pigs from the estate farm','10']]],
+        ['Roasts',[['Roast estate beef','Yorkshire pudding, roast potatoes, greens, gravy','26'],['Roast pork, crackling, apple sauce','Pigs from the estate farm','24'],['Squash and chestnut pie','Everything the beef gets, gravy made without it','19']]],
+        ['Puddings',[['Apple crumble and custard','Apples from the orchard','8'],['Sticky toffee pudding, clotted cream','','8']]]]},
+      'At the bar':{title:'At the bar',date:'Sample · All day, every day',secs:[
+        ['Bits',[['Pork scratchings','','4'],['Pork pie and piccalilli','Pigs from the estate farm','6'],['Scotch egg and brown sauce','Eggs from the farm shop hens','7']]],
+        ['Sandwiches',[['Ham, mustard, farmhouse white','Ham cured in the kitchen','9'],['Cheddar and apple chutney','Bread from the bakery on the green','8']]]]},
+      'Children':{title:'For children',date:'Sample · Under 12s',note:'Half portions of most things on the main menu, at half the price. Or:',secs:[
+        ['Plates',[['Sausage, mash and peas','Sausages from the estate farm','8'],['Fish fingers, chips and peas','','8'],['Small roast on Sundays','','12']]],
+        ['Pudding',[['Ice cream, two scoops','','4']]]]}
+    };
+
+ const tabs=document.getElementById('menu-tabs'),card=document.getElementById('menu-card');
+ function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+ function show(k){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k)));
+  const m=D[k];card.textContent='';const mast=el('div','mmast');mast.appendChild(el('small',null,'THE'));mast.appendChild(el('b',null,'Lucky Pheasant'));mast.appendChild(el('h3',null,m.title));mast.appendChild(el('span',null,m.date));card.appendChild(mast);
+  if(m.note)card.appendChild(el('p','mnote',m.note));
+  m.secs.forEach(([h,ds])=>{card.appendChild(el('h4',null,h));ds.forEach(([n,f,p])=>{const r=el('div','mr');r.appendChild(el('b',null,n));r.appendChild(el('i',null,p));if(f)r.appendChild(el('span',null,f));card.appendChild(r);});});
+  card.appendChild(el('div','mfoot','Game may contain shot. Tell us about any allergies when you order. A sample menu: the kitchen opens in July 2029.'));}
+ Object.keys(D).forEach(k=>{const b=el('button',null,k);b.type='button';b.dataset.k=k;b.setAttribute('role','tab');b.addEventListener('click',()=>show(k));tabs.appendChild(b);});show('Lunch');
+})();
+(function(){const t=document.getElementById('top'),h=document.querySelector('.hero');const on=()=>t.classList.toggle('solid',scrollY>h.offsetHeight-t.offsetHeight-8);addEventListener('scroll',on,{passive:true});on();
+ const m=document.querySelector('details.menu');
+ document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.removeAttribute('open')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.removeAttribute('open');m.querySelector('summary').focus()}});
+ m.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>m.removeAttribute('open')));})();
+document.querySelectorAll('form.form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
+ const inp=f.querySelector('#em'),btn=f.querySelector('button'),msg=document.getElementById('regmsg');const em=inp.value.trim();
+ if(!em||!inp.checkValidity()){msg.hidden=false;msg.textContent='Please check your email address.';inp.focus();return;}
+ btn.disabled=true;btn.textContent='Sending…';msg.hidden=true;
+ try{const r=await fetch('https://lucky-pheasant-register.aaron-5fa.workers.dev/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,website:f.querySelector('.hp').value})});
+  if(!r.ok)throw new Error(r.status);const d=document.createElement('p');d.className='done';d.setAttribute('role','status');d.textContent='Thank you. We’ll write to '+em+' when there’s news, and not before.';f.replaceWith(d);
+ }catch(err){btn.disabled=false;btn.textContent='Keep me posted';msg.hidden=false;msg.textContent='That didn’t go through. Please try again in a moment.';}}));
+</script>
+</body></html>

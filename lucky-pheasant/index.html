@@ -60,9 +60,9 @@ img{display:block;max-width:100%}a{color:inherit}
 .edf .lede{font:400 20px/1.6 var(--display);max-width:40ch;margin:0 auto 26px}
 .trio{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:22px;margin:64px auto 0;max-width:1200px;padding:0 var(--pad);align-items:start;text-align:left}
 .trio figure{margin:0}
-.trio .ph{position:relative;overflow:hidden}
-.trio .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
-.trio figure:nth-child(2){margin-top:-28px}.trio figure:nth-child(2) .ph img{aspect-ratio:4/5.6}
+.trio .ph{position:relative}
+.trio .ph img{width:100%;height:auto;mix-blend-mode:multiply}
+.trio figure:nth-child(2){margin-top:-28px}
 .trio h3{font:400 26px/1.2 var(--display);margin:20px 0 8px}
 .trio p{margin:0;color:#34433C;max-width:36ch}
 
@@ -86,9 +86,9 @@ img{display:block;max-width:100%}a{color:inherit}
 .mfoot{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted);text-align:center}
 
 /* the terrace, with a note from the pub */
-.yard{position:relative}
-.yard>img{width:100%;height:min(86svh,820px);object-fit:cover}
-.note{position:relative;z-index:2;max-width:640px;margin:-180px auto 0;background:var(--paper);padding:52px 58px 44px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px rgba(60,48,20,.14)}
+.yard{position:relative;padding:40px 0 100px;background:var(--chalk)}
+.yard>img{display:block;width:min(1300px,94%);height:auto;margin:0 auto;mix-blend-mode:multiply}
+.note{position:relative;z-index:2;max-width:640px;margin:-120px auto 0;background:var(--paper);padding:52px 58px 44px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px rgba(60,48,20,.14)}
 .note .caps{color:var(--brass);margin:0 0 20px}
 .note p{font:400 20px/1.6 var(--display);margin:0 0 16px}
 .note .ps{font:400 17px/1.6 var(--sans);color:#3E4B44;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
@@ -135,9 +135,9 @@ img{display:block;max-width:100%}a{color:inherit}
  .hbar{font-size:14px;bottom:16px}
  .facts ul{justify-content:flex-start;gap:8px 22px}
  .edf{padding:80px 0 90px}.edf .lede{font-size:18px;padding:0 6px}
- .trio{grid-template-columns:1fr;gap:44px;margin-top:44px}.trio figure:nth-child(2){margin-top:0}.trio .ph img,.trio figure:nth-child(2) .ph img{aspect-ratio:4/4.4}
+ .trio{grid-template-columns:1fr;gap:44px;margin-top:44px}.trio figure:nth-child(2){margin-top:0}
  .smenu{padding:80px 0 90px}.mcard{padding:34px 22px 28px}
- .yard>img{height:62svh}.note{margin:-90px 16px 0;padding:34px 24px 30px}.note p{font-size:18px}
+ .yard>img{width:120%;margin-left:-10%}.note{margin:-30px 16px 0;padding:34px 24px 30px}.note p{font-size:18px}
  .visit{padding:80px 0}.visit .grid{grid-template-columns:1fr;gap:26px}.visit .qa{grid-template-columns:1fr;gap:6px}
  .foot .cols{grid-template-columns:1fr;gap:44px}.form{grid-template-columns:1fr}.form button{margin-top:14px}
 }
@@ -170,10 +170,11 @@ img{display:block;max-width:100%}a{color:inherit}
  <p class="lede">A bar with a fire. A dining room in a barn that was here before any of us. Somewhere to sit when the walk home looks long. We’ve tried very hard not to ruin it.</p>
  <a class="tl" href="#menu">Read the sample menu</a>
  <div class="trio">
-  <figure><div class="ph"><img src="img/eat-fixed-2.jpg" alt="Gravy poured from a white jug over roast beef, Yorkshire pudding and greens, with a pint of ale"><span class="ai">AI picture</span></div><h3>Eat</h3><p>Beef and lamb from the estate farm, which is up the lane. If something comes from further away, the menu says where, and who.</p></figure>
-  <figure><div class="ph"><img src="img/lp-pumps-r20.jpg" style="object-position:30% 50%" alt="The barmaid pulling a pint on a white pheasant pump handle, the back bar stocked with bottles"><span class="ai">AI picture</span></div><h3>Drink</h3><p>The best cider county in England, so cider gets poured first. Ale from as close as we can manage, and wine from the vintner down the lane.</p></figure>
-  <figure><div class="ph"><img src="img/lp-snug-r21.jpg" alt="The snug: a couple in leather wingback chairs by the fire, a red wine and a stout on a small round table"><span class="ai">AI picture</span></div><h3>The fire</h3><p>Lit from October to April. Wellies by the door, dogs on the rug, and nobody hurrying you out.</p></figure>
+  <figure><div class="ph"><img src="img/wc/eat.jpg" alt="Gravy poured from a white jug over roast beef, Yorkshire pudding and greens, with a pint of ale"></div><h3>Eat</h3><p>Beef and lamb from the estate farm, which is up the lane. If something comes from further away, the menu says where, and who.</p></figure>
+  <figure><div class="ph"><img src="img/wc/drink.jpg" alt="The barmaid pulling a pint on a white pheasant pump handle, the back bar stocked with bottles"></div><h3>Drink</h3><p>The best cider county in England, so cider gets poured first. Ale from as close as we can manage, and wine from the vintner down the lane.</p></figure>
+  <figure><div class="ph"><img src="img/wc/fire.jpg" alt="The snug: a couple in leather wingback chairs by the fire, a red wine and a stout on a small round table"></div><h3>The fire</h3><p>Lit from October to April. Wellies by the door, dogs on the rug, and nobody hurrying you out.</p></figure>
  </div>
+ <p style="max-width:1200px;margin:22px auto 0;padding:0 var(--pad);text-align:right;font:400 14px var(--display);color:var(--muted)">AI paintings</p>
 </section>
 
 <section class="smenu" id="menu">
@@ -185,7 +186,7 @@ img{display:block;max-width:100%}a{color:inherit}
 </section>
 
 <section class="yard" id="note">
- <img src="img/lp-terrace-aerial-r107.jpg" alt="The terrace from above on a summer evening: families at oak tables under green parasols, the glazed oak gable and stone inn behind, fields all round">
+ <img src="img/wc/terrace.jpg" alt="The terrace from above on a summer evening: families at oak tables under green parasols, the glazed oak gable and stone inn behind, fields all round">
  <div class="note">
   <p class="caps">A note from the pub</p>
   <p>We’re not open yet. We open in July 2029, and until then the pub is drawings, a field and a lot of opinions about chips.</p>
@@ -193,7 +194,7 @@ img{display:block;max-width:100%}a{color:inherit}
   <p class="ps">The house rules, in draft: muddy dogs welcome, within reason. Muddy boots are fine too. The fire is not a phone charger.</p>
   <p class="sig">The Lucky Pheasant<span>On the Blythemere estate</span></p>
  </div>
- <p class="yardcap">The terrace on a summer evening. AI picture.</p>
+ <p class="yardcap">The terrace on a summer evening. AI paintings.</p>
 </section>
 
 <section class="visit" id="visit"><div class="wrap grid">
