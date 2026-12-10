@@ -480,3 +480,5 @@ figure.o::after{content:"";position:absolute;inset:0;background:linear-gradient(
 .dm.is-n{opacity:.55}.dm.is-n .no{background:var(--claret);border-color:var(--claret);color:#fff}
 .dm .note{font:15px var(--sans);padding:10px;border:1px solid var(--rule);margin-top:6px}
 @media(max-width:960px){.dm-grid{grid-template-columns:1fr}}
+/* 10 Dec: three left links (Wildlife added): tighter nav on small laptops */
+@media(min-width:960px) and (max-width:1199px){.nav{gap:22px;letter-spacing:.12em}}
