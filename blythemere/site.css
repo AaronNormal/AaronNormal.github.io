@@ -484,3 +484,18 @@ figure.o::after{content:"";position:absolute;inset:0;background:linear-gradient(
 @media(min-width:960px) and (max-width:1199px){.nav{gap:22px;letter-spacing:.12em}}
 /* 10 Dec: four left links (Estate map added): one line each on small laptops */
 @media(min-width:960px) and (max-width:1199px){.nav{gap:16px;letter-spacing:.08em}.nav a{white-space:nowrap;font-size:11px}}
+/* 10 Dec: Purdey-style ink drawings and old-style photographs */
+.ways{padding:clamp(64px,8vw,104px) 0;border-top:1px solid var(--rule)}
+.ways-in{max-width:1120px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px);text-align:center}
+.ways a{color:inherit;text-decoration:none;display:block}
+.ways img{height:120px;width:auto;margin:0 auto 20px;display:block}
+.ways h3{font:400 26px/1.2 var(--display);margin:0 0 8px}
+.ways p{margin:0 0 14px;color:var(--ink-2);font-size:16px}
+.ways .go{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:3px}
+.old-band{position:relative;max-width:1240px;margin:clamp(40px,5vw,64px) auto 0;padding:0 var(--pad)}
+.old-band img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.old-band figcaption{font:400 italic 16px/1.4 var(--display);color:var(--mute);margin-top:10px;display:flex;justify-content:space-between;gap:16px}
+.old-band figcaption span{font:400 normal 12px/1.4 var(--sans);letter-spacing:.04em}
+.ink-orn{display:block;height:96px;width:auto;margin:0 auto 18px}
+.foot-dog{display:block;width:120px;height:auto;margin:20px auto 4px;opacity:.92}
+@media(max-width:700px){.ways-in{grid-template-columns:1fr;gap:44px}.ways img{height:100px}.old-band img{aspect-ratio:4/3}.foot-dog{width:96px}}
