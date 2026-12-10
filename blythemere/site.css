@@ -482,3 +482,5 @@ figure.o::after{content:"";position:absolute;inset:0;background:linear-gradient(
 @media(max-width:960px){.dm-grid{grid-template-columns:1fr}}
 /* 10 Dec: three left links (Wildlife added): tighter nav on small laptops */
 @media(min-width:960px) and (max-width:1199px){.nav{gap:22px;letter-spacing:.12em}}
+/* 10 Dec: four left links (Estate map added): one line each on small laptops */
+@media(min-width:960px) and (max-width:1199px){.nav{gap:16px;letter-spacing:.08em}.nav a{white-space:nowrap;font-size:11px}}
