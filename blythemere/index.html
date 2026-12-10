@@ -235,6 +235,21 @@ body .zh::after{background:linear-gradient(rgba(8,14,11,.8),rgba(8,14,11,.44) 12
 .s1 p{font:400 15px/1.6 var(--sans);margin:0 0 26px}.s1 a{color:#fff;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid rgba(255,255,255,.7)}
 .s1 .s-ai{position:absolute;right:14px;bottom:10px;color:#fff;font:400 12px var(--serif);opacity:.8;z-index:3}
 @media(max-width:700px){.s1 .t{right:auto;left:50%;transform:translate(-50%,-50%)}.s1::after{background:rgba(0,0,0,.35)}}
+
+/* Desktop tidy (10 Dec): hero fills the screen, logo lower, caption left, arrow centre, dots + pause right */
+@media(min-width:961px){
+body .zh{height:100svh;max-height:none}
+body.z header.top .in{height:136px;padding-top:14px}
+body .zh .zh-bar{left:56px;right:56px;bottom:30px;justify-content:space-between;font-size:16px}
+body .zh .zh-l{flex:1 1 0;text-align:left}
+body .zh .zh-row{flex:1 1 0;justify-content:flex-end}
+body .zh .cap{left:56px!important;right:auto!important;bottom:14px;text-align:left!important}
+.zh-down{all:unset;cursor:pointer;display:grid;place-items:center;width:48px;height:48px;color:#fff;filter:drop-shadow(0 1px 8px rgba(0,0,0,.55));animation:zh-nudge 2.6s ease-in-out infinite}
+.zh-down:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:50%}
+@keyframes zh-nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+}
+@media(max-width:960px){.zh-down{display:none}}
+@media(prefers-reduced-motion:reduce){.zh-down{animation:none}}
 </style>
 
 <svg class="e-feather" viewBox="0 0 40 120" aria-hidden="true"><path d="M20 4 C30 22 34 46 30 72 C27 92 22 104 20 116 C18 104 13 92 10 72 C6 46 10 22 20 4 Z" fill="#A9853F" opacity=".9"/><path d="M20 10 L20 118" stroke="#1D3028" stroke-width="1"/><path d="M20 30 L29 24 M20 42 L31 35 M20 54 L31 48 M20 66 L30 61 M20 78 L28 74 M20 36 L11 30 M20 48 L9 42 M20 60 L9 55 M20 72 L10 68 M20 84 L12 81" stroke="#1D3028" stroke-width=".7" opacity=".7"/></svg>
@@ -256,7 +271,7 @@ body .zh::after{background:linear-gradient(rgba(8,14,11,.8),rgba(8,14,11,.44) 12
     <p class="zh-sub">A traditional piece of England kept for your family, and shared with the families who care for it as you do.</p>
     <a class="zh-link" href="join.html">Register your family</a>
   </div></div>
-  <div class="zh-bar"><span class="zh-l">An autumn walk on the estate</span><span class="zh-row"><span class="zh-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="zh-pause" type="button" aria-pressed="false">Pause</button></span></div>
+  <div class="zh-bar"><span class="zh-l">An autumn walk on the estate</span><button class="zh-down" type="button" aria-label="Scroll down"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l7 7 7-7"/></svg></button><span class="zh-row"><span class="zh-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="zh-pause" type="button" aria-pressed="false">Pause</button></span></div>
   <span class="cap">AI pictures</span>
 </section>
 
@@ -411,7 +426,7 @@ if(f&&cta&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 window.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('.pin'),h=document.querySelector('.zh');if(!p||!h)return;const t=()=>p.classList.toggle('show',scrollY>h.offsetTop+h.offsetHeight*.8);addEventListener('scroll',t,{passive:true});t();setTimeout(t,50)});{const f=document.querySelector('.zh');if(f){const im=[...f.querySelectorAll('.zh-slides img')],d=[...f.querySelectorAll('.zh-dots i')],l=f.querySelector('.zh-l');let i=0;
 const go=n=>{im.forEach(x=>x.classList.remove('was'));im[i].classList.remove('on');im[i].classList.add('was');d[i].classList.remove('on');i=n;im[i].style.animation='none';void im[i].offsetWidth;im[i].style.animation='';im[i].classList.add('on');d[i].classList.add('on');l.textContent=im[i].dataset.l};
 const pb=f.querySelector('.zh-pause');let paused=false,hold=false;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){paused=true;pb.textContent='Play';pb.setAttribute('aria-pressed','true')}setInterval(()=>{if(!paused&&!hold)go((i+1)%im.length)},8000);pb.addEventListener('click',()=>{paused=!paused;pb.textContent=paused?'Play':'Pause';pb.setAttribute('aria-pressed',String(paused));f.classList.toggle('zh-held',paused)});if(matchMedia('(hover:hover)').matches){f.addEventListener('mouseenter',()=>{hold=true});f.addEventListener('mouseleave',()=>{hold=false});}f.addEventListener('focusin',()=>{hold=true});f.addEventListener('focusout',()=>{hold=false});
-d.forEach((x,n)=>x.addEventListener('click',()=>go(n)))}}
+d.forEach((x,n)=>x.addEventListener('click',()=>go(n)));const dn=f.querySelector('.zh-down');if(dn)dn.addEventListener('click',()=>{const nx=f.nextElementSibling;if(nx)nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}
 </script>
 </main>
 <footer class="foot"><div class="in">
