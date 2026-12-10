@@ -1,445 +1,233 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<title>The Lucky Pheasant · A country pub</title>
-<meta name="description" content="A country pub on the Blythemere estate, opening July 2029. A bar with a fire, a dining room in an old barn, and food from the estate farm.">
-<meta name="robots" content="noindex">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lucky Pheasant · a country pub on the Blythemere estate</title>
+<meta name="description" content="A country pub on the Blythemere estate. Lunch every day by the fire, dinner Wednesday to Saturday. Opening July 2029.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
-:root{
-  --ink:#2C351C;      /* deep olive: all type */
-  --muted:#6A6E5C;
-  --page:#FBFAF6;     /* warm white: lets the photos carry the colour */
-  --oat:#F1EDE3;
-  --straw:#DCC08E;    /* only on olive */
-  --olive:#2B321F;
-  --line:rgba(44,53,28,.16);
-  --display:"Libre Caslon Display","Libre Caslon Text",Georgia,serif;
-  --serif:"Libre Caslon Text",Georgia,serif;
-  --sans:"Jost","Avenir Next",Avenir,"Helvetica Neue",sans-serif;
-  --mono:"Hanken Grotesk",system-ui,sans-serif;
-  --head:"Hanken Grotesk","Helvetica Neue",sans-serif;
-  --pad:max(28px,env(safe-area-inset-left,0px));
-}
-*{box-sizing:border-box}
-html{-webkit-font-smoothing:antialiased}
-body{margin:0;background:var(--page);color:var(--ink);font:17px/1.5 var(--head)}
-img{display:block;width:100%;height:auto}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
-.caps{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase}
-.cta{display:inline-block;font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;padding-bottom:9px;border-bottom:1px solid currentColor;white-space:nowrap}
-.cta+.cta{margin-left:34px}
-.btn{display:inline-block;font:500 19px/1.4 var(--head);letter-spacing:-.01em;color:var(--olive);background:var(--straw);padding:.55em 1.3em;transition:background .2s}
-.btn:hover{background:#E6CFA4}
-.acts{display:flex;align-items:center;gap:34px;flex-wrap:wrap}
-a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--straw);outline-offset:4px}
-.ai{position:absolute;right:12px;bottom:10px;font:500 10px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(20,22,14,.5);padding:5px 8px 4px}
-.ph{position:relative;overflow:hidden;background:#d9d5ca}
+:root{--ink:#1D3028;--chalk:#F3EFE6;--paper:#FBF8F1;--oat:#E9E2D3;--claret:#6C2231;--brass:#A9853F;--rule:rgba(29,48,40,.16);--muted:#56625B;
+--display:"Newsreader",Georgia,serif;--sans:"Source Sans 3",system-ui,-apple-system,sans-serif;--pad:clamp(20px,4vw,56px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--chalk);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit}
+.caps{font:600 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.tl{text-decoration:none;font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid currentColor;padding-top:2px}
+.tl:hover{border-bottom-color:transparent}
+.ai{position:absolute;right:12px;bottom:10px;font:400 12px var(--display);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.6)}
 
-.review{background:#ECEAE3;color:#2A2B26;font:13px/1.5 -apple-system,system-ui,sans-serif;padding:11px var(--pad);text-align:center}
-.review b{font-weight:600}
-.strip{background:var(--straw);color:var(--olive);text-align:center;padding:12px var(--pad)}
+/* header: same parts as the Blythemere homepage */
+.top{position:fixed;inset:0 0 auto;z-index:20;color:#fff;transition:background .25s,color .25s}
+.top .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:96px;padding:0 var(--pad)}
+.top.solid{background:var(--ink)}
+.menu{position:relative;justify-self:start}
+.menu summary{list-style:none;cursor:pointer;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:14px 0}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.menu nav{position:absolute;left:-8px;top:50px;min-width:270px;padding:10px 0;border-radius:2px;background:rgba(243,239,230,.98);box-shadow:0 1px 2px rgba(0,0,0,.12),0 12px 32px rgba(0,0,0,.22);opacity:0;transform:translateY(-6px);transition:opacity .18s ease,transform .18s ease}
+.menu[open] nav{opacity:1;transform:none}
+.menu nav a{display:block;font:400 19px/1.3 var(--display);padding:11px 22px;color:var(--ink);text-decoration:none}
+.menu nav a:hover{background:rgba(29,48,40,.06)}
+.menu nav .sep{height:1px;background:var(--rule);margin:8px 22px}
+.menu nav a.go{color:var(--claret)}
+.lock{justify-self:center;text-align:center;text-decoration:none;color:inherit;line-height:1}
+.lock small{display:block;font:600 10.5px var(--sans);letter-spacing:.4em;margin:0 0 6px .4em}
+.lock b{font:400 28px/1 var(--display);letter-spacing:-.005em}
+.top .reg{justify-self:end;text-decoration:none;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:14px 0}
+.top .reg:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 
-/* solid olive header bar, photo starts below it */
-.top{position:sticky;top:0;z-index:20;background:var(--olive);color:var(--straw);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--pad)}
-.top nav{display:flex;align-items:center;gap:34px}
-.top nav.r{justify-content:flex-end}
-.top nav a:not(.book):hover{color:#EBD7B0}
-.top .book{border:1px solid var(--straw);padding:13px 24px 12px;transition:background .2s,color .2s}
-.top .book:hover{background:var(--straw);color:var(--olive)}
-.lock{text-align:center;line-height:1}
-.lock small{display:block;font:500 10.5px/1 var(--sans);letter-spacing:.5em;margin:0 0 9px .5em}
-.lock b{display:block;font:600 30px/1.1 var(--head);letter-spacing:-.02em}
-[id]{scroll-margin-top:96px}
-.hero{position:relative;height:min(calc(100vh - 136px),900px);min-height:600px;color:#fff;overflow:hidden;background:#3a3a30}
-.hero>img{position:absolute;inset:0;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,16,10,0) 45%,rgba(14,16,10,.66))}
-.hero .in{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:72px;max-width:1320px}
-.hero .kick{margin:0 0 22px}
-.hero h1{font:500 clamp(44px,5.6vw,88px)/1.1 var(--head);letter-spacing:-.035em;margin:0 0 34px;max-width:20ch}
-.hero h1 i{font-family:var(--serif);font-style:italic;font-size:.86em}
-@media (max-width:860px){.hero>img{object-position:12% 50%}.top{padding:12px var(--pad)}.top nav.l,.top nav .hide-s{display:none}.lock{text-align:left}.top{grid-template-columns:auto 1fr}.lock b{font-size:24px}.top .book{padding:10px 14px 9px}.hero{height:calc(100svh - 110px);min-height:520px}.hero .in{bottom:44px}.cta+.cta{margin-left:22px}}
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;color:#fff;overflow:hidden;background:#0d1310}
+.hero picture,.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,12,10,.72),rgba(8,12,10,.25) 22%,rgba(8,12,10,0) 40%,rgba(8,12,10,0) 62%,rgba(8,12,10,.55))}
+.hero .in::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(1000px,130%);height:170%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(8,12,10,.62),rgba(8,12,10,.25) 65%,rgba(8,12,10,0))}
+.hero .in{position:absolute;z-index:2;left:0;right:0;top:20vh;text-align:center;padding:0 var(--pad)}
+.hero .k{margin:0 0 18px;color:#F1E3C4}
+.hero h1{font:400 clamp(42px,4.6vw,70px)/1.04 var(--display);letter-spacing:-.01em;margin:0 auto 18px;max-width:16ch;text-shadow:0 2px 22px rgba(0,0,0,.35)}
+.hero .sub{font:400 17px/1.55 var(--sans);max-width:44ch;margin:0 auto 22px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.hbar{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;align-items:center;font:400 16px var(--display);text-shadow:0 1px 10px rgba(0,0,0,.55)}
+.hbar .ai{position:static}
 
-/* intro */
-.intro{padding:150px 0 130px}
-.intro p.lead{font:400 clamp(25px,2.4vw,36px)/1.3 var(--serif);max-width:30ch;margin:0 auto}
-.intro p.lead i{color:var(--muted)}
-.sig{font:italic 17px var(--serif);color:var(--muted)}
-@media (max-width:760px){.intro{padding:96px 0 84px}}
+/* open strip */
+.facts{background:var(--ink);color:#EDE6D6}
+.facts ul{list-style:none;margin:0 auto;padding:18px var(--pad);display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;max-width:1200px}
+.facts li{font:600 12px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.facts li b{font-weight:600;color:#E1C68E}
 
-/* intro with ink drawings (option A) */
-.intro-words{padding:150px 28px 140px;background:var(--page)}
-.intro-words .lead{font:400 clamp(25px,2.4vw,36px)/1.3 var(--serif);max-width:30ch;margin:0 auto}
-.intro-ink{position:relative;overflow:hidden;background:#F1EDE3;color:#2C351C;padding:120px 28px 110px}
-.intro-ink .lead{position:relative;z-index:1;font:400 clamp(24px,2.4vw,34px)/1.3 var(--serif);max-width:30ch;margin:0 auto}
-.intro-ink .lead i{color:var(--muted)}
-.intro-ink .barn{position:relative;z-index:1;display:block;width:min(780px,92%);height:auto;margin:-40px auto 56px}
-.intro-ink .ph{position:absolute;left:-30px;bottom:-24px;width:min(360px,34%);opacity:.16;pointer-events:none}
-.intro-ink .rose{position:absolute;right:5%;top:36%;width:min(170px,15%);opacity:.32;transform:rotate(14deg);pointer-events:none}
-.intro-ink .ai{position:absolute;right:12px;bottom:10px;z-index:2;font:500 9.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-@media (max-width:760px){.intro-ink{padding:84px 22px 76px}.intro-ink .barn{margin:-20px auto 40px}.intro-ink .rose{display:none}}
+/* eat, drink, the fire: Farmer's Dog shape */
+.edf{padding:110px 0 120px;text-align:center}
+.edf h2{font:400 clamp(34px,3.2vw,48px)/1.1 var(--display);margin:0 0 20px}
+.edf .lede{font:400 20px/1.6 var(--display);max-width:40ch;margin:0 auto 26px}
+.trio{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:22px;margin:64px auto 0;max-width:1200px;padding:0 var(--pad);align-items:start;text-align:left}
+.trio figure{margin:0}
+.trio .ph{position:relative;overflow:hidden}
+.trio .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.trio figure:nth-child(2){margin-top:-28px}.trio figure:nth-child(2) .ph img{aspect-ratio:4/5.6}
+.trio h3{font:400 26px/1.2 var(--display);margin:20px 0 8px}
+.trio p{margin:0;color:#34433C;max-width:36ch}
 
-/* full band */
-.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:140px 0 0}
-.rooms figure{margin:0}
-.rooms .ph img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.rooms figcaption{font:14px var(--head);color:var(--muted);margin-top:12px}
-@media (max-width:860px){.rooms{grid-template-columns:1fr;gap:40px;padding:96px 0 0}}
-.band{position:relative}
-.band img{height:min(86vh,860px);min-height:460px;object-fit:cover}
-.band figcaption{max-width:1320px;margin:16px auto 0;padding:0 var(--pad);display:flex;justify-content:space-between;gap:20px;font:14px var(--head);color:var(--muted)}
+/* sample menu */
+.smenu{background:var(--oat);padding:110px 0 120px}
+.smenu .head{text-align:center;margin:0 auto 34px;max-width:46ch}
+.smenu h2{font:400 clamp(34px,3.2vw,48px)/1.1 var(--display);margin:0 0 14px}
+.smenu .head p{margin:0;color:#3E4B44}
+.mtabs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;margin:0 0 30px}
+.mtabs button{all:unset;cursor:pointer;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:12px 2px;color:#56625B;border-bottom:1px solid transparent}
+.mtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.mtabs button:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.mcard{background:var(--paper);max-width:600px;margin:0 auto;padding:52px 56px 40px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px rgba(60,48,20,.12)}
+.mmast{text-align:center;margin-bottom:30px}.mmast small{display:block;font:600 10.5px var(--sans);letter-spacing:.4em;margin-left:.4em}.mmast b{display:block;font:400 22px var(--display);margin-top:6px}
+.mmast h3{font:400 34px/1.1 var(--display);margin:18px 0 6px}.mmast span{font:600 11px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.mnote{text-align:center;margin:0 0 18px;color:#3E4B44}
+.mcard h4{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin:26px 0 8px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.mr{display:grid;grid-template-columns:1fr auto;column-gap:18px;padding:9px 0}
+.mr b{font:400 18px/1.35 var(--display)}.mr i{font:400 17px var(--display);font-style:normal;font-variant-numeric:tabular-nums}
+.mr span{grid-column:1;font-size:14px;color:var(--muted)}
+.mfoot{margin-top:28px;padding-top:16px;border-top:1px solid var(--rule);font-size:13.5px;color:var(--muted);text-align:center}
 
-/* chapters */
-.chap{display:grid;grid-template-columns:repeat(12,1fr);gap:28px;align-items:start;padding:140px 0 0}
-.chap .ph{grid-column:1/8}
-.chap .txt{grid-column:9/13;padding-top:40px}
-.chap.flip .ph{grid-column:6/13;order:2}
-.chap.flip .txt{grid-column:1/5}
-.chap .ph img{aspect-ratio:4/5;object-fit:cover}
-.num{font:500 13px var(--head);color:var(--muted);letter-spacing:.08em}
-.chap h2{font:500 clamp(40px,4.2vw,64px)/1.1 var(--head);letter-spacing:-.035em;margin:0 0 16px}
-.chap h2 i{font-family:var(--serif);font-size:.82em}
-.chap p{margin:0 0 18px}
-.chap .cta{margin-top:18px}
-@media (max-width:860px){.chap{display:block;padding:96px 0 0}.chap .txt{padding-top:30px}}
+/* the terrace, with a note from the pub */
+.yard{position:relative}
+.yard>img{width:100%;height:min(86svh,820px);object-fit:cover}
+.note{position:relative;z-index:2;max-width:640px;margin:-180px auto 0;background:var(--paper);padding:52px 58px 44px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 18px 40px rgba(60,48,20,.14)}
+.note .caps{color:var(--brass);margin:0 0 20px}
+.note p{font:400 20px/1.6 var(--display);margin:0 0 16px}
+.note .ps{font:400 17px/1.6 var(--sans);color:#3E4B44;margin:22px 0 0;padding-top:18px;border-top:1px solid var(--rule)}
+.note .sig{margin:26px 0 0;font:400 22px/1.3 var(--display)}
+.note .sig span{display:block;font:600 11px/1.6 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.yardcap{max-width:640px;margin:14px auto 0;font:400 14px var(--display);color:var(--muted);text-align:center}
 
-/* full-bleed meal sections, after The Pig's breakfast page */
-.meal{position:relative;height:min(92vh,880px);min-height:560px;color:#fff;overflow:hidden;background:#2a2418;display:flex;align-items:flex-start;justify-content:center;text-align:center}
-.meal>img{position:absolute;inset:0;height:100%;width:100%;object-fit:cover}
-.meal::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,12,8,.72),rgba(14,12,8,.42) 40%,rgba(14,12,8,0) 72%)}
-.meal .in{position:relative;z-index:2;max-width:640px;padding:96px var(--pad) 0}
-.meal .kick{display:block;color:#F1E6CC;margin:0 0 20px}
-.meal h2{font:500 clamp(52px,6.4vw,104px)/1 var(--head);letter-spacing:-.04em;margin:0 0 22px}
-.meal p{font:400 18px/1.55 var(--head);color:#F3EEE2;max-width:40ch;margin:0 auto 30px}
-.meal .cta{color:#fff}
-.meal .ai{z-index:2}
-.meal+.meal{margin-top:6px}
-#breakfast{margin-top:140px}
-.meal .in{text-shadow:0 1px 12px rgba(0,0,0,.35)}
-@media (max-width:860px){.meal{height:min(calc(100svh - 110px),680px);min-height:520px}.meal>img{object-position:35% 70%}.meal .in{padding-top:64px}#breakfast{margin-top:90px}.meal p{font-size:16.5px}}
-.chap .when{display:block;color:var(--muted);margin:0 0 20px}
-.band .ph{position:relative}
-.band .ov{position:absolute;left:0;right:0;bottom:0;padding:160px var(--pad) 48px;color:#fff;background:linear-gradient(rgba(14,16,10,0),rgba(14,16,10,.62));display:grid;gap:14px;justify-items:start}
-.band .ov p{font:500 clamp(26px,2.8vw,42px)/1.15 var(--head);letter-spacing:-.03em;margin:0;max-width:20ch}
-.band .ov .caps{color:#EFE6CF}
-.band figcaption:empty{display:none}
-@media (max-width:860px){.band .ov{padding:110px var(--pad) 30px}.band .ov p{font-size:24px}}
-/* sample menu: option D, the menu card */
-.menu{background:var(--oat);padding:110px 0 120px;--muted:#545746}
-.menu .mhead{text-align:center;max-width:640px;margin:0 auto 40px}
-.menu .mhead h2{font:500 clamp(32px,3.2vw,44px)/1.15 var(--head);letter-spacing:-.03em;margin:0 0 12px}
-.menu .mhead p{color:var(--muted);max-width:46ch;margin:0 auto}
- .menu .mtabs{display:flex;justify-content:center;gap:34px;margin:0 0 28px;flex-wrap:wrap}
- .menu .mtabs button{font:500 12px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);background:none;border:0;padding:6px 0 10px;border-bottom:1px solid transparent;cursor:pointer}
- .menu .mtabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
- .menu .mtabs button:focus-visible{outline:2px solid #B08D4C;outline-offset:4px}
-.mcard{max-width:900px;margin:0 auto;background:#FFFDF7;padding:72px 40px 56px;box-shadow:0 0 0 1px rgba(44,53,28,.07),0 2px 4px rgba(44,53,28,.06),0 12px 28px -6px rgba(44,53,28,.16)}
-.mcard .min{max-width:580px;margin:0 auto}
-.mcard .mmast{text-align:center;margin:0 0 48px}
-.mcard .mmast small{display:block;font:500 10px/1 var(--sans);letter-spacing:.5em;margin:0 0 9px .5em}
-.mcard .mmast b{display:block;font:600 28px/1.05 var(--head);letter-spacing:-.02em}
-.mcard .mmast h3{font:400 30px/1.2 var(--serif);margin:30px 0 6px}
-.mcard .mmast span{font:500 11px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
-.mcard h4{font:500 11.5px/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;margin:40px 0 18px}
-.mcard h4:first-child{margin-top:0}
-.mcard .mr{display:grid;grid-template-columns:1fr auto;column-gap:32px;margin:0 0 16px}
-.mcard .mr b{font:400 18px/1.35 var(--serif)}
-.mcard .mr i{font-style:normal;font:400 17px/1.35 var(--serif);font-variant-numeric:tabular-nums lining-nums;text-align:right}
-.mcard .mr span{grid-column:1;font:400 14px/1.45 var(--head);color:var(--muted);margin-top:2px}
-.mcard .mnote{font:400 15px/1.55 var(--serif);color:var(--muted);margin:0 0 18px}
-.mcard .mfoot{margin:44px auto 0;padding-top:22px;border-top:1px solid var(--line);text-align:center;font-size:13.5px;line-height:1.6;color:var(--muted)}
-@media (max-width:860px){.menu{padding:80px 0}.mcard{padding:44px 22px 36px}.mcard .mmast h3{font-size:26px}.menu .mtabs{gap:20px}}
+/* visiting */
+.visit{padding:110px 0}
+.visit .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:60px}
+.visit h2{font:400 clamp(34px,3.2vw,48px)/1.1 var(--display);margin:0 0 14px}
+.visit .side p{margin:0;color:#3E4B44;max-width:30ch}
+.visit dl{margin:0}
+.visit .qa{display:grid;grid-template-columns:1fr 1.3fr;gap:24px;padding:20px 0;border-top:1px solid var(--rule)}
+.visit .qa:last-child{border-bottom:1px solid var(--rule)}
+.visit dt{font:400 20px/1.35 var(--display)}.visit dd{margin:0;color:#34433C}
 
-/* trio */
-.trio{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;padding:140px 0 0}
-.trio .ph img{aspect-ratio:3/4;object-fit:cover}
-.trio h3{font:500 24px/1.15 var(--head);letter-spacing:-.02em;margin:22px 0 8px}
-.trio p{margin:0;color:var(--muted);font-size:16px}
-@media (max-width:860px){.trio{grid-template-columns:1fr;gap:56px;padding:96px 0 0}}
+/* footer with the sign-up, like the Farmer's Dog */
+.foot{background:var(--ink);color:#E7E0D0;padding:90px 0 40px}
+.foot .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:56px}
+.foot h2{font:400 clamp(32px,3vw,44px)/1.1 var(--display);color:#fff;margin:0 0 12px}
+.foot .intro{margin:0 0 26px;color:#CFC9B6;max-width:40ch}
+.foot h4{font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#E1C68E;margin:8px 0 16px}
+.foot .col p{margin:0 0 8px}
+.foot a{text-decoration:none}.foot .col a:hover{text-decoration:underline;text-underline-offset:4px}
+.form{display:grid;grid-template-columns:1fr auto;gap:0;max-width:460px}
+.form label{grid-column:1/-1;font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px;color:#CFC9B6}
+.form input[type=email]{font:400 17px var(--sans);color:#fff;background:transparent;border:0;border-bottom:1px solid rgba(243,239,230,.5);padding:14px 2px;border-radius:0;min-width:0}
+.form input::placeholder{color:#9DA39A}
+.form input:focus{outline:none;border-bottom-color:#fff}
+.form button{font:600 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;background:var(--chalk);color:var(--ink);border:0;padding:0 22px;cursor:pointer;min-height:48px}
+.form button:hover{background:#fff}
+.hp{position:absolute;left:-9999px}
+.fine{font-size:14px;color:#B9B4A3;margin:14px 0 0}.fine a{text-decoration:underline}
+.done{font:400 20px/1.5 var(--display);color:#fff;margin:0}
+.foot .base{margin-top:70px;padding-top:22px;border-top:1px solid rgba(243,239,230,.16);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13.5px;color:#A9A592}
+.foot .base .lock b{font-size:22px;color:#fff}
 
-/* rules */
-.faq{padding:0 var(--pad) 150px}
-.faq .grid{display:grid;grid-template-columns:4fr 7fr;gap:28px 80px}
-.faq h2{font:500 clamp(40px,4.2vw,64px)/1.1 var(--head);letter-spacing:-.035em;margin:0 0 16px}
-.faq .side p{color:var(--muted);max-width:30ch;margin:0}
-.faq dl{margin:0;border-top:1px solid var(--line)}
-.faq .qa{display:grid;grid-template-columns:1fr 1.3fr;gap:8px 40px;padding:26px 0;border-bottom:1px solid var(--line)}
-.faq dt{font:500 clamp(19px,1.6vw,22px)/1.35 var(--head);letter-spacing:-.01em}
-.faq dd{margin:0;color:var(--muted);font:400 16px/1.55 var(--head)}
-@media (max-width:860px){.faq .grid{grid-template-columns:1fr}.faq .qa{grid-template-columns:1fr}.faq{padding:0 var(--pad) 100px}}
-.rules{padding:150px var(--pad) 140px}
-.rules .grid{display:grid;grid-template-columns:4fr 7fr;gap:28px 80px}
-.rules h2{font:500 clamp(40px,4.2vw,64px)/1.1 var(--head);letter-spacing:-.035em;margin:0 0 16px}
-.rules .side p{color:var(--muted);max-width:30ch;margin:0}
-.rules ol{list-style:none;margin:0;padding:0;counter-reset:r;border-top:1px solid var(--line)}
-.rules li{counter-increment:r;display:grid;grid-template-columns:3.2em 1fr;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line);font:500 clamp(20px,1.8vw,26px)/1.35 var(--head);letter-spacing:-.015em}
-.rules li::before{content:counter(r,decimal-leading-zero);font:500 13px var(--head);letter-spacing:.08em;color:var(--muted)}
-.rules li small{grid-column:2;display:block;font:400 16px/1.5 var(--head);letter-spacing:0;color:var(--muted);margin-top:6px}
-@media (max-width:860px){.rules{padding:100px var(--pad)}.rules .grid{grid-template-columns:1fr}}
-
-/* register */
-.reg{background:var(--olive);color:#EDE7D5;padding:130px 0;text-align:center}
-.reg .caps{color:var(--straw)}
-.reg h2{font:500 clamp(40px,4.4vw,68px)/1.1 var(--head);letter-spacing:-.035em;color:#fff;margin:0 0 16px}
-.reg p{max-width:42ch;margin:0 auto 40px;color:#CFC9B6}
-.form{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:end;max-width:600px;margin:0 auto;text-align:left}
-.form label{grid-column:1/-1;font:500 14px/1.4 var(--head);color:#EDE7D5}
-.done{font:500 22px/1.4 var(--head);color:#fff;margin:0 auto;max-width:34ch}
-@media(max-width:560px){.form{grid-template-columns:1fr}.form .btn{justify-self:start}}
-.form input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px solid rgba(237,231,213,.5);color:#fff;font:17px var(--head);padding:12px 2px}
-.form input::placeholder{color:#C0BCA8}
-.form input:focus{outline:none;border-bottom-color:var(--straw)}
-.form button{border:0;cursor:pointer}
-.fine{font:14px var(--head);color:#EDE7D5;margin-top:18px}
-.fine a,.foot .small a{color:inherit;text-underline-offset:3px}
-.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-
-/* footer */
-.foot{background:var(--olive);color:#CFC9B6;padding:0 0 46px;font:15px/1.7 var(--head)}
-.foot .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-top:70px;border-top:1px solid rgba(220,192,142,.22)}
-.foot .lock{text-align:left;color:var(--straw)}
-.foot .lock small{margin-left:0}
-.foot h4{margin:0 0 14px;color:var(--straw)}
-.foot p{margin:0 0 4px}
-.foot .small{margin-top:64px;font:13px/1.6 var(--sans);color:#BEBBA9}
-@media (max-width:760px){.foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div:first-child{grid-column:1/-1}}
-
-/* picks */
-.picks{background:#ECEAE3;color:#2A2B26;padding:40px var(--pad) 70px;font:15px/1.5 -apple-system,system-ui,sans-serif}
-.picks .in{max-width:760px;margin:0 auto;display:grid;gap:14px}
-.picks h2{font:600 20px -apple-system,system-ui,sans-serif;margin:0}
-.q{display:grid;gap:8px}.q>b{font-weight:600}
-.opts{display:flex;flex-wrap:wrap;gap:8px}
-.opts button{font:500 14px -apple-system,system-ui,sans-serif;padding:10px 16px;border:1px solid #BDBAB0;background:#fff;color:#2A2B26;border-radius:6px;cursor:pointer}
-.opts button[aria-pressed="true"]{background:#2A2B26;color:#fff;border-color:#2A2B26}
-.opts button:focus-visible,textarea:focus-visible{outline:2px solid #5c6b2c;outline-offset:2px}
-textarea{width:100%;min-height:100px;font:15px/1.5 -apple-system,system-ui,sans-serif;padding:12px;border:1px solid #BDBAB0;border-radius:8px;background:#fff}
-#status{font-size:13px;color:#62645E}
-
-/*phone 1 Dec*/
-@media (max-width:560px){
-.hero::after{background:linear-gradient(rgba(14,16,10,0) 28%,rgba(14,16,10,.74))}
-.hero .kick{font-size:10.5px;letter-spacing:.16em;line-height:1.5;margin-bottom:16px}
-.hero h1{margin-bottom:28px}
-.hero .acts{display:flex;align-items:center;flex-wrap:wrap;gap:20px 24px}
-.hero .acts .btn{flex:1 1 100%;text-align:center}
-.cta+.cta,.hero .acts .cta{margin-left:0}
-.top .book,.cta,.foot .cols a,.fine a,.foot .small a{position:relative}
-.top .book::after,.cta::after,.foot .cols a::after,.fine a::after,.foot .small a::after{content:"";position:absolute;inset:-12px -8px}
-.band .ov .caps{font-size:11px;letter-spacing:.16em;line-height:1.5}
-.menu .mtabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;gap:24px;margin:0 calc(-1*var(--pad)) 24px;padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.menu .mtabs::-webkit-scrollbar{display:none}
-.menu .mtabs button{white-space:nowrap;padding:14px 0 12px;flex:none}
-.menu .mtabs::after{content:"";flex:0 0 1px}
-.mcard .mr{column-gap:18px}
-.mcard .mfoot{text-align:left}
-.reg{padding:96px 0 84px;text-align:left}
-.reg p{margin:0 0 32px}
-.form .btn{justify-self:stretch;text-align:center;margin-top:14px}
-.reg .fine{margin:18px 0 0;font-size:14px;line-height:1.5}
-.foot .cols{padding-top:56px;row-gap:36px}
-.foot .cols p{margin:0 0 10px}
-.foot .small{margin-top:48px}
-}
-
-/*side nav 1 Dec*/
-.burger,.dclose{position:relative;width:44px;height:44px;margin:0 0 0 -11px;background:none;border:0;cursor:pointer;color:var(--straw)}
-.burger span,.dclose span{position:absolute;left:11px;width:22px;height:1.5px;background:currentColor}
-.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:21px}.burger span:nth-child(3){top:27px}
-.dclose span{top:21px}.dclose span:nth-child(1){transform:rotate(45deg)}.dclose span:nth-child(2){transform:rotate(-45deg)}
-.burger:hover,.dclose:hover{color:#EBD7B0}
-.scrim{position:fixed;inset:0;z-index:40;background:rgba(14,16,10,.5)}
-.drawer{position:fixed;z-index:41;top:0;left:0;bottom:0;width:min(440px,100%);background:var(--olive);color:var(--straw);overflow-y:auto;overscroll-behavior:contain;transform:translateX(-100%);transition:transform .32s cubic-bezier(.2,.7,.2,1)}
-.drawer.on{transform:none}
-.drawer .dtop{display:flex;align-items:center;gap:16px;padding:16px var(--pad)}
-.drawer .lock{text-align:left}
-.drawer .dbody{padding:32px var(--pad) 48px}
-.drawer .dlab{font:500 11px/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#A9A48C;margin:0 0 8px}
-.drawer .dl{list-style:none;margin:0 0 40px;padding:0}
-.drawer .dl a,.drawer .dl li>span{display:block;font:500 15px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:15px 0}
-.drawer .dl a:hover{color:#EBD7B0}
-.drawer .soon li{display:flex;align-items:baseline;justify-content:space-between;gap:16px;color:#A9A48C}
-.drawer .soon em{font:500 10px/1 var(--sans);font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#A9A48C}
-.drawer .dfoot{border-top:1px solid rgba(220,192,142,.22);padding-top:20px;margin:0;font:15px var(--head);color:#CFC9B6}
-.drawer .dfoot a{display:inline-block;padding:10px 0}
-body.dopen{overflow:hidden}
-@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
-@media (max-width:860px){.top{grid-template-columns:1fr auto 1fr}.top nav.l{display:flex}.top nav.l a{display:none}.lock{text-align:center}.top .lock b{font-size:21px}.top .book{padding:9px 9px 8px;font-size:10.5px;letter-spacing:.14em}}
-.strip{display:block;transition:background .2s}.strip:hover{background:#E6CFA4}.strip span{display:inline-block;margin-left:6px;transition:transform .2s}.strip:hover span{transform:translateX(3px)}.strip:focus-visible{outline:2px solid var(--olive);outline-offset:-4px}
-/*phone hero 1 Dec*/.hero>picture>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media (max-width:860px){.hero>picture>img{object-position:12% 50%}}@media (max-width:560px){.hero>picture>img{object-position:50% 40%}}
-
-/* ===== Blythemere consistency layer (10 Dec): same type, colours, header and hero as mockups94.xyz/blythemere ===== */
-:root{--ink:#1D3028;--olive:#1D3028;--muted:#56625B;--page:#F7F4EC;--oat:#F3EFE6;--straw:#EAD9B0;--brass:#A9853F;--claret:#6C2231;--line:rgba(29,48,40,.16);
---display:"Newsreader",Georgia,serif;--serif:"Newsreader",Georgia,serif;--head:"Source Sans 3",system-ui,-apple-system,sans-serif;--sans:"Source Sans 3",system-ui,-apple-system,sans-serif;--mono:"Source Sans 3",system-ui,sans-serif}
-body{font:17px/1.55 var(--sans)}
-.caps{font:600 12px/1 var(--sans);letter-spacing:.18em}
-h1,h2,h3,.lock b{font-family:var(--display)!important;font-weight:400!important;letter-spacing:-.01em!important}
-h2{line-height:1.12!important}
-.intro p.lead i,.intro-ink .lead i,.intro-words .lead i,.hero h1 i,.sig{font-style:normal}
-/* header: transparent over the hero, Menu left, name centre, Register right; turns ink after the hero */
-.top{position:fixed;left:0;right:0;top:0;background:transparent;color:#fff;padding:0 56px;height:136px;padding-top:14px;transition:background .3s,height .3s,padding .3s}
-.top.solid{background:var(--ink);height:84px;padding-top:0}
-.top .lock small{font:600 11px/1 var(--sans);letter-spacing:.32em;color:#EAD9B0;margin:0 0 8px .32em}
-.top .lock b{font-size:32px;line-height:1.05;color:#fff}
-.top nav.r{display:flex;justify-content:flex-end}
-.top .burger{all:unset;cursor:pointer;color:#fff;padding:14px 0 15px;width:auto;height:auto}
-.top .burger,.top .reglink{text-shadow:0 1px 2px rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.5)}
-.top .reglink{display:inline-flex;align-items:center;min-height:44px}
-.top.solid .burger,.top.solid .reglink{text-shadow:none}
-.top .lock{text-shadow:0 1px 2px rgba(0,0,0,.35),0 0 18px rgba(0,0,0,.45)}
-.top.solid .lock{text-shadow:none}
-/* hero: full screen, centred words, one way in */
-.hero{height:100svh;min-height:600px;max-height:none}
-.hero::after{background:linear-gradient(rgba(8,14,11,.72),rgba(8,14,11,.36) 13%,rgba(8,14,11,.08) 26%,rgba(8,14,11,0) 34%,rgba(8,14,11,0) 66%,rgba(8,14,11,.5))}
-.hero .in{left:0;right:0;top:0;bottom:auto;max-width:none;height:62%;display:grid;place-items:center;align-content:center;justify-items:center;text-align:center;gap:20px;padding:120px 24px 0}
-.hero .in::before{content:"";position:absolute;z-index:-1;left:50%;top:58%;width:min(900px,96vw);height:420px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(10,16,12,.5),rgba(10,16,12,.22) 60%,rgba(10,16,12,0));pointer-events:none}
-.hero .kick{margin:0;font-size:12px;letter-spacing:.2em;color:#F3E7CB;text-shadow:0 1px 2px rgba(0,0,0,.5),0 1px 14px rgba(0,0,0,.6)}
-.hero h1{font-size:clamp(34px,3.2vw,50px)!important;line-height:1.16;margin:0;max-width:none;text-shadow:0 1px 18px rgba(0,0,0,.4)}
-.hero .sub{margin:-4px 0 2px;font:400 17px/1.55 var(--sans);max-width:46ch;text-shadow:0 1px 2px rgba(0,0,0,.4),0 1px 14px rgba(0,0,0,.55)}
-.hlink{position:relative;color:#fff;font:600 14px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid currentColor;padding-bottom:6px;text-shadow:0 1px 2px rgba(0,0,0,.4),0 1px 14px rgba(0,0,0,.55)}
-.hlink::after{content:"";position:absolute;inset:-12px -14px}
-.hbar{position:absolute;z-index:2;left:56px;right:56px;bottom:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#fff;font:400 16px/1.3 var(--display);text-shadow:0 1px 10px rgba(0,0,0,.55)}
-.hbar .hai{justify-self:end;font-size:12.5px;opacity:.85}
-.hdown{all:unset;cursor:pointer;display:grid;place-items:center;width:48px;height:48px;filter:drop-shadow(0 1px 8px rgba(0,0,0,.55));animation:hnudge 2.6s ease-in-out infinite}
-.hdown:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:50%}
-@keyframes hnudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){.hdown{animation:none}}
-/* AI labels: plain words, no box, as on Blythemere */
-.ai{background:none;font:400 12.5px/1 var(--display);letter-spacing:0;text-transform:none;padding:0;opacity:.85;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-/* buttons become Blythemere's quiet underlined links */
-.btn{background:none;color:inherit;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:0 0 6px;border:0;border-bottom:1px solid currentColor;cursor:pointer}
-.btn:hover{background:none;opacity:.8}
-.cta{font:600 12px/1 var(--sans);letter-spacing:.16em}
-.reg .btn{color:#fff;margin-top:6px}
-.reg input[type=email]{background:transparent!important;border:0!important;border-bottom:1px solid rgba(243,239,230,.5)!important;border-radius:0!important;color:#fff!important}
-.reg .caps,.foot h4,.foot .lock{color:#EAD9B0}
-.foot a[href^="../blythemere"]{text-decoration:underline;text-underline-offset:3px}
-a:focus-visible,button:focus-visible,input:focus-visible{outline-color:#EAD9B0}
-.menu .tabs button,.menu [role=tab]{font-family:var(--sans)}
 @media(max-width:860px){
- .top{padding:0 20px;height:92px;padding-top:6px;grid-template-columns:1fr auto 1fr}
- .top.solid{height:68px}
- .top .lock{text-align:center}.top .lock b{font-size:24px}.top .lock small{font-size:10px;margin-bottom:6px}
- .top nav.l{display:flex!important}
- .hero{height:100svh}
- .hero .in{height:auto;top:auto;bottom:96px;padding:0 22px}
- .hero .in::before{display:none}
- .hero::after{background:linear-gradient(rgba(8,14,11,.72),rgba(8,14,11,.36) 12%,rgba(8,14,11,0) 24%,rgba(8,14,11,0) 36%,rgba(8,14,11,.62) 60%,rgba(8,14,11,.86))}
- .hero h1{font-size:30px!important}
- .hero .sub{font-size:16px}
- .hbar{left:20px;right:20px;bottom:18px;font-size:14px;grid-template-columns:1fr 1fr}
- .hdown{display:none}
+ .top .in{height:76px}.lock b{font-size:23px}.lock small{font-size:9.5px}
+ .top .reg{display:none}
+ .hero .in{top:auto;bottom:96px}.hero h1{font-size:40px}.hero .sub{font-size:16px}
+ .hero::after{background:linear-gradient(rgba(8,12,10,.6),rgba(8,12,10,0) 22%,rgba(8,12,10,0) 40%,rgba(8,12,10,.78))}
+ .hbar{font-size:14px;bottom:16px}
+ .facts ul{justify-content:flex-start;gap:8px 22px}
+ .edf{padding:80px 0 90px}.edf .lede{font-size:18px;padding:0 6px}
+ .trio{grid-template-columns:1fr;gap:44px;margin-top:44px}.trio figure:nth-child(2){margin-top:0}.trio .ph img,.trio figure:nth-child(2) .ph img{aspect-ratio:4/4.4}
+ .smenu{padding:80px 0 90px}.mcard{padding:34px 22px 28px}
+ .yard>img{height:62svh}.note{margin:-90px 16px 0;padding:34px 24px 30px}.note p{font-size:18px}
+ .visit{padding:80px 0}.visit .grid{grid-template-columns:1fr;gap:26px}.visit .qa{grid-template-columns:1fr;gap:6px}
+ .foot .cols{grid-template-columns:1fr;gap:44px}.form{grid-template-columns:1fr}.form button{margin-top:14px}
 }
-.ov p{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
-.ov p.caps{font:600 11px/1.3 var(--sans);letter-spacing:.18em}
-
-/* v2 10 Dec: one type system with Blythemere, Clarkson-style note, solid button */
-:root{--head:"Newsreader",Georgia,serif}
-h1,h2,h3,.hero h1,.reg h2,.chap h2,.menu .t,.rules h2,.faq h2{font-family:"Newsreader",Georgia,serif!important;font-weight:400!important;letter-spacing:-.01em!important}
-.hero h1{font-size:clamp(44px,5vw,76px)!important;line-height:1.04!important}
-h2,.reg h2{font-size:clamp(34px,3.4vw,52px)!important;line-height:1.08!important}
-.lead,.intro-ink .lead{font-family:"Newsreader",Georgia,serif!important;font-weight:400!important;font-style:normal!important}
-i,em,.sig{font-style:normal!important}
-.ai,.intro-ink .ai,.mcard .mmast small,.drawer .soon em{font-size:11px!important;font-family:"Source Sans 3",system-ui,sans-serif!important}
-body,p,dd,li{font-family:"Source Sans 3",system-ui,sans-serif}
-.caps,.kick{font:600 12px/1.4 "Source Sans 3",system-ui,sans-serif!important;letter-spacing:.16em!important}
-.note{background:linear-gradient(#F3EFE6 62%,#1D3028 62%);padding:110px 24px 0}
-.note .paper{max-width:620px;margin:0 auto;background:#FBF8F1;border:1px solid rgba(29,48,40,.14);padding:52px 56px 46px;color:#1D3028}
-.note .caps{color:#A9853F;margin:0 0 22px}
-.note p{font:400 20px/1.6 "Newsreader",Georgia,serif;margin:0 0 18px}
-.note .sig{margin:30px 0 0;font:400 22px/1.3 "Newsreader",Georgia,serif;color:#1D3028}
-.note .sig span{display:block;font:600 12px/1.6 "Source Sans 3",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#6A746E;margin-top:6px}
-.reg{background:#1D3028!important;margin-top:-1px}
-.note+.reg{padding-top:90px}
-.reg .btn{background:#F3EFE6!important;color:#1D3028!important;border:0!important;padding:16px 26px!important;font:600 13px/1 "Source Sans 3",sans-serif!important;letter-spacing:.14em!important}
-.reg .btn:hover{background:#fff!important}
-.reg .form{margin-bottom:26px!important}.reg .fine{margin-top:22px!important;font:400 14px/1.5 "Source Sans 3",sans-serif!important;color:#CFC9B6}
-.reg label,.reg input{font-family:"Source Sans 3",system-ui,sans-serif!important}
-@media(max-width:560px){.note{padding:70px 16px 0}.note .paper{padding:34px 24px 30px}.note p{font-size:18px}.hero h1{font-size:40px!important}}
-</style>
-</head><body>
-
-
-<header class="top">
-  <nav class="caps l" aria-label="Main"><button class="burger caps" type="button" aria-controls="drawer" aria-expanded="false">Menu</button></nav>
-  <div class="lock"><small>THE</small><b>Lucky Pheasant</b></div>
-  <nav class="caps r" aria-label="Register"><a class="reglink" href="#register">Register</a></nav>
-</header>
-<div class="scrim" hidden></div>
-<nav class="drawer" id="drawer" aria-label="Site" hidden>
-  <div class="dtop"><button class="dclose" type="button" aria-label="Close menu"><span></span><span></span></button><div class="lock"><small>THE</small><b>Lucky Pheasant</b></div></div>
-  <div class="dbody">
-    <p class="dlab">The Lucky Pheasant</p>
-    <ul class="dl">
-      <li><a href="#eat">Eat</a></li><li><a href="#drink">Drink</a></li><li><a href="#menu">Sample menu</a></li><li><a href="#rules">House rules</a></li><li><a href="#faq">Good to know</a></li><li><a href="#register">Register your interest</a></li>
-    </ul>
-    <p class="dlab">Also on the estate</p>
-    <ul class="dl soon">
-      <li><a href="../blythemere/">Blythemere, the estate</a></li><li><span>The gardens</span><em>Soon</em></li><li><span>Things to do</span><em>Soon</em></li><li><span>The farm shop</span><em>Soon</em></li><li><span>Your place on the estate</span><em>Soon</em></li>
-    </ul>
-    <p class="dfoot"><a href="privacy/">Privacy</a></p>
-  </div>
-</nav>
-
+</style></head>
+<body>
+<header class="top" id="top"><div class="in">
+ <details class="menu"><summary>Menu</summary><nav aria-label="Main">
+  <a href="#pub">The pub</a><a href="#menu">Sample menu</a><a href="#note">A note from the pub</a><a href="#visit">Good to know</a>
+  <div class="sep"></div><a href="../blythemere/">Blythemere, the estate</a><a class="go" href="#hear">Hear when we open</a></nav></details>
+ <a class="lock" href="#top" aria-label="The Lucky Pheasant, top of the page"><small>THE</small><b>Lucky Pheasant</b></a>
+ <a class="reg" href="#hear">Hear when<span class="lg"> we</span> open</a>
+</div></header>
 
 <section class="hero">
-  <picture><source media="(max-width:560px)" srcset="img/lp-front-dusk-r108-phone.jpg"><img src="img/lp-front-dusk-r108.jpg" alt="The Lucky Pheasant at dusk: a long honey-stone inn with dormers and a tall glazed oak gable, warm light in every window, a family of four walking up the flagstone path to the door"></picture>
-  <div class="in">
-    <p class="caps kick">A country pub on the Blythemere estate</p>
-    <h1>A proper pub.<br>A warm fire, better chips.</h1>
-    <p class="sub">Lunch every day by the fire, dinner Wednesday to Saturday, and muddy dogs welcome.</p>
-    <a class="hlink" href="#register">Register your interest</a>
-  </div>
-  <div class="hbar"><span>Walking up at dusk</span><button class="hdown" type="button" aria-label="Scroll down"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l7 7 7-7"/></svg></button><span class="hai">AI picture</span></div>
+ <picture><source media="(max-width:560px)" srcset="img/lp-front-dusk-r108-phone.jpg"><img src="img/lp-front-dusk-r108.jpg" alt="The Lucky Pheasant at dusk: a long honey-stone inn with dormers and a tall glazed oak gable, warm light in every window, a family of four walking up the flagstone path to the door"></picture>
+ <div class="in">
+  <p class="caps k">A country pub on the Blythemere estate</p>
+  <h1>A proper pub. A warm fire, better chips.</h1>
+  <p class="sub">Lunch every day by the fire, dinner Wednesday to Saturday, and muddy dogs welcome. Opening July 2029.</p>
+  <a class="tl" href="#menu">See the sample menu</a>
+ </div>
+ <div class="hbar"><span>Walking up at dusk</span><span class="ai">AI picture</span></div>
 </section>
 
-<section class="intro-ink intro-words">
-  <p class="lead">A bar with a fire. A dining room in a barn that was here before any of us. Somewhere to sit when the walk home looks long. We’ve tried very hard not to ruin it.</p>
+<div class="facts"><ul><li><b>Opening</b> July 2029</li><li>Lunch every day</li><li>Dinner Wednesday to Saturday</li><li>Dogs and children welcome</li></ul></div>
+
+<section class="edf" id="pub">
+ <p class="caps" style="color:var(--brass);margin:0 0 18px">Eat · Drink · Sit by the fire</p>
+ <h2>One room, with the bar and the fire</h2>
+ <p class="lede">A bar with a fire. A dining room in a barn that was here before any of us. Somewhere to sit when the walk home looks long. We’ve tried very hard not to ruin it.</p>
+ <a class="tl" href="#menu">Read the sample menu</a>
+ <div class="trio">
+  <figure><div class="ph"><img src="img/eat-fixed-2.jpg" alt="Gravy poured from a white jug over roast beef, Yorkshire pudding and greens, with a pint of ale"><span class="ai">AI picture</span></div><h3>Eat</h3><p>Beef and lamb from the estate farm, which is up the lane. If something comes from further away, the menu says where, and who.</p></figure>
+  <figure><div class="ph"><img src="img/lp-pumps-r20.jpg" style="object-position:30% 50%" alt="The barmaid pulling a pint on a white pheasant pump handle, the back bar stocked with bottles"><span class="ai">AI picture</span></div><h3>Drink</h3><p>The best cider county in England, so cider gets poured first. Ale from as close as we can manage, and wine from the vintner down the lane.</p></figure>
+  <figure><div class="ph"><img src="img/lp-snug-r21.jpg" alt="The snug: a couple in leather wingback chairs by the fire, a red wine and a stout on a small round table"><span class="ai">AI picture</span></div><h3>The fire</h3><p>Lit from October to April. Wellies by the door, dogs on the rug, and nobody hurrying you out.</p></figure>
+ </div>
 </section>
 
-<figure class="band" style="margin:0">
-  <div class="ph"><img src="img/lp-bar-fire-r19.jpg" alt="The main bar on a winter evening: a dark green panelled back bar full of bottles under the gilt pub sign, a barmaid in a white shirt and brown apron at the white pheasant pump handles, men at the bar with pints, a family over a Sunday roast, couples by the stone fireplace with the pheasant painting above, and a black Labrador asleep on the rug by the fire"><span class="ai">AI picture</span>
-    <div class="ov"><p>One room, with the bar and the fire.</p><span class="caps">Lunch every day. Dinner Wed to Sat.</span></div></div>
-  <figcaption><span></span><span></span></figcaption>
-</figure>
+<section class="smenu" id="menu">
+ <div class="wrap">
+  <div class="head"><h2>What’s on today</h2><p>A sample of a day in October. It changes when the farm does, which is rather the point.</p></div>
+  <div class="mtabs" role="tablist" aria-label="Menus" id="menu-tabs"></div>
+  <div class="mcard"><div id="menu-card" aria-live="polite"></div></div>
+ </div>
+</section>
 
-<div class="wrap">
-  <section class="chap" id="eat">
-    <div class="ph"><img src="img/eat-fixed-2.jpg" alt="Gravy poured from a white jug over roast beef, Yorkshire pudding and greens, with a second plate half eaten across the table, cauliflower cheese, horseradish and a pint of ale"><span class="ai">AI picture</span></div>
-    <div class="txt">
-      <h2>Eat</h2>
-      <p>Beef and lamb from the estate farm, which is up the lane. Vegetables from as near as we can grow them. If something comes from further away, the menu will say where, and who.</p>
-      <a class="cta" href="#menu">Read the sample menu</a>
-    </div>
-  </section>
-  <section class="chap flip" id="drink">
-    <div class="ph"><img src="img/lp-pumps-r20.jpg" style="object-position:30% 50%" alt="The barmaid in a white shirt and brown apron pulling a pint on a white pheasant pump handle, the back bar stocked with bottles and glasses, a couple talking by the fire beyond"><span class="ai">AI picture</span></div>
-    <div class="txt">
-      <h2>Drink</h2>
-      <p>This is the best cider county in England, so it would be rude to pour anything else first. Ale from as close as we can manage, and wine chosen by the vintner down the lane.</p>
-    </div>
-  </section>
-  <section class="rooms" aria-label="Inside the pub">
-    <figure><div class="ph"><img src="img/lp-dining-r19.jpg" loading="lazy" alt="The dining room: a family at Sunday lunch by the window, roast beef and Yorkshires, a pint for dad, red wine for mum and cola for the children, the bar and the fire beyond"><span class="ai">AI picture</span></div><figcaption>The dining room</figcaption></figure>
-    <figure><div class="ph"><img src="img/lp-bar-wide-r19.jpg" loading="lazy" alt="The bar from further back: the barmaid at the pumps, men at the bar, a family eating by the fire with the Labrador on the rug, and two friends laughing over red wine"><span class="ai">AI picture</span></div><figcaption>The bar</figcaption></figure>
-    <figure><div class="ph"><img src="img/lp-snug-r21.jpg" loading="lazy" alt="The snug: a couple in leather wingback chairs by the fire, a red wine and a stout on a small round table, under a pheasant print on green panelling"><span class="ai">AI picture</span></div><figcaption>The snug</figcaption></figure>
-  </section>
-</div>
-<div style="height:140px"></div>
+<section class="yard" id="note">
+ <img src="img/lp-terrace-aerial-r107.jpg" alt="The terrace from above on a summer evening: families at oak tables under green parasols, the glazed oak gable and stone inn behind, fields all round">
+ <div class="note">
+  <p class="caps">A note from the pub</p>
+  <p>We’re not open yet. We open in July 2029, and until then the pub is drawings, a field and a lot of opinions about chips.</p>
+  <p>We want a pub you can walk into in wet boots with a dog and a pushchair, sit by the fire for as long as you like, and eat something that came from up the lane.</p>
+  <p class="ps">The house rules, in draft: muddy dogs welcome, within reason. Muddy boots are fine too. The fire is not a phone charger.</p>
+  <p class="sig">The Lucky Pheasant<span>On the Blythemere estate</span></p>
+ </div>
+ <p class="yardcap">The terrace on a summer evening. AI picture.</p>
+</section>
 
+<section class="visit" id="visit"><div class="wrap grid">
+ <div class="side"><h2>Good to know</h2><p>The questions people ask before they set off.</p></div>
+ <dl>
+  <div class="qa"><dt>Do I need to book?</dt><dd>For the dining room at the weekend, yes. For a drink at the bar, never.</dd></div>
+  <div class="qa"><dt>Are children welcome?</dt><dd>Yes, everywhere and all day. There’s a children’s menu, high chairs, and room to run about outside.</dd></div>
+  <div class="qa"><dt>Can I bring the dog?</dt><dd>Yes, in the bar and on the terrace. There’s water by the door.</dd></div>
+  <div class="qa"><dt>Is there food for vegetarians?</dt><dd>Yes, on every menu. Tell us about any allergies when you order and we’ll sort it.</dd></div>
+ </dl>
+</div></section>
 
-<section class="menu" id="menu">
-  <div class="wrap">
-    <div class="mhead">
-      <h2 class="t">What’s on today</h2>
-      <p>A sample of a day in October. It changes when the farm does, which is rather the point.</p>
-    </div>
-    <div class="mtabs" role="tablist" aria-label="Menus" id="menu-tabs"></div>
-    <div class="mcard"><div class="min" id="menu-card" aria-live="polite"></div></div>
+<footer class="foot" id="hear"><div class="wrap">
+ <div class="cols">
+  <div>
+   <h2>Hear when we open</h2>
+   <p class="intro">One email when the doors open in July 2029, and a few before that if there’s something worth telling you.</p>
+   <form class="form" novalidate aria-label="Hear when we open">
+    <label for="em">Email address</label>
+    <input id="em" type="email" autocomplete="email" placeholder="name@example.com" required>
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit">Keep me posted</button>
+   </form>
+   <p class="fine" id="regmsg" role="status" hidden></p>
+   <p class="fine">We only use your email to tell you about the pub. <a href="privacy/">Privacy</a></p>
   </div>
-  <script>
-  (function(){
+  <div class="col"><h4>Opening</h4><p>July 2029</p><p>Lunch every day</p><p>Dinner Wednesday to Saturday</p></div>
+  <div class="col"><h4>Also here</h4><p><a href="../blythemere/">Blythemere, the estate</a></p><p><a href="#menu">Sample menu</a></p><p><a href="privacy/">Privacy</a></p></div>
+ </div>
+ <div class="base"><a class="lock" href="#top"><small>THE</small><b>Lucky Pheasant</b></a><span>On the Blythemere estate. The pub is planned and not built yet; dates, hours and menus may change. The pictures are AI pictures of how it could look.</span></div>
+</div></footer>
+
+<script>
+(function(){
     const D={
       'Lunch':{title:'Lunch',date:'Sample · Tuesday 14 October',secs:[
         ['At the bar',[['Pork pie and piccalilli','Pigs from the estate farm','6'],['Scotch egg and brown sauce','Eggs from the farm shop hens','7'],['Cheddar, apple chutney and bread','Bread from the bakery on the green','9']]],
@@ -460,121 +248,27 @@ body,p,dd,li{font-family:"Source Sans 3",system-ui,sans-serif}
         ['Plates',[['Sausage, mash and peas','Sausages from the estate farm','8'],['Fish fingers, chips and peas','','8'],['Small roast on Sundays','','12']]],
         ['Pudding',[['Ice cream, two scoops','','4']]]]}
     };
-    const tabs=document.getElementById('menu-tabs'),card=document.getElementById('menu-card');
-    function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-    function show(k){
-      tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k)));
-      const m=D[k];card.textContent='';
-      const mast=el('div','mmast');mast.appendChild(el('small',null,'THE'));mast.appendChild(el('b',null,'Lucky Pheasant'));mast.appendChild(el('h3',null,m.title));mast.appendChild(el('span',null,m.date));card.appendChild(mast);
-      if(m.note)card.appendChild(el('p','mnote',m.note));
-      m.secs.forEach(([h,ds])=>{card.appendChild(el('h4',null,h));ds.forEach(([n,f,p])=>{const r=el('div','mr');r.appendChild(el('b',null,n));r.appendChild(el('i',null,p));if(f)r.appendChild(el('span',null,f));card.appendChild(r);});});
-      card.appendChild(el('div','mfoot','Game may contain shot. Tell us about any allergies when you order. A sample menu: the kitchen opens in July 2029.'));
-    }
-    Object.keys(D).forEach(k=>{const b=el('button',null,k);b.dataset.k=k;b.setAttribute('role','tab');b.addEventListener('click',()=>show(k));tabs.appendChild(b);});
-    show('Lunch');
-    document.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',()=>{if(D[a.dataset.tab])show(a.dataset.tab);}));
-  })();
-  </script>
-</section>
 
-
-
-<figure class="band" style="margin:0">
-  <div class="ph"><img src="img/lp-terrace-aerial-r107.jpg" loading="lazy" alt="The terrace from above on a summer evening: families at oak tables under green parasols, the glazed oak gable and stone inn behind, fields all round"><span class="ai">AI picture</span></div>
-  <figcaption><span>The terrace on a summer evening.</span></figcaption>
-</figure>
-
-<section class="rules wrap" id="rules">
-  <div class="grid">
-    <div class="side">
-      <h2>House rules, in draft</h2>
-      <p>The founding families get a say before any of this goes on the wall.</p>
-    </div>
-    <ol>
-      <li>Muddy dogs welcome.<small>Within reason.</small></li>
-      <li>Muddy boots are fine too.</li>
-      <li>The fire is not a phone charger.</li>
-    </ol>
-  </div>
-</section>
-
-<section class="faq wrap" id="faq">
-  <div class="grid">
-    <div class="side">
-      <h2>Good to know</h2>
-      <p>The questions people ask before they set off.</p>
-    </div>
-    <dl>
-      <div class="qa"><dt>Do I need to book?</dt><dd>For the dining room at the weekend, yes. For a drink at the bar, never.</dd></div>
-      <div class="qa"><dt>Are children welcome?</dt><dd>Yes, everywhere and all day. There’s a children’s menu, high chairs, and room to run about outside.</dd></div>
-      <div class="qa"><dt>Is there food for vegetarians?</dt><dd>Yes, on every menu. Tell us about any allergies when you order and we’ll sort it.</dd></div>
-    </dl>
-  </div>
-</section>
-
-
-<section class="note" id="note">
-  <div class="paper">
-    <p class="caps">A note from the pub</p>
-    <p>We’re not open yet. We open in July 2029, and until then the pub is drawings, a field and a lot of opinions about chips.</p>
-    <p>If you’d like to know when the doors open, leave your email below. We’ll write when there’s real news, and not in between. There isn’t much to say about a pub that hasn’t been built, and we’d rather not pretend otherwise.</p>
-    <p>Muddy dogs will be welcome. That rule is already decided.</p>
-    <p class="sig">The Lucky Pheasant<br><span>On the Blythemere estate</span></p>
-  </div>
-</section>
-<section class="reg" id="register">
-  <div class="wrap">
-    <h2>Hear when we open</h2>
-    <p>One email when the doors open, and a few before that if there’s something worth telling you.</p>
-    <form class="form" novalidate aria-label="Register your interest">
-      <label for="em">Email address</label>
-      <input id="em" type="email" autocomplete="email" placeholder="name@example.com" required>
-      <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="btn" type="submit">Register your interest</button>
-    </form>
-    <p class="fine" id="regmsg" role="status" hidden></p>
-    <p class="fine">We only use your email to tell you about the pub. <a href="privacy/">Privacy</a></p>
-  </div>
-</section>
-
-<footer class="foot" id="find">
-  <div class="wrap">
-    <div class="cols">
-      <div><div class="lock"><small>THE</small><b>Lucky Pheasant</b></div><p style="margin-top:20px">Deep in the English countryside,<br>on the <a href="../blythemere/">Blythemere estate</a>.</p></div>
-      <div><h4 class="caps">Opening</h4><p>July 2029</p><p>Lunch every day</p><p>Dinner Wed to Sat</p></div>
-      <div><h4 class="caps">Visit</h4><p><a href="#eat">Eat</a></p><p><a href="#drink">Drink</a></p><p><a href="#menu">Sample menu</a></p></div>
-    </div>
-    <p class="small">The Lucky Pheasant is planned and not built yet. Dates, hours and menus may change. The pictures are AI pictures of how it could look, not photographs. <a href="privacy/">Privacy</a></p>
-  </div>
-</footer>
-
-
-<script>
-document.querySelectorAll('form.form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
-const inp=f.querySelector('#em'),btn=f.querySelector('button'),msg=document.getElementById('regmsg');
-const em=inp.value.trim(); if(!em||!inp.checkValidity()){msg.hidden=false;msg.textContent='Please check your email address.';inp.focus();return;}
-btn.disabled=true;btn.textContent='Sending\u2026';msg.hidden=true;
-try{
-  const r=await fetch('https://lucky-pheasant-register.aaron-5fa.workers.dev/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,website:f.querySelector('.hp').value})});
-  if(!r.ok) throw new Error(r.status);
-  const d=document.createElement('p');d.className='done';d.setAttribute('role','status');
-  d.textContent='Thank you. We\u2019ll write to '+em+' when there\u2019s news, and not before.';f.replaceWith(d);
-}catch(err){btn.disabled=false;btn.textContent='Register your interest';msg.hidden=false;msg.textContent='That didn\u2019t go through. Please try again in a moment.';}
-}));
-</script>
-<script>
-(function(){
-  const b=document.querySelector('.burger'),d=document.getElementById('drawer'),s=document.querySelector('.scrim'),x=d.querySelector('.dclose');
-  function open(){d.hidden=false;s.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));b.setAttribute('aria-expanded','true');document.body.classList.add('dopen');x.focus();}
-  function close(back){d.classList.remove('on');b.setAttribute('aria-expanded','false');document.body.classList.remove('dopen');s.hidden=true;setTimeout(()=>{if(!d.classList.contains('on'))d.hidden=true;},340);if(back)b.focus();}
-  b.addEventListener('click',open);x.addEventListener('click',()=>close(true));s.addEventListener('click',()=>close(true));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)close(true);});
-  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close(false)));
+ const tabs=document.getElementById('menu-tabs'),card=document.getElementById('menu-card');
+ function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+ function show(k){tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.k===k)));
+  const m=D[k];card.textContent='';const mast=el('div','mmast');mast.appendChild(el('small',null,'THE'));mast.appendChild(el('b',null,'Lucky Pheasant'));mast.appendChild(el('h3',null,m.title));mast.appendChild(el('span',null,m.date));card.appendChild(mast);
+  if(m.note)card.appendChild(el('p','mnote',m.note));
+  m.secs.forEach(([h,ds])=>{card.appendChild(el('h4',null,h));ds.forEach(([n,f,p])=>{const r=el('div','mr');r.appendChild(el('b',null,n));r.appendChild(el('i',null,p));if(f)r.appendChild(el('span',null,f));card.appendChild(r);});});
+  card.appendChild(el('div','mfoot','Game may contain shot. Tell us about any allergies when you order. A sample menu: the kitchen opens in July 2029.'));}
+ Object.keys(D).forEach(k=>{const b=el('button',null,k);b.type='button';b.dataset.k=k;b.setAttribute('role','tab');b.addEventListener('click',()=>show(k));tabs.appendChild(b);});show('Lunch');
 })();
-</script>
-<script>
-(()=>{const h=document.querySelector('.hero'),t=document.querySelector('.top'),d=document.querySelector('.hdown');
-const on=()=>t.classList.toggle('solid',scrollY>h.offsetHeight-t.offsetHeight-8);addEventListener('scroll',on,{passive:true});on();
-d&&d.addEventListener('click',()=>{const n=h.nextElementSibling;while(n&&n.tagName==='SCRIPT')break;(h.nextElementSibling).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})})();
+(function(){const t=document.getElementById('top'),h=document.querySelector('.hero');const on=()=>t.classList.toggle('solid',scrollY>h.offsetHeight-t.offsetHeight-8);addEventListener('scroll',on,{passive:true});on();
+ const m=document.querySelector('details.menu');
+ document.addEventListener('click',e=>{if(m.open&&!m.contains(e.target))m.removeAttribute('open')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&m.open){m.removeAttribute('open');m.querySelector('summary').focus()}});
+ m.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>m.removeAttribute('open')));})();
+document.querySelectorAll('form.form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
+ const inp=f.querySelector('#em'),btn=f.querySelector('button'),msg=document.getElementById('regmsg');const em=inp.value.trim();
+ if(!em||!inp.checkValidity()){msg.hidden=false;msg.textContent='Please check your email address.';inp.focus();return;}
+ btn.disabled=true;btn.textContent='Sending…';msg.hidden=true;
+ try{const r=await fetch('https://lucky-pheasant-register.aaron-5fa.workers.dev/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,website:f.querySelector('.hp').value})});
+  if(!r.ok)throw new Error(r.status);const d=document.createElement('p');d.className='done';d.setAttribute('role','status');d.textContent='Thank you. We’ll write to '+em+' when there’s news, and not before.';f.replaceWith(d);
+ }catch(err){btn.disabled=false;btn.textContent='Keep me posted';msg.hidden=false;msg.textContent='That didn’t go through. Please try again in a moment.';}}));
 </script>
 </body></html>
