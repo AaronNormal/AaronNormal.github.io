@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wildlife · Blythemere</title>
-<meta name="description" content="What lives in the woods, river, orchards and meadows around the estate: otters, dormice, kingfishers, salmon, bluebells and old oaks. Real records, drawn for children.">
+<meta name="description" content="What lives on the estate: ancient oaks and limes, bluebells, fallow deer, pied flycatchers, red kites and brown hares. Real records, drawn for children.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="stylesheet" href="site.css">
-</head><body class="over">
+</head><body class="over e f g z sz">
 <header class="top"><div class="in">
 <details class="menu"><summary>Menu</summary><nav aria-label="Main (phone)"><a href="index.html">The estate</a><a href="hide.html">How a Hide works</a><a href="wildlife.html">Wildlife</a><a href="money.html">Your money</a><a href="../lucky-pheasant/">The Lucky Pheasant</a><a href="join.html">Register your family</a></nav></details>
 <nav class="nav l" aria-label="Main"><a href="index.html">The estate</a><a href="hide.html">How a Hide works</a><a href="wildlife.html" aria-current="page">Wildlife</a></nav>
@@ -14,31 +15,268 @@
 </div></header>
 <main>
 <style>
-/* Wildlife, 10 Dec 2026. Layout after wildernessreserve.com/plants + /mammals. Drawings: Arcads (nano-banana-3), our own. */
+/* Home Z, 9 Dec (slideshow animates: every picture slowly zooms and pans while it shows, then cross-fades): Home G's page with hero Z from the Hero styles board (R2-F, River Cottage style, as a slideshow): Menu / crest / Register header, 'Welcome to Blythemere.' centred, one underlined link, six-photo cross-fade.
+   Home G hero = C-style cross-fading carousel (user prefers it to the moving loop, 9 Dec).
+   Home G, 9 Dec: the best of A to F. Hero from F (Newt Caslon type, loop) with D's sub-line and one solid button; A's belief line heads What we keep; D's carousel and estate-year band; E/F's order for the rest.
+   Home F, 9 Dec: Home E with The Newt's real type (measured on thenewtinsomerset.com: hero h1 Adobe Caslon Pro Italic 60px/1, -1px, Title Case, 2 lines, centred; sub 16px sans; CTAs are uppercase 14px text links with a 1px underline, 6px gap; section h2 Caslon roman 32px/500, +1px). Free stand-in: Libre Caslon Text.
+   Built from Home E. Built from the inspiration board (brief: research/visual/home-e-board-brief-9dec.md).
+   Order from Estelle 345 (Aaron's favourite page): lineage, what we keep, people, place in one sentence, the jewel, the Hide, beliefs, worries, the ask, farewell.
+   "Big quiet photographs, few words, one clear next step. Calm like Daylesford, clear like the National Trust."
+   One signature motion: a gamebird feather drifts down as you scroll and lands at the button. Crest first, then the land (Grantley). */
+body.e{background:var(--chalk)}
+.e-arrive{position:fixed;inset:0;z-index:60;background:var(--chalk);display:grid;place-items:center;transition:opacity 1s ease .2s,visibility 0s linear 1.3s}
+.e-arrive img{width:96px;height:auto;opacity:0;transform:translateY(8px);animation:e-in 1s ease forwards}
+.e-arrive.gone{opacity:0;visibility:hidden}
+@keyframes e-in{to{opacity:1;transform:none}}
+.e-hero{height:calc(100svh - 34px);min-height:620px;max-height:1000px;place-items:center}
+.e-hero>img{animation:e-drift 28s ease-in-out infinite alternate;transform-origin:50% 60%}
+@keyframes e-drift{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1%,-1%)}}
+.e-hero::after{background:linear-gradient(rgba(8,14,11,.38),rgba(8,14,11,.05) 32%,rgba(8,14,11,.08) 60%,rgba(8,14,11,.55))}
+.e-hero .words{padding:0 0 clamp(90px,14vh,150px)}
+.e-hero h1{font:400 clamp(44px,6vw,96px)/1 var(--display);font-style:italic;letter-spacing:-.01em;margin:0 0 16px}
+.e-hero .sub{font:400 clamp(18px,1.5vw,22px)/1.45 var(--serif);max-width:40ch;margin:0 auto 26px}
+.e-btn{display:inline-flex;align-items:center;min-height:46px;padding:0 26px;background:var(--claret);color:#fff;font:600 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border-radius:2px}
+.e-btn:hover{background:#561A26}
+.e-btn.light{background:var(--chalk);color:var(--ink)}
+.e-s{padding:clamp(80px,11vw,150px) 0}
+.e-n{max-width:760px;margin:0 auto;padding:0 var(--pad);text-align:center}
+.e-k{font:600 11.5px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--claret);margin:0 0 20px}
+.e-h{font:400 clamp(34px,3.4vw,54px)/1.1 var(--display);margin:0 0 24px;text-wrap:balance}
+.e-h em{font-style:italic}
+.e-p{font:400 19px/1.75 var(--serif);color:#34423B;margin:0 auto 18px;max-width:58ch}
+.e-orn{display:block;width:44px;height:auto;margin:0 auto 26px;opacity:.85}
+/* lineage: a short list of years */
+.e-years{list-style:none;margin:44px auto 0;padding:0;max-width:640px;text-align:left}
+.e-years li{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--rule)}
+.e-years li:last-child{border-bottom:1px solid var(--rule)}
+.e-years b{font:400 22px/1.2 var(--display);color:var(--claret)}
+.e-years span{font:17px/1.55 var(--serif);color:#34423B}
+/* what we keep: faint leaf pattern behind */
+.e-keep{position:relative;background:var(--lime)}
+.e-keep::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M20 100 C40 60 70 50 100 20 M40 72 C34 60 36 50 44 44 M58 58 C58 46 64 38 74 36 M70 44 C82 46 90 52 92 62 M50 66 C60 70 66 78 66 88' fill='none' stroke='%231D3028' stroke-width='1.2'/%3E%3C/svg%3E");background-size:120px}
+.e-keep .in{position:relative}
+.e-list{list-style:none;padding:0;margin:40px auto 0;max-width:640px}
+.e-list li{font:400 clamp(21px,1.8vw,26px)/1.4 var(--display);padding:16px 0;border-top:1px solid var(--rule)}
+.e-list li:last-child{border-bottom:1px solid var(--rule)}
+/* people: paired opposites over two offset photos */
+.e-people{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);max-width:1240px;margin:0 auto;padding:0 var(--pad);align-items:center}
+.e-ph{position:relative}
+.e-ph img{width:100%;aspect-ratio:4/5;object-fit:cover;position:relative;z-index:1}
+.e-ph::before{content:"";position:absolute;inset:28px -22px -22px 28px;background:var(--lime)}
+.e-pairs{list-style:none;padding:0;margin:0}
+.e-pairs li{font:400 clamp(26px,2.4vw,38px)/1.25 var(--display);padding:12px 0}
+.e-pairs li i{color:var(--claret)}
+/* place in one sentence, then a strip */
+.e-sentence{font:400 clamp(28px,2.8vw,44px)/1.3 var(--display);max-width:26ch;margin:0 auto;text-align:center;text-wrap:balance}
+.e-strip{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:16px;max-width:1320px;margin:clamp(48px,6vw,80px) auto 0;padding:0 var(--pad)}
+.e-strip img{width:100%;height:clamp(260px,30vw,440px);object-fit:cover}
+/* the jewel */
+.e-jewel{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(28px,5vw,80px);max-width:1240px;margin:0 auto;padding:0 var(--pad);align-items:center}
+.e-jewel img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.e-jewel .e-p{margin-left:0}
+/* the Hide, one clear tile */
+.e-ink{background:var(--ink);color:var(--chalk)}
+.e-ink .e-p{color:rgba(243,239,230,.84)}
+.e-ink .e-k{color:#D9B9A0}
+.e-hide{max-width:980px;margin:44px auto 0;padding:0 var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid rgba(243,239,230,.28)}
+.e-hide>div{padding:clamp(26px,3.4vw,44px)}
+.e-hide>div+div{border-left:1px solid rgba(243,239,230,.28)}
+.e-price b{display:block;font:400 clamp(52px,5vw,76px)/1 var(--display)}
+.e-price span{display:block;font:600 11.5px/1.5 var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.8;margin:10px 0 22px}
+.e-price p{font:16px/1.6 var(--sans);opacity:.85;margin:0 0 8px}
+.e-two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.e-two h3{font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:0 0 12px;opacity:.85}
+.e-two ul{list-style:none;margin:0;padding:0}
+.e-two li{font:16px/1.5 var(--serif);padding:7px 0;border-top:1px solid rgba(243,239,230,.18)}
+.e-fine{font:14px/1.55 var(--sans);opacity:.75;max-width:760px;margin:22px auto 0;padding:0 var(--pad);text-align:center}
+/* belief cards */
+.e-cards{max-width:760px;margin:44px auto 0;padding:0 var(--pad)}
+.e-card{background:#fff;border:1px solid var(--rule);padding:clamp(34px,5vw,64px) clamp(26px,5vw,72px);min-height:300px;display:grid;align-content:center;text-align:center;position:relative}
+.e-card .no{position:absolute;top:20px;left:24px;font:600 11.5px var(--sans);letter-spacing:.18em;color:var(--mute)}
+.e-card h3{font:400 clamp(28px,2.6vw,40px)/1.15 var(--display);margin:0 0 16px}
+.e-card p{font:18px/1.65 var(--serif);color:#34423B;margin:0 auto;max-width:44ch}
+.e-cnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.e-cnav button{background:none;border:0;font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);cursor:pointer;padding:10px 0}
+.e-cnav button:hover{color:var(--ink)}
+.e-cnav .dots{display:flex;gap:8px}
+.e-cnav .dots i{width:6px;height:6px;border-radius:50%;background:var(--rule)}
+.e-cnav .dots i.on{background:var(--claret)}
+/* three worries */
+.e-worries{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,44px);max-width:1180px;margin:48px auto 0;padding:0 var(--pad);text-align:left}
+.e-worries h3{font:400 24px/1.2 var(--display);margin:0 0 12px}
+.e-worries p{font:16.5px/1.65 var(--sans);color:#3F4C45;margin:0}
+.e-dates{list-style:none;padding:0;margin:44px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1000px}
+.e-dates b{display:block;font:600 11.5px/1.4 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--claret);margin-bottom:8px}
+.e-dates span{font:16px/1.5 var(--serif)}
+/* the ask, after a pause */
+.e-ask{padding:clamp(160px,22vh,260px) 0 clamp(120px,16vh,200px);text-align:center}
+.e-ask .note{font:14px/1.55 var(--sans);color:var(--mute);margin:20px auto 0;max-width:46ch}
+/* farewell */
+.e-bye{height:88svh;min-height:520px;max-height:900px;place-items:start center}.e-bye .words{padding-top:clamp(90px,14vh,150px)}
+.e-bye .say{font:400 italic clamp(36px,4.4vw,68px)/1.1 var(--display);max-width:18ch;margin:0 auto}
+/* the feather */
+.e-feather{position:fixed;z-index:15;right:clamp(14px,4vw,64px);top:0;width:34px;height:auto;pointer-events:none;opacity:0;transition:opacity .6s}
+.e-feather.show{opacity:.9}
+@media(max-width:860px){
+  .e-people,.e-jewel{grid-template-columns:1fr}
+  .e-ph::before{inset:18px -10px -14px 18px}
+  .e-strip{grid-template-columns:1fr 1fr}.e-strip img:first-child{grid-column:span 2}
+  .e-hide{grid-template-columns:1fr}.e-hide>div+div{border-left:0;border-top:1px solid rgba(243,239,230,.28)}
+  .e-worries{grid-template-columns:1fr}
+  .e-dates{grid-template-columns:1fr 1fr}
+  .e-years li{grid-template-columns:96px 1fr;gap:16px}
+  .e-feather{width:24px;right:10px}
+  .e-hero .words{padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){.e-hero>img{animation:none}.e-arrive{display:none}.e-feather{display:none}}
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap');
+body.f{--caslon:"Libre Caslon Text","Adobe Caslon Pro",Georgia,serif}
+body.f .e-hero{place-items:start center}
+body.f .e-hero .words{padding:clamp(118px,16vh,170px) 0 0}body.f .e-hero::after{background:linear-gradient(rgba(8,14,11,.5),rgba(8,14,11,.26) 38%,rgba(8,14,11,0) 58%,rgba(8,14,11,0) 85%,rgba(8,14,11,.18))}body.f .e-hero>img{animation:none;transform:none}
+body.f .e-hero h1{font:400 italic clamp(46px,4.9vw,74px)/1 var(--caslon);letter-spacing:-.012em;max-width:none;margin:0 auto 18px}
+body.f .e-hero .sub{font:400 17px/1.55 var(--sans);max-width:48ch;margin:0 auto 26px;opacity:.95}
+.f-links{display:flex;gap:34px;justify-content:center}
+.f-link{color:inherit;text-decoration:none;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:0 0 6px;border-bottom:1px solid currentColor}
+.f-link:hover{opacity:.75}
+body.f .e-h,body.f .e-sentence,body.f .e-pairs li,body.f .e-card h3,body.f .e-worries h3,body.f .e-list li{font-family:var(--caslon);letter-spacing:.01em}
+body.f .e-h{font-size:clamp(30px,2.7vw,42px);font-weight:400;line-height:1.18}
+body.f .e-sentence{font-size:clamp(24px,2.3vw,36px);line-height:1.35}
+body.f .e-list li{font-size:clamp(19px,1.6vw,23px)}
+body.f .e-pairs li{font-size:clamp(23px,2.1vw,32px)}
+body.f .e-bye .say{font-family:var(--caslon);font-style:italic;letter-spacing:-.01em}
+body.f .e-price b{font-family:var(--caslon)}
+body.f .e-years b{font-family:var(--caslon);font-style:italic}
+body.f .e-k{letter-spacing:.2em}
+@media(max-width:860px){body.f .e-hero .words{padding-top:22svh}body.f .e-hero h1{font-size:46px}.f-links{gap:24px}}
+.full>video.hero-loop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}@media(prefers-reduced-motion:reduce){.full>video.hero-loop{display:none}}
+
+/* G additions: D's carousel and estate-year cards, CTA pair */
+.g-ctas{align-items:center;gap:30px}
+.d-car{position:relative;margin-top:clamp(48px,6vw,72px)}
+.d-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 24px)/2);gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad);scroll-padding-inline:var(--pad)}
+.d-track::-webkit-scrollbar{display:none}
+.d-track figure{margin:0;scroll-snap-align:start}
+.d-track img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.d-track figcaption{font:14px/1.4 var(--sans);color:var(--mute);padding-top:10px}
+.d-arrows{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.d-arrows button{width:34px;height:34px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);font:16px/1 var(--sans);cursor:pointer;display:grid;place-items:center}
+.d-arrows button:hover{background:var(--ink);color:var(--chalk)}
+@media(min-width:960px){.d-track{padding:0 56px;scroll-padding-inline:56px}}
+.d-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1320px;margin:clamp(44px,5vw,64px) auto 0;padding:0 var(--pad)}
+.d-cards figure{margin:0;position:relative}
+.d-cards img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.d-cards figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(rgba(0,0,0,0),rgba(8,14,11,.65));text-align:center;font:600 11.5px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#fff}
+@media(min-width:960px){.d-cards{padding:0 56px}}
+@media(max-width:860px){.d-track{grid-auto-columns:86%}.d-cards{grid-template-columns:1fr 1fr}.g-ctas{flex-direction:column;gap:18px}}
+
+/* Z header: Menu left, crest and name centre, Register right, at every width */
+body.z .top .nav.l{display:none}
+body.z .top .menu{display:block;grid-column:1;grid-row:1;position:relative}
+body.z .top .menu summary{list-style:none;cursor:pointer;font:600 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:12px 0}
+body.z .top .menu summary::-webkit-details-marker{display:none}
+body.z .top .menu nav{position:absolute;left:0;top:46px;background:var(--chalk);color:var(--ink);border:1px solid var(--rule);padding:8px 0;min-width:240px;box-shadow:0 10px 28px rgba(0,0,0,.18)}
+body.z .top .menu nav a{display:block;padding:12px 18px;text-decoration:none;font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+body.z .top .nav.r a:not(.reg){display:none}
+body.z .top .nav.r a.reg{border:0;padding:12px 0;font-size:12px;letter-spacing:.18em;background:none}
+body.z .top .nav.r a.reg .lg{display:none}
+/* Z hero */
+.zh{height:calc(100svh - 34px);min-height:600px;max-height:980px;background:var(--ink);display:block}
+.zh::after{background:linear-gradient(rgba(8,14,11,.38),rgba(8,14,11,0) 24%,rgba(8,14,11,0) 74%,rgba(8,14,11,.45))}
+.zh-slides{position:absolute;inset:0}
+.zh-slides{overflow:hidden}
+.zh-slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;will-change:transform,opacity}
+/* each picture drifts while it shows: a slow zoom with a gentle pan, a different way each time */
+.zh-slides img.on,.zh-slides img.was{animation:zh-drift 9s linear forwards}
+.zh-slides img.on{opacity:1}
+.zh-slides img:nth-child(1){--x0:0%;--y0:0%;--x1:-2%;--y1:-1.5%}
+.zh-slides img:nth-child(2){--x0:-2%;--y0:0%;--x1:1.5%;--y1:-1%}
+.zh-slides img:nth-child(3){--x0:1.5%;--y0:-1%;--x1:-1.5%;--y1:1%}
+.zh-slides img:nth-child(4){--x0:0%;--y0:1%;--x1:2%;--y1:-1.5%}
+.zh-slides img:nth-child(5){--x0:-1.5%;--y0:-1%;--x1:1%;--y1:1%}
+.zh-slides img:nth-child(6){--x0:1%;--y0:0%;--x1:-1.5%;--y1:-1.5%}
+.zh-slides img:nth-child(7){--x0:-1%;--y0:1%;--x1:1.5%;--y1:-1%}
+.zh-slides img:nth-child(8){--x0:1.5%;--y0:-1%;--x1:-1%;--y1:1.5%}
+@keyframes zh-drift{from{transform:scale(1.02) translate(var(--x0),var(--y0))}to{transform:scale(1.14) translate(var(--x1),var(--y1))}}
+.zh-mid{position:absolute;inset:0;z-index:2;display:grid;place-items:center}
+.zh-cta{position:relative;display:grid;justify-items:center;gap:22px;padding:0 24px;color:#fff;text-align:center}
+.zh-cta::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:140%;height:160%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(14,20,17,.34),rgba(14,20,17,.16) 55%,rgba(14,20,17,0));pointer-events:none}
+.zh h1{font:400 clamp(32px,2.8vw,44px)/1.2 var(--display);margin:0;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.zh-sub{font:400 17px/1.55 var(--sans);max-width:46ch;margin:-6px auto 0;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.zh-link{color:#fff;font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:6px;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.zh-bar{position:absolute;z-index:2;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:18px;font:italic 17px var(--display);color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.zh-dots{display:flex;gap:8px}
+.zh-dots i{width:26px;height:2px;background:rgba(255,255,255,.45);cursor:pointer;transition:background .4s}
+.zh-dots i.on{background:#fff}
+.zh .cap{z-index:3;left:auto!important;right:20px!important;bottom:16px;font-size:12.5px!important;text-align:right!important;opacity:.8;max-width:none}
+@media(max-width:960px){.zh-sub{font-size:16px;padding:0 6px}.zh-bar{flex-direction:column;gap:10px;bottom:44px;font-size:15px}.zh .cap{bottom:14px}}
+@media(prefers-reduced-motion:reduce){.zh-slides img{transition:none;animation:none!important;transform:none}}
+
+/* Z: quiet floating Register, in the hero's own style (no claret block) */
+@media(max-width:960px){
+body.z .pin{left:0;right:0;bottom:0;min-height:56px;padding-bottom:env(safe-area-inset-bottom);background:rgba(243,239,230,.97);color:var(--ink);border-top:1px solid rgba(29,48,40,.14);box-shadow:none;font:600 12px var(--sans);letter-spacing:.16em;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.z .pin::after{content:none}
+body.z .pin{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+body:has(.pin.show) .hlbar{bottom:68px!important}
+}
+
+/* The English year, v3 (9 Dec): built only from Home Z's parts (hero, full-bleed picture, What we keep list,
+   picture + words, the ask). Aaron: one type style throughout, like Z's "Welcome to Blythemere."; no Caslon,
+   no italic halves. Every season in the same order: the landscape, what we keep, how families take part. */
+body.sz .e-h,body.sz .e-list li b,body.sz .s-land h2{font:400 clamp(30px,2.8vw,44px)/1.2 var(--display);letter-spacing:0;font-style:normal}
+body.sz .e-h em{font-style:normal}
+body.sz .e-list li b{display:block;font-size:clamp(22px,1.8vw,26px);margin:0 0 6px}
+body.sz .e-list li span{display:block;font:17px/1.6 var(--sans);color:#3F4C45}
+body.sz .e-list li{padding:20px 0}
+.s-land{height:88svh;min-height:520px;max-height:900px}
+.s-land::after{background:radial-gradient(ellipse 55% 45% at 50% 50%,rgba(8,14,11,.42),rgba(8,14,11,.08) 70%),linear-gradient(rgba(8,14,11,.2),rgba(8,14,11,.05) 40%,rgba(8,14,11,.3))}
+.s-land .words{display:grid;justify-items:center;gap:18px;color:#fff}
+.s-land .when{font:600 11.5px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;margin:0;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.s-land h2{margin:0;max-width:22ch;text-shadow:0 1px 18px rgba(0,0,0,.35)}
+.s-land p.l{font:400 17px/1.55 var(--sans);max-width:46ch;margin:-4px auto 0;text-shadow:0 1px 14px rgba(0,0,0,.5)}
+.s-land .cap{z-index:3;left:auto!important;right:20px!important;bottom:16px;font-size:12.5px!important;opacity:.8}
+.s-care{padding:clamp(56px,7vw,90px) 0}
+body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:var(--ink);max-width:40ch;margin:0 auto}
+.s-days{padding-top:clamp(64px,8vw,110px)}
+.s-trad{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;max-width:1320px;margin:8px auto 0;padding:0 var(--pad)}
+@media(min-width:960px){.s-trad{padding:0 56px}}
+.s-trad figure{margin:0}
+.s-trad img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.s-trad figcaption{padding-top:14px}
+.s-trad b{display:block;font:400 22px/1.25 var(--display);margin:0 0 6px}
+.s-trad span{display:block;font:15.5px/1.55 var(--sans);color:#3F4C45}
+.s-fam{margin-top:clamp(56px,7vw,90px)}
+.s-fam .e-h{text-align:center;max-width:26ch;margin:0 auto 18px}
+@media(max-width:860px){.s-trad{display:grid;grid-auto-flow:column;grid-auto-columns:84%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.s-trad::-webkit-scrollbar{display:none}.s-trad figure{scroll-snap-align:start}}
+.s-dots{list-style:none;display:flex;justify-content:center;gap:26px;margin:0;padding:22px var(--pad);font:600 11.5px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid var(--rule)}
+.s-dots a{color:var(--mute);text-decoration:none}.s-dots a:hover{color:var(--ink)}
+@media(max-width:860px){.s-land .cap{left:20px!important;right:auto!important;text-align:left!important}.s-dots{gap:16px;font-size:10.5px;letter-spacing:.16em}}
+</style>
+<style>
+/* Wildlife v2, 10 Dec 2026. Type follows the English Year page (body.sz): headings .e-h, kickers .e-k, text .e-p / sans 17px.
+   Layout after wildernessreserve.com/plants + /mammals. Drawings: Arcads (nano-banana-3), our own. */
 .wl-intro{padding:clamp(64px,9vw,120px) var(--pad) 24px;text-align:center}
-.wl-intro h2{font:400 clamp(30px,3.2vw,44px)/1.1 var(--display);letter-spacing:.02em;text-transform:uppercase;margin:0 auto 22px;max-width:22ch}
-.wl-intro p{max-width:60ch;margin:0 auto 14px;font:400 19px/1.6 var(--serif);color:var(--ink-2)}
-.wl-intro .small{font:13px/1.5 var(--sans);color:var(--mute)}
-.wl-hab{display:grid;gap:28px;max-width:1180px;margin:40px auto 0;padding:0 var(--pad)}
-@media(min-width:860px){.wl-hab{grid-template-columns:repeat(3,1fr)}}
-.wl-hab a{display:block;text-decoration:none;color:inherit;text-align:center;padding:8px 10px 24px;border-bottom:1px solid var(--rule)}
-.wl-hab img{width:220px;height:220px;object-fit:contain;mix-blend-mode:multiply;margin:0 auto 6px;display:block}
-.wl-hab h3{font:400 24px/1.2 var(--display);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
-.wl-hab p{font:16px/1.55 var(--serif);color:var(--ink-2);max-width:34ch;margin:0 auto 12px}
-.wl-hab span{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--claret)}
+.wl-intro .e-h{max-width:24ch;margin:0 auto 22px}
+.wl-intro .small{max-width:62ch;margin:6px auto 0}
+.wl-hab{display:grid;gap:28px;max-width:980px;margin:40px auto 0;padding:0 var(--pad)}
+@media(min-width:760px){.wl-hab{grid-template-columns:repeat(2,1fr)}}
+.wl-hab a{display:block;text-decoration:none;color:inherit;text-align:center;padding:8px 10px 26px;border-bottom:1px solid var(--rule)}
+.wl-hab img{width:220px;height:220px;object-fit:contain;mix-blend-mode:multiply;margin:0 auto 8px;display:block}
+.wl-hab h3{font:400 clamp(24px,2vw,30px)/1.2 var(--display);margin:0 0 10px}
+.wl-hab p{font:17px/1.6 var(--sans);color:#3F4C45;max-width:36ch;margin:0 auto 14px}
+.wl-hab span{font:600 11.5px/1.3 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--claret)}
 .wl-sec{padding:clamp(56px,8vw,110px) 0 10px}
 .wl-sec>header{text-align:center;padding:0 var(--pad);margin-bottom:10px}
-.wl-sec>header .kicker{margin-bottom:10px}
-.wl-sec>header h2{font:400 clamp(32px,3.6vw,52px)/1.05 var(--display);margin:0}
+.wl-sec>header .e-h{margin:0}
 .sp{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--pad) 0}
 .sp-fig{display:grid;align-items:center;gap:8px 0;margin:0 auto}
 .sp-fig img{width:min(420px,78vw);height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;margin:0 auto;display:block}
 .sp-fig ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(26px,5vw,70px)}
-.n{font:400 17px/1.35 var(--serif);color:var(--ink);position:relative;max-width:24ch}
+.n{font:400 18px/1.4 var(--serif);color:var(--ink);position:relative;max-width:24ch}
 @media(min-width:860px){
   .sp-fig{grid-template-columns:1fr auto 1fr}
   .sp-fig ul.l{justify-items:end;text-align:right}
-  .n::after{content:"";position:absolute;top:.7em;width:clamp(30px,5vw,80px);height:1px;background:var(--ink);opacity:.55}
+  .n::after{content:"";position:absolute;top:.72em;width:clamp(30px,5vw,80px);height:1px;background:var(--ink);opacity:.55}
   .n.l::after{left:calc(100% + 14px)}
   .n.r::after{right:calc(100% + 14px)}
   .n.l{margin-right:clamp(44px,6.4vw,96px)}
@@ -47,169 +285,179 @@
   .sp-fig ul.r li:nth-child(1){transform:translateX(18px)}
 }
 @media(max-width:859px){
-  .sp-fig ul{grid-template-columns:1fr 1fr;gap:12px 18px;order:2;margin-top:6px}
-  .sp-fig ul.l{order:2}.sp-fig ul.r{order:3}
-  .sp-fig img{order:1}
-  .n{font-size:15px;padding-left:16px}
-  .n::before{content:"";position:absolute;left:0;top:.62em;width:9px;height:1px;background:var(--ink);opacity:.6}
+  .sp-fig ul{grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:6px}
+  .sp-fig ul.l{order:2}.sp-fig ul.r{order:3}.sp-fig img{order:1}
+  .n{font-size:16px;padding-left:16px}
+  .n::before{content:"";position:absolute;left:0;top:.66em;width:9px;height:1px;background:var(--ink);opacity:.6}
 }
-.sp-card{background:var(--lime);text-align:center;padding:clamp(28px,4vw,46px) clamp(22px,5vw,80px);margin-top:clamp(20px,3vw,34px)}
-.sp-card h3{font:400 clamp(26px,2.6vw,36px)/1.1 var(--display);text-transform:uppercase;letter-spacing:.05em;margin:0 0 16px}
-.sp-card p{font:400 17px/1.65 var(--serif);color:var(--ink-2);max-width:78ch;margin:0 auto}
-.sp-card .when{display:inline-block;margin-top:18px;font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--claret)}
+.sp-card{background:var(--lime);text-align:center;padding:clamp(30px,4vw,48px) clamp(22px,5vw,80px);margin-top:clamp(20px,3vw,34px)}
+.sp-card h3{font:400 clamp(28px,2.4vw,38px)/1.15 var(--display);margin:0 0 16px}
+.sp-card .e-p{margin:0 auto}
+.sp-card .e-k{margin:20px 0 0}
 .wl-keep{background:var(--ink);color:var(--chalk);margin-top:clamp(70px,10vw,140px);padding:clamp(70px,9vw,130px) var(--pad)}
 .wl-keep .in{max-width:880px;margin:0 auto;text-align:center}
-.wl-keep .kicker{color:var(--chalk);opacity:.8}
-.wl-keep h2{font:400 clamp(34px,4vw,58px)/1.05 var(--display);margin:0 0 26px}
-.wl-keep p{font:400 19px/1.65 var(--serif);opacity:.92;margin:0 auto 18px;max-width:62ch}
+.wl-keep .e-k{color:var(--chalk);opacity:.8}
+.wl-keep .e-h{color:var(--chalk)}
+.wl-keep .e-p{color:var(--chalk);opacity:.92}
 .wl-keep .stat{display:grid;gap:18px;margin:40px auto;max-width:880px;text-align:left}
 @media(min-width:760px){.wl-keep .stat{grid-template-columns:repeat(3,1fr)}}
 .wl-keep .stat div{border-top:1px solid rgba(243,239,230,.3);padding-top:16px}
-.wl-keep .stat b{display:block;font:400 22px/1.2 var(--display);margin-bottom:8px}
-.wl-keep .stat span{font:15px/1.5 var(--sans);opacity:.8}
+.wl-keep .stat b{display:block;font:400 clamp(22px,1.8vw,26px)/1.2 var(--display);margin-bottom:8px}
+.wl-keep .stat span{font:17px/1.6 var(--sans);opacity:.8}
 .wl-plan{padding:clamp(70px,9vw,120px) var(--pad);text-align:center}
-.wl-plan h2{font:400 clamp(32px,3.6vw,50px)/1.08 var(--display);margin:0 auto 14px;max-width:20ch}
-.wl-plan .lede{max-width:58ch;margin:0 auto 36px;font:19px/1.6 var(--serif);color:var(--ink-2)}
-.wl-plan ol{list-style:none;counter-reset:p;padding:0;margin:0 auto;max-width:760px;text-align:left;display:grid;gap:0}
+.wl-plan .e-h{max-width:22ch;margin:0 auto 18px}
+.wl-plan>.e-p{margin-bottom:36px}
+.wl-plan ol{list-style:none;counter-reset:p;padding:0;margin:0 auto;max-width:760px;text-align:left}
 .wl-plan li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;gap:6px 14px;padding:20px 0;border-top:1px solid var(--rule)}
-.wl-plan li::before{content:counter(p,upper-roman);font:400 20px/1.3 var(--display);color:var(--claret)}
-.wl-plan li b{font:500 19px/1.35 var(--serif);display:block;margin-bottom:4px}
-.wl-plan li span{font:16px/1.55 var(--serif);color:var(--ink-2)}
+.wl-plan li::before{content:counter(p,upper-roman);font:400 22px/1.3 var(--display);color:var(--claret)}
+.wl-plan li b{display:block;font:400 clamp(22px,1.8vw,26px)/1.25 var(--display);margin:0 0 6px}
+.wl-plan li span{display:block;font:17px/1.6 var(--sans);color:#3F4C45}
 .wl-who{background:var(--lime);padding:clamp(60px,8vw,110px) var(--pad);text-align:center}
-.wl-who h2{font:400 clamp(30px,3.2vw,44px)/1.1 var(--display);margin:0 0 14px}
-.wl-who .lede{max-width:56ch;margin:0 auto 34px;font:18px/1.6 var(--serif);color:var(--ink-2)}
+.wl-who .e-h{margin:0 auto 14px}
+.wl-who>.e-p{margin-bottom:34px}
 .wl-who ul{list-style:none;padding:0;margin:0 auto;max-width:1080px;display:grid;gap:14px}
 @media(min-width:760px){.wl-who ul{grid-template-columns:repeat(3,1fr)}}
 .wl-who li{background:var(--chalk);padding:24px 22px;text-align:left}
-.wl-who li b{display:block;font:500 18px/1.3 var(--serif);margin-bottom:6px}
-.wl-who li span{font:15px/1.55 var(--sans);color:var(--mute)}
+.wl-who li b{display:block;font:400 clamp(21px,1.6vw,24px)/1.25 var(--display);margin-bottom:8px}
+.wl-who li span{font:17px/1.6 var(--sans);color:#3F4C45}
 .wl-end{padding:clamp(70px,9vw,120px) var(--pad);text-align:center}
-.wl-end h2{font:400 clamp(30px,3.4vw,48px)/1.1 var(--display);max-width:22ch;margin:0 auto 26px}
-.wl-src{max-width:820px;margin:0 auto;padding:0 var(--pad) 60px;font:13px/1.6 var(--sans);color:var(--mute);text-align:center}
+.wl-end .e-h{max-width:22ch;margin:0 auto 26px}
+.wl-src{max-width:820px;margin:0 auto;padding:0 var(--pad) 60px;text-align:center}
 </style>
-<section class="full head">
-  <img src="img/o-woods.jpg" alt="A family exploring an old oak wood on a misty autumn morning" fetchpriority="high">
-  <div class="words">
-    <p class="kicker">On the estate</p>
-    <h1>Wildlife</h1>
+<section class="full zh" aria-label="Wildlife on the estate">
+  <div class="zh-slides" aria-hidden="true">
+    <img class="on" src="img/o-woods.jpg" alt="" fetchpriority="high" data-l="The old woods">
+    <img src="img/woods-tower.jpg" alt="" loading="lazy" data-l="Winter in the woods">
+    <img src="img/spring-valley.jpg" alt="" loading="lazy" data-l="Spring on the hill">
+    <img src="img/f-1.jpg" alt="" loading="lazy" data-l="A frosty morning">
   </div>
-  <span class="cap">AI picture</span>
+  <div class="zh-mid"><div class="zh-cta">
+    <h1>Wildlife.</h1>
+    <p class="zh-sub">Ancient oaks and limes around the house, bluebells in spring, deer at dusk and kites over the fields. Everything here is on record, drawn for your children to find.</p>
+    <a class="zh-link" href="#woods">Meet what lives here</a>
+  </div></div>
+  <div class="zh-bar"><span class="zh-l">The old woods</span><span class="zh-dots"><i class="on"></i><i></i><i></i><i></i></span></div>
+  <span class="cap">Photographs and AI pictures</span>
 </section>
 <section class="wl-intro">
-  <h2>What lives here</h2>
-  <p>Old oak woods on a hill, a protected river at its foot, lakes along the valley and orchards on the slopes. Some of the rarest and most loved wildlife in England lives here. These are the ones your children are most likely to spot, and a few they will be lucky to.</p>
-  <p class="small">Everything on this page is on record: from Natural England’s listings for the woods and river, the county wildlife trust, and local recorders. Drawings are our own.</p>
+  <p class="e-k">On the estate</p>
+  <h2 class="e-h">What lives here.</h2>
+  <p class="e-p">The house sits beside an ancient wood with records going back more than eight hundred years, and fields and open hill around it. These are the animals and plants your children are most likely to find here, every one of them recorded on the estate.</p>
+  <p class="small">From Natural England’s listing for the ancient wood beside the house, and wildlife records made on the estate and logged with the National Biodiversity Network. Drawings are our own.</p>
 </section>
 <nav class="wl-hab" aria-label="Wildlife by place">
-<a href="#woods"><img src="img/wl/oak.jpg" alt="" loading="lazy"><h3>The old woods</h3><p>Old oak woods on the hill, and woods on the same ridge with records going back about 800 years. Bluebells in spring, deer in the autumn, and dormice asleep through the winter.</p><span>See what lives there</span></a>
-<a href="#river"><img src="img/wl/otter.jpg" alt="" loading="lazy"><h3>The river and the lakes</h3><p>A protected river at the foot of the hill, and lakes along the valley. Otters, kingfishers and salmon, with ospreys passing through.</p><span>See what lives there</span></a>
-<a href="#orchards"><img src="img/wl/mistletoe.jpg" alt="" loading="lazy"><h3>Orchards and meadows</h3><p>Old apple trees heavy with mistletoe, and wild meadows along the river where rare spring flowers still grow.</p><span>See what lives there</span></a>
+<a href="#woods"><img src="img/wl/oak.jpg" alt="" loading="lazy"><h3>The old woods</h3><p>Ancient oak and lime woods wrap around the house. Bluebells in spring, flycatchers in summer, deer in the autumn.</p><span>See what lives there</span></a>
+<a href="#fields"><img src="img/wl/hare.jpg" alt="" loading="lazy"><h3>Fields and open sky</h3><p>Pasture, hedges and big skies over the hill. Hares in the grass, kites and buzzards circling overhead.</p><span>See what lives there</span></a>
 </nav>
-<section class="wl-sec" id="woods"><header><p class="kicker">Wildlife</p><h2>The old woods</h2></header>
+<section class="wl-sec" id="woods"><header><p class="e-k">Wildlife</p><h2 class="e-h">The old woods.</h2></header>
 <article class="sp" id="oak">
   <div class="sp-fig"><ul class="l"><li class="n l">Acorns sit straight on the twig, with no stalk</li><li class="n l">Can live for many hundreds of years</li></ul><img src="img/wl/oak.jpg" alt="Drawing of a sessile oak" loading="lazy"><ul class="r"><li class="n r">Leaves have longer stalks than the English oak’s</li><li class="n r">Supports more wildlife than any other native tree</li></ul></div>
-  <div class="sp-card"><h3>Sessile oak</h3><p>The tree the hill is made of. Most of the high ground is old sessile oak wood, and a wood on the same ridge has written records going back to the twelfth century. Old oaks are homes in themselves: bats roost in the cracks, beetles live in the dead wood and birds nest in the holes.</p><span class="when">Best time: All year. Acorns in October</span></div>
+  <div class="sp-card"><h3>Sessile oak</h3><p class="e-p">The tree the woods are made of. The ancient wood beside the house has written records going back to the twelfth century, and sessile oak is one of the trees Natural England lists it for. Old oaks are homes in themselves: bats roost in the cracks, beetles live in the dead wood and birds nest in the holes.</p><p class="e-k">Best time: All year. Acorns in October</p></div>
+</article>
+<article class="sp" id="lime">
+  <div class="sp-fig"><ul class="l"><li class="n l">One of Britain’s rarest native trees</li><li class="n l">Heart-shaped leaves, soft and hairy underneath</li></ul><img src="img/wl/lime.jpg" alt="Drawing of a large-leaved lime" loading="lazy"><ul class="r"><li class="n r">Old pollards: cut at head height long ago, so they keep regrowing</li><li class="n r">Flowers hum with bees in early summer</li></ul></div>
+  <div class="sp-card"><h3>Large-leaved lime</h3><p class="e-p">The rarest tree here. Natural England names the “very fine ancient pollarded large-leaved lime” in the wood beside the house as one of the reasons the wood is protected. Pollarding was how people once harvested poles without killing the tree, and it can keep a lime alive for many centuries.</p><p class="e-k">Best time: June and July, for the flowers</p></div>
 </article>
 <article class="sp" id="wildservice">
   <div class="sp-fig"><ul class="l"><li class="n l">Rare, and a sign the wood is very old</li><li class="n l">Old country name: the chequers tree</li></ul><img src="img/wl/wildservice.jpg" alt="Drawing of a wild service tree" loading="lazy"><ul class="r"><li class="n r">Leaves turn deep red in autumn</li><li class="n r">Small brown speckled berries</li></ul></div>
-  <div class="sp-card"><h3>Wild service tree</h3><p>A shy, uncommon tree that grows almost only in woods that have stood for centuries. The official listing for the woods on the hill names it as one of their special plants. Find it in October, when its leaves go red before anything else.</p><span class="when">Best time: October, for the colour</span></div>
+  <div class="sp-card"><h3>Wild service tree</h3><p class="e-p">A shy, uncommon tree that grows almost only in woods that have stood for centuries. Natural England names it among the special plants of the ancient wood beside the house. Find it in October, when its leaves go red before anything else.</p><p class="e-k">Best time: October, for the colour</p></div>
 </article>
 <article class="sp" id="bluebell">
   <div class="sp-fig"><ul class="l"><li class="n l">A carpet of them means old woodland</li><li class="n l">Flowers hang down one side of the stem</li></ul><img src="img/wl/bluebell.jpg" alt="Drawing of a bluebell" loading="lazy"><ul class="r"><li class="n r">About half the world’s bluebells grow in Britain</li><li class="n r">Protected: wild bulbs can’t be dug up and sold</li></ul></div>
-  <div class="sp-card"><h3>Bluebell</h3><p>In spring the floor of the old woods turns blue. Bluebells spread so slowly that a thick carpet of them is one of the surest signs a wood has been there a very long time. Keep to the paths: a trampled leaf can take years to recover.</p><span class="when">Best time: Late April to May</span></div>
-</article>
-<article class="sp" id="dormouse">
-  <div class="sp-fig"><ul class="l"><li class="n l">Sleeps through the winter, about October to April</li><li class="n l">Golden fur and a thick, fluffy tail</li></ul><img src="img/wl/dormouse.jpg" alt="Drawing of a hazel dormouse" loading="lazy"><ul class="r"><li class="n r">Lives up in hazel and bramble, rarely on the ground</li><li class="n r">Leaves a smooth round hole in the hazelnuts it eats</li></ul></div>
-  <div class="sp-card"><h3>Hazel dormouse</h3><p>A golden, sleepy mouse that lives in the woods on the hill. This part of England is one of its strongholds, and it is protected by law. You will almost never see one, but you can find its clues: hazelnuts with a neat round hole and tiny tooth marks around the rim.</p><span class="when">Best time: Summer. Look for nibbled nuts in autumn</span></div>
+  <div class="sp-card"><h3>Bluebell</h3><p class="e-p">In spring the floor of the old woods turns blue. Bluebells were counted a few hundred metres from the house in a national survey in 2017. They spread so slowly that a thick carpet is one of the surest signs a wood is very old, so keep to the paths: a trampled leaf can take years to recover.</p><p class="e-k">Best time: Late April to May</p></div>
 </article>
 <article class="sp" id="deer">
   <div class="sp-fig"><ul class="l"><li class="n l">Bucks grow broad, flat antlers</li><li class="n l">Antlers fall off each spring and grow back</li></ul><img src="img/wl/deer.jpg" alt="Drawing of a fallow deer" loading="lazy"><ul class="r"><li class="n r">Spotted coat in summer, darker in winter</li><li class="n r">Bucks groan in the October rut</li></ul></div>
-  <div class="sp-card"><h3>Fallow deer</h3><p>Spotted deer that move through the hill woods in small groups. They are named in the official listing for the woods here. On an autumn evening you may hear the bucks before you see them: a deep, rattling groan from the trees.</p><span class="when">Best time: Autumn, at dawn or dusk</span></div>
+  <div class="sp-card"><h3>Fallow deer</h3><p class="e-p">Spotted deer move through the woods around the house in small groups, and were recorded here again in 2020 and 2021. On an autumn evening you may hear the bucks before you see them: a deep, rattling groan from the trees.</p><p class="e-k">Best time: Autumn, at dawn or dusk</p></div>
 </article>
 <article class="sp" id="woodpecker">
   <div class="sp-fig"><ul class="l"><li class="n l">Drums on dead branches to claim its patch</li><li class="n l">Stiff tail feathers prop it against the trunk</li></ul><img src="img/wl/woodpecker.jpg" alt="Drawing of a great spotted woodpecker" loading="lazy"><ul class="r"><li class="n r">Red under the tail</li><li class="n r">Males have a red patch on the back of the head</li></ul></div>
-  <div class="sp-card"><h3>Great spotted woodpecker</h3><p>Listen for it before you look for it. In late winter the woods ring with a fast drumming, too quick to count, as each bird claims its own patch of oaks. Rarer cousins live on this hill too: the green woodpecker and the tiny lesser spotted.</p><span class="when">Best time: February to May, for the drumming</span></div>
+  <div class="sp-card"><h3>Great spotted woodpecker</h3><p class="e-p">One of the most often recorded birds around the house. Listen for it before you look for it: in late winter the woods ring with a fast drumming, too quick to count, as each bird claims its own patch of oaks.</p><p class="e-k">Best time: February to May, for the drumming</p></div>
 </article>
-<article class="sp" id="buzzard">
-  <div class="sp-fig"><ul class="l"><li class="n l">Britain’s most common bird of prey</li><li class="n l">Broad wings held in a shallow V</li></ul><img src="img/wl/buzzard.jpg" alt="Drawing of a buzzard" loading="lazy"><ul class="r"><li class="n r">Listen for a mewing “pee-yow” call</li><li class="n r">Often sits on fence posts watching the grass</li></ul></div>
-  <div class="sp-card"><h3>Buzzard</h3><p>Our big brown hawk breeds in the hill woods and circles over the fields on warm days. Children usually hear it first: a high, cat-like mewing from somewhere up in the sky.</p><span class="when">Best time: All year. Spring for the display flights</span></div>
+<article class="sp" id="flycatcher">
+  <div class="sp-fig"><ul class="l"><li class="n l">Flies in from West Africa each April</li><li class="n l">Males black and white, females brown</li></ul><img src="img/wl/piedflycatcher.jpg" alt="Drawing of a pied flycatcher" loading="lazy"><ul class="r"><li class="n r">Nests in holes in old oaks</li><li class="n r">Darts out to catch insects in mid-air</li></ul></div>
+  <div class="sp-card"><h3>Pied flycatcher</h3><p class="e-p">A small summer visitor that nests mostly in old oak woods like these, and one of the birds most often recorded around the house. It is getting rarer across Britain, and it takes readily to nest boxes, so a few well-placed boxes can make a real difference.</p><p class="e-k">Best time: Late April to June</p></div>
+</article>
+<article class="sp" id="nuthatch">
+  <div class="sp-fig"><ul class="l"><li class="n l">Climbs down trees head-first</li><li class="n l">Blue-grey back, orange-buff front</li></ul><img src="img/wl/nuthatch.jpg" alt="Drawing of a nuthatch" loading="lazy"><ul class="r"><li class="n r">Plasters mud round its nest hole to make it smaller</li><li class="n r">Loud, ringing “dwip” call</li></ul></div>
+  <div class="sp-card"><h3>Nuthatch</h3><p class="e-p">A small, busy bird of the old trees, recorded around the house every year from 2020 to 2022. It is the bird you see walking head-first down a trunk, and in spring it plasters mud around an old woodpecker hole until only it can fit through.</p><p class="e-k">Best time: All year. Loudest in early spring</p></div>
 </article>
 <article class="sp" id="silverwashed">
   <div class="sp-fig"><ul class="l"><li class="n l">Britain’s largest fritillary</li><li class="n l">Loves bramble flowers in sunny clearings</li></ul><img src="img/wl/silverwashed.jpg" alt="Drawing of a silver-washed fritillary" loading="lazy"><ul class="r"><li class="n r">Silvery streaks under the back wings</li><li class="n r">Caterpillars feed on violets</li></ul></div>
-  <div class="sp-card"><h3>Silver-washed fritillary</h3><p>A big orange butterfly that glides through sunny gaps in the oak woods in high summer. It lays its eggs in the bark of trees near patches of woodland violets, which its caterpillars eat. More sunlit clearings would mean more of them.</p><span class="when">Best time: July and August</span></div>
+  <div class="sp-card"><h3>Silver-washed fritillary</h3><p class="e-p">A big orange butterfly that glides through sunny gaps in the oak woods in high summer. It has been recorded in the woods close to the house and is common in the woods along the hill. More sunlit clearings would mean more of them.</p><p class="e-k">Best time: July and August</p></div>
 </article>
 </section>
-<section class="wl-sec" id="river"><header><p class="kicker">Wildlife</p><h2>The river and the lakes</h2></header>
-<article class="sp" id="otter">
-  <div class="sp-fig"><ul class="l"><li class="n l">Thick tail works as a rudder</li><li class="n l">Out mostly at dawn and dusk</li></ul><img src="img/wl/otter.jpg" alt="Drawing of a otter" loading="lazy"><ul class="r"><li class="n r">Whiskers find fish in murky water</li><li class="n r">Webbed feet for swimming</li></ul></div>
-  <div class="sp-card"><h3>Otter</h3><p>Otters swim in the river at the foot of the hill, one of the reasons it is protected. Night cameras at a nature reserve along the valley film them often. In daylight look for their tracks in the mud: five toes, with a smudge of web between.</p><span class="when">Best time: Dawn or dusk, all year</span></div>
+<section class="wl-sec" id="fields"><header><p class="e-k">Wildlife</p><h2 class="e-h">Fields and open sky.</h2></header>
+<article class="sp" id="buzzard">
+  <div class="sp-fig"><ul class="l"><li class="n l">Britain’s most common bird of prey</li><li class="n l">Broad wings held in a shallow V</li></ul><img src="img/wl/buzzard.jpg" alt="Drawing of a buzzard" loading="lazy"><ul class="r"><li class="n r">Listen for a mewing “pee-yow” call</li><li class="n r">Often sits on fence posts watching the grass</li></ul></div>
+  <div class="sp-card"><h3>Buzzard</h3><p class="e-p">The bird of prey recorded most often around the house. On warm days buzzards circle over the fields and the wood’s edge, and children usually hear one first: a high, cat-like mewing from somewhere up in the sky.</p><p class="e-k">Best time: All year. Spring for the display flights</p></div>
 </article>
-<article class="sp" id="kingfisher">
-  <div class="sp-fig"><ul class="l"><li class="n l">Dives head-first for small fish</li><li class="n l">Electric blue above, orange below</li></ul><img src="img/wl/kingfisher.jpg" alt="Drawing of a kingfisher" loading="lazy"><ul class="r"><li class="n r">Nests at the end of a tunnel in a sandy bank</li><li class="n r">Often seen only as a blue flash</li></ul></div>
-  <div class="sp-card"><h3>Kingfisher</h3><p>A flash of blue low over the water is usually all you get. Kingfishers live along the river and the lakes of the valley all year, and a nature reserve nearby has built them a sandy bank to nest in.</p><span class="when">Best time: All year. Easiest in winter</span></div>
+<article class="sp" id="kite">
+  <div class="sp-fig"><ul class="l"><li class="n l">Long forked tail it twists to steer</li><li class="n l">Pale patches under each wing</li></ul><img src="img/wl/redkite.jpg" alt="Drawing of a red kite" loading="lazy"><ul class="r"><li class="n r">Once almost gone from England</li><li class="n r">Mostly eats scraps and worms</li></ul></div>
+  <div class="sp-card"><h3>Red kite</h3><p class="e-p">Red kites were almost wiped out in England a century ago and were brought back from 1989. Now they drift over the estate again, recorded here in 2020 and 2022. Look for the forked tail, twisting like a rudder.</p><p class="e-k">Best time: All year</p></div>
 </article>
-<article class="sp" id="salmon">
-  <div class="sp-fig"><ul class="l"><li class="n l">Born in river gravel, grows up at sea</li><li class="n l">Comes home to the river it was born in</li></ul><img src="img/wl/salmon.jpg" alt="Drawing of a atlantic salmon" loading="lazy"><ul class="r"><li class="n r">Can leap weirs and small waterfalls</li><li class="n r">Silver at sea, darker when it spawns</li></ul></div>
-  <div class="sp-card"><h3>Atlantic salmon</h3><p>Salmon swim all the way from the Atlantic to lay their eggs in this river. Old weirs blocked them for years; fish passes built since 2003 have opened the way again. They are struggling, which is why the river needs careful neighbours.</p><span class="when">Best time: Autumn and winter, when they run</span></div>
+<article class="sp" id="raven">
+  <div class="sp-fig"><ul class="l"><li class="n l">The largest crow in the world</li><li class="n l">Deep, croaking “pruk” call</li></ul><img src="img/wl/raven.jpg" alt="Drawing of a raven" loading="lazy"><ul class="r"><li class="n r">Wedge-shaped tail in flight</li><li class="n r">Pairs tumble and roll in the air</li></ul></div>
+  <div class="sp-card"><h3>Raven</h3><p class="e-p">Ravens are one of the birds most often recorded around the house. As big as a buzzard and all black, they call with a deep croak, and in late winter pairs show off by rolling over in mid-air.</p><p class="e-k">Best time: All year. Display flights in late winter</p></div>
 </article>
-<article class="sp" id="osprey">
-  <div class="sp-fig"><ul class="l"><li class="n l">Dives feet-first to catch fish</li><li class="n l">White underneath, dark brown above</li></ul><img src="img/wl/osprey.jpg" alt="Drawing of a osprey" loading="lazy"><ul class="r"><li class="n r">Spends the winter in West Africa</li><li class="n r">Carries fish head-first, like a torpedo</li></ul></div>
-  <div class="sp-card"><h3>Osprey</h3><p>A fish-catching eagle that passes over the lakes of the valley every year, on its way north in spring and south again in late summer. Look for a big pale bird hovering over the water, then a crash and a fish in its claws.</p><span class="when">Best time: April, and August to September</span></div>
+<article class="sp" id="greenwoodpecker">
+  <div class="sp-fig"><ul class="l"><li class="n l">Laughing call: its old name is the yaffle</li><li class="n l">Feeds on ants on the ground</li></ul><img src="img/wl/greenwoodpecker.jpg" alt="Drawing of a green woodpecker" loading="lazy"><ul class="r"><li class="n r">Green back and a red cap</li><li class="n r">Tongue so long it wraps round its skull</li></ul></div>
+  <div class="sp-card"><h3>Green woodpecker</h3><p class="e-p">You will hear it laughing across the fields long before you see it. Recorded around the house every year from 2020 to 2023, it hops on short grass by the wood’s edge, licking up ants with a very long, sticky tongue.</p><p class="e-k">Best time: All year. Spring for the laughing call</p></div>
 </article>
-</section>
-<section class="wl-sec" id="orchards"><header><p class="kicker">Wildlife</p><h2>Orchards and meadows</h2></header>
-<article class="sp" id="mistletoe">
-  <div class="sp-fig"><ul class="l"><li class="n l">The county’s own flower</li><li class="n l">Grows high on the branches of old apple trees</li></ul><img src="img/wl/mistletoe.jpg" alt="Drawing of a mistletoe" loading="lazy"><ul class="r"><li class="n r">Its seeds are spread by birds</li><li class="n r">White berries in winter</li></ul></div>
-  <div class="sp-card"><h3>Mistletoe</h3><p>Old orchards on the lower slopes of the hill are heavy with it. Those orchards are protected too: their old trees hold rare beetles that live in dead wood, including one that lives only on mistletoe and was found in Britain only recently.</p><span class="when">Best time: November to March</span></div>
-</article>
-<article class="sp" id="fritillary">
-  <div class="sp-fig"><ul class="l"><li class="n l">Chequered purple, sometimes white</li><li class="n l">One nodding bell on each stem</li></ul><img src="img/wl/fritillary.jpg" alt="Drawing of a snake’s-head fritillary" loading="lazy"><ul class="r"><li class="n r">Grows in damp meadows that flood in winter</li><li class="n r">Meadows cut for hay the old way</li></ul></div>
-  <div class="sp-card"><h3>Snake’s-head fritillary</h3><p>Downstream on the same river, old hay meadows hold more than 1,500 of these strange chequered flowers, one of the few wild populations left in the UK. They only survive where meadows are cut late and left alone in spring.</p><span class="when">Best time: April</span></div>
+<article class="sp" id="hare">
+  <div class="sp-fig"><ul class="l"><li class="n l">Can run at about 45 miles an hour</li><li class="n l">Long ears with black tips</li></ul><img src="img/wl/hare.jpg" alt="Drawing of a brown hare" loading="lazy"><ul class="r"><li class="n r">Lives above ground in a shallow dip called a form</li><li class="n r">Spring “boxing” is usually a female saying no</li></ul></div>
+  <div class="sp-card"><h3>Brown hare</h3><p class="e-p">Hares have been recorded in the fields here over many years, most recently in 2017. They don’t dig burrows: they lie flat in a shallow dip in the grass and trust their speed. Early on a spring morning you may see them chasing and boxing.</p><p class="e-k">Best time: March and April, early morning</p></div>
 </article>
 </section>
 <section class="wl-keep">
   <div class="in">
-    <p class="kicker">Looked after, not just looked at</p>
-    <h2>Protected is not the same as healthy.</h2>
-    <p>Much of this is protected by law. The woods on the hill and the river below are Sites of Special Scientific Interest, and the river is part of a Special Area of Conservation. Dormice, otters and bats are protected species.</p>
-    <p>But Natural England, which checks these places, does not rate them as well. The river carries too much phosphate, most of it washed off farmland, and its salmon are struggling.</p>
+    <p class="e-k">Looked after, not just looked at</p>
+    <h2 class="e-h">Protected is not the same as healthy.</h2>
+    <p class="e-p">The ancient wood beside the house is a Site of Special Scientific Interest, protected by law. But Natural England, which checks these places, does not rate it as healthy. Neither does it rate the oak woods further along the hill, or the protected river that the rain from these fields runs down to, which carries too much phosphate, most of it washed off farmland.</p>
     <div class="stat">
-      <div><b>The hill’s oak woods</b><span>Rated “unfavourable, declining” by Natural England.</span></div>
-      <div><b>The neighbouring lime wood</b><span>Rated “unfavourable, no change”.</span></div>
-      <div><b>The river</b><span>Rated “unfavourable, declining”, confirmed again in July 2026.</span></div>
+      <div><b>The ancient wood by the house</b><span>Rated “unfavourable, no change”.</span></div>
+      <div><b>The oak woods along the hill</b><span>Next door. Rated “unfavourable, declining”.</span></div>
+      <div><b>The river the land drains to</b><span>Rated “unfavourable, declining”, confirmed again in July 2026.</span></div>
     </div>
-    <p>That is the honest starting point. It is also why a place like this needs keepers who will stay for generations.</p>
+    <p class="e-p">That is the honest starting point. It is also why a place like this needs keepers who will stay for generations.</p>
   </div>
 </section>
 <section class="wl-plan">
-  <p class="kicker">How we hope to keep it <span class="tbc">plan, to confirm</span></p>
-  <h2>Count it, care for it, and tell you every year.</h2>
-  <p class="lede">The estates people trust are the ones that publish real numbers. This is what careful keeping could look like here. None of it is promised until it is agreed with Natural England and the charities below.</p>
+  <p class="e-k">How we hope to keep it <span class="tbc">plan, to confirm</span></p>
+  <h2 class="e-h">Count it, care for it, and tell you every year.</h2>
+  <p class="e-p">The estates people trust are the ones that publish real numbers. This is what careful keeping could look like here. None of it is promised until it is agreed with Natural England and the charities below.</p>
   <ol>
     <li><div><b>Count what is here, and publish it.</b><span>A proper wildlife count with local recorders before anything changes, then the same count every year, shared with every family.</span></div></li>
-    <li><div><b>Bring the woods back to health.</b><span>Work with Natural England to move the hill’s woods from “declining” to “recovering”: sunny rides and clearings, old trees left standing, slow removal of planted conifers.</span></div></li>
-    <li><div><b>Give the river room.</b><span>Wide wild strips along the bank, no fertiliser near the water, and fewer nutrients leaving our own fields.</span></div></li>
-    <li><div><b>Keep the old orchards.</b><span>Look after the old apple trees and their mistletoe, and plant new orchards of local varieties.</span></div></li>
-    <li><div><b>Build gently.</b><span>Surveys for bats and dormice before any repair to an old building or hedge, and the licences the law requires.</span></div></li>
+    <li><div><b>Bring the ancient wood back to health.</b><span>Work with Natural England to move it from “no change” to “recovering”: sunny rides and clearings, old trees and pollards cared for, slow removal of planted conifers.</span></div></li>
+    <li><div><b>Look after the water.</b><span>No fertiliser near streams and ditches, wild margins along the hedges, and fewer nutrients leaving our fields for the river.</span></div></li>
+    <li><div><b>Nest boxes for the flycatchers.</b><span>Boxes in the old oaks for pied flycatchers and other hole-nesting birds, checked each spring by trained volunteers and the children.</span></div></li>
+    <li><div><b>Build gently.</b><span>Surveys for bats and nesting birds before any repair to an old building, tree or hedge, and the licences the law requires.</span></div></li>
   </ol>
 </section>
 <section class="wl-who">
-  <h2>Who we would like to work with</h2>
-  <p class="lede">The people who already know this land best. These are hopes, not agreements: we have not spoken to them yet.</p>
+  <h2 class="e-h">Who we would like to work with.</h2>
+  <p class="e-p">The people who already know this land best. These are hopes, not agreements: we have not spoken to them yet.</p>
   <ul>
-    <li><b>The county Wildlife Trust</b><span>Already looks after nature reserves on this hill and along this river.</span></li>
-    <li><b>People’s Trust for Endangered Species</b><span>Runs the national count of hazel dormice, with nest boxes checked by trained volunteers.</span></li>
-    <li><b>The county bird club</b><span>Has kept the county’s bird records since 1950.</span></li>
-    <li><b>The county mammal and bat groups</b><span>Survey bats and other mammals across the county.</span></li>
-    <li><b>The county biological records centre</b><span>Holds more than 900,000 wildlife records for the county.</span></li>
+    <li><b>The county wildlife trust</b><span>Already looks after the country park on the same hill.</span></li>
+    <li><b>Natural England</b><span>Checks the ancient wood and advises on how to bring it back to health.</span></li>
+    <li><b>The county bird club</b><span>Has kept the local bird records for more than seventy years.</span></li>
+    <li><b>Local mammal and bat groups</b><span>Survey bats, deer and other mammals across the county.</span></li>
+    <li><b>The county wildlife records centre</b><span>Holds more than 900,000 wildlife records for the county.</span></li>
     <li><b>A farmer-led river recovery plan</b><span>Local farmers and charities planning wetlands, hedges and riverside meadows for the next 30 years.</span></li>
   </ul>
 </section>
 <section class="wl-end">
-  <h2>Woods, river and wildlife, kept for your children’s children.</h2>
+  <h2 class="e-h">Woods, fields and wildlife, kept for your children’s children.</h2>
   <div class="acts"><a class="btn" href="join.html">Register your family</a></div>
 </section>
-<p class="wl-src">Sources: Natural England site citations and condition records for the woods and river (2026); the county Wildlife Trust; Natural England river catchment assessment, 7 July 2026; Plantlife county flowers; People’s Trust for Endangered Species. Full source list in the preview notes.</p>
+<p class="wl-src small">Sources: Natural England site citation and condition records (2026); Natural England river catchment assessment, 7 July 2026; species records on the estate from the National Biodiversity Network Atlas (NBN Atlas), checked 10 December 2026.</p>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('.pin'),h=document.querySelector('.zh');if(!p||!h)return;const t=()=>p.classList.toggle('show',scrollY>h.offsetTop+h.offsetHeight*.8);addEventListener('scroll',t,{passive:true});t();setTimeout(t,50)});{const f=document.querySelector('.zh');if(f){const im=[...f.querySelectorAll('.zh-slides img')],d=[...f.querySelectorAll('.zh-dots i')],l=f.querySelector('.zh-l');let i=0;
+const go=n=>{im.forEach(x=>x.classList.remove('was'));im[i].classList.remove('on');im[i].classList.add('was');d[i].classList.remove('on');i=n;im[i].style.animation='none';void im[i].offsetWidth;im[i].style.animation='';im[i].classList.add('on');d[i].classList.add('on');l.textContent=im[i].dataset.l};
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>go((i+1)%im.length),7000);
+d.forEach((x,n)=>x.addEventListener('click',()=>go(n)))}}
+
+</script>
 </main>
 <footer class="foot"><div class="in">
 <a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-chalk.png" alt=""><span class="word">Blythemere</span></a>
