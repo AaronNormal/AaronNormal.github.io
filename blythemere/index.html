@@ -300,25 +300,17 @@ body.z .top .menu nav a[href="join.html"]{color:var(--claret)}
 </style>
 
 
-<section class="full zh" aria-label="Welcome to Blythemere">
-  <div class="zh-slides" aria-hidden="true">
-    <img class="on" src="img/c-lawn.jpg" alt="" fetchpriority="high" data-l="An autumn walk on the estate">
-    <img src="img/b-lamb-mix.jpg" alt="" loading="lazy" data-l="Lambing in the spring">
-    <img src="img/c-fair-mix.jpg" alt="" loading="lazy" data-l="The summer fair">
-    <img src="img/s-cloister.jpg" alt="" loading="lazy" data-l="The cloister garden">
-    <img src="img/s-shop.jpg" alt="" loading="lazy" data-l="The farm shop">
-    <img src="img/f-1.jpg" alt="" loading="lazy" data-l="A frosty morning under the old oaks">
-    <img src="img/e-xmas-mix.jpg" alt="" loading="lazy" data-l="Christmas at the house">
-    <img src="img/s-pub-fixed.jpg" alt="" loading="lazy" data-l="By the fire at the inn">
-  </div>
+<style>/*hs 18 Dec: one still, no slideshow controls*/body .zh.hs .zh-slides img{animation:none!important;transform:none;opacity:1}body .zh.hs .zh-bar{justify-content:center}body .zh.hs5 .zh-down{animation:zh-nudge 2.4s ease-in-out 1.2s 4}body .zh.hs5 .zh-btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 30px;margin-top:6px;background:#F3EFE6;color:#1D3028;font:600 15px/1 "Source Sans 3",system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.18),0 8px 24px rgba(0,0,0,.22);transition:background .2s,transform .2s}body .zh.hs5 .zh-btn:hover{background:#fff;transform:translateY(-1px)}body .zh.hs5 .zh-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}body .zh.hs5 .zh-note{margin-top:-10px;font:400 13px/1.3 "Source Sans 3",system-ui,sans-serif;color:rgba(255,255,255,.82);text-shadow:0 1px 8px rgba(0,0,0,.5)}@media(max-width:960px){body .zh.hs .zh-mid{place-items:start center;padding:24svh 0 0}body .zh.hs::after{background:linear-gradient(rgba(8,14,11,.78),rgba(8,14,11,.55) 22%,rgba(8,14,11,.35) 48%,rgba(8,14,11,0) 62%,rgba(8,14,11,0) 85%,rgba(8,14,11,.45))}}body .zh.hs5 .zh-btn{min-height:44px;padding:0 22px;font-weight:500;font-size:14.5px;letter-spacing:.02em;box-shadow:0 1px 2px rgba(0,0,0,.14),0 6px 18px rgba(0,0,0,.16)}body .zh.hs5 .zh-note{color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.5),0 0 12px rgba(0,0,0,.55)}</style>
+<section class="full zh hs hs5" aria-label="Welcome to Blythemere">
+  <div class="zh-slides"><img class="on" src="img/c-lawn-away-g.jpg" alt="A family walking away across the park towards the old house in autumn" fetchpriority="high"></div>
   <div class="zh-mid"><div class="zh-cta">
-    <p class="zh-fact">A private 1,468-acre English estate</p>
+    <p class="zh-fact">A private English estate</p>
     <h1>Welcome to Blythemere.</h1>
     <p class="zh-sub">A traditional piece of England kept for your family, and shared with the families who care for it as you do.</p>
-    <a class="zh-link" href="join.html">Register your family</a>
+    <a class="zh-btn" href="join.html">Register your family</a><span class="zh-note">Nothing to pay today</span>
   </div></div>
-  <div class="zh-bar"><span class="zh-l">An autumn walk on the estate</span><button class="zh-down" type="button" aria-label="Scroll down"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l7 7 7-7"/></svg></button><span class="zh-row"><span class="zh-dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><button class="zh-pause" type="button" aria-pressed="false">Pause</button></span></div>
-  <span class="cap">AI pictures</span>
+  <div class="zh-bar"><button class="zh-down" type="button" aria-label="Scroll down"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l7 7 7-7"/></svg></button></div>
+  <span class="cap">Artist’s impression</span>
 </section>
 
 <section class="uE" aria-label="What is on the estate">
@@ -506,10 +498,7 @@ if(f&&cta&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   f.style.transform=`translate(${sway}px,${top}px) rotate(${pr>=1?0:rot}deg)`};
  addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);tick()}}
 {const t=document.getElementById('d-track');document.querySelectorAll('.d-arrows button').forEach(b=>b.addEventListener('click',()=>{const f=t.querySelector('figure');t.scrollBy({left:(+b.dataset.d)*(f.offsetWidth+24),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}))}
-window.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('.pin'),h=document.querySelector('.zh');if(!p||!h)return;const t=()=>p.classList.toggle('show',scrollY>h.offsetTop+h.offsetHeight*.8);addEventListener('scroll',t,{passive:true});t();setTimeout(t,50)});{const f=document.querySelector('.zh');if(f){const im=[...f.querySelectorAll('.zh-slides img')],d=[...f.querySelectorAll('.zh-dots i')],l=f.querySelector('.zh-l');let i=0;
-const go=n=>{im.forEach(x=>x.classList.remove('was'));im[i].classList.remove('on');im[i].classList.add('was');d[i].classList.remove('on');i=n;im[i].style.animation='none';void im[i].offsetWidth;im[i].style.animation='';im[i].classList.add('on');d[i].classList.add('on');l.textContent=im[i].dataset.l};
-const pb=f.querySelector('.zh-pause');let paused=false,hold=false;const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;if(rm){paused=true;pb.textContent='Play';pb.setAttribute('aria-pressed','true')}setInterval(()=>{if(!paused&&!hold)go((i+1)%im.length)},8000);pb.addEventListener('click',()=>{paused=!paused;pb.textContent=paused?'Play':'Pause';pb.setAttribute('aria-pressed',String(paused));f.classList.toggle('zh-held',paused)});if(matchMedia('(hover:hover)').matches){f.addEventListener('mouseenter',()=>{hold=true});f.addEventListener('mouseleave',()=>{hold=false});}f.addEventListener('focusin',()=>{hold=true});f.addEventListener('focusout',()=>{hold=false});
-d.forEach((x,n)=>x.addEventListener('click',()=>go(n)));const dn=f.querySelector('.zh-down');if(dn)dn.addEventListener('click',()=>{const nx=f.nextElementSibling;if(nx)nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}
+window.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('.pin'),h=document.querySelector('.zh');if(!p||!h)return;const t=()=>p.classList.toggle('show',scrollY>h.offsetTop+h.offsetHeight*.8);addEventListener('scroll',t,{passive:true});t();setTimeout(t,50)});{const f=document.querySelector('.zh');if(f){const dn=f.querySelector('.zh-down');if(dn)dn.addEventListener('click',()=>{const nx=f.nextElementSibling;if(nx)nx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}}
 document.addEventListener('click',e=>{document.querySelectorAll('details.menu[open]').forEach(m=>{if(!m.contains(e.target))m.removeAttribute('open')})});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.menu[open]').forEach(m=>{m.removeAttribute('open');m.querySelector('summary').focus()})});
 </script>
 </main>
