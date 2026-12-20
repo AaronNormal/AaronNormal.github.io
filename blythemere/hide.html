@@ -31,7 +31,7 @@
     <div class="tier main">
       <p class="flag">Most families</p>
       <h3>Keeper Hide</h3>
-      <p class="who">For a family: two adults and everyone under 18. <span class="tbc">to confirm</span></p>
+      <p class="who">For a family: two adults and everyone under 18.</p>
       <div class="amt">£1,320</div>
       <p class="or">or 6 interest-free payments of £220</p>
       <p class="yr">Then £180 a year from July 2029</p>
@@ -41,7 +41,7 @@
     <div class="tier">
       <p class="flag"></p>
       <h3>Household Hide</h3>
-      <p class="who">For a bigger household, with more adults on one Hide. <span class="tbc">detail to confirm</span></p>
+      <p class="who">For a bigger household, with more adults on one Hide.</p>
       <div class="amt">£1,320</div>
       <p class="or">or 6 interest-free payments of £220</p>
       <p class="yr">Then £270 a year from July 2029</p>
@@ -70,7 +70,7 @@
       <li><div><b>1,468 acres</b><span>Parkland, farmland and the woods, all year, dawn to dusk, with waymarked walks of one, three and six miles. The working farmyard and the tenanted fields stay private.</span></div></li>
       <li><div><b>Gardens, cloisters and chapel</b><span>The manor gardens and the old chapel, kept for holders.</span></div></li>
       <li><div><b>The village</b><span>A green for picnics and games, a woodland play village in the trees, and the farm park and its animals.</span></div></li>
-      <li><div><b>Everyone under 18 free</b><span>Children and grandchildren come with you, every visit. Adult guests by day ticket, <span class="tbc">£24, to confirm</span>.</span></div></li>
+      <li><div><b>Everyone under 18 free</b><span>Children and grandchildren come with you, every visit. Adult guests by day ticket.</span></div></li>
       <li><div><b>First call on the estate year</b><span>Easter, the summer fair, Bonfire Night and Christmas.</span></div></li>
       <li><div><b>Plots and stays</b><span>First call on a growing plot, and on rooms at the Lucky Pheasant.</span></div></li>
       <li><div><b>Passing it on</b><span>Hand your Hide to someone in your family.</span></div></li>
@@ -106,8 +106,8 @@
   <h2>Questions families ask</h2>
   <div class="faq">
     <details><summary>When can we first visit?</summary><div><p>July 2029, when the estate opens. Blythemere doesn’t own the estate yet, so there are no visits or events there before then. We’ll share progress, photos and plans as it happens.</p></div></details>
-    <details><summary>Who counts as my family?</summary><div><p>A Keeper Hide covers two adults and everyone under 18 in the family, including grandchildren. A Household Hide adds more adults. <span class="tbc">The exact rules will be in the Holders’ Charter.</span></p></div></details>
-    <details><summary>What if we stop paying the yearly fee?</summary><div><p>Your Hide pauses until you pick it up again. <span class="tbc">Terms to confirm in the Holders’ Charter.</span></p></div></details>
+    <details><summary>Who counts as my family?</summary><div><p>A Keeper Hide covers two adults and everyone under 18 in the family, including grandchildren. A Household Hide adds more adults. The exact rules will be in the Holders’ Charter.</p></div></details>
+    <details><summary>What if we stop paying the yearly fee?</summary><div><p>Your Hide pauses until you pick it up again. The terms will be set out in the Holders’ Charter.</p></div></details>
     <details><summary>Can I leave later and get money back?</summary><div><p>The leaving terms are set out on <a class="text-link" href="money.html">Your money</a>, so you can read them before you register.</p></div></details>
   </div>
   <div class="acts" style="margin-top:40px"><a class="btn" href="join.html">Register your family</a><span class="small">Nothing to pay today.</span></div>
@@ -117,10 +117,16 @@
 <a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-chalk.png" alt=""><span class="word">Blythemere</span></a>
 <p class="motto">England, at its heart.</p>
 <p class="where">Enrolment opens October 2027. Opening July 2029.</p>
-<ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="estate.html">Estate map</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="join.html">Register your family</a></li><li>Holders’ Charter <span class="tbc">to come</span></li><li>Terms and privacy <span class="tbc">to come</span></li></ul>
+<ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="estate.html">Estate map</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="join.html">Register your family</a></li></ul>
 <p class="credits">Landscape photographs: Philip Halling via Geograph, licensed CC BY-SA 2.0. The estate, the families and the inn are AI pictures standing in until our own photographs are taken.</p>
 </div></footer>
 <a class="pin" href="join.html">Register your family</a>
 <script>{const p=document.querySelector('.pin'),h=document.querySelector('.hero,.head,.pagehead');if(p&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>p.classList.toggle('show',!e[0].isIntersecting)).observe(h)}else if(p)p.classList.add('show')}</script>
 
-</body></html>
+<style id="fixes-20dec-pages">
+/* Approved by Aaron, 20 Dec 2026 */
+/* footer links easier to tap */
+html body .foot ul{row-gap:0}html body .foot li{display:flex;align-items:center;min-height:44px}html body .foot li a{display:flex;align-items:center;min-height:44px}
+/* phones: the Register bar no longer covers the photo credit at the bottom */
+@media(max-width:860px){html body:has(.pin.show) .foot{padding-bottom:88px}}
+</style></body></html>

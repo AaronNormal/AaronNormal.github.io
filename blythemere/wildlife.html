@@ -457,7 +457,6 @@ body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:v
   </div>
 </section>
 <section class="wl-plan">
-  <p class="tbc">Plan, to confirm</p>
   <h2 class="e-h">Count it, care for it, and tell you every year.</h2>
   <p class="e-p">The estates people trust are the ones that publish real numbers. This is what careful keeping could look like here. None of it is promised until it is agreed with Natural England and the charities below.</p>
   <ol>
@@ -490,10 +489,16 @@ d.forEach((x,n)=>x.addEventListener('click',()=>go(n)))}}
 <a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-chalk.png" alt=""><span class="word">Blythemere</span></a>
 <p class="motto">England, at its heart.</p>
 <p class="where">Enrolment opens October 2027. Opening July 2029.</p>
-<ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="estate.html">Estate map</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="join.html">Register your family</a></li><li>Holders’ Charter <span class="tbc">to come</span></li><li>Terms and privacy <span class="tbc">to come</span></li></ul>
+<ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="estate.html">Estate map</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="join.html">Register your family</a></li></ul>
 <p class="credits">Landscape photographs: Philip Halling via Geograph, licensed CC BY-SA 2.0. The estate, the families and the inn are AI pictures standing in until our own photographs are taken.</p>
 </div></footer>
 <a class="pin" href="join.html">Register your family</a>
 <script>{const p=document.querySelector('.pin'),h=document.querySelector('.hero,.head,.pagehead');if(p&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>p.classList.toggle('show',!e[0].isIntersecting)).observe(h)}else if(p)p.classList.add('show')}</script>
 
-</body></html>
+<style id="fixes-20dec-pages">
+/* Approved by Aaron, 20 Dec 2026 */
+/* footer links easier to tap */
+html body .foot ul{row-gap:0}html body .foot li{display:flex;align-items:center;min-height:44px}html body .foot li a{display:flex;align-items:center;min-height:44px}
+/* phones: the Register bar no longer covers the photo credit at the bottom */
+@media(max-width:860px){html body:has(.pin.show) .foot{padding-bottom:88px}}
+</style></body></html>
