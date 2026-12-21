@@ -22,7 +22,7 @@
 
   <section data-step="1">
 <!-- card:4 start -->
-    <div class="f21-why"><b>Register free. Hold your family’s place.</b><p>Registered families hear first when enrolment opens in October 2027, before anyone else. You hold a founding family place, and get a short letter when there’s real news: the purchase, the plans, first photographs.</p></div>
+    <div class="f21-why"><b>Register your family. Nothing to pay yet.</b><p>Registered families hear first when enrolment opens in October 2027, before anyone else. You hold a founding family place, and get a short letter when there’s real news: the purchase, the plans, first photographs.</p></div>
     <!-- card:4 end -->
     <p class="step-no">Question 1 of 3</p>
     <h1>Who would come with you?</h1>
@@ -120,7 +120,7 @@
   const fam=()=>{const v=(regForm.elements.name.value||'').trim().split(/\s+/).pop();const t=v?'the '+v.charAt(0).toUpperCase()+v.slice(1)+' family':'your family';hcFam.textContent=t;finFam.textContent=t};
   regForm.elements.name.addEventListener('input',fam);
   /* card:1 start */famWhen.textContent=new Date().toLocaleDateString('en-GB',{month:'long',year:'numeric'});/* card:1 end */
-  shareBtn.addEventListener('click',async()=>{const u=location.href.split('?')[0].replace('join.html','index.html');try{if(navigator.share){await navigator.share({title:'Blythemere',text:'Hold your family’s place at Blythemere. Registering is free.',url:u})}else{await navigator.clipboard.writeText(u);shareBtn.textContent='Link copied'}}catch(e){}});
+  shareBtn.addEventListener('click',async()=>{const u=location.href.split('?')[0].replace('join.html','index.html');try{if(navigator.share){await navigator.share({title:'Blythemere',text:'Register your family for Blythemere. Nothing to pay yet.',url:u})}else{await navigator.clipboard.writeText(u);shareBtn.textContent='Link copied'}}catch(e){}});
   const pre=new URLSearchParams(location.search).get('hide');
   root.addEventListener('click',e=>{
     const o=e.target.closest('.opt');
