@@ -6,6 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Concept: Blake Dental homepage redesign</title>
 <meta name="description" content="Blake Dental on Maldon Road, Witham. Family, implant and cosmetic dentistry with published prices. Rated 4.8 from 471 Google reviews.">
+<link rel="icon" href="img/favicon.png">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Concept: Blake Dental homepage redesign">
+<meta property="og:description" content="Family, implant and cosmetic dentistry on Maldon Road, Witham, with published prices.">
 <style>
   :root {
     --ink: #1C1F1D;
@@ -23,9 +28,12 @@
   @media (min-width: 900px) { :root { --pad: 40px; --gap: 144px; } }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (max-width: 899px) { html { scroll-padding-bottom: 96px; } }
   body { margin: 0; font-family: var(--sans); font-size: 17px; line-height: 1.5; letter-spacing: -0.01em; color: var(--ink); background: #fff; -webkit-font-smoothing: antialiased; }
   img { display: block; max-width: 100%; }
   a { color: inherit; }
+  .skip { position: absolute; left: 12px; top: -80px; z-index: 40; padding: 12px 18px; border-radius: 12px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+  .skip:focus { top: 12px; }
   :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
   h1, h2, h3, p { margin: 0; }
   .wrap { width: min(1120px, 100% - 2 * var(--pad)); margin: 0 auto; }
@@ -57,9 +65,10 @@
   .nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.9); -webkit-backdrop-filter: saturate(180%) blur(16px); backdrop-filter: saturate(180%) blur(16px); border-bottom: 1px solid transparent; transition: border-color .2s ease; }
   .nav.scrolled { border-bottom-color: var(--line); }
   .nav .wrap { display: flex; align-items: center; height: 72px; gap: 32px; }
+  .nav .logo { display: inline-flex; align-items: center; min-height: 44px; }
   .nav .logo img { height: 34px; width: auto; }
   .nav ul { display: none; list-style: none; margin: 0 0 0 16px; padding: 0; gap: 32px; font-size: 15px; }
-  .nav ul a { text-decoration: none; color: var(--ink-2); }
+  .nav ul a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--ink-2); }
   .nav ul a:hover { color: var(--ink); }
   .nav-r { margin-left: auto; display: flex; align-items: center; gap: 24px; }
   .nav .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
@@ -77,7 +86,8 @@
   .hero .lede b { color: var(--ink); font-weight: 500; white-space: nowrap; }
   .hero .lede { margin: 24px auto 0; max-width: 46ch; text-wrap: balance; }
   .hero .actions { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-  .hero .meta { margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; font-size: 15px; color: var(--ink-2); }
+  .hero .meta { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; font-size: 15px; color: var(--ink-2); }
+  .hero .meta a { display: inline-block; padding: 11px 0; }
   .hero .meta b { color: var(--ink); font-weight: 600; }
   .open-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 6px; transform: translateY(-1px); }
   .open-dot.closed { background: #A5A9A6; }
@@ -100,27 +110,26 @@
   @media (min-width: 900px) { .hero { padding-top: 72px; } .hero-photo { width: min(1200px, 100% - 2 * var(--pad)); margin: 64px auto 0; aspect-ratio: 16 / 9; height: auto; border-radius: 24px; } .hero-photo img { object-position: 50% 30%; } }
 
   /* Reviews */
-  @media (prefers-reduced-motion: reduce) { .track { animation: none; } .rowwrap { overflow-x: auto; -webkit-mask-image: none; mask-image: none; } .track [aria-hidden="true"] { display: none; } }
   .rev-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; }
   .rev-head h2 { max-width: 18ch; }
   @media (min-width: 900px) { .rev-head h2 { max-width: none; } }
   .rate { display: flex; align-items: center; gap: 10px; font-size: 17px; color: var(--ink); }
   .rate b { color: var(--ink); font-weight: 600; }
-  .gold, .rate b.gold { color: #A86A12; }
+  .gold, .rate b.gold { color: #986010; }
   .rate { flex-wrap: wrap; row-gap: 6px; }
   .rate svg { flex: none; }
   .rev-head h2 { text-wrap: balance; }
   .big-stars { color: #C2861F; font-size: 26px; letter-spacing: 2px; line-height: 1; }
-  .rowwrap { margin-top: 40px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
-  .track { display: flex; gap: 16px; width: max-content; margin-left: var(--pad); padding: 4px 0 12px; animation: roll 60s linear infinite; }
-  .rowwrap:hover .track, .rowwrap:focus-within .track { animation-play-state: paused; }
-  @keyframes roll { to { transform: translateX(calc(-50% - 8px)); } }
-  .rv { width: 300px; flex: none; background: var(--mist); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
+  .rnd { width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; background: var(--mist); color: var(--ink); cursor: pointer; }
+  .rnd:hover { background: #E8EAE7; }
+  .rnd:disabled { color: #A5A9A6; cursor: default; background: var(--mist); }
+  .rnd[hidden] { display: none; }
+  .rv { background: var(--mist); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 14px; }
   .rv .src { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-3); }
   .rv p { font-size: 17px; line-height: 1.5; }
   .rv footer { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--ink-3); }
   .rv footer b { color: var(--ink); font-weight: 500; }
-  .kick { margin-top: 56px; text-align: center; font-size: 13px; color: var(--ink-3); }
+  .kick { margin-top: 16px; text-align: center; font-size: 13px; color: var(--ink-3); }
   .badges { list-style: none; margin: 24px auto 0; padding: 0; max-width: 880px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
   .badges figure { margin: 0; display: grid; justify-items: center; gap: 12px; text-align: center; }
   .badges .lg { height: 72px; display: grid; place-items: center; }
@@ -129,11 +138,10 @@
   .badges .b2 img { height: 42px; }
   .badges .b3 img { height: 46px; }
   .badges .b4 img { height: 40px; }
-  .badges figcaption { font-size: 13px; line-height: 1.35; color: var(--ink-3); max-width: 18ch; }
+  .badges figcaption { font-size: 13px; line-height: 1.35; color: var(--ink-3); max-width: 21ch; text-wrap: balance; }
   @media (min-width: 900px) {
-    .rv { width: 360px; }
     .badges { grid-template-columns: repeat(4, 1fr); gap: 32px; }
-    .kick { margin-top: 64px; }
+    .kick { margin-top: 24px; }
   }
 
   /* Lists: one row style for prices, plan and hours */
@@ -144,7 +152,7 @@
   .rows .p { grid-row: 1 / span 2; grid-column: 2; font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
   .rows .p small { font-size: 14px; color: var(--ink-3); margin-right: 4px; }
   .rows a:hover .t { color: var(--green); }
-  .rows .urgent .t, .rows .urgent .p { color: #9A3A22; }
+  
   .rows + .small { margin-top: 16px; }
   .fees { border-top: 1px solid var(--ink); }
   .fee { border-bottom: 1px solid var(--line); }
@@ -153,18 +161,12 @@
   .fee .t { font-size: 19px; font-weight: 600; letter-spacing: -0.015em; display: grid; gap: 2px; }
   .fee .t small { font-size: 15px; font-weight: 400; letter-spacing: -0.005em; color: var(--ink-3); }
   .fee .p { font-size: 18px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .fee .p small, .lines small { font-size: 14px; color: var(--ink-3); margin-right: 4px; }
-  .fee .chev { color: var(--ink-3); transition: transform .2s ease; }
-  .fee[open] .chev { transform: rotate(180deg); }
+  .fee .p small { font-size: 14px; color: var(--ink-3); margin-right: 4px; }
+
   .fee summary:hover .t { color: var(--green); }
-  .fee.urgent .t { color: #9A3A22; }
+  
   .fee .body { padding: 0 0 24px; }
-  .lines { list-style: none; margin: 0; padding: 4px 20px; background: var(--mist); border-radius: 16px; }
-  .lines li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-size: 16px; color: var(--ink-2); }
-  .lines li + li { border-top: 1px solid #E6E7E3; }
-  .lines .v { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .acts { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
-  .acts .tip { font-size: 14px; color: var(--ink-3); }
+
   .fees + .small { margin-top: 16px; }
   .pr-cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
   .prlist { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -178,6 +180,7 @@
   .pr-go { flex: none; width: 36px; height: 36px; padding: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px #CDD0CC; color: var(--ink-2); transition: background-color .2s ease, color .2s ease, box-shadow .2s ease; }
   .prlist a:hover .pr-go, .prlist a:focus-visible .pr-go { background: var(--green); color: #fff; box-shadow: none; }
   .prlist a:hover .pr-name { color: var(--green-2); }
+  .sec .head .pr-cta .link { margin-top: 0; }
   .pr-foot { margin-top: 20px; }
   .pr-fin { margin-top: 24px; padding: 20px 24px; border-radius: 16px; background: var(--mist); display: grid; gap: 4px; }
   .pr-fin p { font-size: 16px; color: var(--ink-2); }
@@ -190,13 +193,10 @@
     #prices .grid { grid-template-columns: 5fr 7fr; }
     .pr-head { position: sticky; top: 112px; align-self: start; }
   }
-  .prices-list > li > a { grid-template-columns: 1fr auto; padding: 22px 0; }
-  .prices-list .t { font-weight: 500; }
-  .prices-list .p { grid-row: auto; }
+
   .pain { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 18px 20px; border-radius: 16px; background: var(--mist); text-decoration: none; font-size: 16px; color: var(--ink-2); }
   .pain b { color: var(--ink); font-weight: 600; }
-  .pain .num { color: var(--green); font-weight: 500; font-variant-numeric: tabular-nums; }
-  .pain:hover .num { text-decoration: underline; }
+
   .pain + .small { margin-top: 16px; }
 
   /* Plan: the price is the headline */
@@ -238,18 +238,18 @@
   .facts div:first-child { padding-left: 0; border-left: 0; }
   .facts dt { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
   .facts dd { margin: 2px 0 0; font-size: 14px; color: var(--ink-3); }
-  .impl-photo { margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 3 / 2; background: #E8E5E0; }
-  .impl-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; }
+  .impl-photo { margin: 0; border-radius: 20px; overflow: hidden; aspect-ratio: 10 / 9; background: #E8E5E0; }
+  .impl-photo img { width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 420px) { .facts div { padding: 0 14px; } .facts dt { font-size: 20px; } }
-  @media (min-width: 900px) { .implants .wrap { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 120px 0; } .impl-photo { aspect-ratio: 4 / 5; } }
+  @media (min-width: 900px) { .implants .wrap { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 120px 0; } }
 
   /* Visit */
 
   footer.site { margin-top: var(--gap); border-top: 1px solid var(--line); padding: 40px 0 calc(40px + 76px); font-size: 13px; color: var(--ink-2); }
   footer.site .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; }
   footer.site .row img { height: 28px; width: auto; }
-  footer.site nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
-  footer.site nav a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  footer.site nav { display: flex; flex-wrap: wrap; gap: 0 12px; margin: 0 -5px; }
+  footer.site nav a { padding: 0 5px; min-width: 44px; justify-content: center; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
   footer.site nav a:hover { text-decoration: underline; }
   .partners { list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
   .partners img { height: 32px; width: auto; }
@@ -310,32 +310,22 @@
   .gd-form { padding: 36px 28px 28px; display: grid; gap: 14px; }
   .gd h3 { margin-top: -6px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; padding-right: 32px; }
   .gd-s { font-size: 16px; color: var(--ink-2); margin-bottom: 4px; }
+  .gd .kick-l { margin: 0; font-size: 14px; color: var(--green); }
+  .gd .gd-s { margin: 0 0 4px; font-size: 16px; }
+  .gd .form-msg { margin: 0; font-size: 14px; }
   .gd-form .btn { margin-top: 6px; width: 100%; }
-  .gd-form .form-msg:empty { display: none; }
+  .form-msg:empty { position: absolute; }
   .link-w { color: var(--green); }
-  .lead { grid-column: 1 / -1; padding: 24px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 20px; }
-  .lead .lead-h { margin-top: 0; color: var(--ink); font-size: 22px; }
-  .lead-fields { display: grid; gap: 8px; }
-  .lead-bar { display: grid; gap: 4px; padding: 6px; border-radius: 20px; background: #fff; box-shadow: inset 0 0 0 1px #D5D8D4; }
-  .lead-bar input { width: 100%; min-height: 48px; border: 0; border-radius: 14px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); background: none; box-shadow: none; outline: 0; }
-  .lead-bar input::placeholder { color: var(--ink-3); }
-  .lead-bar input:focus { background: var(--mist); outline: 0; }
-  .lead-bar:focus-within { box-shadow: inset 0 0 0 2px var(--green); }
-  .lead-bar input + input { border-top: 1px solid var(--line); border-radius: 0; }
-  .lead-bar .btn { margin: 0; min-height: 48px; width: 100%; }
-  .lead .form-msg { margin: 0; padding-left: 8px; font-size: 14px; }
-  .lead .form-msg:empty { display: none; }
-  .lead .lead-s { margin-top: 0; font-size: 15px; color: var(--ink-2); }
-  .lead-h { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
-  .lead-s { font-size: 15px; color: var(--ink-3); }
+
   form label { display: grid; gap: 6px; font-size: 14px; }
   form input, form textarea { font: 400 16px var(--sans); color: var(--ink); background: #fff; border: 1px solid #CDD0CC; border-radius: 12px; padding: 12px 14px; min-height: 48px; width: 100%; }
   form textarea { resize: vertical; }
   form input:focus, form textarea:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: transparent; }
   .form-msg { font-size: 14px; min-height: 1em; }
-  .lead .form-msg { color: var(--ink-2); }
+  
   .visit .addr { margin-top: 16px; font-size: 18px; color: var(--ink-2); }
   .v-status { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 10px; border-radius: 999px; background: #EAF3EB; font-size: 14px; font-weight: 500; color: var(--green-2); }
+  .v-status .open-dot { margin: 0; transform: none; }
   .v-status:empty { display: none; }
   .v-status.shut { background: var(--mist); color: var(--ink-2); }
   .hrs { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; font-size: 16px; max-width: 400px; }
@@ -367,11 +357,15 @@
   .ask.on .ask-more { display: grid; }
   .ask-foot { display: contents; }
   .ask-foot .form-msg { grid-column: 1 / -1; grid-row: 3; margin: 0; font-size: 14px; color: var(--ink-2); }
-  .ask-foot .form-msg:empty { display: none; }
   .ask-q { grid-column: 1; grid-row: 1; }
   .ask-foot .btn { grid-column: 2; grid-row: 1; align-self: start; }
   .ask-more { grid-row: 2; }
   .ask-foot .btn { margin: 0; min-height: 48px; padding: 0 24px; }
+  /* Once someone starts typing: question, name, contact, then Send */
+  .ask.on .ask-q { grid-column: 1 / -1; padding-right: 14px; }
+  .ask.on .ask-more { margin: 0 -4px 0 -18px; }
+  .ask.on .ask-foot .btn { grid-column: 1 / -1; grid-row: 4; justify-self: stretch; margin: 8px 2px 8px -12px; }
+  @media (min-width: 900px) { .ask.on .ask-foot .btn { justify-self: end; } }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   @media (min-width: 900px) {
     .visit .grid { align-items: center; }
@@ -380,13 +374,17 @@
     .ask-more { grid-template-columns: 1fr 1fr; }
     .ask .ask-more input + input { border-top: 0; border-left: 1px solid var(--line); }
   }
-  @media (min-width: 900px) { .lead { padding: 28px 28px 28px 36px; grid-template-columns: 5fr 7fr; align-items: center; gap: 40px; } .lead-bar { grid-template-columns: 1fr 1.3fr auto; align-items: center; border-radius: 999px; } .lead-bar input { border-radius: 999px; } .lead-bar input + input { border-top: 0; border-left: 1px solid var(--line); border-radius: 0; } .lead-bar input:focus { border-radius: 999px; border-left-color: transparent; } .lead-bar .btn { width: auto; } }
+  @media (min-width: 900px) {  .lead-bar { grid-template-columns: 1fr 1.3fr auto; align-items: center; border-radius: 999px; }  .lead-bar input + input { border-top: 0; border-left: 1px solid var(--line); border-radius: 0; }  .lead-bar .btn { width: auto; } }
 
   /* Team */
   .team-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; }
+  .team-r { display: flex; align-items: center; gap: 24px; }
+  .team-nav { display: none; gap: 8px; }
+  .team-nav .rnd { font: 500 20px var(--sans); }
+  @media (min-width: 900px) { .team-nav { display: flex; } }
   .tstrip { list-style: none; margin: 32px 0 0; padding: 0 var(--pad) 8px; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad); scrollbar-width: none; }
   .tstrip::-webkit-scrollbar { display: none; }
-  .tstrip li { flex: none; width: 168px; scroll-snap-align: start; }
+  .tstrip li { flex: none; width: 152px; scroll-snap-align: start; }
   .tcard > span { min-height: 2.9em; }
   .team-s { margin-top: 10px; font-size: 17px; color: var(--ink-2); }
   p, li, figcaption, blockquote { text-wrap: pretty; }
@@ -415,16 +413,18 @@
   .bio-arrow, .bio-x { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--mist); color: var(--ink); font: 500 20px var(--sans); cursor: pointer; display: grid; place-items: center; }
   .bio-arrow:hover, .bio-x:hover { background: #E8EAE7; }
   .bio-x { position: absolute; top: 12px; right: 12px; z-index: 1; background: rgba(255,255,255,.92); font-size: 15px; }
+  .bio .bio-x { position: sticky; margin: 12px 12px -56px auto; }
   @media (min-width: 760px) { .bio-in { grid-template-columns: 5fr 6fr; } .bio-in > img { aspect-ratio: auto; height: 100%; min-height: 480px; } .bio-text { padding: 48px 40px 36px; } }
   @media (prefers-reduced-motion: reduce) { .bio[open], .bio[open]::backdrop { animation: none; } }
-  .tstrip img { width: 168px; height: 210px; object-fit: cover; object-position: 50% 20%; border-radius: 16px; background: var(--mist); margin-bottom: 10px; }
+  .tstrip img { width: 152px; height: 190px; object-fit: cover; object-position: 50% 20%; border-radius: 16px; background: var(--mist); margin-bottom: 10px; }
   .tstrip b { font-weight: 600; }
   .tstrip span { font-size: 14px; color: var(--ink-3); }
   @media (min-width: 900px) { .tstrip { padding-left: max(var(--pad), calc((100% - 1120px) / 2)); scroll-padding-left: max(var(--pad), calc((100% - 1120px) / 2)); } .tstrip li { width: 200px; } .tstrip img { width: 200px; height: 250px; } }
 
   /* Footer additions */
-  .social { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
-  .social a { color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+  .social { margin-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .social a[aria-label] { justify-content: center; }
+  .social a { min-width: 44px; color: var(--ink-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
   .social a:hover { color: var(--green); }
   .legal a { color: inherit; }
 
@@ -435,14 +435,32 @@
   .nav-book { transition: opacity .2s, visibility .2s; }
   @media (max-width: 899px) { body.docked .nav-book { opacity: 0; visibility: hidden; } }
   @media (min-width: 900px) { .dock { display: none; } }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::backdrop { transition: none !important; animation: none !important; } html { scroll-behavior: auto; } }
+
+  .menu-b { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; cursor: pointer; border-radius: 50%; }
+  .menu-b:focus-visible { outline: 3px solid var(--green); }
+  @media (max-width: 899px) { .nav-r { gap: 10px; } }
+  @media (min-width: 900px) { .menu-b { display: none; } }
+  .menu { width: 100%; max-width: 100%; margin: 0; padding: 14px var(--pad) 24px; border: 0; border-radius: 0 0 24px 24px; background: #fff; color: var(--ink); }
+  .menu::backdrop { background: rgba(28,31,29,.45); }
+  .menu .bio-x { right: 10px; top: 14px; background: none; }
+  .menu ul:focus { outline: none; }
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li a { display: flex; align-items: center; min-height: 52px; font-size: 22px; font-weight: 500; letter-spacing: -0.015em; text-decoration: none; }
+  .three { margin: 32px 0 12px; display: grid; gap: 12px; }
+  .reviews .kick { margin-top: 40px; }
+  @media (min-width: 900px) { .three { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; } }
+  .nv-cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+  .nervous .nv-cta .link { margin-top: 0; display: inline-flex; }
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to main content</a>
+<svg hidden width="0" height="0"><symbol id="g" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></symbol></svg>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Blake Dental home"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/03/blake-logo-top.png" alt="Blake Dental" width="85" height="34"></a>
+    <a class="logo" href="#top" aria-label="Blake Dental home"><img src="img/logo.webp" alt="Blake Dental" width="85" height="34"></a>
     <ul>
       <li><a href="#treatments">Treatments</a></li>
       <li><a href="#prices">Prices</a></li>
@@ -454,9 +472,17 @@
       <span class="status" id="open"><span class="open-dot"></span>Open Monday to Friday</span>
       <a class="tel" href="tel:01376501688">01376 501688</a>
       <a class="btn btn-green nav-book" href="https://blake-dental.dentr.net/">Book online</a>
+      <button type="button" class="menu-b" id="menu-b" aria-haspopup="dialog" aria-label="Menu"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 7h14M3 13h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
   </div>
 </header>
+
+<dialog class="menu" id="menu" aria-label="Menu">
+  <button type="button" class="bio-x" data-close aria-label="Close">✕</button>
+  <ul tabindex="-1" autofocus>
+    <li><a href="#nervous">Nervous patients</a></li><li><a href="#prices">Prices</a></li><li><a href="#plan">Membership</a></li><li><a href="#treatments">Treatments</a></li><li><a href="#implants">Implants</a></li><li><a href="#team">Our team</a></li><li><a href="#visit">Find us</a></li>
+  </ul>
+</dialog>
 
 <main id="top">
 
@@ -467,47 +493,34 @@
       <p class="lede">Family, implant and cosmetic dentistry on <b>Maldon Road, Witham</b>.</p>
       <div class="actions">
         <a class="btn btn-green" id="hero-book" href="https://blake-dental.dentr.net/">Book an appointment</a>
-        <a class="btn btn-quiet" href="tel:01376501688" aria-label="Talk to the team: call 01376 501688">Talk to the team</a>
+        <a class="btn btn-quiet" href="tel:01376501688">Call 01376 501688</a>
       </div>
       <p class="meta">
-        <a href="#reviews" style="text-decoration:none"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><b>4.8</b> <span class="stars" aria-hidden="true">★★★★★</span> from 471 Google reviews</a>
+        <a href="#reviews" style="text-decoration:none"><svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><use href="#g"/></svg><b>4.8</b> <span class="stars" aria-hidden="true">★★★★★</span> from 471 Google reviews</a>
       </p>
       
     </div>
-    <div class="hero-photo" id="film"><button type="button" class="play" id="play" aria-label="Play our 2 minute film about Blake Dental"><span class="play-dot"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span>Watch with sound <span class="play-len">2:29</span></span></button><button type="button" class="vpause" id="vpause" aria-label="Pause video" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M5 3h2v10H5zM9 3h2v10H9z" fill="currentColor"/><path class="i-play" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></button><img src="https://www.blakedental.co.uk/wp-content/uploads/2026/06/video-still.webp" alt="A Blake Dental dentist and a smiling patient in the surgery on Maldon Road" width="1920" height="1280" fetchpriority="high"></div>
+    <div class="hero-photo" id="film"><button type="button" class="play" id="play" aria-label="Watch with sound, 2:29. Our film about Blake Dental"><span class="play-dot"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></span><span>Watch with sound <span class="play-len">2:29</span></span></button><button type="button" class="vpause" id="vpause" aria-label="Pause video" hidden><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M5 3h2v10H5zM9 3h2v10H9z" fill="currentColor"/><path class="i-play" d="M5 3.5v9l7.5-4.5z" fill="currentColor"/></svg></button><img src="img/hero-1200.webp" srcset="img/hero-800.webp 800w, img/hero-1200.webp 1200w, img/hero-1600.webp 1600w" sizes="(min-width: 1280px) 1200px, (min-width: 900px) calc(100vw - 80px), 113vw" alt="A Blake Dental dentist and a smiling patient in the surgery on Maldon Road" width="1600" height="1067" fetchpriority="high"></div>
   </section>
 
   <!-- 2. Proof -->
   <section class="sec reviews" id="reviews" aria-labelledby="rev-h">
     <div class="wrap rev-head">
       <h2 id="rev-h">Others were nervous too.</h2>
-      <p class="rate"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span class="big-stars" aria-hidden="true">★★★★★</span><span><b class="gold">4.8 out of 5</b> from 471 Google&nbsp;reviews</span></p>
+      <p class="rate"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg><span class="big-stars" aria-hidden="true">★★★★★</span><span><b class="gold">4.8 out of 5</b> from 471 Google&nbsp;reviews</span></p>
     </div>
-    <div class="rowwrap">
-      <div class="marquee" id="marquee" role="region" aria-label="Patient reviews">
-      <div class="track">
-        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“Erik was wonderful and the dental nurse. They made me feel at ease because I’m very nervous.”</p><footer><b>Alicia Blanco</b></footer></article>
-        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“Friendly, professional and always do great work. Had to take my toddler in with me once and they were amazing with him.”</p><footer><b>Ian</b></footer></article>
-        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“Just had my teeth straightened and whitened. Dan was amazing and has done such an amazing job.”</p><footer><b>Lee Templeman</b></footer></article>
-        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“All so good from reception to dentist and nurse. Very understanding of anxiety and they listened.”</p><footer><b>Dawn Lord</b></footer></article>
-        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“Booked in for the very next day. My dental hygienist gave me a great clean and was very friendly.”</p><footer><b>Jack Chandler</b></footer></article>
-        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“I was somewhat nervous of dentists, but have now been with Blake Dental for over a year and can’t recommend them highly enough.”</p><footer><b>Craig</b></footer></article>
-        <article class="rv" aria-hidden="true"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“Erik was wonderful and the dental nurse. They made me feel at ease because I’m very nervous.”</p><footer><b>Alicia Blanco</b></footer></article>
-        <article class="rv" aria-hidden="true"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“Friendly, professional and always do great work. Had to take my toddler in with me once and they were amazing with him.”</p><footer><b>Ian</b></footer></article>
-        <article class="rv" aria-hidden="true"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“Just had my teeth straightened and whitened. Dan was amazing and has done such an amazing job.”</p><footer><b>Lee Templeman</b></footer></article>
-        <article class="rv" aria-hidden="true"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“All so good from reception to dentist and nurse. Very understanding of anxiety and they listened.”</p><footer><b>Dawn Lord</b></footer></article>
-        <article class="rv" aria-hidden="true"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“Booked in for the very next day. My dental hygienist gave me a great clean and was very friendly.”</p><footer><b>Jack Chandler</b></footer></article>
-        <article class="rv" aria-hidden="true"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Google review</span><p>“I was somewhat nervous of dentists, but have now been with Blake Dental for over a year and can’t recommend them highly enough.”</p><footer><b>Craig</b></footer></article>
-      </div>
-    </div>
-    </div>
+    <div class="wrap"><div class="three">
+        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg>Google review</span><p>“I was somewhat nervous of dentists, but have now been with Blake Dental for over a year and can’t recommend them highly enough.”</p><footer><b>Craig</b></footer></article>
+        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg>Google review</span><p>“Erik was wonderful and the dental nurse. They made me feel at ease because I’m very nervous.”</p><footer><b>Alicia Blanco</b></footer></article>
+        <article class="rv"><span class="src"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><use href="#g"/></svg>Google review</span><p>“All so good from reception to dentist and nurse. Very understanding of anxiety and they listened.”</p><footer><b>Dawn Lord</b></footer></article>
+    </div><a class="link" href="https://www.blakedental.co.uk/patient-testimonials/">More patient stories ›</a></div>
     <div class="wrap">
       <p class="kick">Awards and regulation</p>
       <ul class="badges" aria-label="Awards and regulation">
-        <li class="b1"><figure><div class="lg"><img src="https://www.blakedental.co.uk/wp-content/uploads/2023/03/TDA_22-HC-logo-PC-SouthEast.png" alt="" width="1023" height="1023" loading="lazy"></div><figcaption>Highly commended, patient care 2022</figcaption></figure></li>
-        <li class="b2"><figure><div class="lg"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/10/award1.jpg" alt="" width="559" height="188" loading="lazy"></div><figcaption>Finalist, Private Dentistry Awards 2022</figcaption></figure></li>
-        <li class="b3"><figure><div class="lg"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/03/assoc-2.jpg" alt="" width="559" height="188" loading="lazy"></div><figcaption>Regulated by the&nbsp;CQC</figcaption></figure></li>
-        <li class="b4"><figure><div class="lg"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/03/assoc-1.jpg" alt="" width="559" height="188" loading="lazy"></div><figcaption>Registered with the&nbsp;GDC</figcaption></figure></li>
+        <li class="b1"><figure><div class="lg"><img src="img/award-dentistry.webp" alt="" width="1023" height="1023" loading="lazy"></div><figcaption>Highly commended, patient care, South East 2022</figcaption></figure></li>
+        <li class="b2"><figure><div class="lg"><img src="img/award-private.webp" alt="" width="559" height="188" loading="lazy"></div><figcaption>Finalist, Private Dentistry Awards 2022</figcaption></figure></li>
+        <li class="b3"><figure><div class="lg"><img src="img/cqc.webp" alt="" width="559" height="188" loading="lazy"></div><figcaption>Regulated by the&nbsp;CQC</figcaption></figure></li>
+        <li class="b4"><figure><div class="lg"><img src="img/gdc.webp" alt="" width="559" height="188" loading="lazy"></div><figcaption>Registered with the&nbsp;GDC</figcaption></figure></li>
       </ul>
     </div>
   </section>
@@ -516,7 +529,7 @@
   <section class="sec nervous" id="nervous" aria-labelledby="nerv-h">
     <div class="wrap grid">
       <figure class="nv-photo">
-        <img src="https://www.blakedental.co.uk/wp-content/uploads/2022/07/nervous-1.jpg" alt="Dr Katie Blake in the surgery" width="960" height="640" loading="lazy">
+        <img src="img/nervous.webp" alt="Dr Katie Blake in the surgery" width="960" height="640" loading="lazy">
         <figcaption><b>Dr Katie Blake</b> Dental Phobia Certified</figcaption>
       </figure>
       <div class="nv-text">
@@ -528,13 +541,13 @@
           <li><b>A hand signal.</b> Agree one and we stop.</li>
           <li><b>Music and screens.</b> Headphones, and a screen above the chair.</li>
           <li><b>Digital scans.</b> No impression moulds.</li>
-          <li><b>Sedation if you need it.</b> Including a tablet. £400 an hour.</li>
+          <li><b>Sedation if you need it.</b> A tablet if you’re a little nervous, or deeper sedation given by a visiting doctor.</li>
         </ul>
         <blockquote class="nq">
           <p>“It’s the first time I have been to the dentist on my own in 44&nbsp;years.”</p>
           <footer>JJ, patient</footer>
         </blockquote>
-        <a class="link" href="https://www.blakedental.co.uk/nervous-patients/">How we help nervous patients ›</a>
+        <div class="nv-cta"><a class="btn btn-green" href="https://blake-dental.dentr.net/">Book an appointment</a><a class="link" href="https://www.blakedental.co.uk/nervous-patients/">How we help ›</a></div>
       </div>
     </div>
   </section>
@@ -552,18 +565,18 @@
       </div>
       <div>
       <ul class="prlist">
-        <li><a href="https://blake-dental.dentr.net/" aria-label="Book a check-up, £75"><span class="pr-txt"><span class="pr-name">Check-up</span><span class="pr-line">New patient dental exam</span></span><span class="pr-price">£75</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="https://blake-dental.dentr.net/" aria-label="Book the hygienist, £65"><span class="pr-txt"><span class="pr-name">Hygienist</span><span class="pr-line">30 minutes, to clean and polish</span></span><span class="pr-price">£65</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="tel:01376501688" aria-label="Emergency assessment, £75: call 01376 501688"><span class="pr-txt"><span class="pr-name">Emergency</span><span class="pr-line">In pain or broken a tooth? Call&nbsp;us</span></span><span class="pr-price">£75</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="https://www.blakedental.co.uk/teeth-whitening/" aria-label="Whitening, from £399"><span class="pr-txt"><span class="pr-name">Whitening</span><span class="pr-line">At-home kit. Enlighten from £599, or £33 a month at 0% APR</span></span><span class="pr-price"><small>from</small> £399</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="https://www.blakedental.co.uk/teeth-straightening/" aria-label="Invisalign, from £3,600"><span class="pr-txt"><span class="pr-name">Invisalign</span><span class="pr-line">Upper and lower. Start with a £45 consultation</span></span><span class="pr-price"><small>from</small> £3,600</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
-        <li><a href="https://www.blakedental.co.uk/dental-implants/" aria-label="Implants, from £2,600"><span class="pr-txt"><span class="pr-name">Implants</span><span class="pr-line">Single tooth, with Dr Katie Blake</span></span><span class="pr-price"><small>from</small> £2,600</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://blake-dental.dentr.net/"><span class="pr-txt"><span class="pr-name">Check-up</span><span class="pr-line">New patient dental exam</span></span><span class="pr-price">£75</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://blake-dental.dentr.net/"><span class="pr-txt"><span class="pr-name">Hygienist</span><span class="pr-line">30-minute appointment</span></span><span class="pr-price">£65</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="tel:01376501688"><span class="pr-txt"><span class="pr-name">Emergency</span><span class="pr-line">In pain or broken a tooth? Call&nbsp;us</span></span><span class="pr-price">£75</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.6 2.6 6.8 5.4 5.4 6.6c.7 1.6 2.4 3.3 4 4l1.2-1.4 2.8 1.2v2.2c0 .5-.4.9-.9.9C6.9 13.2 2.8 9.100 2.500 3.500c0-.5.4-.9.9-.9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://www.blakedental.co.uk/teeth-whitening/"><span class="pr-txt"><span class="pr-name">Whitening</span><span class="pr-line">Boutique at-home kit</span></span><span class="pr-price"><small>from</small> £399</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://www.blakedental.co.uk/teeth-straightening/"><span class="pr-txt"><span class="pr-name">Invisalign</span><span class="pr-line">Upper and lower. Start with a £45 consultation</span></span><span class="pr-price"><small>from</small> £3,600</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="https://www.blakedental.co.uk/dental-implants/"><span class="pr-txt"><span class="pr-name">Implants</span><span class="pr-line">Single tooth, with Dr Katie Blake</span></span><span class="pr-price"><small>from</small> £2,600</span><svg class="pr-go" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       </ul>
       <div class="pr-fin">
-        <p><b>Spread the cost.</b> Pay monthly for bigger treatments like implants, Invisalign and whitening.</p>
+        <p><b>Spread the cost.</b> Pay monthly for bigger treatments like implants, Invisalign and whitening. Subject to status.</p>
         <a class="link" href="https://partner.chrysalisfinance.com/Blake_Dental" target="_blank" rel="noopener">See monthly payments ›</a>
       </div>
-      <p class="small pr-foot">Private fees. NHS places are limited, so please call to ask about availability.</p>
+      <p class="small pr-foot">Private fees. For NHS care, we accept new patients several times a year and keep a waiting list.</p>
       </div>
     </div>
   </section>
@@ -577,6 +590,7 @@
           <h2 id="plan-h">The Blake Dental Plan.</h2>
           <p class="plan-lede">Your routine care in one monthly payment.</p>
           <p class="plan-price"><b>£23.33</b> a month</p>
+          <p class="small">Plus a one-off £10 to join</p>
           <div class="plan-value">
             <div><span>Paid separately</span><s>£355 a year</s></div>
             <div><span>On the plan</span><b>£280 a year</b></div>
@@ -597,7 +611,7 @@
             <li><span class="ck"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>10% off treatment <em>not implants or orthodontics</em></span></li>
             <li><span class="ck"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5 6.5 11.5 12.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Worldwide dental emergency cover</span></li>
           </ul>
-          <p class="small plan-note">Paid separately: 2 exams at £75, 2 hygienist visits at £65 and 1 emergency visit at £75, from our fee guide. X-rays and 10% off are on&nbsp;top.</p>
+          <p class="small plan-note">Paid separately: 2 exams at £75, 2 hygienist visits at £65 and 1 emergency visit at £75, from our fee guide. X-rays and 10% off are on&nbsp;top. The £10 is a one-off, taken with your first&nbsp;payment.</p>
         </div>
       </div>
     </div>
@@ -614,8 +628,8 @@
 
       </div>
       <div class="ba" style="--x:50%">
-        <img src="https://www.blakedental.co.uk/wp-content/uploads/2022/08/smilefast-case1-after.jpg" alt="After: the patient’s new smile" width="600" height="399" loading="lazy">
-        <img class="ba-before" src="https://www.blakedental.co.uk/wp-content/uploads/2022/08/smilefast-case1-before-2.jpg" alt="Before: the patient’s smile before treatment" width="600" height="399" loading="lazy">
+        <img src="img/after.webp" alt="After: the patient’s new smile" width="600" height="399" loading="lazy">
+        <img class="ba-before" src="img/before.webp" alt="Before: the patient’s smile before treatment" width="600" height="399" loading="lazy">
         <span class="ba-tag ba-tag-l">Before</span><span class="ba-tag ba-tag-r">After</span>
         <span class="ba-line" aria-hidden="true"><span class="ba-knob"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M6 4 2 8l4 4M10 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
         <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
@@ -650,12 +664,12 @@
           <div><dt>£2,600</dt><dd>single implant, from</dd></div>
         </dl>
         <div class="impl-cta">
-          <a class="btn btn-green" href="tel:01376501688">Request a consultation</a>
+          <a class="btn btn-green" href="tel:01376501688">Call to book a consultation</a>
           <a class="link link-w" href="https://www.blakedental.co.uk/dental-implants/">About implants ›</a>
         </div>
         <button type="button" class="gd-open" data-guide>Not ready to book? <u>Get our free implant guide</u></button>
       </div>
-      <figure class="impl-photo"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/06/implants1-1.jpg" alt="An implant procedure in the surgery at Blake Dental" width="960" height="640" loading="lazy"></figure>
+      <figure class="impl-photo"><img src="img/implant-held.webp" alt="Dr Katie Blake holding a single dental implant" width="600" height="540" loading="lazy"></figure>
       <dialog class="gd" id="guide" aria-labelledby="gd-h">
         <button type="button" class="bio-x" data-close aria-label="Close">✕</button>
         <form class="gd-form" data-form="guide" novalidate>
@@ -676,32 +690,32 @@
     <div class="wrap team-head">
       <div>
         <h2 id="team-h">Know who you’ll see.</h2>
-        <p class="team-s">Tap anyone to read about them before you come in.</p>
+        <p class="team-s">Choose anyone to read about them before you come in.</p>
       </div>
-      <a class="link" href="https://www.blakedental.co.uk/meet-the-team/">Full team page ›</a>
+      <div class="team-r"><a class="link" href="https://www.blakedental.co.uk/meet-the-team/">Full team page ›</a><span class="team-nav"><button type="button" class="rnd" data-team="-1" aria-label="Back along the team" disabled><span aria-hidden="true">‹</span></button><button type="button" class="rnd" data-team="1" aria-label="More of the team"><span aria-hidden="true">›</span></button></span></div>
     </div>
     <ul class="tstrip" aria-label="Our team">
-        <li><button type="button" class="tcard" data-i="0" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/05/team-katie-2-1.jpg" alt="" loading="lazy" width="240" height="300"><b>Dr Katie Blake</b><span>Principal and implant dentist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="1" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2025/02/team-daanish.jpg" alt="" loading="lazy" width="240" height="300"><b>Dr Daanish Chattaroo</b><span>Associate dentist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="2" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/10/team-erik.jpg" alt="" loading="lazy" width="240" height="300"><b>Dr Erik Anklert</b><span>Associate dentist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="3" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/05/team-raveena.jpg" alt="" loading="lazy" width="240" height="300"><b>Dr Raveena Patel</b><span>Associate dentist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="4" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-sophie-26.webp" alt="" loading="lazy" width="240" height="300"><b>Sophie Hughes</b><span>Dental hygienist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="5" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-lipsa-26.webp" alt="" loading="lazy" width="240" height="300"><b>Lipsa Aggarwal</b><span>Dental therapist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="6" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-nohrina-26.webp" alt="" loading="lazy" width="240" height="300"><b>Nohrina Swaria</b><span>Dental therapist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="7" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/09/team-leanne2.jpg" alt="" loading="lazy" width="240" height="300"><b>Leanne Kempster</b><span>Treatment coordinator</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="8" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-jenny-26.webp" alt="" loading="lazy" width="240" height="300"><b>Jenny Ball</b><span>Lead dental nurse</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="9" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2025/03/team-kelsey.jpg" alt="" loading="lazy" width="240" height="300"><b>Kelsey Johnstone</b><span>Dental nurse</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="10" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2026/09/team-hannah-flight.jpg" alt="" loading="lazy" width="240" height="300"><b>Hannah Flight</b><span>Dental nurse</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="11" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/10/team-reegan.jpg" alt="" loading="lazy" width="240" height="300"><b>Reegan Newman</b><span>Receptionist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="12" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-chloe-26.webp" alt="" loading="lazy" width="240" height="300"><b>Chloe Foster</b><span>Receptionist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="13" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-tracy-26.webp" alt="" loading="lazy" width="240" height="300"><b>Tracy Moore</b><span>Receptionist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
-        <li><button type="button" class="tcard" data-i="14" aria-haspopup="dialog"><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/06/team-alex.jpg" alt="" loading="lazy" width="240" height="300"><b>Alex Blake</b><span>Business manager</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="0" aria-haspopup="dialog"><img src="img/team-katie.webp" alt="" loading="lazy" width="240" height="300"><b>Dr Katie Blake</b><span>Principal and implant dentist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="1" aria-haspopup="dialog"><img src="img/team-daanish.webp" alt="" loading="lazy" width="240" height="300"><b>Dr Daanish Chattaroo</b><span>Associate dentist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="2" aria-haspopup="dialog"><img src="img/team-erik.webp" alt="" loading="lazy" width="240" height="300"><b>Dr Erik Anklert</b><span>Associate dentist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="3" aria-haspopup="dialog"><img src="img/team-raveena.webp" alt="" loading="lazy" width="240" height="300"><b>Dr Raveena Patel</b><span>Associate dentist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="4" aria-haspopup="dialog"><img src="img/team-sophie.webp" alt="" loading="lazy" width="240" height="300"><b>Sophie Hughes</b><span>Dental hygienist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="5" aria-haspopup="dialog"><img src="img/team-lipsa.webp" alt="" loading="lazy" width="240" height="300"><b>Lipsa Aggarwal</b><span>Dental therapist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="6" aria-haspopup="dialog"><img src="img/team-nohrina.webp" alt="" loading="lazy" width="240" height="300"><b>Nohrina Swaria</b><span>Dental therapist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="7" aria-haspopup="dialog"><img src="img/team-leanne.webp" alt="" loading="lazy" width="240" height="300"><b>Leanne Kempster</b><span>Treatment coordinator</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="8" aria-haspopup="dialog"><img src="img/team-jenny.webp" alt="" loading="lazy" width="240" height="300"><b>Jenny Ball</b><span>Lead dental nurse</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="9" aria-haspopup="dialog"><img src="img/team-kelsey.webp" alt="" loading="lazy" width="240" height="300"><b>Kelsey Johnstone</b><span>Dental nurse</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="10" aria-haspopup="dialog"><img src="img/team-hannah.webp" alt="" loading="lazy" width="240" height="300"><b>Hannah Flight</b><span>Dental nurse</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="11" aria-haspopup="dialog"><img src="img/team-reegan.webp" alt="" loading="lazy" width="240" height="300"><b>Reegan Newman</b><span>Receptionist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="12" aria-haspopup="dialog"><img src="img/team-chloe.webp" alt="" loading="lazy" width="240" height="300"><b>Chloe Foster</b><span>Receptionist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="13" aria-haspopup="dialog"><img src="img/team-tracy.webp" alt="" loading="lazy" width="240" height="300"><b>Tracy Moore</b><span>Receptionist</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
+        <li><button type="button" class="tcard" data-i="14" aria-haspopup="dialog"><img src="img/team-alex.webp" alt="" loading="lazy" width="240" height="300"><b>Alex Blake</b><span>Business manager</span><em>Read bio <span aria-hidden="true">›</span></em></button></li>
     </ul>
       <dialog class="bio" id="bio" aria-labelledby="bio-name">
       <button type="button" class="bio-x" data-close aria-label="Close">✕</button>
       <div class="bio-in">
         <img id="bio-img" alt="" width="240" height="300">
-        <div class="bio-text">
+        <div class="bio-text" aria-live="polite">
           <p class="bio-role" id="bio-role"></p>
           <h3 id="bio-name" tabindex="-1" autofocus></h3>
           <p class="bio-quals" id="bio-quals"></p>
@@ -750,7 +764,7 @@
           <label class="ask-q"><span class="sr">Your question</span><textarea name="msg" rows="1" required aria-label="Your question"></textarea><span class="ask-ph" aria-hidden="true">Your question…</span></label>
           <div class="ask-more">
             <input name="name" autocomplete="name" required aria-label="Your name" placeholder="Your name">
-            <input name="contact" autocomplete="email" required aria-label="Phone or email" placeholder="Phone or email">
+            <input name="contact" autocomplete="off" required aria-label="Phone or email" placeholder="Phone or email">
           </div>
           <div class="ask-foot">
             <p class="form-msg" role="status"></p>
@@ -766,7 +780,7 @@
 <footer class="site">
   <div class="wrap">
     <div class="row">
-      <img src="https://www.blakedental.co.uk/wp-content/uploads/2022/03/blake-logo-top.png" alt="Blake Dental" width="70" height="28" loading="lazy">
+      <img src="img/logo.webp" alt="Blake Dental" width="70" height="28" loading="lazy">
       <nav aria-label="Footer">
         <a href="https://www.blakedental.co.uk/meet-the-team/">Meet the team</a>
         <a href="https://www.blakedental.co.uk/patient-testimonials/">Patient stories</a>
@@ -784,10 +798,10 @@
       <a href="https://www.youtube.com/channel/UCOKekIvIgR1p5TgDMbOBrLA" aria-label="Blake Dental on YouTube"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
     </div>
     <ul class="partners" aria-label="Memberships and partners">
-      <li><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/08/assoc-4.jpg" alt="Association of Dental Implantology" width="95" height="32" loading="lazy"></li>
-      <li><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/03/brand-invis.bmp" alt="Invisalign" width="95" height="32" loading="lazy"></li>
-      <li><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/08/brand-nobel-biocare.jpg" alt="Nobel Biocare" width="95" height="32" loading="lazy"></li>
-      <li><img src="https://www.blakedental.co.uk/wp-content/uploads/2022/08/brand-enlighten.jpg" alt="Enlighten" width="95" height="32" loading="lazy"></li>
+      <li><img src="img/adi.webp" alt="Association of Dental Implantology" width="95" height="32" loading="lazy"></li>
+      <li><img src="img/invisalign.webp" alt="Invisalign" width="95" height="32" loading="lazy"></li>
+      <li><img src="img/nobel.webp" alt="Nobel Biocare" width="95" height="32" loading="lazy"></li>
+      <li><img src="img/enlighten.webp" alt="Enlighten" width="95" height="32" loading="lazy"></li>
     </ul>
     <div class="legal">
       <p>Previously Cairn Brae Dental Practice. Dr Katie Blake t/a Blake Dental.</p>
@@ -837,7 +851,7 @@
   // Desktop only. It only shows while it is really playing; otherwise the still photo stays.
   (function () {
     var box = document.getElementById('film'), play = document.getElementById('play'), pb = document.getElementById('vpause');
-    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(min-width: 900px)').matches, yt = null, userPaused = false;
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches || !window.matchMedia('(min-width: 900px)').matches, yt = null, userPaused = false, show;
     if (!calm) {
       var host = document.createElement('div'); host.id = 'ytbg'; box.appendChild(host);
       window.onYouTubeIframeAPIReady = function () {
@@ -847,9 +861,9 @@
           events: {
             onReady: function (e) { var f = e.target.getIframe(); f.className = 'bg'; f.tabIndex = -1; f.setAttribute('aria-hidden', 'true'); e.target.mute(); e.target.playVideo(); },
             onStateChange: function (e) {
-              var f = e.target.getIframe(), on = e.data === 1;
-              if (on) { f.classList.add('on'); pb.hidden = false; }
-              else if (!userPaused) f.classList.remove('on');
+              var f = e.target.getIframe(); clearTimeout(show);
+              if (e.data === 1) show = setTimeout(function () { f.classList.add('on'); pb.hidden = false; }, 3500);
+              else if (e.data !== 3) f.classList.remove('on');
             }
           }
         });
@@ -871,9 +885,17 @@
     });
   })();
 
+  // Team strip arrows (desktop)
+  (function () {
+    var ul = document.querySelector('.tstrip'), bs = document.querySelectorAll('[data-team]');
+    function ends() { bs[0].disabled = ul.scrollLeft < 8; bs[1].disabled = ul.scrollLeft > ul.scrollWidth - ul.clientWidth - 8; }
+    [].forEach.call(bs, function (b) { b.addEventListener('click', function () { ul.scrollBy({ left: b.dataset.team * 648, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }); });
+    ul.addEventListener('scroll', ends, { passive: true }); window.addEventListener('resize', ends); ends();
+  })();
+
   // Team bios
   (function () {
-    var T = [{"img": "https://www.blakedental.co.uk/wp-content/uploads/2022/05/team-katie-2-1.jpg", "name": "Dr Katie Blake", "role": "Principal and implant dentist", "quals": "BDS (Lon) 2010, Dip Implant Dentistry (2016), MFDS (Ed) 2012", "gdc": "194284", "bio": "Dr Katie Blake is an exceptional implant dentist with over eight years of experience in implant dentistry. She places more than 400 implants per year and provides a full range of implant solutions, from single-tooth replacements to full-arch restorations and Teeth in a Day (All-on-4) procedures, using Nobel Biocare implants. She is also highly skilled in advanced bone grafting techniques, having trained at The Malo Clinic in Lisbon and the Urban Regeneration Institute in Budapest."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2025/02/team-daanish.jpg", "name": "Dr Daanish Chattaroo", "role": "Associate dentist", "quals": "BDS Baqai Medical University", "gdc": "100737", "bio": "Dr Daanish Chattaroo is a compassionate and experienced dentist dedicated to providing exceptional care with meticulous attention to detail. Since earning his Bachelor of Dental Surgery (BDS) in 2003, he has been committed to enhancing patients’ oral health and smiles. In 2010, Dr Chattaroo completed a Diploma in Restorative Dentistry from the Royal College of Surgeons of England to further hone his expertise in restorative dental procedures."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2022/10/team-erik.jpg", "name": "Dr Erik Anklert", "role": "Associate dentist", "quals": "BDS", "gdc": "74033", "bio": "Erik joined us in 2021 and has become an integral part of the team here at Blake Dental. He graduated as a dentist in 1997 from Sweden and has worked in the East of England as a successful General Dentist for the last 25 years. Erik’s calm and professional manner, as well as the wealth of experience he has accumulated in this time, makes him the perfect dentist for a wide range of dental treatments. He has additional training in advanced restorative & cosmetic procedures and is an experienced Invisalign provider."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2022/05/team-raveena.jpg", "name": "Dr Raveena Patel", "role": "Associate dentist", "quals": "BDS 2016", "gdc": "265193", "bio": "Raveena qualified as a Dentist from Cardiff University in 2016. Following on from this, she expanded her surgical knowledge in the Oral and Maxillofacial Surgery unit at the Royal Free Hospital London that carries out a range of treatment from extraction of teeth to excision and reconstruction of head and neck cancer. She has a keen interest in restorative and aesthetic dentistry having undergone additional training in these areas."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-sophie-26.webp", "name": "Sophie Hughes", "role": "Dental hygienist", "quals": "Diploma in Dental Hygiene RCS (Eng), Diploma in Dental Therapy RCS (Eng)", "gdc": "258649", "bio": "Sophie is our Dental Hygiene and Therapist who graduated from Kings College in London. She went on to achieve her Diploma in Dental Hygiene and Therapy Royal College of Surgeons of England in June 2015 achieving the Best Student in Child Therapy Award. She is a member of British Society of Dental Hygiene & Therapy (BSDHT). Since graduating, Sophie has perfected her care of helping her patients manage their teeth and gums."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-lipsa-26.webp", "name": "Lipsa Aggarwal", "role": "Dental therapist", "quals": "Registered under s36C of the Dentists Act 1984 2024", "gdc": "320376", "bio": "Lipsa is a dental therapist meaning she can complete dental health reviews and a variety of dental treatments. We are really pleased to add this role to the team at Blake Dental as it helps to improve access, especially to our NHS patients. Her calm & efficient manner has already proved popular with many patients."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-nohrina-26.webp", "name": "Nohrina Swaria", "role": "Dental therapist", "quals": "BSc Oral Health Science University of Essex 2025 Foundation Degree in Oral Health Science University of Essex 2023 Registered under s36C of the Dentists Act 1984 2011", "gdc": "205705", "bio": "Nohrina joined Blake Dental in 2025. She brings a friendly and reassuring approach to her clinical work. Nohrina gained extensive experience as a dental hygienist before training locally to become a dental therapist, allowing her to complete dental health reviews and a range of dental treatments."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2022/09/team-leanne2.jpg", "name": "Leanne Kempster", "role": "Treatment coordinator", "quals": "NEBDN Dental Nursing 2011, BDA Dental Radiography 2014, SAAD Dental Sedation Nursing 2016", "gdc": "223933", "bio": "Leanne is our Treatment Coordinator. She has a wealth of clinical experience through dental nursing that she brings to this role. Leanne achieved her National Certification in Dental Nursing in 2011 and subsequently has gained many qualifications including her Certificate in Dental Radiography (2014), Certificate in Dental Sedation Nursing (2016) and further training allowing her to take CBCT xrays, iTero intraoral scans and clinical photographs."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-jenny-26.webp", "name": "Jenny Ball", "role": "Lead dental nurse", "quals": "National Certificate NEBDN 1989, Dental Radiography 2011", "gdc": "108384", "bio": "Jenny is an experienced dental nurse with a strong background in both dental nursing and practice management. Her attention to detail and commitment to excellence help ensure that we provide a safe and seamless experience for every patient. She continuously looks for ways to improve processes and uphold the exceptional standards at Blake Dental. Outside of work, Jenny enjoys reading, rock & roll dancing, walking and immersing herself in 1940s and 1950s music and fashion."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2025/03/team-kelsey.jpg", "name": "Kelsey Johnstone", "role": "Dental nurse", "quals": "", "gdc": "335920", "bio": "Kelsey joined Blake Dental straight from school and is quickly proving herself to be a hardworking and dedicated member of the team. She is a fast learner who enjoys the hands-on nature of dental nursing and thrives in a busy environment. A true people person who loves getting to know patients and making them feel comfortable throughout their visit. Outside of work, Kelsey loves spending time with her friends and family."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2026/09/team-hannah-flight.jpg", "name": "Hannah Flight", "role": "Dental nurse", "quals": "", "gdc": "265675", "bio": "Hannah joins us at Blake Dental as an experienced dental nurse. Her previous experience in management and nursing makes her a very welcome member of the team. Hannah completed her nursing registration in 2016 and since then has gained significant experience with intra-oral scanning and helping to support nervous & anxious patients. She is looking forward to starting her radiography training so she can take x-rays for our patients here at the practice."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2022/10/team-reegan.jpg", "name": "Reegan Newman", "role": "Receptionist", "quals": "", "gdc": "", "bio": "Reegan has been the friendly face of Blake Dental since 2017. Her warm and welcoming presence at reception ensures that every patient feels at ease from the moment they walk through the door. Highly knowledgeable and approachable she is always happy to assist with any queries and provide the information you need with a friendly smile. Alongside her role at reception, Reegan also manages our social media including capturing photos & videos to showcase the practice and promote our services."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-chloe-26.webp", "name": "Chloe Foster", "role": "Receptionist", "quals": "", "gdc": "", "bio": "Since Chloe joined the team in 2021 she has made significant positive changes to the reception and waiting room area. She efficiently manages the complex ‘behind the scenes’ work at reception whilst also taking the time to get to know our patients and make them feel comfortable. In her spare time, Chloe enjoys spending time with her family and friends, going out for dinner, exploring new places/countries and enjoys cooking."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2026/01/team-tracy-26.webp", "name": "Tracy Moore", "role": "Receptionist", "quals": "", "gdc": "", "bio": "Tracy is an experienced dental receptionist having worked in the dental sector for over 20 years. She is a bright and friendly face at reception who can answer all your queries whether over the phone, by email or in person. In her spare time, Tracy enjoys gardening, reading and socialising. She is also a member of the local choir which she loves."}, {"img": "https://www.blakedental.co.uk/wp-content/uploads/2022/06/team-alex.jpg", "name": "Alex Blake", "role": "Business manager", "quals": "BSc Mathematics", "gdc": "", "bio": "Alex ensures Blake Dental runs smoothly and to create the best possible experience for every patient. As part of our husband and wife leadership team, he focuses on both daily operations and long-term growth. His role allows our clinical team to concentrate fully on delivering outstanding care. He oversees practice finance, team management, patient experience and the systems & technology that support our highest standards of service."}];
+    var T = [{"img": "img/team-katie.webp", "name": "Dr Katie Blake", "role": "Principal and implant dentist", "quals": "BDS (Lon) 2010, Dip Implant Dentistry (2016), MFDS (Ed) 2012", "gdc": "194284", "bio": "Dr Katie Blake is an exceptional implant dentist with over eight years of experience in implant dentistry. She places more than 400 implants per year and provides a full range of implant solutions, from single-tooth replacements to full-arch restorations and Teeth in a Day (All-on-4) procedures, using Nobel Biocare implants. She is also highly skilled in advanced bone grafting techniques, having trained at The Malo Clinic in Lisbon and the Urban Regeneration Institute in Budapest."}, {"img": "img/team-daanish.webp", "name": "Dr Daanish Chattaroo", "role": "Associate dentist", "quals": "BDS Baqai Medical University", "gdc": "100737", "bio": "Dr Daanish Chattaroo is a compassionate and experienced dentist dedicated to providing exceptional care with meticulous attention to detail. Since earning his Bachelor of Dental Surgery (BDS) in 2003, he has been committed to enhancing patients’ oral health and smiles. In 2010, Dr Chattaroo completed a Diploma in Restorative Dentistry from the Royal College of Surgeons of England to further hone his expertise in restorative dental procedures."}, {"img": "img/team-erik.webp", "name": "Dr Erik Anklert", "role": "Associate dentist", "quals": "BDS", "gdc": "74033", "bio": "Erik joined us in 2021 and has become an integral part of the team here at Blake Dental. He graduated as a dentist in 1997 from Sweden and has worked in the East of England as a successful General Dentist for the last 25 years. Erik’s calm and professional manner, as well as the wealth of experience he has accumulated in this time, makes him the perfect dentist for a wide range of dental treatments. He has additional training in advanced restorative & cosmetic procedures and is an experienced Invisalign provider."}, {"img": "img/team-raveena.webp", "name": "Dr Raveena Patel", "role": "Associate dentist", "quals": "BDS 2016", "gdc": "265193", "bio": "Raveena qualified as a Dentist from Cardiff University in 2016. Following on from this, she expanded her surgical knowledge in the Oral and Maxillofacial Surgery unit at the Royal Free Hospital London that carries out a range of treatment from extraction of teeth to excision and reconstruction of head and neck cancer. She has a keen interest in restorative and aesthetic dentistry having undergone additional training in these areas."}, {"img": "img/team-sophie.webp", "name": "Sophie Hughes", "role": "Dental hygienist", "quals": "Diploma in Dental Hygiene RCS (Eng), Diploma in Dental Therapy RCS (Eng)", "gdc": "258649", "bio": "Sophie is our Dental Hygiene and Therapist who graduated from Kings College in London. She went on to achieve her Diploma in Dental Hygiene and Therapy Royal College of Surgeons of England in June 2015 achieving the Best Student in Child Therapy Award. She is a member of British Society of Dental Hygiene & Therapy (BSDHT). Since graduating, Sophie has perfected her care of helping her patients manage their teeth and gums."}, {"img": "img/team-lipsa.webp", "name": "Lipsa Aggarwal", "role": "Dental therapist", "quals": "Registered under s36C of the Dentists Act 1984, 2024", "gdc": "320376", "bio": "Lipsa is a dental therapist meaning she can complete dental health reviews and a variety of dental treatments. We are really pleased to add this role to the team at Blake Dental as it helps to improve access, especially to our NHS patients. Her calm & efficient manner has already proved popular with many patients."}, {"img": "img/team-nohrina.webp", "name": "Nohrina Swaria", "role": "Dental therapist", "quals": "BSc Oral Health Science University of Essex 2025, Foundation Degree in Oral Health Science University of Essex 2023, Registered under s36C of the Dentists Act 1984, 2011", "gdc": "205705", "bio": "Nohrina joined Blake Dental in 2025. She brings a friendly and reassuring approach to her clinical work. Nohrina gained extensive experience as a dental hygienist before training locally to become a dental therapist, allowing her to complete dental health reviews and a range of dental treatments."}, {"img": "img/team-leanne.webp", "name": "Leanne Kempster", "role": "Treatment coordinator", "quals": "NEBDN Dental Nursing 2011, BDA Dental Radiography 2014, SAAD Dental Sedation Nursing 2016", "gdc": "223933", "bio": "Leanne is our Treatment Coordinator. She has a wealth of clinical experience through dental nursing that she brings to this role. Leanne achieved her National Certification in Dental Nursing in 2011 and subsequently has gained many qualifications including her Certificate in Dental Radiography (2014), Certificate in Dental Sedation Nursing (2016) and further training allowing her to take CBCT xrays, iTero intraoral scans and clinical photographs."}, {"img": "img/team-jenny.webp", "name": "Jenny Ball", "role": "Lead dental nurse", "quals": "National Certificate NEBDN 1989, Dental Radiography 2011", "gdc": "108384", "bio": "Jenny is an experienced dental nurse with a strong background in both dental nursing and practice management. Her attention to detail and commitment to excellence help ensure that we provide a safe and seamless experience for every patient. She continuously looks for ways to improve processes and uphold the exceptional standards at Blake Dental. Outside of work, Jenny enjoys reading, rock & roll dancing, walking and immersing herself in 1940s and 1950s music and fashion."}, {"img": "img/team-kelsey.webp", "name": "Kelsey Johnstone", "role": "Dental nurse", "quals": "", "gdc": "335920", "bio": "Kelsey joined Blake Dental straight from school and is quickly proving herself to be a hardworking and dedicated member of the team. She is a fast learner who enjoys the hands-on nature of dental nursing and thrives in a busy environment. A true people person who loves getting to know patients and making them feel comfortable throughout their visit. Outside of work, Kelsey loves spending time with her friends and family."}, {"img": "img/team-hannah.webp", "name": "Hannah Flight", "role": "Dental nurse", "quals": "", "gdc": "265675", "bio": "Hannah joins us at Blake Dental as an experienced dental nurse. Her previous experience in management and nursing makes her a very welcome member of the team. Hannah completed her nursing registration in 2016 and since then has gained significant experience with intra-oral scanning and helping to support nervous & anxious patients. She is looking forward to starting her radiography training so she can take x-rays for our patients here at the practice."}, {"img": "img/team-reegan.webp", "name": "Reegan Newman", "role": "Receptionist", "quals": "", "gdc": "", "bio": "Reegan has been the friendly face of Blake Dental since 2017. Her warm and welcoming presence at reception ensures that every patient feels at ease from the moment they walk through the door. Highly knowledgeable and approachable she is always happy to assist with any queries and provide the information you need with a friendly smile. Alongside her role at reception, Reegan also manages our social media including capturing photos & videos to showcase the practice and promote our services."}, {"img": "img/team-chloe.webp", "name": "Chloe Foster", "role": "Receptionist", "quals": "", "gdc": "", "bio": "Since Chloe joined the team in 2021 she has made significant positive changes to the reception and waiting room area. She efficiently manages the complex ‘behind the scenes’ work at reception whilst also taking the time to get to know our patients and make them feel comfortable. In her spare time, Chloe enjoys spending time with her family and friends, going out for dinner, exploring new places/countries and enjoys cooking."}, {"img": "img/team-tracy.webp", "name": "Tracy Moore", "role": "Receptionist", "quals": "", "gdc": "", "bio": "Tracy is an experienced dental receptionist having worked in the dental sector for over 20 years. She is a bright and friendly face at reception who can answer all your queries whether over the phone, by email or in person. In her spare time, Tracy enjoys gardening, reading and socialising. She is also a member of the local choir which she loves."}, {"img": "img/team-alex.webp", "name": "Alex Blake", "role": "Business manager", "quals": "BSc Mathematics", "gdc": "", "bio": "Alex ensures Blake Dental runs smoothly and to create the best possible experience for every patient. As part of our husband and wife leadership team, he focuses on both daily operations and long-term growth. His role allows our clinical team to concentrate fully on delivering outstanding care. He oversees practice finance, team management, patient experience and the systems & technology that support our highest standards of service."}];
     var dlg = document.getElementById('bio'), cur = 0, opener = null;
     if (!dlg || !dlg.showModal) return;
     function fill(i) {
@@ -901,6 +923,14 @@
     r.addEventListener('input', function () { b.style.setProperty('--x', r.value + '%'); });
   });
 
+  // Phone menu
+  (function () {
+    var m = document.getElementById('menu'), b = document.getElementById('menu-b'), went = false;
+    b.addEventListener('click', function () { went = false; m.showModal(); });
+    m.addEventListener('click', function (e) { if (e.target.closest('a')) went = true; if (e.target === m || e.target.closest('a,[data-close]')) m.close(); });
+    m.addEventListener('close', function () { if (!went) b.focus(); });
+  })();
+
   // Implant guide pop-up
   (function () {
     var g = document.getElementById('guide'), o = document.querySelector('[data-guide]');
@@ -915,7 +945,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = f.querySelector('.form-msg');
-      if (!f.checkValidity()) { msg.textContent = 'Please fill in every field.'; var bad = f.querySelector(':invalid'); if (bad) bad.focus(); return; }
+      if (!f.checkValidity()) { var bad = f.querySelector(':invalid'); msg.textContent = bad.value ? 'Please check your email address.' : 'Please fill in every field.'; bad.focus(); return; }
       msg.textContent = 'Preview only: this form isn’t connected yet.';
     });
   });
