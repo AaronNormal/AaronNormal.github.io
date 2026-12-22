@@ -1,0 +1,68 @@
+/* fix-22dec: the 22 Dec quality pass on the inside pages. Each numbered block stands alone, so one can be removed without touching the rest. */
+
+/* 1. Words sit at the foot of each photograph, clear of faces, and the photographs are brighter */
+html body .bm-ph{align-items:flex-end;background:var(--ink)}
+html body .bm-ph .bm-w{padding:0 24px clamp(56px,7vw,96px)}
+html body .bm-bg img{filter:saturate(.94) contrast(1.02)}
+html body .bm-bg::after{background:linear-gradient(180deg,rgba(12,18,15,.1) 0,rgba(12,18,15,0) 30%,rgba(12,18,15,.5) 62%,rgba(12,18,15,.84) 100%)}
+html body .bm-split>.bm-pic{background:var(--ink)}
+html body .bm-split>.bm-pic img{filter:saturate(.94) contrast(1.02)}
+html body .full.head{align-items:end;place-items:end center}
+html body .full.head .words{padding:0 24px clamp(44px,5vw,72px)}
+html body .full.head h1{max-width:24ch;text-wrap:balance}
+html body .full.head::after{background:linear-gradient(rgba(8,14,11,.5) 0,rgba(8,14,11,0) 30%,rgba(8,14,11,.42) 58%,rgba(8,14,11,.84) 100%)}
+
+/* 2. No italics on the inside pages */
+html body .bm-ai,html body .wi-cap,html body .full .cap,html body .funnel-pic .cap,html body .wi-drawn{font-family:var(--sans)!important;font-style:normal!important}
+html body .es-phase,html body .es-n,html body .es-note,html body .se-pnote,html body .wi-sp .wi-n,html body .wi-code b,html body .zh-bar,html body .hc-line,html body.funnel .f21-why b,html body.funnel .rec-why,html body.funnel .f21-invite,html body.funnel .hc-line{font-style:normal!important}
+html body .wi-sp .wi-n,html body .es-phase,html body .es-note{font-family:var(--sans)!important}
+
+/* 3. Captions and faded words dark enough to read */
+html body .bm-ai{color:rgba(243,239,230,.82)}
+html body .bm-ai.se-c,html body .bm-ai.mo-on-chalk{color:#56625B}
+html body .em-item{opacity:.72}
+html body .em-item.on{opacity:1}
+html body.funnel .prog li{opacity:.68;font-size:12px}
+html body.funnel .prog li.on{opacity:1}
+html body.funnel .funnel-wrap .opt span{opacity:.85}
+html body .wi-pick span{font-size:12.5px}
+
+/* 4. Links and pins big enough for a thumb */
+@media(max-width:960px){
+  html body .bm-a,html body .zh-link{position:relative}
+  html body .bm-a::after,html body .zh-link::after{content:"";position:absolute;left:-8px;right:-8px;top:-14px;bottom:-10px}
+  html body .em-pin::after{content:"";position:absolute;inset:-8px}
+  html body .top .nav.r a.reg{min-height:44px;display:inline-flex;align-items:center}
+}
+
+/* 5. One quiet Register bar on every phone page, the homepage's own */
+@media(max-width:960px){
+  html body .pin{left:0;right:0;bottom:0;min-height:56px;padding-bottom:env(safe-area-inset-bottom);background:rgba(243,239,230,.97);color:var(--ink);border-top:1px solid rgba(29,48,40,.14);box-shadow:none;font:600 13px var(--sans);letter-spacing:.14em;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+}
+
+/* 6. Tidy line ends and level price cards */
+html body .bm-p,html body .bm-ph p,html body .bm-note,html body .bm-fine,html body .f21-p,html body .f21-fine,html body .foot .where{text-wrap:pretty}
+html body .bm-intro .bm-p,html body .bm-cost .bm-p,html body .bm-ph p{text-wrap:balance}
+@media(min-width:861px){html body .bm-t .who{min-height:4.8em;max-width:26ch}}
+
+/* 7. Where the people stand low in the picture, the words stay in the middle, above them */
+html body .bm-ph.bm-mid{align-items:center}
+html body .bm-ph.bm-mid .bm-w{padding-bottom:clamp(40px,9vh,110px)}
+html body .bm-ph.bm-mid .bm-bg::after{background:radial-gradient(ellipse 75% 50% at 50% 46%,rgba(12,18,15,.62),rgba(12,18,15,.28) 65%,rgba(12,18,15,.08)),linear-gradient(180deg,rgba(12,18,15,.12),rgba(12,18,15,.22))}
+html body .bm-ph:not(.bm-mid) .bm-w{padding-bottom:clamp(36px,4.5vw,64px)}
+
+/* 8. Money warning and small notes on dark green were nearly invisible */
+html body .bm-split.ink .bm-note,html body .bm-ink .bm-note{color:rgba(243,239,230,.92)!important}
+html body .se-pnote{color:rgba(243,239,230,.88)!important}
+html body .se-d{opacity:1!important}
+
+/* 9. The hero words on The English year and Wildlife sat on bright stone and leaves: a soft shade behind them */
+html body .zh .zh-mid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 60% 42% at 50% 48%,rgba(10,16,13,.66),rgba(10,16,13,.34) 60%,transparent)}
+html body .zh .zh-mid{isolation:isolate}
+@media(max-width:860px){html body .zh .zh-mid::before{background:radial-gradient(ellipse 110% 40% at 50% 48%,rgba(10,16,13,.68),rgba(10,16,13,.36) 62%,transparent)}}
+html body .f21-p,html body .f21-fine,html body .foot .where{text-wrap:balance}
+
+/* 10. Hero slideshow: the old picture stays put while the new one fades in over it, so it never dips to dark */
+html body .zh .zh-slides{isolation:isolate}
+html body .zh .zh-slides img.was{opacity:1;z-index:1;transition:none}
+html body .zh .zh-slides img.on{z-index:2}

@@ -1,0 +1,200 @@
+/* look-22dec: everything after "What we keep" takes the look of the hero to "What we keep" (the .uE section):
+   one chalk ground, hairline breaks instead of coloured bands, brass letter-spaced labels,
+   Newsreader headings, Source Sans body, underlined small-caps links, the big claret button. */
+:root{--l-ink:#1D3028;--l-body:#3E4B44;--l-label:#7C5E25;--l-line:rgba(29,48,40,.14)}
+
+/* one ground, hairline breaks */
+.e-keep ~ section:not(.e-ask):not(.e-bye){background:var(--chalk)!important;color:var(--l-ink);position:relative}
+.e-keep ~ section:not(.e-ask):not(.e-bye){padding:0 0 clamp(80px,9vw,130px)!important;margin-top:0!important}
+.e-keep ~ section:not(.e-ask):not(.e-bye)::before{content:"";display:block;width:min(860px,calc(100% - 48px));margin:0 auto clamp(80px,9vw,130px);border-top:1px solid var(--l-line)}
+.e-keep + section:not(.e-bye)::before{border-top-color:transparent;margin-bottom:clamp(100px,11vw,150px)}
+.e-keep ~ section:not(.e-ask)::after{display:none}
+
+/* labels */
+.e-keep ~ section:not(.e-ask) .e-k,.e-keep ~ section:not(.e-ask) .f21-k{font:600 12px/1.3 var(--sans)!important;letter-spacing:.2em!important;text-transform:uppercase;color:var(--l-label)!important;margin:0 0 18px!important}
+
+/* headings */
+.e-keep ~ section:not(.e-ask) .e-h,.e-keep ~ section:not(.e-ask) .f21-h{font:400 clamp(34px,3.4vw,52px)/1.12 var(--display)!important;color:var(--l-ink)!important;letter-spacing:0;max-width:22ch;margin:0 auto 24px!important;text-wrap:balance}
+.e-keep ~ section:not(.e-ask) .e-h em,.e-keep ~ section:not(.e-ask) .f21-h em{font-style:italic}
+
+/* body text: sans, like the rows above */
+.e-keep ~ section:not(.e-ask) .e-p,.e-keep ~ section:not(.e-ask) .f21 p,.e-keep ~ section:not(.e-ask) .f21-letter p,.e-keep ~ section:not(.e-ask) .f21-qa p,.e-keep ~ section:not(.e-ask) .f21-qa li{font:400 18px/1.65 var(--sans)!important;color:var(--l-body)!important}
+.e-keep ~ section:not(.e-ask) .e-p{max-width:46ch;margin-left:auto;margin-right:auto}
+.e-keep ~ section:not(.e-ask) .e-years span,.e-keep ~ section:not(.e-ask) .e-dates span,.e-keep ~ section:not(.e-ask) .e-two li,.e-keep ~ section:not(.e-ask) .e-card p,.e-keep ~ section:not(.e-ask) .e-worries p{font-family:var(--sans)!important;color:var(--l-body)!important}
+.e-keep ~ section:not(.e-ask) .e-worries h3,.e-keep ~ section:not(.e-ask) .e-card h3{font-family:var(--display);font-weight:400;color:var(--l-ink)}
+.e-keep ~ section:not(.e-ask) .e-dates b{color:var(--l-label)!important;letter-spacing:.2em!important;font-size:12px!important}
+.e-keep ~ section:not(.e-ask) figcaption,.e-keep ~ section:not(.e-ask) .small,.e-keep ~ section:not(.e-ask) .note{font-family:var(--sans);color:#56625B}
+
+/* links: the underlined small caps of "Visit the pub" */
+.e-keep ~ section:not(.e-ask) .text-link,.e-keep ~ section:not(.e-ask) .f-link{display:inline-flex;align-items:center;min-height:44px;color:var(--l-ink)!important;text-decoration:none;font:600 12px var(--sans)!important;letter-spacing:.18em;text-transform:uppercase;border-bottom:1px solid currentColor;padding:0}
+.e-keep ~ section:not(.e-ask) .text-link:hover,.e-keep ~ section:not(.e-ask) .f-link:hover{border-bottom-color:transparent}
+
+/* buttons: the big claret button of "Bring your family into it" */
+.e-keep ~ section:not(.e-ask) .e-btn,.e-keep ~ section:not(.e-ask) .f21 .btn,.e-keep ~ section:not(.e-ask) .f21-letter button{display:inline-flex;align-items:center;justify-content:center;min-height:62px;padding:0 34px;background:var(--claret)!important;color:var(--chalk)!important;border:0;font:600 13px/1 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+.e-keep ~ section:not(.e-ask) .e-btn{min-width:300px}
+.e-keep ~ section:not(.e-ask) .e-btn:hover,.e-keep ~ section:not(.e-ask) .f21 .btn:hover,.e-keep ~ section:not(.e-ask) .f21-letter button:hover{background:#5A1C29!important}
+.e-keep ~ section:not(.e-ask) .f21-letter input{min-height:62px;border:1px solid rgba(29,48,40,.4);background:#fff}
+
+/* "What a Hide is": no dark band, the price box drawn in hairlines */
+.e-keep ~ section:not(.e-ask).e-ink .e-p,.e-keep ~ section:not(.e-ask).e-ink .e-fine{color:var(--l-body)!important;opacity:1}
+.e-keep ~ section:not(.e-ask) .e-hide{border-color:var(--l-line)!important;color:var(--l-ink)}
+.e-keep ~ section:not(.e-ask) .e-hide>div+div{border-left-color:var(--l-line)!important}
+.e-keep ~ section:not(.e-ask) .e-price b{color:var(--l-ink)}
+.e-keep ~ section:not(.e-ask) .e-price span{color:var(--l-label);opacity:1}
+.e-keep ~ section:not(.e-ask) .e-price p{color:var(--l-body);opacity:1}
+.e-keep ~ section:not(.e-ask) .e-two h3{color:var(--l-label);opacity:1;letter-spacing:.2em;font-size:12px}
+.e-keep ~ section:not(.e-ask) .e-two li{border-top-color:var(--l-line)!important}
+.e-keep ~ section:not(.e-ask).e-ink .e-fine{color:#56625B!important}
+
+/* the Charter cards: no white boxes */
+.e-keep ~ section:not(.e-ask) .e-card{background:transparent!important;border:0;border-top:1px solid var(--l-line);border-bottom:1px solid var(--l-line)}
+
+/* photos sit on the page with no frames; captions quiet */
+.e-keep ~ section:not(.e-ask) .d-track img,.e-keep ~ section:not(.e-ask) .d-cards img,.e-keep ~ section:not(.e-ask) .e-jewel img{border:0;box-shadow:none}
+
+
+@media(max-width:700px){
+  .e-keep ~ section:not(.e-ask) .e-btn{min-width:0;width:100%}
+  .e-keep ~ section:not(.e-ask):not(.e-bye)::before{margin-bottom:64px}
+}
+/* the "A day here" line and the grandparents button */
+.e-keep ~ section:not(.e-ask) .e-sentence{font:400 clamp(34px,3.4vw,52px)/1.12 var(--display)!important;color:var(--l-ink);max-width:22ch}
+.e-keep ~ section:not(.e-ask).f21 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:62px;min-width:300px;padding:0 34px;background:var(--claret)!important;color:var(--chalk)!important;border:0;font:600 13px/1 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;text-decoration:none}
+@media(max-width:700px){.e-keep ~ section:not(.e-ask).f21 .btn{min-width:0;width:100%}}
+@media(max-width:700px){.e-keep ~ section:not(.e-ask) .e-btn,.e-keep ~ section:not(.e-ask).f21 .btn{max-width:calc(100vw - 44px)}}
+
+/* round 2 (Aaron 21 Dec): calmer headings and body below "What we keep" */
+.e-keep ~ section:not(.e-ask) .e-h,.e-keep ~ section:not(.e-ask) .f21-h,.e-keep ~ section:not(.e-ask) .e-sentence{font-size:clamp(28px,2.5vw,38px)!important;line-height:1.18!important;max-width:24ch}
+.e-keep ~ section:not(.e-ask) .e-p,.e-keep ~ section:not(.e-ask) .f21 p,.e-keep ~ section:not(.e-ask) .f21-letter p{font-size:17px!important}
+
+/* What a Hide is: three price facts in a row, then what's in and out */
+.h2-price{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);max-width:980px;margin:48px auto 0;padding:0 var(--pad);text-align:center}
+.h2-price li{padding:8px 28px}
+.h2-price li+li{border-left:1px solid var(--l-line)}
+.h2-price small{display:block;font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--l-label);margin-bottom:14px}
+.h2-price b{display:block;font:400 clamp(36px,3.4vw,50px)/1 var(--display);color:var(--l-ink);margin-bottom:12px}
+.h2-price span{display:block;font:400 16px/1.55 var(--sans);color:var(--l-body);max-width:24ch;margin:0 auto}
+.h2-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);max-width:760px;margin:56px auto 0;padding:0 var(--pad)}
+.h2-in h3{font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--l-label);margin:0 0 10px}
+.h2-in ul{list-style:none;margin:0;padding:0}
+.h2-in li{font:400 17px/1.45 var(--sans);color:var(--l-ink);padding:11px 0 11px 26px;border-top:1px solid var(--l-line);position:relative}
+.h2-in li:last-child{border-bottom:1px solid var(--l-line)}
+.h2-in .yes li::before{content:"";position:absolute;left:2px;top:17px;width:10px;height:5px;border-left:1.5px solid var(--claret);border-bottom:1.5px solid var(--claret);transform:rotate(-45deg)}
+.h2-in .no li{color:var(--l-body)}
+.h2-in .no li::before{content:"";position:absolute;left:1px;top:21px;width:11px;border-top:1.5px solid #8A938E}
+.h2-nt{font:400 16px/1.6 var(--sans);color:var(--l-body);text-align:center;max-width:56ch;margin:40px auto 0;padding:0 var(--pad)}
+.h2-fine{font:400 14px/1.55 var(--sans);color:#56625B;text-align:center;max-width:62ch;margin:14px auto 0;padding:0 var(--pad)}
+
+/* Where we are now: one line of four steps, then the money questions as answers */
+.n2-steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);max-width:980px;margin:52px auto 0;padding:0 var(--pad);position:relative}
+.n2-steps::before{content:"";position:absolute;top:7px;left:calc(var(--pad) + 12.5%);right:calc(var(--pad) + 12.5%);border-top:1px solid rgba(29,48,40,.3)}
+.n2-steps li{text-align:center;padding:0 14px;position:relative}
+.n2-steps i{display:block;width:15px;height:15px;border-radius:50%;background:var(--chalk);border:1.5px solid var(--l-ink);margin:0 auto 20px;position:relative}
+.n2-steps li.on i{background:var(--claret);border-color:var(--claret)}
+.n2-steps small{display:block;font:600 12px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--l-label);margin-bottom:8px}
+.n2-steps span{display:block;font:400 16px/1.5 var(--sans);color:var(--l-body);max-width:20ch;margin:0 auto}
+.n2-steps li.on span{color:var(--l-ink)}
+.n2-qa{margin-top:60px}
+.n2-more{text-align:center;margin:28px 0 0}
+
+@media(max-width:760px){
+  .h2-price{grid-template-columns:1fr;margin-top:36px}
+  .h2-price li{padding:24px 0}
+  .h2-price li+li{border-left:0;border-top:1px solid var(--l-line)}
+  .h2-in{grid-template-columns:1fr;gap:36px;margin-top:36px}
+  .n2-steps{grid-template-columns:1fr;max-width:420px;margin-top:40px;padding-left:calc(var(--pad) + 4px)}
+  .n2-steps::before{top:8px;bottom:30px;left:calc(var(--pad) + 11px);right:auto;border-top:0;border-left:1px solid rgba(29,48,40,.3)}
+  .n2-steps li{text-align:left;padding:0 0 28px 40px}
+  .n2-steps i{position:absolute;left:0;top:2px;margin:0}
+  .n2-steps span{margin:0;max-width:none}
+}
+@media(max-width:760px){
+  .n2-steps::before{display:none}
+  .n2-steps li:not(:last-child)::after{content:"";position:absolute;left:7px;top:19px;bottom:-1px;border-left:1px solid rgba(29,48,40,.3)}
+}
+
+/* round 3 (Aaron 21 Dec): phone polish */
+/* fixes that also help laptop */
+.e-keep ~ section:not(.e-ask) .d-cards figcaption{color:#fff!important;font:600 11.5px/1.3 var(--sans)!important;letter-spacing:.2em}
+.e-keep ~ section:not(.e-ask) .e-jewel .e-p{margin-left:0;margin-right:0}
+.h2-nt .nb,.n2-steps .nb{white-space:nowrap}
+
+@media(max-width:760px){
+  /* one rhythm: 22px sides, calmer headings, no text touching the edge */
+  .e-keep ~ section:not(.e-ask):not(.e-bye){padding-bottom:72px!important}
+  .e-keep ~ section:not(.e-ask):not(.e-bye)::before{margin-bottom:60px;width:calc(100% - 44px)}
+  .e-keep ~ section:not(.e-ask) .e-n,.e-keep ~ section:not(.e-ask) .f21>*{padding-left:22px!important;padding-right:22px!important}
+  .e-keep ~ section:not(.e-ask) .e-h,.e-keep ~ section:not(.e-ask) .f21-h,.e-keep ~ section:not(.e-ask) .e-sentence{font-size:27px!important;line-height:1.2!important;margin-bottom:18px!important}
+  .e-keep ~ section:not(.e-ask) .e-sentence{font-size:25px!important;padding:0 22px}
+  .e-keep ~ section:not(.e-ask) .e-p,.e-keep ~ section:not(.e-ask) .f21 p,.e-keep ~ section:not(.e-ask) .f21-letter p{font-size:16.5px!important;line-height:1.6!important}
+  .e-keep ~ section:not(.e-ask) .d-car>p,.e-keep ~ section:not(.e-ask) .h-year p.small,.e-keep ~ section:not(.e-ask) .ai-note{padding:0 22px}
+  .e-keep ~ section:not(.e-ask) p{overflow-wrap:break-word}
+  .e-keep ~ section:not(.e-ask) .d-cards{gap:10px;padding:0 22px}
+
+  .h2-fine{padding:0 22px}
+
+  /* Where we are now */
+  .n2-steps{padding-left:22px;padding-right:22px}
+  .n2-steps li{padding-bottom:24px}
+  .n2-qa{margin-top:36px}
+  .n2-qa .faq summary{font-size:20px}
+
+  /* Kept: caption then "AI picture" underneath */
+  .e-keep ~ section .old-band{padding:0 22px}
+  .e-keep ~ section .old-band figcaption{display:block;font-size:15px}
+  .e-keep ~ section .old-band figcaption span{display:block;margin-top:4px;color:#56625B}
+
+  /* the chapel */
+  .e-keep ~ section .e-jewel{padding:0 22px;gap:22px}
+  .e-keep ~ section .e-jewel img{aspect-ratio:4/3}
+
+
+  /* straight answers */
+  .e-keep ~ section .f21-qa{padding:0 22px}
+  .e-keep ~ section .f21-qa .faq summary{font-size:20px}
+
+  /* Register free: same words and look, sized for a phone */
+  .e-ask{padding:88px 0 96px!important}
+  .e-ask .e-h{font-size:30px!important;line-height:1.18!important}
+  .e-ask .e-p{font-size:17px!important;line-height:1.6!important}
+  .e-ask .e-btn{display:flex;justify-content:center;min-height:56px;width:100%;max-width:340px;margin:0 auto}
+}
+@media(max-width:760px){.e-keep ~ section:not(.e-ask) p.small{padding:0 22px;font-size:13.5px}}
+@media(max-width:760px){.e-keep ~ section .e-jewel .e-p{padding:0!important}}
+
+/* round 5 (Aaron 21 Dec): Three ways in back to the original on phones; What a Hide as one calm flow on phones */
+.h2-in .no summary{list-style:none;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.h2-in .no summary::-webkit-details-marker{display:none}
+.h2-in .no summary::after{content:"+";font:400 22px/1 var(--display);color:var(--claret);margin-left:12px}
+.h2-in .no[open] summary::after{content:"\2212"}
+.h2-in .no summary h3{margin:0}
+.h2-in .no ul{margin-top:10px}
+@media(max-width:760px){
+  /* 1. the price: one big number, then two quiet lines */
+  .h2-price{display:block;max-width:340px;margin:36px auto 0;padding:0 22px}
+  .h2-price li{display:block;padding:0;border:0!important;text-align:center}
+  .h2-price li:first-child{padding-bottom:22px}
+  .h2-price li:first-child small{margin-bottom:10px}
+  .h2-price li:first-child b{font-size:48px;margin-bottom:10px}
+  .h2-price li:first-child span{font-size:15.5px;max-width:28ch}
+  .h2-price li+li{padding:14px 0;border-top:1px solid var(--l-line)!important}
+  .h2-price li+li small{display:inline;margin:0 8px 0 0;font-size:11px}
+  .h2-price li+li b{display:inline;font-size:20px;margin:0}
+  .h2-price li+li span{margin-top:4px;font-size:15px}
+  .h2-price li:last-child{border-bottom:1px solid var(--l-line)!important}
+  /* 2. what is included: a plain list, no boxes */
+  .h2-in{display:block;max-width:340px;margin:40px auto 0;padding:0 22px}
+  .h2-in .yes h3,.h2-in .no summary h3{font-size:12px;text-align:left}
+  .h2-in .yes h3{margin-bottom:8px}
+  .h2-in .yes li{border:0!important;padding:7px 0 7px 26px;font-size:16px}
+  .h2-in .yes li::before{top:13px}
+  /* 3. paid separately folds away */
+  .h2-in .no{margin-top:22px;border-top:1px solid var(--l-line);border-bottom:1px solid var(--l-line)}
+  .h2-in .no summary{padding:16px 0}
+  .h2-in .no ul{margin:0 0 12px}
+  .h2-in .no li{border:0!important;padding:6px 0 6px 26px;font-size:15.5px}
+  .h2-in .no li::before{top:17px}
+  /* 4. the small print */
+  .h2-nt{font-size:15px;margin-top:32px;padding:0 22px;max-width:340px}
+  .h2-fine{padding:0 22px;max-width:340px}
+}

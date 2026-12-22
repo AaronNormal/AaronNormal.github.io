@@ -1,0 +1,100 @@
+/* hw-22dec v7: big quiet photographs, few words, one next step */
+.bm-k{font:600 12px/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;margin:0 0 22px;color:inherit;opacity:.8}
+html body .bm-p{font:400 17px/1.7 var(--sans)!important;max-width:46ch;margin:22px auto 0;color:inherit;opacity:.85}
+.bm-a{display:inline-block;margin-top:34px;padding:0 2px 8px;color:inherit;text-decoration:none;font:600 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid currentColor}
+.bm-a:hover{opacity:.7}
+.bm-intro,.bm-cost{background:var(--ink);color:var(--chalk);text-align:center;padding:clamp(110px,13vw,180px) 24px}
+.bm-intro h2{font:300 clamp(36px,4vw,62px)/1.12 var(--display);max-width:20ch;margin:0 auto;text-wrap:balance}
+/* the photographs */
+.bm-ph{position:relative;min-height:min(92svh,900px);display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;overflow:hidden;isolation:isolate}
+.bm-bg{position:absolute;inset:0;z-index:-1}
+.bm-bg img{width:100%;height:118%;object-fit:cover;display:block;transform:translateY(var(--py,0));filter:saturate(.82) contrast(1.04) brightness(.86) sepia(.08);will-change:transform}
+.bm-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 50% 50%,rgba(12,18,15,.55),rgba(12,18,15,.2) 70%),linear-gradient(180deg,rgba(12,18,15,.12),rgba(12,18,15,.4))}
+.bm-w{padding:0 24px;max-width:900px}
+.bm-ph h2{font:300 clamp(40px,5vw,76px)/1.06 var(--display);margin:0;text-shadow:0 1px 24px rgba(0,0,0,.25);text-wrap:balance}
+html body .bm-ph p{font:400 18px/1.6 var(--sans)!important;margin:20px auto 0;max-width:40ch;color:rgba(255,255,255,.9)}
+.bm-two{display:grid;grid-template-columns:1fr 1fr}
+.bm-ph.half h2{font-size:clamp(34px,3.4vw,52px)}
+.bm-ai{background:var(--ink);color:rgba(243,239,230,.55);margin:0;padding:10px 24px 0;text-align:right;font:italic 400 13px var(--display)}
+/* cost */
+.bm-cost{padding-top:clamp(90px,10vw,140px)}
+.bm-big{font:300 clamp(32px,3.6vw,54px)/1.25 var(--display);margin:0 auto;max-width:24ch}
+html body .bm-note{font:400 14px/1.6 var(--sans)!important;color:rgba(243,239,230,.6);margin:22px auto 0;max-width:46ch}
+/* the Hides */
+.bm-hides{background:var(--chalk);color:var(--ink);text-align:center;padding:clamp(110px,12vw,170px) 24px clamp(80px,9vw,120px)}
+.bm-hides h2{font:300 clamp(34px,3.6vw,54px)/1.1 var(--display);margin:0}
+.bm-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(30px,5vw,80px);max-width:1100px;margin:clamp(56px,6vw,84px) auto 0}
+.bm-t{display:flex;flex-direction:column;align-items:center}
+.bm-t h3{font:400 clamp(26px,2.2vw,32px)/1.1 var(--display);margin:0 0 12px}
+html body .bm-t .who{font:400 16px/1.6 var(--sans)!important;color:#3E4B44;max-width:24ch;margin:0 0 24px;min-height:3.2em}
+.bm-t .amt{font:300 clamp(40px,3.6vw,54px)/1 var(--display);margin:0 0 14px}
+html body .bm-t .or{font:400 14.5px/1.65 var(--sans)!important;color:#56625B;margin:0 0 28px}
+.bm-t a:last-child{margin-top:auto}
+.bm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;background:var(--claret);color:var(--chalk);text-decoration:none;font:600 12px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.bm-btn:hover{background:#5A1C29}
+.bm-a.dark{margin-top:auto;min-height:0}
+html body .bm-fine{font:400 14px/1.7 var(--sans)!important;color:#56625B;max-width:64ch;margin:clamp(56px,6vw,80px) auto 0}
+/* what a Hide is not */
+.hw-isnt{background:var(--chalk);color:var(--ink);text-align:center;padding:clamp(20px,3vw,40px) 24px clamp(100px,11vw,150px)}
+.hw-isnt .big{font:300 clamp(28px,2.8vw,40px)/1.3 var(--display);max-width:26ch;margin:0 auto;text-wrap:balance}
+html body .hw-isnt .small{font:400 16px/1.7 var(--sans)!important;color:#56625B;max-width:48ch;margin:20px auto 0}
+/* words arrive softly */
+.bm-anim .bm-w>*,.bm-anim .bm-intro>*,.bm-anim .bm-cost>*{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+.bm-anim .bm-on{opacity:1!important;transform:none!important}
+@media(max-width:860px){
+  .bm-ph{min-height:78svh}
+  .bm-two{grid-template-columns:1fr}
+  .bm-ph.half{min-height:64svh}
+  .bm-tiers{grid-template-columns:1fr;gap:64px;max-width:360px}
+  html body .bm-t .who{min-height:0}
+  .bm-btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.bm-anim .bm-w>*,.bm-anim .bm-intro>*,.bm-anim .bm-cost>*{opacity:1;transform:none;transition:none}.bm-bg img{transform:none!important}}
+
+/* shared pieces for the other pages (22 Dec) */
+.bm-chalk{background:var(--chalk);color:var(--ink);text-align:center;padding:clamp(100px,11vw,160px) 24px}
+.bm-chalk h2,.bm-h{font:300 clamp(34px,3.6vw,54px)/1.12 var(--display);margin:0 auto;max-width:22ch;text-wrap:balance}
+.bm-chalk .bm-p{color:#3E4B44;opacity:1}
+.bm-ink h2{color:var(--chalk)}
+.bm-list{list-style:none;margin:clamp(40px,5vw,64px) auto 0;padding:0;max-width:760px;display:grid;gap:clamp(30px,3.6vw,48px)}
+.bm-list li{font:300 clamp(24px,2.2vw,32px)/1.3 var(--display);text-wrap:balance}
+html body .bm-list li small{display:block;font:400 16px/1.6 var(--sans)!important;margin-top:8px;opacity:.75}
+.bm-split{display:grid;grid-template-columns:1fr 1fr;min-height:min(86svh,820px)}
+.bm-split>.bm-pic{position:relative;overflow:hidden}
+.bm-split>.bm-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.82) contrast(1.04) brightness(.92) sepia(.08)}
+.bm-split>.bm-txt{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:clamp(56px,7vw,110px) clamp(24px,5vw,80px)}
+.bm-split.ink>.bm-txt{background:var(--ink);color:var(--chalk)}
+.bm-split.chalk>.bm-txt{background:var(--chalk);color:var(--ink)}
+.bm-split.flip>.bm-pic{order:2}
+.bm-split h2{font:300 clamp(32px,3.2vw,50px)/1.12 var(--display);margin:0;max-width:18ch;text-wrap:balance}
+@media(max-width:860px){.bm-split{grid-template-columns:1fr;min-height:0}.bm-split>.bm-pic{aspect-ratio:4/3}.bm-split.flip>.bm-pic{order:0}}
+.bm-anim .bm-chalk>*,.bm-anim .bm-split .bm-txt>*{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.22,.61,.36,1)}
+@media(prefers-reduced-motion:reduce){.bm-anim .bm-chalk>*,.bm-anim .bm-split .bm-txt>*{opacity:1;transform:none;transition:none}}
+/* 21 Dec, Aaron: centred stacks of tiny text looked messy. Text sections now read left-aligned on one column, with readable sizes. Photo panels stay centred. */
+html body .bm-chalk{text-align:left;padding-left:max(24px,calc((100% - 980px)/2));padding-right:max(24px,calc((100% - 980px)/2))}
+html body .bm-chalk>*{margin-left:0;margin-right:0}
+html body .bm-chalk h2,html body .bm-chalk .bm-h{margin-left:0;margin-right:0;max-width:24ch}
+html body .bm-chalk .bm-p{margin-left:0;max-width:60ch;font-size:18px!important}
+html body .bm-list{text-align:left;margin-left:0;margin-right:0;max-width:760px;gap:clamp(22px,2.6vw,32px)}
+html body .bm-list li{font-size:clamp(22px,1.9vw,26px)}
+html body .bm-list li small{font-size:16px!important;opacity:1;color:#56625B;max-width:58ch}
+html body .bm-split>.bm-txt{align-items:flex-start;text-align:left}
+html body .bm-split>.bm-txt>*{margin-left:0;margin-right:0}
+html body .bm-split .bm-p{font-size:17px!important;max-width:44ch;margin-left:0}
+html body .bm-split.ink .bm-list li small{color:rgba(243,239,230,.78)}
+html body .bm-list li small{margin-left:0!important;margin-right:0!important;text-align:left}
+html body .bm-chalk>*,html body .bm-chalk>*>p{margin-left:0!important;margin-right:0!important}
+/* 21 Dec, Aaron: "bland, hard to read". Readability pass: bigger, darker, heavier text everywhere on the new pages. */
+html body .bm-intro h2,html body .bm-ph h2,html body .bm-chalk h2,html body .bm-h,html body .bm-split h2,html body .bm-big,html body .bm-hides h2,html body .bm-t .amt,html body .hw-isnt .big{font-weight:400!important}
+html body .bm-p,html body .bm-chalk .bm-p,html body .bm-split .bm-p{font-size:19px!important;line-height:1.65!important;opacity:1!important}
+html body .bm-chalk .bm-p,html body .bm-split.chalk .bm-p{color:#1D3028!important}
+html body .bm-intro .bm-p,html body .bm-cost .bm-p,html body .bm-split.ink .bm-p{color:rgba(243,239,230,.94)!important}
+html body .bm-ph p{font-size:20px!important;color:#fff!important}
+html body .bm-k{font-size:13px!important;letter-spacing:.18em;opacity:1!important}
+html body .bm-chalk .bm-k,html body .bm-split.chalk .bm-k{color:#6C2231!important}
+html body .bm-list li{font-weight:400!important;font-size:clamp(23px,2vw,27px)!important;color:inherit}
+html body .bm-list li small{font-size:18px!important;line-height:1.6!important;color:#2F3D36!important;opacity:1!important}
+html body .bm-split.ink .bm-list li small,html body .bm-intro .bm-list li small,html body .bm-cost .bm-list li small{color:rgba(243,239,230,.9)!important}
+html body .bm-note,html body .bm-fine,html body .bm-t .or,html body .bm-t .who{font-size:16px!important;color:#3A4741!important;opacity:1!important}
+html body .bm-intro .bm-note,html body .bm-cost .bm-note{color:rgba(243,239,230,.8)!important}
+html body .bm-a{font-size:13px!important}

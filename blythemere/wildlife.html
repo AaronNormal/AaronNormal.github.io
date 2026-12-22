@@ -5,26 +5,87 @@
 <meta name="description" content="What lives on the estate: ancient oaks and limes, bluebells, fallow deer, pied flycatchers, red kites and brown hares. Real records, drawn for children.">
 <!-- card:10 start --><meta property="og:type" content="website"><meta property="og:site_name" content="Blythemere"><meta property="og:title" content="Wildlife · Blythemere"><meta property="og:description" content="What lives on the estate: ancient oaks and limes, bluebells, fallow deer, pied flycatchers, red kites and brown hares. Real records, drawn for children."><meta property="og:image" content="https://mockups94.xyz/blythemere/img/c-lawn-away-g.jpg"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1350"><meta property="og:image:alt" content="A family walking across the park towards the old house in autumn (AI picture)"><meta property="og:url" content="https://mockups94.xyz/blythemere/wildlife.html"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="img/crest-ink.png"><link rel="apple-touch-icon" href="img/crest-ink.png"><!-- card:10 end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Source+Sans+3:wght@300;400;600&display=swap">
 <link rel="stylesheet" href="site.css">
 <!-- card:shared start --><link rel="stylesheet" href="finish-21dec.css"><!-- card:shared end -->
+<link rel="stylesheet" href="bm-22dec.css">
+<script src="bm-22dec.js" defer></script>
+<style id="wi-22dec">
+/* Wildlife, 22 Dec: built from the hide.html look (bm-22dec.css). Page parts only, prefixed wi-. */
+.wi-cap{position:absolute;right:16px;bottom:12px;z-index:2;font:italic 400 13px var(--display);color:rgba(255,255,255,.78);text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.bm-ph .bm-k{color:#fff;opacity:.9}
+/* what would you like to find */
+.wi-pick{list-style:none;margin:clamp(48px,6vw,80px) auto 0;padding:0;max-width:1040px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
+.wi-pick a{display:block;color:var(--ink);text-decoration:none}
+.wi-pick img{display:block;width:100%;max-width:170px;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;margin:0 auto 6px;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.wi-pick a:hover img{transform:translateY(-4px)}
+.wi-pick b{display:block;font:300 clamp(22px,2vw,28px)/1.2 var(--display)}
+.wi-pick span{display:block;margin-top:6px;font:600 11px/1.3 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#56625B}
+@media(min-width:760px){.wi-pick{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* each group: one photograph, then the species, drawn */
+.wi-spp{background:var(--chalk);color:var(--ink);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(72px,8vw,112px) 0;padding:clamp(80px,10vw,140px) 24px}
+.wi-sp{flex:0 0 100%;max-width:520px;text-align:center;scroll-margin-top:80px}
+.wi-sp img{display:block;width:min(240px,64vw);aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;margin:0 auto 18px}
+.wi-sp h3{font:300 clamp(30px,2.6vw,40px)/1.1 var(--display);margin:0 0 18px}
+html body .wi-sp p{font:400 17px/1.7 var(--sans)!important;color:#3E4B44;margin:0 auto;max-width:44ch}
+html body .wi-sp .wi-n{font:italic 400 18px/1.55 var(--display)!important;color:var(--ink);margin-top:18px}
+html body .wi-sp .wi-when{font:600 11px/1.5 var(--sans)!important;letter-spacing:.2em;text-transform:uppercase;color:var(--claret);margin-top:22px}
+@media(min-width:900px){.wi-spp{padding-left:clamp(40px,5vw,80px);padding-right:clamp(40px,5vw,80px)}.wi-sp{flex-basis:50%;padding:0 clamp(28px,3.4vw,56px);max-width:600px}}
+html body .wi-drawn{background:var(--chalk);margin:0;padding:0 24px clamp(40px,5vw,60px);text-align:center;font:italic 400 13px var(--display)!important;color:#56625B}
+/* the spotting sheet: quiet, no card */
+.wi-sheet{padding-top:clamp(90px,10vw,140px)}
+.wi-sheet .spot{list-style:none;margin:clamp(48px,6vw,72px) auto 0;padding:0;max-width:980px;display:grid;grid-template-columns:1fr;gap:6px 32px;text-align:left}
+@media(min-width:620px){.wi-sheet .spot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:980px){.wi-sheet .spot{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wi-sheet .spot li{display:grid;grid-template-columns:60px minmax(0,1fr);align-items:center;gap:12px;padding:8px 0}
+.wi-sheet .spot img{width:60px;height:60px;object-fit:contain;mix-blend-mode:multiply}
+.wi-sheet .spot label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font:400 19px/1.25 var(--display);min-height:44px}
+.wi-sheet .spot label small{display:block;margin-top:3px;font:400 14px/1.4 var(--sans);color:#56625B}
+.wi-sheet .spot input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--ink);border-radius:50%;cursor:pointer;position:relative;background:none}
+.wi-sheet .spot input:checked{background:var(--ink)}
+.wi-sheet .spot input:checked::after{content:"";position:absolute;left:6.5px;top:3px;width:5px;height:10px;border:solid var(--chalk);border-width:0 2px 2px 0;transform:rotate(40deg)}
+.wi-sheet .spot input:focus-visible{outline:2px solid var(--claret);outline-offset:2px}
+html body .wi-code{font:300 clamp(21px,1.8vw,25px)/1.5 var(--display)!important;max-width:36ch;margin:clamp(56px,6vw,80px) auto 0;color:var(--ink)}
+.wi-code b{font-weight:400;font-style:italic}
+/* splits: let long words breathe */
+.wi-keep .bm-txt .bm-p,.wi-who .bm-txt .bm-p{max-width:52ch}
+.bm-split>.bm-pic .wi-cap{z-index:1}
+/* the plan: numbered, no rules */
+.wi-plan .bm-list{counter-reset:wi}
+.wi-plan .bm-list li{counter-increment:wi}
+.wi-plan .bm-list li::before{content:counter(wi);display:block;font:600 11px/1 var(--sans);letter-spacing:.2em;color:var(--claret);margin-bottom:14px}
+/* sources */
+html body .wi-src{background:var(--chalk);margin:0;padding:48px 24px 72px;text-align:center;font:400 13.5px/1.6 var(--sans)!important;color:#56625B}
+.wi-src{max-width:none}
+@media print{.top,.pin,.zh,.foot,main>*:not(#young-keepers),.wi-kph,.wi-print{display:none!important}.wi-sheet{padding:0;background:none}.wi-sheet>*{opacity:1!important;transform:none!important}}
+</style>
+<style id="wi-fix">
+/* species as a field guide: drawing beside the words, left-aligned, one column (Aaron, 21 Dec) */
+html body .wi-spp{display:grid;grid-template-columns:1fr;gap:clamp(56px,6vw,80px);justify-content:center;padding:clamp(80px,9vw,130px) max(24px,calc((100% - 940px)/2))}
+html body .wi-sp{display:grid;grid-template-columns:180px 1fr;column-gap:48px;max-width:none;padding:0;text-align:left;flex:none}
+html body .wi-sp img{grid-row:1/6;width:180px;margin:0}
+html body .wi-sp h3{margin:6px 0 14px}
+html body .wi-sp p{margin:0;max-width:60ch}
+html body .wi-sp .wi-n{margin-top:14px;font-size:17px!important;color:#3E4B44}
+html body .wi-sp .wi-when{margin-top:16px}
+@media(max-width:640px){html body .wi-sp{grid-template-columns:1fr}html body .wi-sp img{grid-row:auto;width:120px;margin:0 0 8px}html body .wi-sp h3{font-size:30px}}
+html body .wi-plan ol,html body .wi-plan .bm-list{counter-reset:none}
+html body .wi-sp p{font-size:18px!important;color:#1D3028!important}
+html body .wi-sp .wi-n{font-size:18px!important;color:#2F3D36!important}
+html body .wi-sp .wi-when{font-size:13px!important}
+html body .wi-sp img{width:200px}
+</style>
+<link rel="stylesheet" href="fix-22dec.css">
 </head><body class="over e f g z sz">
 <header class="top"><div class="in">
-<details class="menu"><summary>Menu</summary><nav aria-label="Main (phone)"><a href="index.html">The estate</a><a href="estate.html">Estate map</a><a href="hide.html">How a Hide works</a><a href="wildlife.html">Wildlife</a><a href="money.html">Your money</a><a href="../lucky-pheasant/">The Lucky Pheasant</a><a href="join.html">Register your family</a></nav></details>
+<details class="menu"><summary>Menu</summary><nav aria-label="Main (phone)"><a href="index.html">The estate</a><a href="estate.html">Estate map</a><a href="hide.html">How a Hide works</a><a href="seasons.html">The English year</a><a href="wildlife.html">Wildlife</a><a href="money.html">Your money</a><a href="../lucky-pheasant/">The Lucky Pheasant</a><a href="join.html">Register your family</a></nav></details>
 <nav class="nav l" aria-label="Main"><a href="index.html">The estate</a><a href="estate.html">Estate map</a><a href="hide.html">How a Hide works</a><a href="wildlife.html" aria-current="page">Wildlife</a></nav>
 <a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-ink.png" class="c-ink" alt=""><img src="img/crest-chalk.png" class="c-chalk" alt=""><span class="word">Blythemere</span></a>
 <nav class="nav r" aria-label="More"><a href="money.html">Your money</a><a class="reg" href="join.html">Register<span class="lg"> your family</span></a></nav>
 </div></header>
 <main>
 <style>
-/* Home Z, 9 Dec (slideshow animates: every picture slowly zooms and pans while it shows, then cross-fades): Home G's page with hero Z from the Hero styles board (R2-F, River Cottage style, as a slideshow): Menu / crest / Register header, 'Welcome to Blythemere.' centred, one underlined link, six-photo cross-fade.
-   Home G hero = C-style cross-fading carousel (user prefers it to the moving loop, 9 Dec).
-   Home G, 9 Dec: the best of A to F. Hero from F (Newt Caslon type, loop) with D's sub-line and one solid button; A's belief line heads What we keep; D's carousel and estate-year band; E/F's order for the rest.
-   Home F, 9 Dec: Home E with The Newt's real type (measured on thenewtinsomerset.com: hero h1 Adobe Caslon Pro Italic 60px/1, -1px, Title Case, 2 lines, centred; sub 16px sans; CTAs are uppercase 14px text links with a 1px underline, 6px gap; section h2 Caslon roman 32px/500, +1px). Free stand-in: Libre Caslon Text.
-   Built from Home E. Built from the inspiration board (brief: research/visual/home-e-board-brief-9dec.md).
-   Order from Estelle 345 (Aaron's favourite page): lineage, what we keep, people, place in one sentence, the jewel, the Hide, beliefs, worries, the ask, farewell.
-   "Big quiet photographs, few words, one clear next step. Calm like Daylesford, clear like the National Trust."
-   One signature motion: a gamebird feather drifts down as you scroll and lands at the button. Crest first, then the land (Grantley). */
+
 body.e{background:var(--chalk)}
 .e-arrive{position:fixed;inset:0;z-index:60;background:var(--chalk);display:grid;place-items:center;transition:opacity 1s ease .2s,visibility 0s linear 1.3s}
 .e-arrive img{width:96px;height:auto;opacity:0;transform:translateY(8px);animation:e-in 1s ease forwards}
@@ -254,93 +315,12 @@ body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:v
 .s-dots a{color:var(--mute);text-decoration:none}.s-dots a:hover{color:var(--ink)}
 @media(max-width:860px){.s-land .cap{left:20px!important;right:auto!important;text-align:left!important}.s-dots{gap:16px;font-size:10.5px;letter-spacing:.16em}}
 </style>
-<style>
-/* Wildlife v2, 10 Dec 2026. Type follows the English Year page (body.sz): headings .e-h, kickers .e-k, text .e-p / sans 17px.
-   Layout after wildernessreserve.com/plants + /mammals. Drawings: Arcads (nano-banana-3), our own. */
-.wl-intro{padding:clamp(64px,9vw,120px) var(--pad) 24px;text-align:center}
-.wl-intro .e-h{max-width:24ch;margin:0 auto 22px}
-.wl-intro .small{max-width:62ch;margin:6px auto 0}
-.wl-pick{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;max-width:1000px;margin:36px auto 0;padding:0 var(--pad)}
-@media(min-width:760px){.wl-pick{grid-template-columns:repeat(4,1fr)}}
-.wl-pick a{display:block;text-align:center;text-decoration:none;color:var(--ink);padding:6px 4px 14px}
-.wl-pick img{width:100%;max-width:200px;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;display:block;margin:0 auto 2px;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
-.wl-pick a:hover img{transform:translateY(-4px) rotate(-1.5deg)}
-.wl-pick b{display:block;font:400 clamp(22px,1.8vw,26px)/1.2 var(--display)}
-.wl-pick span{font:15px/1.5 var(--sans);color:var(--mute)}
-.wl-sec{padding:clamp(56px,8vw,110px) 0 10px}
-.wl-sec>header{text-align:center;padding:0 var(--pad);margin-bottom:10px}
-.wl-sec>header .e-h{margin:0}
-.sp{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,80px) var(--pad) 0}
-.sp-fig{display:grid;align-items:center;gap:8px 0;margin:0 auto}
-.sp-fig img{width:min(420px,78vw);height:auto;aspect-ratio:1;object-fit:contain;mix-blend-mode:multiply;margin:0 auto;display:block}
-.sp-fig ul{list-style:none;margin:0;padding:0;display:grid;gap:clamp(26px,5vw,70px)}
-.n{font:400 18px/1.4 var(--serif);color:var(--ink);position:relative;max-width:24ch}
-@media(min-width:860px){
-  .sp-fig{grid-template-columns:1fr auto 1fr}
-  .sp-fig ul.l{justify-items:end;text-align:right}
-  .n::after{content:"";position:absolute;top:.72em;width:clamp(30px,5vw,80px);height:1px;background:var(--ink);opacity:.55}
-  .n.l::after{left:calc(100% + 14px)}
-  .n.r::after{right:calc(100% + 14px)}
-  .n.l{margin-right:clamp(44px,6.4vw,96px)}
-  .n.r{margin-left:clamp(44px,6.4vw,96px)}
-  .sp-fig ul.l li:nth-child(2){transform:translateX(-18px)}
-  .sp-fig ul.r li:nth-child(1){transform:translateX(18px)}
-}
-@media(max-width:859px){
-  .sp-fig ul{grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:6px}
-  .sp-fig ul.l{order:2}.sp-fig ul.r{order:3}.sp-fig img{order:1}
-  .n{font-size:16px;padding-left:16px}
-  .n::before{content:"";position:absolute;left:0;top:.66em;width:9px;height:1px;background:var(--ink);opacity:.6}
-}
-.sp-card{background:var(--lime);text-align:center;padding:clamp(30px,4vw,48px) clamp(22px,5vw,80px);margin-top:clamp(20px,3vw,34px)}
-.sp-card h3{font:400 clamp(28px,2.4vw,38px)/1.15 var(--display);margin:0 0 16px}
-.sp-card .e-p{margin:0 auto}
-.sp-card .e-k{margin:20px 0 0}
-.wl-why{max-width:760px;margin:0 auto;padding:clamp(70px,9vw,120px) var(--pad) 0}
-.wl-why .e-h{text-align:center;max-width:22ch;margin:0 auto 26px}
-.wl-why p{font:400 19px/1.75 var(--serif);color:#34423B;margin:0 0 18px}
-.wl-why p:first-of-type::first-letter{float:left;font:400 64px/.84 var(--display);color:var(--claret);margin:6px 10px 0 0}
-.wl-keep{background:var(--ink);color:var(--chalk);margin-top:clamp(70px,10vw,140px);padding:clamp(70px,9vw,130px) var(--pad)}
-.wl-keep .in{max-width:760px;margin:0 auto}
-.wl-keep .e-h{color:var(--chalk);text-align:center;margin:0 auto 26px}
-.wl-keep p{font:400 19px/1.75 var(--serif);opacity:.92;margin:0 0 18px}
-.wl-kids{background:var(--lime);padding:clamp(64px,8vw,110px) var(--pad)}
-.wl-kids .in{max-width:980px;margin:0 auto}
-.wl-kids header{text-align:center;max-width:640px;margin:0 auto 34px}
-.wl-kids header .e-h{margin:0 0 14px}
-.spot{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 28px;background:#fff;padding:22px clamp(18px,3vw,38px);box-shadow:0 1px 0 rgba(29,48,40,.08),0 10px 30px rgba(29,48,40,.08);transform:rotate(-.4deg)}
-@media(min-width:760px){.spot{grid-template-columns:repeat(3,1fr)}}
-.spot li{display:grid;grid-template-columns:56px 1fr;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed rgba(29,48,40,.18)}
-.spot img{width:56px;height:56px;object-fit:contain;mix-blend-mode:multiply}
-.spot label{font:400 18px/1.25 var(--serif);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
-.spot label small{display:block;font:14px/1.35 var(--sans);color:var(--mute)}
-.spot input{appearance:none;flex:none;width:20px;height:20px;border:1.5px solid var(--ink);border-radius:3px;margin:2px 0 0;cursor:pointer;position:relative}
-.spot input:checked::after{content:"";position:absolute;left:5px;top:1px;width:6px;height:11px;border:solid var(--claret);border-width:0 2.5px 2.5px 0;transform:rotate(40deg)}
-.wl-kids .acts{text-align:center;margin-top:30px}
-.wl-kids .tips{max-width:640px;margin:34px auto 0;font:17px/1.6 var(--sans);color:#3F4C45}
-.wl-kids .tips b{font-weight:600;color:var(--ink)}
-@media print{.top,.pin,.zh,.wl-why,.wl-pick,.wl-sec,.wl-keep,.wl-plan,.wl-who,.wl-end,.wl-src,footer,.preview-bar,.wl-intro,.wl-kids .acts{display:none!important}.wl-kids{background:none}.spot{box-shadow:none;transform:none}}
-.wl-plan{padding:clamp(70px,9vw,120px) var(--pad) clamp(50px,6vw,80px);text-align:center}
-.wl-plan .e-h{max-width:22ch;margin:0 auto 18px}
-.wl-plan>.e-p{margin-bottom:36px}
-.wl-plan ol{list-style:none;counter-reset:p;padding:0;margin:0 auto;max-width:760px;text-align:left}
-.wl-plan li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:6px 14px;padding:20px 0;border-top:1px solid var(--rule)}
-.wl-plan li::before{content:counter(p);font:400 24px/1.25 var(--display);color:var(--claret)}
-.wl-plan li b{display:block;font:400 clamp(22px,1.8vw,26px)/1.25 var(--display);margin:0 0 6px}
-.wl-plan li span{display:block;font:17px/1.6 var(--sans);color:#3F4C45}
-.wl-who{max-width:760px;margin:0 auto;padding:0 var(--pad) clamp(60px,8vw,100px)}
-.wl-who .e-h{text-align:center;margin:0 auto 18px}
-.wl-who p{font:400 19px/1.75 var(--serif);color:#34423B;margin:0 0 18px}
-.wl-end{padding:clamp(70px,9vw,120px) var(--pad);text-align:center}
-.wl-end .e-h{max-width:22ch;margin:0 auto 26px}
-.wl-src{max-width:820px;margin:0 auto;padding:0 var(--pad) 60px;text-align:center}
-</style>
 <section class="full zh" aria-label="Wildlife on the estate">
   <div class="zh-slides" aria-hidden="true">
-    <img class="on" src="img/o-woods.jpg" alt="" fetchpriority="high" data-l="The old woods">
-    <img src="img/woods-tower.jpg" alt="" loading="lazy" data-l="Winter in the woods">
-    <img src="img/spring-valley.jpg" alt="" loading="lazy" data-l="Spring on the hill">
-    <img src="img/f-1.jpg" alt="" loading="lazy" data-l="A frosty morning">
+    <img class="on" src="img/o-woods-1800.webp" data-card10-jpg="img/o-woods.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="" fetchpriority="high" data-l="The old woods">
+    <img src="img/y-summer-1800.webp" data-card10-jpg="img/y-summer.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="" loading="lazy" data-l="A summer evening">
+    <img src="img/y-spring-1800.webp" data-card10-jpg="img/y-spring.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="" loading="lazy" data-l="Spring in the park">
+    <img src="img/f-1.webp" data-card10-jpg="img/f-1.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="" loading="lazy" data-l="A frosty morning">
   </div>
   <div class="zh-mid"><div class="zh-cta">
     <h1>Wildlife.</h1>
@@ -348,88 +328,66 @@ body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:v
     <a class="zh-link" href="#pick">Meet what lives here</a>
   </div></div>
   <div class="zh-bar"><span class="zh-l">The old woods</span><span class="zh-dots"><i class="on"></i><i></i><i></i><i></i></span></div>
-  <span class="cap">Photographs and AI pictures</span>
+  <span class="cap">AI pictures</span>
 </section>
-<section class="wl-why">
-  <img class="ink-orn" src="img/ink/ink-oak-s.png" alt="" loading="lazy" decoding="async" data-card="10">
-  <h2 class="e-h">England’s wildlife needs keepers.</h2>
-  <p>Since 1970, Britain’s wildlife has fallen by about a fifth on average, and nearly one species in six is now at risk of being lost from Great Britain altogether. Most of it did not vanish in one go. It went a hedge, a pond and an old tree at a time, on land that changed hands and lost the people who knew it.</p>
-  <p>We think the answer is old-fashioned. Land kept whole, by people who mean to stay, who count what lives on it and hand it on in better heart than they found it. That is what a Hide is for: <!-- card:2 start -->your family’s part in looking after one piece of England<!-- card:2 end -->, properly, for generations.</p>
-  <p>Below is what lives here now. Every animal and plant on this page has been recorded on the estate.</p>
+<!-- wi-22dec: rebuilt in the look approved on hide.html (big quiet photographs, few words, one clear next step) -->
+<section class="bm-intro">
+  <p class="bm-k">Why it matters</p>
+  <h2>England’s wildlife needs keepers.</h2>
+  <p class="bm-p">Since 1970, Britain’s wildlife has fallen by about a fifth on average, and nearly one species in six is now at risk of being lost from Great Britain altogether. Most of it did not vanish in one go. It went a hedge, a pond and an old tree at a time, on land that changed hands and lost the people who knew it.</p>
+  <p class="bm-p">We think the answer is old-fashioned. Land kept whole, by people who mean to stay, who count what lives on it and hand it on in better heart than they found it. That is what a Hide is for: <!-- card:2 start -->your family’s part in looking after one piece of England<!-- card:2 end -->, properly, for generations.</p>
 </section>
-<section class="wl-intro" id="pick">
-  <h2 class="e-h">What would you like to find?</h2>
+
+<section class="bm-chalk wi-pickwrap" id="pick">
+  <h2>What would you like to find?</h2>
+  <p class="bm-p">Below is what lives here now. Every animal and plant on this page has been recorded on the estate.</p>
+  <ul class="wi-pick">
+    <li><a href="#mammals"><img src="img/wl/deer.jpg" alt="" loading="lazy" decoding="async"><b>Mammals</b><span>Two to find</span></a></li>
+    <li><a href="#birds"><img src="img/wl/redkite.jpg" alt="" loading="lazy" decoding="async"><b>Birds</b><span>Seven to find</span></a></li>
+    <li><a href="#butterflies"><img src="img/wl/silverwashed.jpg" alt="" loading="lazy" decoding="async"><b>Butterflies</b><span>One to find</span></a></li>
+    <li><a href="#trees"><img src="img/wl/bluebell.jpg" alt="" loading="lazy" decoding="async"><b>Trees and flowers</b><span>Four to find</span></a></li>
+  </ul>
 </section>
-<ul class="wl-pick">
-<li><a href="#mammals"><img src="img/wl/deer.jpg" alt="" loading="lazy" decoding="async" data-card="10"><b>Mammals</b><span>Two to find</span></a></li>
-<li><a href="#birds"><img src="img/wl/redkite.jpg" alt="" loading="lazy" decoding="async" data-card="10"><b>Birds</b><span>Seven to find</span></a></li>
-<li><a href="#butterflies"><img src="img/wl/silverwashed.jpg" alt="" loading="lazy" decoding="async" data-card="10"><b>Butterflies</b><span>One to find</span></a></li>
-<li><a href="#trees"><img src="img/wl/bluebell.jpg" alt="" loading="lazy" decoding="async" data-card="10"><b>Trees and flowers</b><span>Four to find</span></a></li>
-</ul>
-<section class="wl-sec" id="mammals"><header><h2 class="e-h">Mammals.</h2></header>
-<article class="sp" id="deer">
-  <div class="sp-fig"><ul class="l"><li class="n l">Bucks grow broad, flat antlers</li><li class="n l">Antlers fall off each spring and grow back</li></ul><img src="img/wl/deer.jpg" alt="Drawing of a fallow deer" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Spotted coat in summer, darker in winter</li><li class="n r">Bucks groan in the October rut</li></ul></div>
-  <div class="sp-card"><h3>Fallow deer</h3><p class="e-p">Spotted deer move through the woods around the house in small groups, and were recorded here again in 2020 and 2021. On an autumn evening you may hear the bucks before you see them: a deep, rattling groan from the trees.</p><p class="e-k">Best time: Autumn, at dawn or dusk</p></div>
-</article>
-<article class="sp" id="hare">
-  <div class="sp-fig"><ul class="l"><li class="n l">Can run at about 45 miles an hour</li><li class="n l">Long ears with black tips</li></ul><img src="img/wl/hare.jpg" alt="Drawing of a brown hare" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Lives above ground in a shallow dip called a form</li><li class="n r">Spring “boxing” is usually a female saying no</li></ul></div>
-  <div class="sp-card"><h3>Brown hare</h3><p class="e-p">Hares have been recorded in the fields here over many years, most recently in 2017. They don’t dig burrows: they lie flat in a shallow dip in the grass and trust their speed. Early on a spring morning you may see them chasing and boxing.</p><p class="e-k">Best time: March and April, early morning</p></div>
-</article>
+
+<section class="wi-g" id="mammals">
+  <div class="bm-ph"><div class="bm-bg"><img src="img/f-1.webp" data-card10-jpg="img/f-1.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="A family walking across frosty parkland among old oaks" loading="lazy" decoding="async"></div><div class="bm-w"><p class="bm-k">Mammals</p><h2>Deer at the wood’s edge, hares in the fields.</h2></div><span class="wi-cap">AI picture</span></div>
+  <div class="wi-spp">
+    <article class="wi-sp" id="deer"><img src="img/wl/deer.jpg" alt="Drawing of a fallow deer" loading="lazy" decoding="async"><h3>Fallow deer</h3><p>Spotted deer move through the woods around the house in small groups, and were recorded here again in 2020 and 2021. On an autumn evening you may hear the bucks before you see them: a deep, rattling groan from the trees.</p><p class="wi-n">Bucks grow broad, flat antlers. Antlers fall off each spring and grow back. Spotted coat in summer, darker in winter. Bucks groan in the October rut.</p><p class="wi-when">Best time: Autumn, at dawn or dusk</p></article>
+    <article class="wi-sp" id="hare"><img src="img/wl/hare.jpg" alt="Drawing of a brown hare" loading="lazy" decoding="async"><h3>Brown hare</h3><p>Hares have been recorded in the fields here over many years, most recently in 2017. They don’t dig burrows: they lie flat in a shallow dip in the grass and trust their speed. Early on a spring morning you may see them chasing and boxing.</p><p class="wi-n">Can run at about 45 miles an hour. Long ears with black tips. The shallow dip it lives in is called a form. Spring “boxing” is usually a female saying no.</p><p class="wi-when">Best time: March and April, early morning</p></article>
+  </div>
 </section>
-<section class="wl-sec" id="birds"><header><h2 class="e-h">Birds.</h2></header>
-<article class="sp" id="buzzard">
-  <div class="sp-fig"><ul class="l"><li class="n l">Britain’s most common bird of prey</li><li class="n l">Broad wings held in a shallow V</li></ul><img src="img/wl/buzzard.jpg" alt="Drawing of a buzzard" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Listen for a mewing “pee-yow” call</li><li class="n r">Often sits on fence posts watching the grass</li></ul></div>
-  <div class="sp-card"><h3>Buzzard</h3><p class="e-p">The bird of prey recorded most often around the house. On warm days buzzards circle over the fields and the wood’s edge, and children usually hear one first: a high, cat-like mewing from somewhere up in the sky.</p><p class="e-k">Best time: All year. Spring for the display flights</p></div>
-</article>
-<article class="sp" id="kite">
-  <div class="sp-fig"><ul class="l"><li class="n l">Long forked tail it twists to steer</li><li class="n l">Pale patches under each wing</li></ul><img src="img/wl/redkite.jpg" alt="Drawing of a red kite" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Once almost gone from England</li><li class="n r">Mostly eats scraps and worms</li></ul></div>
-  <div class="sp-card"><h3>Red kite</h3><p class="e-p">Red kites were almost wiped out in England a century ago and were brought back from 1989. Now they drift over the estate again, recorded here in 2020 and 2022. Look for the forked tail, twisting like a rudder.</p><p class="e-k">Best time: All year</p></div>
-</article>
-<article class="sp" id="woodpecker">
-  <div class="sp-fig"><ul class="l"><li class="n l">Drums on dead branches to claim its patch</li><li class="n l">Stiff tail feathers prop it against the trunk</li></ul><img src="img/wl/woodpecker.jpg" alt="Drawing of a great spotted woodpecker" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Red under the tail</li><li class="n r">Males have a red patch on the back of the head</li></ul></div>
-  <div class="sp-card"><h3>Great spotted woodpecker</h3><p class="e-p">One of the most often recorded birds around the house. Listen for it before you look for it: in late winter the woods ring with a fast drumming, too quick to count, as each bird claims its own patch of oaks.</p><p class="e-k">Best time: February to May, for the drumming</p></div>
-</article>
-<article class="sp" id="greenwoodpecker">
-  <div class="sp-fig"><ul class="l"><li class="n l">Laughing call: its old name is the yaffle</li><li class="n l">Feeds on ants on the ground</li></ul><img src="img/wl/greenwoodpecker.jpg" alt="Drawing of a green woodpecker" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Green back and a red cap</li><li class="n r">Tongue so long it wraps round its skull</li></ul></div>
-  <div class="sp-card"><h3>Green woodpecker</h3><p class="e-p">You will hear it laughing across the fields long before you see it. Recorded around the house every year from 2020 to 2023, it hops on short grass by the wood’s edge, licking up ants with a very long, sticky tongue.</p><p class="e-k">Best time: All year. Spring for the laughing call</p></div>
-</article>
-<article class="sp" id="flycatcher">
-  <div class="sp-fig"><ul class="l"><li class="n l">Flies in from West Africa each April</li><li class="n l">Males black and white, females brown</li></ul><img src="img/wl/piedflycatcher.jpg" alt="Drawing of a pied flycatcher" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Nests in holes in old oaks</li><li class="n r">Darts out to catch insects in mid-air</li></ul></div>
-  <div class="sp-card"><h3>Pied flycatcher</h3><p class="e-p">A small summer visitor that nests mostly in old oak woods like these, and one of the birds most often recorded around the house. It is getting rarer across Britain, and it takes readily to nest boxes, so a few well-placed boxes can make a real difference.</p><p class="e-k">Best time: Late April to June</p></div>
-</article>
-<article class="sp" id="nuthatch">
-  <div class="sp-fig"><ul class="l"><li class="n l">Climbs down trees head-first</li><li class="n l">Blue-grey back, orange-buff front</li></ul><img src="img/wl/nuthatch.jpg" alt="Drawing of a nuthatch" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Plasters mud round its nest hole to make it smaller</li><li class="n r">Loud, ringing “dwip” call</li></ul></div>
-  <div class="sp-card"><h3>Nuthatch</h3><p class="e-p">A small, busy bird of the old trees, recorded around the house every year from 2020 to 2022. It is the bird you see walking head-first down a trunk, and in spring it plasters mud around an old woodpecker hole until only it can fit through.</p><p class="e-k">Best time: All year. Loudest in early spring</p></div>
-</article>
-<article class="sp" id="raven">
-  <div class="sp-fig"><ul class="l"><li class="n l">The largest crow in the world</li><li class="n l">Deep, croaking “pruk” call</li></ul><img src="img/wl/raven.jpg" alt="Drawing of a raven" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Wedge-shaped tail in flight</li><li class="n r">Pairs tumble and roll in the air</li></ul></div>
-  <div class="sp-card"><h3>Raven</h3><p class="e-p">Ravens are one of the birds most often recorded around the house. As big as a buzzard and all black, they call with a deep croak, and in late winter pairs show off by rolling over in mid-air.</p><p class="e-k">Best time: All year. Display flights in late winter</p></div>
-</article>
+
+<section class="wi-g" id="birds">
+  <div class="bm-ph bm-mid"><div class="bm-bg"><img src="img/y-summer-1800.webp" data-card10-jpg="img/y-summer.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="Open fields below wooded hills on a summer evening" loading="lazy" decoding="async"></div><div class="bm-w"><p class="bm-k">Birds</p><h2>Red kites over the fields.</h2></div><span class="wi-cap">AI picture</span></div>
+  <div class="wi-spp">
+    <article class="wi-sp" id="buzzard"><img src="img/wl/buzzard.jpg" alt="Drawing of a buzzard" loading="lazy" decoding="async"><h3>Buzzard</h3><p>The bird of prey recorded most often around the house. On warm days buzzards circle over the fields and the wood’s edge, and children usually hear one first: a high, cat-like mewing from somewhere up in the sky.</p><p class="wi-n">Britain’s most common bird of prey. Broad wings held in a shallow V. Listen for a mewing “pee-yow” call. Often sits on fence posts watching the grass.</p><p class="wi-when">Best time: All year. Spring for the display flights</p></article>
+    <article class="wi-sp" id="kite"><img src="img/wl/redkite.jpg" alt="Drawing of a red kite" loading="lazy" decoding="async"><h3>Red kite</h3><p>Red kites were almost wiped out in England a century ago and were brought back from 1989. Now they drift over the estate again, recorded here in 2020 and 2022. Look for the forked tail, twisting like a rudder.</p><p class="wi-n">Long forked tail it twists to steer. Pale patches under each wing. Mostly eats scraps and worms.</p><p class="wi-when">Best time: All year</p></article>
+    <article class="wi-sp" id="woodpecker"><img src="img/wl/woodpecker.jpg" alt="Drawing of a great spotted woodpecker" loading="lazy" decoding="async"><h3>Great spotted woodpecker</h3><p>One of the most often recorded birds around the house. Listen for it before you look for it: in late winter the woods ring with a fast drumming, too quick to count, as each bird claims its own patch of oaks.</p><p class="wi-n">Drums on dead branches to claim its patch. Stiff tail feathers prop it against the trunk. Red under the tail. Males have a red patch on the back of the head.</p><p class="wi-when">Best time: February to May, for the drumming</p></article>
+    <article class="wi-sp" id="greenwoodpecker"><img src="img/wl/greenwoodpecker.jpg" alt="Drawing of a green woodpecker" loading="lazy" decoding="async"><h3>Green woodpecker</h3><p>You will hear it laughing across the fields long before you see it. Recorded around the house every year from 2020 to 2023, it hops on short grass by the wood’s edge, licking up ants with a very long, sticky tongue.</p><p class="wi-n">Laughing call: its old name is the yaffle. Green back and a red cap. Tongue so long it wraps round its skull.</p><p class="wi-when">Best time: All year. Spring for the laughing call</p></article>
+    <article class="wi-sp" id="flycatcher"><img src="img/wl/piedflycatcher.jpg" alt="Drawing of a pied flycatcher" loading="lazy" decoding="async"><h3>Pied flycatcher</h3><p>A small summer visitor that nests mostly in old oak woods like these, and one of the birds most often recorded around the house. It is getting rarer across Britain, and it takes readily to nest boxes, so a few well-placed boxes can make a real difference.</p><p class="wi-n">Flies in from West Africa each April. Males black and white, females brown. Nests in holes in old oaks. Darts out to catch insects in mid-air.</p><p class="wi-when">Best time: Late April to June</p></article>
+    <article class="wi-sp" id="nuthatch"><img src="img/wl/nuthatch.jpg" alt="Drawing of a nuthatch" loading="lazy" decoding="async"><h3>Nuthatch</h3><p>A small, busy bird of the old trees, recorded around the house every year from 2020 to 2022. It is the bird you see walking head-first down a trunk, and in spring it plasters mud around an old woodpecker hole until only it can fit through.</p><p class="wi-n">Blue-grey back, orange-buff front. Loud, ringing “dwip” call.</p><p class="wi-when">Best time: All year. Loudest in early spring</p></article>
+    <article class="wi-sp" id="raven"><img src="img/wl/raven.jpg" alt="Drawing of a raven" loading="lazy" decoding="async"><h3>Raven</h3><p>Ravens are one of the birds most often recorded around the house. As big as a buzzard and all black, they call with a deep croak, and in late winter pairs show off by rolling over in mid-air.</p><p class="wi-n">The largest crow in the world. Deep, croaking “pruk” call. Wedge-shaped tail in flight.</p><p class="wi-when">Best time: All year. Display flights in late winter</p></article>
+  </div>
 </section>
-<section class="wl-sec" id="butterflies"><header><h2 class="e-h">Butterflies.</h2></header>
-<article class="sp" id="silverwashed">
-  <div class="sp-fig"><ul class="l"><li class="n l">Britain’s largest fritillary</li><li class="n l">Loves bramble flowers in sunny clearings</li></ul><img src="img/wl/silverwashed.jpg" alt="Drawing of a silver-washed fritillary" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Silvery streaks under the back wings</li><li class="n r">Caterpillars feed on violets</li></ul></div>
-  <div class="sp-card"><h3>Silver-washed fritillary</h3><p class="e-p">A big orange butterfly that glides through sunny gaps in the oak woods in high summer. It has been recorded in the woods close to the house and is common in the woods along the hill. More sunlit clearings would mean more of them.</p><p class="e-k">Best time: July and August</p></div>
-</article>
+
+<section class="wi-g" id="butterflies">
+  <div class="bm-ph"><div class="bm-bg"><img src="img/h-2.webp" data-card10-jpg="img/h-2.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="A family picnic in a sunny meadow below an old oak" loading="lazy" decoding="async"></div><div class="bm-w"><p class="bm-k">Butterflies</p><h2>Sunny gaps in the oak woods, in high summer.</h2></div><span class="wi-cap">AI picture</span></div>
+  <div class="wi-spp">
+    <article class="wi-sp" id="silverwashed"><img src="img/wl/silverwashed.jpg" alt="Drawing of a silver-washed fritillary" loading="lazy" decoding="async"><h3>Silver-washed fritillary</h3><p>A big orange butterfly that glides through sunny gaps in the oak woods in high summer. It has been recorded in the woods close to the house and is common in the woods along the hill. More sunlit clearings would mean more of them.</p><p class="wi-n">Britain’s largest fritillary. Loves bramble flowers in sunny clearings. Silvery streaks under the back wings. Caterpillars feed on violets.</p><p class="wi-when">Best time: July and August</p></article>
+  </div>
 </section>
-<section class="wl-sec" id="trees"><header><h2 class="e-h">Trees and flowers.</h2></header>
-<article class="sp" id="bluebell">
-  <div class="sp-fig"><ul class="l"><li class="n l">A carpet of them means old woodland</li><li class="n l">Flowers hang down one side of the stem</li></ul><img src="img/wl/bluebell.jpg" alt="Drawing of a bluebell" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">About half the world’s bluebells grow in Britain</li><li class="n r">Protected: wild bulbs can’t be dug up and sold</li></ul></div>
-  <div class="sp-card"><h3>Bluebell</h3><p class="e-p">In spring the floor of the old woods turns blue. Bluebells were counted a few hundred metres from the house in a national survey in 2017. They spread so slowly that a thick carpet is one of the surest signs a wood is very old, so keep to the paths: a trampled leaf can take years to recover.</p><p class="e-k">Best time: Late April to May</p></div>
-</article>
-<article class="sp" id="oak">
-  <div class="sp-fig"><ul class="l"><li class="n l">Acorns sit straight on the twig, with no stalk</li><li class="n l">Can live for many hundreds of years</li></ul><img src="img/wl/oak.jpg" alt="Drawing of a sessile oak" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Leaves have longer stalks than the English oak’s</li><li class="n r">Supports more wildlife than any other native tree</li></ul></div>
-  <div class="sp-card"><h3>Sessile oak</h3><p class="e-p">The tree the woods are made of. The old wood has sessile oak is one of the trees Natural England lists it for. Old oaks are homes in themselves: bats roost in the cracks, beetles live in the dead wood and birds nest in the holes.</p><p class="e-k">Best time: All year. Acorns in October</p></div>
-</article>
-<article class="sp" id="lime">
-  <div class="sp-fig"><ul class="l"><li class="n l">One of Britain’s rarest native trees</li><li class="n l">Heart-shaped leaves, soft and hairy underneath</li></ul><img src="img/wl/lime.jpg" alt="Drawing of a large-leaved lime" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Old pollards: cut at head height long ago, so they keep regrowing</li><li class="n r">Flowers hum with bees in early summer</li></ul></div>
-  <div class="sp-card"><h3>Large-leaved lime</h3><p class="e-p">The rarest tree here. Large-leaved lime is a protected kind of tree in this part of England. Pollarding was how people once harvested poles without killing the tree, and it can keep a lime alive for many centuries.</p><p class="e-k">Best time: June and July, for the flowers</p></div>
-</article>
-<article class="sp" id="wildservice">
-  <div class="sp-fig"><ul class="l"><li class="n l">Rare, and a sign the wood is very old</li><li class="n l">Old country name: the chequers tree</li></ul><img src="img/wl/wildservice.jpg" alt="Drawing of a wild service tree" loading="lazy" decoding="async" data-card="10"><ul class="r"><li class="n r">Leaves turn deep red in autumn</li><li class="n r">Small brown speckled berries</li></ul></div>
-  <div class="sp-card"><h3>Wild service tree</h3><p class="e-p">A shy, uncommon tree that grows almost only in woods that have stood for centuries. It is a special plant of old woods. Find it in October, when its leaves go red before anything else.</p><p class="e-k">Best time: October, for the colour</p></div>
-</article>
+
+<section class="wi-g" id="trees">
+  <div class="bm-ph"><div class="bm-bg"><img src="img/f-2.webp" data-card10-jpg="img/f-2.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="A family exploring under ancient oaks on an autumn morning" loading="lazy" decoding="async"></div><div class="bm-w"><p class="bm-k">Trees and flowers</p><h2>The tree the woods are made of.</h2></div><span class="wi-cap">AI picture</span></div>
+  <div class="wi-spp">
+    <article class="wi-sp" id="bluebell"><img src="img/wl/bluebell.jpg" alt="Drawing of a bluebell" loading="lazy" decoding="async"><h3>Bluebell</h3><p>In spring the floor of the old woods turns blue. Bluebells were counted a few hundred metres from the house in a national survey in 2017. They spread so slowly that a thick carpet is one of the surest signs a wood is very old, so keep to the paths: a trampled leaf can take years to recover.</p><p class="wi-n">Flowers hang down one side of the stem. About half the world’s bluebells grow in Britain. Protected: wild bulbs can’t be dug up and sold.</p><p class="wi-when">Best time: Late April to May</p></article>
+    <article class="wi-sp" id="oak"><img src="img/wl/oak.jpg" alt="Drawing of a sessile oak" loading="lazy" decoding="async"><h3>Sessile oak</h3><p>The tree the woods are made of. Sessile oak is one of the trees Natural England lists the old wood for. Old oaks are homes in themselves: bats roost in the cracks, beetles live in the dead wood and birds nest in the holes.</p><p class="wi-n">Acorns sit straight on the twig, with no stalk. Can live for many hundreds of years. Leaves have longer stalks than the English oak’s. Supports more wildlife than any other native tree.</p><p class="wi-when">Best time: All year. Acorns in October</p></article>
+    <article class="wi-sp" id="lime"><img src="img/wl/lime.jpg" alt="Drawing of a large-leaved lime" loading="lazy" decoding="async"><h3>Large-leaved lime</h3><p>The rarest tree here. Large-leaved lime is a protected kind of tree in this part of England. Pollarding was how people once harvested poles without killing the tree, and it can keep a lime alive for many centuries.</p><p class="wi-n">One of Britain’s rarest native trees. Heart-shaped leaves, soft and hairy underneath. Old pollards: cut at head height long ago, so they keep regrowing. Flowers hum with bees in early summer.</p><p class="wi-when">Best time: June and July, for the flowers</p></article>
+    <article class="wi-sp" id="wildservice"><img src="img/wl/wildservice.jpg" alt="Drawing of a wild service tree" loading="lazy" decoding="async"><h3>Wild service tree</h3><p>A shy, uncommon tree that grows almost only in woods that have stood for centuries. It is a special plant of old woods. Find it in October, when its leaves go red before anything else.</p><p class="wi-n">Old country name: the chequers tree. Leaves turn deep red in autumn. Small brown speckled berries.</p><p class="wi-when">Best time: October, for the colour</p></article>
+  </div>
+  <p class="wi-drawn">The drawings are AI pictures.</p>
 </section>
+
 <!-- card:8 start -->
 <section class="f21-letter" aria-labelledby="f21-letter-h-wildlife"><div class="f21-n">
   <p class="f21-k">The Blythemere letter</p>
@@ -440,13 +398,17 @@ body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:v
     <input type="text" name="_gotcha" class="f21-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
     <button type="submit">Send me the letter</button>
   </form>
-  <p class="f21-fine">A short letter when there’s real news. Free, and unsubscribe any time.</p>
+  <p class="f21-fine">A short letter when there’s real news. Unsubscribe any time.</p>
   <p class="f21-msg" role="status" aria-live="polite" tabindex="-1" hidden></p>
 </div></section>
 <!-- card:8 end -->
-<section class="wl-kids" id="young-keepers"><div class="in">
-  <header><!-- card:2 start --><h2 class="e-h">The keepers’ spotting sheet.</h2><!-- card:2 end --><p class="e-p">For children of every age. Tick them off as you find them, on screen or printed out and taken on the walk. Find all fourteen and you can call yourself a keeper.</p></header>
-  <ul class="spot">
+
+<section class="wi-kids" id="young-keepers">
+  <div class="bm-ph wi-kph bm-mid"><div class="bm-bg"><img src="img/y-spring-1800.webp" data-card10-jpg="img/y-spring.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="A family walking across the park in spring, lambs on the grass" loading="lazy" decoding="async"></div><div class="bm-w"><h2>Your children could find these on their own walks, every season.</h2></div><span class="wi-cap">AI picture</span></div>
+  <div class="bm-chalk wi-sheet">
+    <!-- card:2 start --><h2>The keepers’ spotting sheet.</h2><!-- card:2 end -->
+    <p class="bm-p">For children of every age. Tick them off as you find them, on screen or printed out and taken on the walk. Find all fourteen and you can call yourself a keeper.</p>
+    <ul class="spot">
 <li><img src="img/wl/deer.jpg" alt="" loading="lazy" decoding="async" data-card="10"><label><input type="checkbox" name="spot" value="deer"><span>Fallow deer<small>At the wood’s edge, at dusk</small></span></label></li>
 <li><img src="img/wl/hare.jpg" alt="" loading="lazy" decoding="async" data-card="10"><label><input type="checkbox" name="spot" value="hare"><span>Brown hare<small>In the fields, early on spring mornings</small></span></label></li>
 <li><img src="img/wl/buzzard.jpg" alt="" loading="lazy" decoding="async" data-card="10"><label><input type="checkbox" name="spot" value="buzzard"><span>Buzzard<small>Circling overhead, listen for the mew</small></span></label></li>
@@ -462,41 +424,48 @@ body.sz .s-care .e-p{font:400 clamp(21px,1.8vw,26px)/1.45 var(--display);color:v
 <li><img src="img/wl/lime.jpg" alt="" loading="lazy" decoding="async" data-card="10"><label><input type="checkbox" name="spot" value="lime"><span>Large-leaved lime<small>Heart-shaped leaves</small></span></label></li>
 <li><img src="img/wl/wildservice.jpg" alt="" loading="lazy" decoding="async" data-card="10"><label><input type="checkbox" name="spot" value="wildservice"><span>Wild service tree<small>Red leaves in October</small></span></label></li>
 </ul>
-  <div class="acts"><a class="btn" href="#young-keepers" onclick="window.print();return false">Print the sheet</a></div>
-  <p class="tips"><b>The keeper’s code.</b> Look, don’t take. Leave flowers where they grow, keep to the paths when the bluebells are up, keep dogs close near the deer and the nesting birds, and take your litter home.</p>
-</div></section>
-<section class="wl-keep">
-  <div class="in">
-    <h2 class="e-h">Protected is not the same as healthy.</h2>
-    <p>The ancient wood beside the house is a Site of Special Scientific Interest, protected by law. But Natural England, which checks these places, rates it “unfavourable, no change”. The oak woods further along the hill are rated “unfavourable, declining”, and so is the river that the rain from these fields runs down to, which carries too much phosphate, most of it washed off farmland. That was confirmed again in July 2026.</p>
-    <p>That is the honest starting point. It is also why a place like this needs keepers who will stay for generations.</p>
+    <p class="wi-code"><b>The keeper’s code.</b> Look, don’t take. Leave flowers where they grow, keep to the paths when the bluebells are up, keep dogs close near the deer and the nesting birds, and take your litter home.</p>
+    <a class="bm-a wi-print" href="#young-keepers" onclick="window.print();return false">Print the sheet</a>
   </div>
 </section>
-<section class="wl-plan">
-  <h2 class="e-h">Count it, care for it, and tell you every year.</h2>
-  <p class="e-p">The estates people trust are the ones that publish real numbers. This is what careful keeping could look like here. None of it is promised until it is agreed with Natural England and the charities below.</p>
-  <ol>
-    <li><div><b>Count what is here, and publish it.</b><span>A proper wildlife count with local recorders before anything changes, then the same count every year, shared with every family.</span></div></li>
-    <li><div><b>Bring the ancient wood back to health.</b><span>Work with Natural England to move it from “no change” to “recovering”: sunny rides and clearings, old trees and pollards cared for, slow removal of planted conifers.</span></div></li>
-    <li><div><b>Look after the water.</b><span>No fertiliser near streams and ditches, wild margins along the hedges, and fewer nutrients leaving our fields for the river.</span></div></li>
-    <li><div><b>Nest boxes for the flycatchers.</b><span>Boxes in the old oaks for pied flycatchers and other hole-nesting birds, checked each spring by trained volunteers and the children.</span></div></li>
-    <li><div><b>Build gently.</b><span>Surveys for bats and nesting birds before any repair to an old building, tree or hedge, and the licences the law requires.</span></div></li>
+
+<section class="bm-split ink wi-keep">
+  <div class="bm-pic"><img src="img/o-woods-1800.webp" data-card10-jpg="img/o-woods.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="A family exploring old woodland on an autumn morning" loading="lazy" decoding="async"><span class="wi-cap">AI picture</span></div>
+  <div class="bm-txt">
+    <p class="bm-k">The honest starting point</p>
+    <h2>Protected is not the same as healthy.</h2>
+    <p class="bm-p">The ancient wood beside the house is a Site of Special Scientific Interest, protected by law. But Natural England, which checks these places, rates it “unfavourable, no change”. The streams need care too: too much of what is spread on farmland ends up in the water.</p>
+    <p class="bm-p">That is the honest starting point. It is also why a place like this needs keepers who will stay for generations.</p>
+  </div>
+</section>
+
+<section class="bm-chalk wi-plan">
+  <h2>Count it, care for it, and tell you every year.</h2>
+  <p class="bm-p">The estates people trust are the ones that publish real numbers. This is what careful keeping could look like here. None of it is promised until it is agreed with Natural England and the charities below.</p>
+  <ol class="bm-list">
+    <li>Count what is here, and publish it.<small>A proper wildlife count with local recorders before anything changes, then the same count every year, shared with every family.</small></li>
+    <li>Bring the ancient wood back to health.<small>Work with Natural England to move it from “no change” to “recovering”: sunny rides and clearings, old trees and pollards cared for, slow removal of planted conifers.</small></li>
+    <li>Look after the water.<small>No fertiliser near streams and ditches, wild margins along the hedges, and fewer nutrients leaving our fields for the river.</small></li>
+    <li>Nest boxes for the flycatchers.<small>Boxes in the old oaks for pied flycatchers and other hole-nesting birds, checked each spring by trained volunteers and the children.</small></li>
+    <li>Build gently.<small>Surveys for bats and nesting birds before any repair to an old building, tree or hedge, and the licences the law requires.</small></li>
   </ol>
 </section>
-<section class="wl-who">
-  <h2 class="e-h">Who we would like to work with.</h2>
-  <p>The people who already know this land best. The county wildlife trust already looks after land nearby. Natural England checks the ancient wood and can advise on bringing it back to health. The county bird club has kept local bird records for more than seventy years, the mammal and bat groups survey across the county, and the county records centre holds more than 900,000 wildlife records. Downstream, local farmers and charities are planning wetlands, hedges and riverside meadows for the next thirty years.</p>
-  <p>These are hopes, not agreements. We have not spoken to any of them yet.</p>
+
+<section class="bm-split chalk flip wi-who">
+  <div class="bm-pic"><img src="img/c-lawn.webp" data-card10-jpg="img/c-lawn.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="Families crossing the lawn below the manor on an autumn evening" loading="lazy" decoding="async"><span class="wi-cap">AI picture</span></div>
+  <div class="bm-txt">
+    <h2>Who we would like to work with.</h2>
+    <p class="bm-p">The people who already know this land best: the county wildlife trust, the local bird club, the mammal and bat groups, and Natural England, which checks the ancient wood and can advise on bringing it back to health.</p>
+    <p class="bm-p">These are hopes, not agreements. We have not spoken to any of them yet.</p>
+  </div>
 </section>
-<section class="wl-end">
-  <h2 class="e-h">Woods, fields and wildlife, kept for your children’s children.</h2>
-  <div class="acts"><a class="btn" href="join.html">Register your family</a></div>
-</section>
-<p class="wl-src small">Sources: State of Nature report (2023); Natural England site citation and condition records (2026); Natural England river catchment assessment, 7 July 2026; species records on the estate from the National Biodiversity Network Atlas (NBN Atlas), checked 10 December 2026.</p>
+
+<section class="bm-ph wi-end bm-mid"><div class="bm-bg"><img src="img/c-lawn-away-g.webp" data-card10-jpg="img/c-lawn-away-g.jpg" onerror="this.onerror=null;this.src=this.dataset.card10Jpg" alt="A family walking across the park towards the old house in autumn" loading="lazy" decoding="async"></div><div class="bm-w"><h2>Woods, fields and wildlife, kept for your children’s children.</h2><a class="bm-a" href="join.html">Register your family</a></div><span class="wi-cap">AI picture</span></section>
+<p class="wi-src">Sources: State of Nature report (2023); Natural England site citation and condition records (2026); species records on the estate from the National Biodiversity Network Atlas (NBN Atlas), checked 10 December 2026.</p>
 <script>
 window.addEventListener('DOMContentLoaded',()=>{const p=document.querySelector('.pin'),h=document.querySelector('.zh');if(!p||!h)return;const t=()=>p.classList.toggle('show',scrollY>h.offsetTop+h.offsetHeight*.8);addEventListener('scroll',t,{passive:true});t();setTimeout(t,50)});{const f=document.querySelector('.zh');if(f){const im=[...f.querySelectorAll('.zh-slides img')],d=[...f.querySelectorAll('.zh-dots i')],l=f.querySelector('.zh-l');let i=0;
 const go=n=>{im.forEach(x=>x.classList.remove('was'));im[i].classList.remove('on');im[i].classList.add('was');d[i].classList.remove('on');i=n;im[i].style.animation='none';void im[i].offsetWidth;im[i].style.animation='';im[i].classList.add('on');d[i].classList.add('on');l.textContent=im[i].dataset.l};
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>go((i+1)%im.length),7000);
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{const n=(i+1)%im.length;im[n].loading='eager';if(im[n].complete&&im[n].naturalWidth)go(n)},7000);
 d.forEach((x,n)=>x.addEventListener('click',()=>go(n)))}}
 
 </script>
@@ -505,8 +474,8 @@ d.forEach((x,n)=>x.addEventListener('click',()=>go(n)))}}
 <a class="mark" href="index.html" aria-label="Blythemere, home"><img src="img/crest-chalk.png" alt="" loading="lazy" decoding="async" data-card="10"><span class="word">Blythemere</span></a>
 <p class="motto">England, at its heart.</p>
 <p class="where">Enrolment opens October 2027. Opening July 2029.</p>
-<ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="estate.html">Estate map</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="join.html">Register your family</a></li></ul>
-<p class="credits">Landscape photographs: Philip Halling via Geograph, licensed CC BY-SA 2.0. The estate, the families and the inn are AI pictures standing in until our own photographs are taken.</p>
+<ul><li><a href="hide.html">How a Hide works</a></li><li><a href="money.html">Your money</a></li><li><a href="estate.html">Estate map</a></li><li><a href="seasons.html">The English year</a></li><li><a href="wildlife.html">Wildlife</a></li><li><a href="join.html">Register your family</a></li></ul>
+<p class="credits">The estate, the families and the inn are AI pictures standing in until our own photographs are taken.</p>
 </div></footer>
 <a class="pin" href="join.html">Register your family</a>
 <script>{const p=document.querySelector('.pin'),h=document.querySelector('.hero,.head,.pagehead');if(p&&h&&'IntersectionObserver' in window){new IntersectionObserver(e=>p.classList.toggle('show',!e[0].isIntersecting)).observe(h)}else if(p)p.classList.add('show')}</script>
@@ -517,5 +486,5 @@ d.forEach((x,n)=>x.addEventListener('click',()=>go(n)))}}
 html body .foot ul{row-gap:0}html body .foot li{display:flex;align-items:center;min-height:44px}html body .foot li a{display:flex;align-items:center;min-height:44px}
 /* phones: the Register bar no longer covers the photo credit at the bottom */
 @media(max-width:860px){html body:has(.pin.show) .foot{padding-bottom:88px}}
-</style><!-- card:8 start --><script src="signup.js" defer></script><!-- card:8 end -->
+</style><!-- card:8 start --><script src="list.js" defer></script><script src="signup.js" defer></script><!-- card:8 end -->
 </body></html>

@@ -1,5 +1,5 @@
-/* Blythemere site v2 (9 Dec). Built to the board's website brief: "Big quiet photographs, few words, one clear next step.
-   Calm like Daylesford, clear like the National Trust." Centred crest and wordmark, full-bleed photographs with the title on them,
+/* Blythemere site v2 (9 Dec). Built to the board's website brief: "Big quiet photographs, few words, one clear next step."
+   Centred crest and wordmark, full-bleed photographs with the title on them,
    Ink blocks carrying the crest, Newsreader for display and reading (Edition 08: no Garamond), Source Sans 3 only for small capitals labels. */
 :root{
   --ink:#1D3028; --chalk:#F3EFE6; --claret:#6C2231; --lime:#E9E2D3; --brass:#A9853F;
@@ -460,7 +460,7 @@ figure.o::after{content:"";position:absolute;inset:0;background:linear-gradient(
   .figs>div+div{border-left:0;border-top:1px solid var(--rule)}
 }
 
-/* ---------- Dinmore approve board ---------- */
+/* ---------- approve board ---------- */
 .dm-h{font-size:clamp(40px,5vw,72px);line-height:1.02;margin:8px 0 20px}
 .dm-sum{border:1px solid var(--rule);background:#FBF8F2;padding:26px 30px;margin:34px 0 40px}
 .dm-sum h2{font-size:28px;margin:0 0 12px}.dm-sum li{margin:0 0 10px;font-size:17px}
@@ -499,3 +499,6 @@ figure.o::after{content:"";position:absolute;inset:0;background:linear-gradient(
 .ink-orn{display:block;height:96px;width:auto;margin:0 auto 18px}
 .foot-dog{display:block;width:170px;height:auto;margin:22px auto 6px}
 @media(max-width:700px){.ways-in{grid-template-columns:1fr;gap:44px}.ways img{height:100px}.old-band img{aspect-ratio:4/3}.foot-dog{width:96px}}
+
+/* No single word left alone on the last line of small notes */
+.f21-p,.f21-fine,.foot .where{text-wrap:balance}
