@@ -316,11 +316,11 @@
 .xh .pics{position:absolute!important;margin:0!important;height:auto!important;max-height:none!important;-webkit-mask:linear-gradient(transparent 3px,#000 18px);mask:linear-gradient(transparent 3px,#000 18px)}.xh .pics picture{position:absolute;inset:0}.xh .pics img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}
 .xh .words{position:absolute!important;left:0;right:0;width:auto!important;margin:0!important;padding:0 20px!important;text-align:center!important;transform:none!important}.xh .cta2{display:flex!important;flex-direction:column!important;align-items:center!important}
 .down{display:grid!important;bottom:4px!important}
-.xh .pics{inset:auto 0 0!important;height:max(66%,122vw)!important}
+.xh .pics{inset:auto 0 0!important;height:max(62%,118vw)!important}
 .xh .pics picture:first-child img{object-position:50% 100%!important}.xh :is(.pics .b,.pics .c) img{object-position:50% 100%!important}
 .xh .pics picture::after{content:"";position:absolute;inset:-2px 0 0;background:linear-gradient(#111d39 1%,rgba(17,29,57,.92) 9%,rgba(17,29,57,.78) 22%,rgba(17,29,57,.45) 34%,rgba(17,29,57,.08) 46%,rgba(17,29,57,0) 52%),linear-gradient(0deg,#111d39,rgba(17,29,57,.62) 4%,rgba(17,29,57,.25) 9%,rgba(17,29,57,0) 16%)!important}
-.xh .words{top:clamp(74px,12.1svh,120px);bottom:auto!important}.xh .k{font-size:24px!important;margin:0 0 6px!important}.xh :is(h1,.h1){font-size:clamp(31px,9.7vw,43px)!important;line-height:1.03!important;margin:0!important}
-.xh .xsub{font-size:16px!important;line-height:1.42!important;margin:10px auto 14px!important;max-width:21em!important}.xh .go{width:auto!important;min-height:52px!important;padding:0 34px!important;flex:none!important;margin:0!important}.xh .lim{margin:8px 0 0!important;font-size:15.5px!important;opacity:1!important}
+.xh .words{top:clamp(84px,14.4svh,140px);bottom:auto!important}.xh .k{font-size:23px!important;margin:0 0 clamp(8px,1.5svh,14px)!important}.xh :is(h1,.h1){font-size:clamp(30px,9.2vw,41px)!important;line-height:1.06!important;margin:0!important}
+.xh .xsub{font-size:16px!important;line-height:1.5!important;margin:clamp(14px,2.5svh,24px) auto clamp(20px,3.7svh,36px)!important;max-width:21em!important}.xh .go{width:auto!important;min-height:50px!important;padding:0 30px!important;flex:none!important;margin:0!important}.xh .lim{display:none!important}
 }
 @media(max-width:599px) and (min-height:501px) and (max-height:600px){.xh .lim{display:none!important}.xh .words{top:70px}.xh .k{font-size:21px!important;margin:0 0 3px!important}.xh .xsub{font-size:15px!important;margin:8px auto 12px!important}.xh .go{min-height:48px!important}}
 /* softer arrow; night blue stays in the sky, lights keep their gold */
@@ -335,8 +335,7 @@
 .mv{position:relative;background:#111d39}.mv>.xh{position:sticky!important;top:0;z-index:1!important;background:none!important}.mv>.sheet{position:relative;z-index:2!important;background:var(--chalk)}.mv.gone>.xh{visibility:hidden}.mv0{position:absolute;top:0;left:0;width:1px;pointer-events:none}
 @media(prefers-reduced-motion:no-preference){.mv>.sheet{background:none;isolation:isolate}.mv>.sheet::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:80vh;bottom:0;background:var(--chalk)}
 .mv>.xh::before{content:"";position:absolute;inset:0;z-index:6;background:#0a1226;opacity:calc(var(--p,0)*.55);pointer-events:none}.mv .words{translate:0 calc(var(--p,0)*-46px)}.mv .down{opacity:calc(1 - var(--w,0))!important}.mv .pics{scale:calc(1 + .035*var(--p,0));transform-origin:50% 60%}.mv>.xh{overflow:clip}
-.mv>.sheet::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:90vh;background:var(--chalk);--r:calc(var(--rr,1)*clamp(30px,3.6vw,56px));border-radius:var(--r) var(--r) 0 0;box-shadow:0 -22px 60px -14px rgba(6,10,24,.42);transform:scaleX(calc(1 - var(--side)*(1 - var(--o,0))));--side:.09}
-@media(min-width:1000px){.mv>.sheet::before{--side:.12}}
+.mv>.sheet::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:90vh;background:var(--chalk);--r:calc(var(--rr,1)*clamp(30px,3.6vw,56px));border-radius:var(--r) var(--r) 0 0;box-shadow:0 -22px 60px -14px rgba(6,10,24,.42);transform:scaleX(calc(1 - var(--side)*(1 - var(--o,0))));--side:0}
 }
 @media(prefers-reduced-motion:reduce){.mv>.xh{position:relative!important;transform:none}.mvg{display:none}.mv>.xh>.pics{visibility:visible}.mv>.sheet{margin-top:0;border-radius:0}.mv>.sheet::before{transform:none;border-radius:0}.mvcap{display:none}}
 </style></head><body class="wp">
@@ -447,16 +446,15 @@ d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener
 if('IntersectionObserver' in window){const bar=document.querySelector('.pin'),on=new Set,o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));bar.classList.toggle('show',!on.size)});['.mv0','.ask','.ft'].forEach(q=>o.observe(document.querySelector(q)));new IntersectionObserver(e=>document.documentElement.classList.toggle('past',!e[0].isIntersecting),{rootMargin:'-90px 0px 0px'}).observe(document.querySelector('.mv0'))}
 </script>
 <script>
-/* opening: the second picture loads after the page; they change every 5 seconds and stop off screen, in a hidden tab, while the form is open, or when paused */
+/* opening: the second picture loads after the page; they change every 5 seconds and wait only while covered, in a hidden tab or while the form is open */
 (function(){const x=document.querySelector('.xh'),P=x.querySelectorAll('.pics picture'),c=x.querySelector('.ctl'),t=x.querySelectorAll('.t'),dots=c.querySelectorAll('.dot'),h=c.querySelector('.hold');
-let now=0,seen=true,held=matchMedia('(prefers-reduced-motion:reduce)').matches,timer;
+let now=0,held=matchMedia('(prefers-reduced-motion:reduce)').matches,timer;
 function show(n){const was=now;now=(n+P.length)%P.length;if(was!=now)P.forEach((e,i)=>{e.classList.toggle('was',i==was);e.classList.toggle('on',i==now)});t.forEach((e,i)=>{const on=i==now;e.classList.toggle('on',on);e.setAttribute('aria-hidden',!on)});dots.forEach((d,i)=>d.setAttribute('aria-pressed',i==now));run()}
-function run(ms){clearTimeout(timer);const d=document.querySelector('.reg-d');timer=setTimeout(()=>{if(!held&&seen&&!document.querySelector('.mv.gone')&&!document.hidden&&!(d&&d.open))show(now+1);else run()},ms||5000)}
+function run(ms){clearTimeout(timer);const d=document.querySelector('.reg-d');timer=setTimeout(()=>{if(!held&&!document.querySelector('.mv.gone')&&!document.hidden&&!(d&&d.open))show(now+1);else run()},ms||5000)}
 function mark(){h.classList.toggle('off',held);h.setAttribute('aria-label',held?'Let the pictures change':'Stop the pictures changing')}
-function start(){const I=[...x.querySelectorAll('img[data-src]')];x.querySelectorAll('[data-srcset]').forEach(e=>e.srcset=e.dataset.srcset);I.forEach(e=>e.src=e.dataset.src);Promise.all(I.map(e=>e.decode())).then(()=>{c.hidden=false;mark();run(Math.max(2500,5200-performance.now()))}).catch(()=>{})}
-x.querySelector('.pics').addEventListener('click',()=>{held=true;mark()});dots.forEach((d,i)=>d.addEventListener('click',()=>{held=true;mark();show(i)}));h.addEventListener('click',()=>{held=!held;mark();run()});
-let sx,sy;x.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});x.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(!c.hidden&&Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy)){held=true;mark();show(now+(dx<0?1:-1))}},{passive:true});
-if('IntersectionObserver' in window)new IntersectionObserver(e=>seen=e[0].isIntersecting,{threshold:.35}).observe(x);
+function start(){const I=[...x.querySelectorAll('img[data-src]')];x.querySelectorAll('[data-srcset]').forEach(e=>e.srcset=e.dataset.srcset);I.forEach(e=>e.src=e.dataset.src);Promise.allSettled(I.map(e=>e.decode())).then(()=>{c.hidden=false;mark();run(Math.max(2500,5200-performance.now()))}).catch(()=>{})}
+dots.forEach((d,i)=>d.addEventListener('click',()=>{held=true;mark();show(i)}));h.addEventListener('click',()=>{held=!held;mark();run()});
+let sx,sy;x.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});x.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(!c.hidden&&Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy))show(now+(dx<0?1:-1))},{passive:true});
 if(document.readyState=='complete')start();else addEventListener('load',start)})();
 </script>
 <script>
