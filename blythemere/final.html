@@ -299,17 +299,17 @@
 @media(prefers-reduced-motion:reduce){.xh .pics picture.on,.t,.t.on{transition:none}.down{animation:none}}
 
 /* tablets: the picture fills the screen and the words sit left, as on a computer */
-@media(min-width:600px) and (max-width:999px) and (min-height:501px),(min-width:1000px) and (max-aspect-ratio:5/4){.xh{display:block!important;position:relative;min-height:100vh!important;min-height:100svh!important;padding:0!important}
-.xh .pics{position:absolute!important;inset:0;height:auto!important;margin:0!important}.xh .pics::after,.xh::after{display:none!important}
+@media(min-width:600px) and (max-width:999px) and (min-height:501px),(min-width:1000px) and (max-aspect-ratio:5/4){.xh{display:block!important;position:relative;min-height:100vh!important;min-height:100svh!important;padding:0!important;background:#111d39!important}
+.xh .pics{position:absolute!important;inset:24% 0 52px!important;-webkit-mask-image:linear-gradient(transparent 2px,#000 16px,#000 calc(100% - 16px),transparent calc(100% - 2px));mask-image:linear-gradient(transparent 2px,#000 16px,#000 calc(100% - 16px),transparent calc(100% - 2px));height:auto!important;margin:0!important}.xh .pics::after,.xh::after{display:none!important}
 .xh .pics img{width:100%!important;height:100%!important;max-width:none;object-fit:cover}
-.xh .pics picture:first-child img{object-position:66% 50%!important}.pics .b img,.pics .c img{object-position:47% 100%!important}
-.xh .pics picture::after{content:"";position:absolute;inset:0;background:radial-gradient(95% 57% at 0 30%,rgba(17,29,57,.9),rgba(17,29,57,.78) 48%,rgba(17,29,57,.3) 76%,rgba(17,29,57,0)),linear-gradient(rgba(17,29,57,.72),rgba(17,29,57,.38) 30%,rgba(17,29,57,0) 56%),linear-gradient(0deg,rgba(17,29,57,.62),rgba(17,29,57,.2) 8%,rgba(17,29,57,0) 15%)!important}
-.xh .words{position:absolute!important;left:clamp(40px,6.5vw,72px);right:auto;top:clamp(120px,15.5vh,220px);bottom:auto;width:min(84vw,760px)!important;max-width:none!important;margin:0!important;padding:0!important;text-align:left!important;transform:none!important}
-.xh .say,.xh .t{text-align:left!important}.xh .say{align-items:start!important}.xh .k{font-size:clamp(28px,3.9vw,36px)!important;margin:0 0 14px!important;text-align:left!important}
-.xh :is(h1,.h1){font-size:clamp(50px,7.3vw,74px)!important;line-height:1.02!important;margin:0!important;text-align:left!important}.xh :is(h1,.h1) br{display:inline!important}
-.xh .xsub{font-size:clamp(19px,2.45vw,23px)!important;line-height:1.5!important;max-width:23em!important;margin:20px 0 26px!important;text-align:left!important}
-.xh .words .cta2{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:flex-start!important;align-items:center}.xh .words .go{width:auto!important;flex:0 0 auto!important;justify-self:start!important;margin:0!important;min-height:56px!important;padding:0 36px!important}.xh .lim{opacity:1!important;font-size:17px!important;margin:18px 0 0!important;text-align:left!important;width:100%}
-.stk .hd .lgo{width:clamp(186px,23vw,220px)!important;height:auto!important}.down{display:grid!important;bottom:18px!important}}
+.xh .pics picture:first-child img{object-position:100% 50%!important}.pics .b img,.pics .c img{object-position:48% 100%!important}
+.xh .pics picture::after{content:"";position:absolute;inset:-2px 0;background:linear-gradient(#111d39 1.5%,rgba(17,29,57,.94) 7%,rgba(17,29,57,.8) 16%,rgba(17,29,57,.72) 25%,rgba(17,29,57,.4) 32%,rgba(17,29,57,.1) 39%,rgba(17,29,57,0) 45%),linear-gradient(0deg,#111d39 1%,rgba(17,29,57,.6) 5%,rgba(17,29,57,.2) 9%,rgba(17,29,57,0) 14%)!important}
+.xh .words{position:absolute!important;left:0;right:0;top:clamp(112px,12.5vh,176px);bottom:auto;width:min(88vw,820px)!important;max-width:none!important;margin:0 auto!important;padding:0!important;text-align:center!important;transform:none!important}
+.xh .say,.xh .t{text-align:center!important}.xh .say{align-items:start!important}.xh .k{font-size:clamp(26px,3.6vw,34px)!important;margin:0 0 10px!important;text-align:center!important}
+.xh :is(h1,.h1){font-size:clamp(48px,7vw,72px)!important;line-height:1.02!important;margin:0!important;text-align:center!important}.xh :is(h1,.h1) br{display:inline!important}
+.xh .xsub{font-size:clamp(18px,2.35vw,22px)!important;line-height:1.45!important;max-width:27em!important;margin:16px auto 22px!important;text-align:center!important}
+.xh .words .cta2{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:center!important}.xh .words .go{width:auto!important;flex:0 0 auto!important;margin:0!important;min-height:56px!important;padding:0 38px!important}.xh .lim{opacity:1!important;font-size:17px!important;margin:14px 0 0!important;text-align:center!important;width:100%}
+.stk .hd .lgo{width:clamp(186px,23vw,220px)!important;height:auto!important}.down{display:grid!important;bottom:6px!important}}
 @media(hover:none) and (min-width:600px){html:not(.past),html:not(.past) body{background:#111d39}main,.ft{background-color:var(--chalk)}}
 </style></head><body class="wp">
 <header class="hd"><span class="brand"><img class="lgo" src="img/w34-logo-cream.svg" width="1427" height="457" alt="Blythemere"></span></header>
