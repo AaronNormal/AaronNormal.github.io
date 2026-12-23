@@ -311,17 +311,45 @@
 .xh .words .cta2{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:center!important}.xh .words .go{width:auto!important;flex:0 0 auto!important;margin:0!important;min-height:56px!important;padding:0 38px!important}.xh .lim{opacity:1!important;font-size:17px!important;margin:14px 0 0!important;text-align:center!important;width:100%}
 .stk .hd .lgo{width:clamp(186px,23vw,220px)!important;height:auto!important}.down{display:grid!important;bottom:6px!important}}
 @media(hover:none) and (min-width:600px){html:not(.past),html:not(.past) body{background:#111d39}main,.ft{background-color:var(--chalk)}}
+/* phones: words in the night sky, picture full width to the bottom edge */
+@media(max-width:599px) and (min-height:501px){.xh{display:block!important;position:relative;min-height:100vh!important;min-height:100svh!important;padding:0!important;background:#111d39!important}.xh::after,.xh .pics::after{display:none!important}
+.xh .pics{position:absolute!important;margin:0!important;height:auto!important;max-height:none!important;-webkit-mask:none;mask:none}.xh .pics picture{position:absolute;inset:0}.xh .pics img{width:100%!important;height:100%!important;max-width:none!important;object-fit:cover}
+.xh .words{position:absolute!important;left:0;right:0;width:auto!important;margin:0!important;padding:0 20px!important;text-align:center!important;transform:none!important}.xh .cta2{display:flex!important;flex-direction:column!important;align-items:center!important}
+.down{display:grid!important;bottom:4px!important}
+.xh .pics{inset:auto 0 0!important;height:max(66%,122vw)!important}
+.xh .pics picture:first-child img{object-position:50% 100%!important}.xh :is(.pics .b,.pics .c) img{object-position:50% 100%!important}
+.xh .pics picture::after{content:"";position:absolute;inset:-2px 0 0;background:linear-gradient(#111d39 1%,rgba(17,29,57,.92) 9%,rgba(17,29,57,.78) 22%,rgba(17,29,57,.45) 34%,rgba(17,29,57,.08) 46%,rgba(17,29,57,0) 52%),linear-gradient(0deg,#111d39,rgba(17,29,57,.62) 4%,rgba(17,29,57,.25) 9%,rgba(17,29,57,0) 16%)!important}
+.xh .words{top:clamp(74px,12.1svh,120px);bottom:auto!important}.xh .k{font-size:24px!important;margin:0 0 6px!important}.xh :is(h1,.h1){font-size:clamp(31px,9.7vw,43px)!important;line-height:1.03!important;margin:0!important}
+.xh .xsub{font-size:16px!important;line-height:1.42!important;margin:10px auto 14px!important;max-width:21em!important}.xh .go{width:auto!important;min-height:52px!important;padding:0 34px!important;flex:none!important;margin:0!important}.xh .lim{margin:8px 0 0!important;font-size:15.5px!important;opacity:1!important}
+}
+@media(max-width:599px) and (min-height:501px) and (max-height:600px){.xh .lim{display:none!important}.xh .words{top:70px}.xh .k{font-size:21px!important;margin:0 0 3px!important}.xh .xsub{font-size:15px!important;margin:8px auto 12px!important}.xh .go{min-height:48px!important}}
+/* softer arrow; night blue stays in the sky, lights keep their gold */
+.down svg{width:32px!important;stroke-width:1.3!important}.down{opacity:.96!important;filter:drop-shadow(0 0 6px rgba(17,29,57,.7))!important}
+@media(min-width:1000px) and (min-aspect-ratio:5/4){.xh .pics{isolation:isolate}
+.xh .pics::after{content:""!important;display:block!important;position:absolute;z-index:3;inset:0!important;height:auto!important;background:linear-gradient(#0c1a3c,#0b1938 34%,#081329 50%,#000 72%)!important;mix-blend-mode:screen}
+.xh::after{background:radial-gradient(52% 66% at 6% 74%,rgba(10,18,40,.93),rgba(10,18,40,.84) 44%,rgba(10,18,40,.46) 70%,rgba(10,18,40,0)),linear-gradient(rgba(10,18,40,.42),rgba(10,18,40,.18) 13%,rgba(10,18,40,0) 24%)!important}}
+@media(min-width:600px) and (max-width:999px) and (min-height:501px) and (max-height:960px){.xh .words{top:96px}.xh :is(h1,.h1){font-size:clamp(44px,6.2vw,56px)!important}.xh .xsub{margin:10px auto 16px!important;font-size:18px!important}.xh .lim{margin-top:10px!important}
+.xh .pics picture::after{background:linear-gradient(#111d39 1.5%,rgba(17,29,57,.94) 9%,rgba(17,29,57,.86) 24%,rgba(17,29,57,.74) 36%,rgba(17,29,57,.3) 45%,rgba(17,29,57,0) 54%),linear-gradient(0deg,#111d39 1%,rgba(17,29,57,.6) 5%,rgba(17,29,57,.2) 9%,rgba(17,29,57,0) 14%)!important}}
+
+/* the way down from the opening: scroll-linked, never holds the page */
+.mv{position:relative;background:#111d39}.mv>.xh{position:sticky!important;top:0;z-index:1!important;background:none!important}.mv>.sheet{position:relative;z-index:2!important;background:var(--chalk)}.mv.gone>.xh{visibility:hidden}.mv0{position:absolute;top:0;left:0;width:1px;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.mv>.sheet{background:none;isolation:isolate}.mv>.sheet::after{content:"";position:absolute;z-index:-1;left:0;right:0;top:80vh;bottom:0;background:var(--chalk)}
+.mv>.xh::before{content:"";position:absolute;inset:0;z-index:6;background:#0a1226;opacity:calc(var(--p,0)*.55);pointer-events:none}.mv .words{translate:0 calc(var(--p,0)*-46px)}.mv .down{opacity:calc(1 - var(--w,0))!important}.mv .pics{scale:calc(1 + .035*var(--p,0));transform-origin:50% 60%}.mv>.xh{overflow:clip}
+.mv>.sheet::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:90vh;background:var(--chalk);--r:calc(var(--rr,1)*clamp(30px,3.6vw,56px));border-radius:var(--r) var(--r) 0 0;box-shadow:0 -22px 60px -14px rgba(6,10,24,.42);transform:scaleX(calc(1 - var(--side)*(1 - var(--o,0))));--side:.09}
+@media(min-width:1000px){.mv>.sheet::before{--side:.12}}
+}
+@media(prefers-reduced-motion:reduce){.mv>.xh{position:relative!important;transform:none}.mvg{display:none}.mv>.xh>.pics{visibility:visible}.mv>.sheet{margin-top:0;border-radius:0}.mv>.sheet::before{transform:none;border-radius:0}.mvcap{display:none}}
 </style></head><body class="wp">
 <header class="hd"><span class="brand"><img class="lgo" src="img/w34-logo-cream.svg" width="1427" height="457" alt="Blythemere"></span></header>
-<main>
+<main class="mv"><i class="mv0" aria-hidden="true"></i>
 <section class="xh" aria-labelledby="h">
-  <div class="pics"><picture class="on"><source media="(max-width:599px)" srcset="img/w35-pub-phone.webp"><img src="img/w11-pub-1600.webp" srcset="img/w11-pub-1600.webp 1600w, img/w11-pub-2640.webp 2640w, img/w11-pub-3840.webp 3840w" sizes="(max-aspect-ratio:147/100) 147vh, 100vw" width="3840" height="2612" alt="Christmas night at the Lucky Pheasant pub: children and a spaniel running through the snow to their grandparents, who wait at the glowing door with open arms, and their parents walking in behind" fetchpriority="high"></picture><picture class="c"><source media="(max-width:599px)" data-srcset="img/w35-frost-phone.webp"><img data-srcset="img/w34-frost-1600.webp 1600w, img/w34-frost-2640.webp 2640w, img/w34-frost-3840.webp 3840w" data-src="img/w34-frost-1600.webp" sizes="(min-width:1000px) 112vw, 180vh" width="2640" height="1472" alt="A family walking up a frosty hill together, with the old manor house below them, snow on its roofs and smoke rising from the chimneys"></picture><picture class="b"><source media="(max-width:599px)" data-srcset="img/w35-autumn-phone.webp"><img data-srcset="img/w34-autumn-1600.webp 1600w, img/w34-autumn-2640.webp 2640w, img/w34-autumn-3840.webp 3840w" data-src="img/w34-autumn-1600.webp" sizes="(min-width:1000px) 120vw, 178vh" width="2400" height="1350" alt="A family walking hand in hand down the hill towards the old manor house in autumn"></picture></div>
+  <div class="pics"><picture class="on"><source media="(max-width:599px)" srcset="img/w13-pub-phone.webp"><img src="img/w11-pub-1600.webp" srcset="img/w11-pub-1600.webp 1600w, img/w11-pub-2640.webp 2640w, img/w11-pub-3840.webp 3840w" sizes="(max-aspect-ratio:147/100) 147vh, 100vw" width="3840" height="2612" alt="Christmas night at the Lucky Pheasant pub: children and a spaniel running through the snow to their grandparents, who wait at the glowing door with open arms, and their parents walking in behind" fetchpriority="high"></picture><picture class="c"><source media="(max-width:599px)" data-srcset="img/w34-frost-phone.webp"><img data-srcset="img/w34-frost-1600.webp 1600w, img/w34-frost-2640.webp 2640w, img/w34-frost-3840.webp 3840w" data-src="img/w34-frost-1600.webp" sizes="(min-width:1000px) 112vw, 180vh" width="2640" height="1472" alt="A family walking up a frosty hill together, with the old manor house below them, snow on its roofs and smoke rising from the chimneys"></picture><picture class="b"><source media="(max-width:599px)" data-srcset="img/w34-autumn-phone.webp"><img data-srcset="img/w34-autumn-1600.webp 1600w, img/w34-autumn-2640.webp 2640w, img/w34-autumn-3840.webp 3840w" data-src="img/w34-autumn-1600.webp" sizes="(min-width:1000px) 120vw, 178vh" width="2400" height="1350" alt="A family walking hand in hand down the hill towards the old manor house in autumn"></picture></div>
   <div class="words"><div class="say"><div class="t on"><p class="k">Christmas at Blythemere</p><h1 id="h">Picture your family’s Christmas here.</h1></div>
   <div class="t" aria-hidden="true"><p class="k">Boxing Day at Blythemere</p><p class="h1">Boots on.<br>Screens off.</p></div>
   <div class="t" aria-hidden="true"><p class="k">All year at Blythemere</p><p class="h1">Let them roam.<br>Every season.</p></div></div>
   <p class="sub xsub">A private English estate for your family to join, with a&nbsp;proper&nbsp;pub, a&nbsp;farm&nbsp;shop and over 1,400&nbsp;acres to&nbsp;explore.</p>
   <div class="cta2"><a class="go pale" href="#join">Register your family</a><p class="lim">Be first through the gates in&nbsp;2029.</p></div><div class="ctl" hidden><button type="button" class="dot" aria-label="Show the Christmas picture" aria-pressed="true"></button><button type="button" class="dot" aria-label="Show the Boxing Day picture" aria-pressed="false"></button><button type="button" class="dot" aria-label="Show the autumn picture" aria-pressed="false"></button><button type="button" class="hold" aria-label="Stop the pictures changing"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path class="i1" d="M3 2h3v10H3zM8 2h3v10H8z"/><path class="i2" d="M4 2l8 5-8 5z"/></svg></button></div></div>
-  <a class="down" href="#what" aria-label="See more"><svg width="30" height="12" viewBox="0 0 30 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l13 8 13-8"/></svg></a>
+  <a class="down" href="#what" aria-label="See more"><svg width="30" height="10" viewBox="0 0 30 10" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" aria-hidden="true"><path d="M2 2L13.4 7.6Q15 8.4 16.6 7.6L28 2"/></svg></a>
 </section>
 <div class="sheet">
 <section class="what" id="what" aria-labelledby="a"><div class="say2"><img class="lgo" src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere">
@@ -408,7 +436,7 @@
 <div class="fmid"><img class="lgo" src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"><p class="fln">A private English estate for families.<br>Planned to open in 2029.</p></div>
 <nav class="fr2" aria-label="Your details"><h2>Your details</h2><a href="privacy.html">Privacy</a><a href="privacy.html#remove">Take me off the list</a></nav></div>
 <div class="fbot"><p class="fai">The pictures on this page are AI, until we have our own photographs.</p><img class="fdog" src="img/ink/ink-spaniel-s.png" width="360" height="307" loading="lazy" alt=""></div></footer>
-<div class="pin"><a class="bar" href="#join">Register your family</a></div><div class="hbar"><a class="hb1" href="#h" aria-label="Back to the top"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><a class="hb2" href="#join">Register your family</a></div>
+<div class="pin"><a class="bar" href="#join">Register your family</a></div><div class="hbar"><a class="hb1" href="#top" aria-label="Back to the top"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><a class="hb2" href="#join">Register your family</a></div>
 <script src="list.js"></script>
 <script>
 /* every register button opens the panel; without it, the link goes to the form at the end */
@@ -416,14 +444,14 @@
 document.querySelectorAll('a[href="#join"]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();d.showModal();const i=d.querySelector('input[type=email]');if(i)i.focus()}));
 d.querySelector('.x').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()})})();
 /* the phone bar shows only when neither form is on screen */
-if('IntersectionObserver' in window){const bar=document.querySelector('.pin'),on=new Set,o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));bar.classList.toggle('show',!on.size)});['.xh','.ask','.ft'].forEach(q=>o.observe(document.querySelector(q)));new IntersectionObserver(e=>document.documentElement.classList.toggle('past',!e[0].isIntersecting),{rootMargin:'-90px 0px 0px'}).observe(document.querySelector('.xh'))}
+if('IntersectionObserver' in window){const bar=document.querySelector('.pin'),on=new Set,o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?on.add(e.target):on.delete(e.target));bar.classList.toggle('show',!on.size)});['.mv0','.ask','.ft'].forEach(q=>o.observe(document.querySelector(q)));new IntersectionObserver(e=>document.documentElement.classList.toggle('past',!e[0].isIntersecting),{rootMargin:'-90px 0px 0px'}).observe(document.querySelector('.mv0'))}
 </script>
 <script>
 /* opening: the second picture loads after the page; they change every 5 seconds and stop off screen, in a hidden tab, while the form is open, or when paused */
 (function(){const x=document.querySelector('.xh'),P=x.querySelectorAll('.pics picture'),c=x.querySelector('.ctl'),t=x.querySelectorAll('.t'),dots=c.querySelectorAll('.dot'),h=c.querySelector('.hold');
 let now=0,seen=true,held=matchMedia('(prefers-reduced-motion:reduce)').matches,timer;
 function show(n){const was=now;now=(n+P.length)%P.length;if(was!=now)P.forEach((e,i)=>{e.classList.toggle('was',i==was);e.classList.toggle('on',i==now)});t.forEach((e,i)=>{const on=i==now;e.classList.toggle('on',on);e.setAttribute('aria-hidden',!on)});dots.forEach((d,i)=>d.setAttribute('aria-pressed',i==now));run()}
-function run(ms){clearTimeout(timer);const d=document.querySelector('.reg-d');timer=setTimeout(()=>{if(!held&&seen&&!document.hidden&&!(d&&d.open)){if(now==P.length-1){held=true;mark()}show(now+1)}else run()},ms||5000)}
+function run(ms){clearTimeout(timer);const d=document.querySelector('.reg-d');timer=setTimeout(()=>{if(!held&&seen&&!document.querySelector('.mv.gone')&&!document.hidden&&!(d&&d.open))show(now+1);else run()},ms||5000)}
 function mark(){h.classList.toggle('off',held);h.setAttribute('aria-label',held?'Let the pictures change':'Stop the pictures changing')}
 function start(){const I=[...x.querySelectorAll('img[data-src]')];x.querySelectorAll('[data-srcset]').forEach(e=>e.srcset=e.dataset.srcset);I.forEach(e=>e.src=e.dataset.src);Promise.all(I.map(e=>e.decode())).then(()=>{c.hidden=false;mark();run(Math.max(2500,5200-performance.now()))}).catch(()=>{})}
 x.querySelector('.pics').addEventListener('click',()=>{held=true;mark()});dots.forEach((d,i)=>d.addEventListener('click',()=>{held=true;mark();show(i)}));h.addEventListener('click',()=>{held=!held;mark();run()});
@@ -483,4 +511,11 @@ box.addEventListener('click',function(e){if(e.target.closest('.mp button'))go()}
 new MutationObserver(go).observe(m,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
 k.addEventListener('click',function(){used=false;m.style.transform='';m.style.setProperty('--z',1);v.classList.remove('near');k.hidden=true});addEventListener('resize',go)})();
 </script>
-</body></html>
+<script>
+/* scroll position drives the change from the opening to the next section */
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!CSS.supports('position','sticky'))return document.documentElement.classList.add('still');const L=document.querySelector('.mv'),x=L.querySelector('.xh'),e=document.querySelector('.mv0'),c=v=>Math.min(1,Math.max(0,v));let q=0,h=1;
+function size(){h=x.offsetHeight;e.style.height=h+'px';L.style.setProperty('--h',h+'px');draw()}
+function draw(){q=0;const p=scrollY/h;const f=p>1.15;if(f&&L.classList.contains('gone'))return;L.classList.toggle('gone',f);const t=c((p-.8)/.2),bg=t?`rgb(${[17,29,57].map((v,i)=>Math.round(v+([243,239,230][i]-v)*t))})`:'';document.documentElement.style.background=bg;document.body.style.background=bg;L.style.background=bg;const s=L.style;s.setProperty('--p',c(p).toFixed(4));s.setProperty('--m',c(p/.55).toFixed(4));s.setProperty('--w',c((p-(innerWidth<600&&innerHeight>500?.2:.04))/.32).toFixed(4));s.setProperty('--o',(1-Math.pow(1-c(p/.4),2)).toFixed(4));s.setProperty('--o2',(1-c(p/.16)*(1-c((p-.35)/.6))).toFixed(4));s.setProperty('--rr',(1-c((p-.8)/.18)).toFixed(3));s.setProperty('--g',c((p-.08)/.7).toFixed(4))}
+
+addEventListener('scroll',()=>{q=q||requestAnimationFrame(draw)},{passive:true});addEventListener('resize',size);size()})();
+</script></body></html>
