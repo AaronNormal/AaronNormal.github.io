@@ -512,6 +512,48 @@ html body.wp .yrow h3{margin:9px 0 0;font-size:clamp(23px,1.75vw,30px)!important
 /*movement: a slow rise, like turning a page*/
 .mo .rise{opacity:0;translate:0 26px;transition:opacity 1s ease,translate 1.1s cubic-bezier(.22,.7,.3,1)}.mo .rise.bmi{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){.mo .rise,.mo .bmy :is(.bmf){opacity:1!important;translate:none!important;transition:none}}
+/*WALK: big paintings on one centre line, each washing in like wet paint*/
+.wp .what{position:relative;z-index:3;overflow:visible;overflow-x:clip}
+.wp .around.d2a:not(.hx){overflow-x:clip}
+.wp .vgt{padding-top:clamp(72px,7.2vw,132px);padding-bottom:clamp(56px,5.4vw,100px);margin:0 auto}
+html body.wp .vgt h3{font-size:clamp(30px,3.6vw,64px)!important;line-height:1.16!important}
+.bms{display:flex;flex-direction:column;align-items:center;margin:0}
+.bmq{width:100vw}.wp .bmq img{display:block;width:100%;height:auto;margin:0;mix-blend-mode:multiply}
+.bmt2 .bmq{width:min(1720px,92vw)}.bmt3 .bmq{width:min(1600px,92vw)}
+.bmt{text-align:center;padding:0 24px;margin:clamp(20px,2.4vw,44px) 0 clamp(92px,8.6vw,156px)}
+html body.wp .d2a .bmt h3{margin:0 auto;font:400 clamp(30px,3vw,54px)/1.17 BMCaslon,Georgia,serif!important;text-align:center;max-width:15em;text-wrap:balance}
+html body.wp .d2a .bmt p{margin:clamp(14px,1.3vw,22px) auto 0;font:400 clamp(17px,1.25vw,21px)/1.65 var(--sans)!important;color:#2a2a28!important;text-align:center;max-width:30em;text-wrap:balance;letter-spacing:0!important}
+html body.wp .d2a .bmt .clgo{margin-top:clamp(26px,2.4vw,40px)}
+.bmt4 .clp{width:min(1080px,78vw)}.bmt4 .bmt{margin-top:clamp(56px,6vw,100px);margin-bottom:clamp(96px,9vw,160px)}
+@media(max-width:599px){.wp .vgt{padding:72px 24px 64px}html body.wp .vgt h3{font-size:29px!important}.bmq{width:100vw!important;overflow:hidden}.wp .bmq img{width:112%;max-width:none;margin-left:-6%}.wp .bmt2 .bmq img,.wp .bmt3 .bmq img{width:150%;margin-left:-25%}.bmt{margin:28px 0 88px}.bmt4 .clp{width:100vw;padding-bottom:84px}.bmt4 .bmt{margin-bottom:76px}}
+@media(min-width:600px) and (max-width:1199px){.wp .vgt{padding-top:84px;padding-bottom:64px}.wp .vgt .wbr{display:none}html body.wp .vgt h3{max-width:13.5em;margin-left:auto;margin-right:auto;font-size:34px!important;text-wrap:balance}.bmt{margin-top:30px;margin-bottom:104px}html body.wp .d2a .bmt p{max-width:27em}}
+@property --wash{syntax:'<percentage>';inherits:false;initial-value:150%}
+.pnt{-webkit-mask-image:radial-gradient(ellipse at 50% 58%,#000 calc(var(--wash) - 46%),transparent var(--wash));mask-image:radial-gradient(ellipse at 50% 58%,#000 calc(var(--wash) - 46%),transparent var(--wash));--wash:26%;opacity:0;transition:--wash 2.2s cubic-bezier(.3,.1,.2,1),opacity .9s ease}
+.pnt.bmi{--wash:150%;opacity:1}
+@media(prefers-reduced-motion:reduce){.pnt{-webkit-mask-image:none;mask-image:none;opacity:1;transition:none}}
+
+/*GAPS: even gaps measured from the paint itself*/
+html{--gp:clamp(120px,9.8vw,192px)}
+.wp .vgt,.wp .bmt{position:relative;z-index:2;box-sizing:border-box;width:100%;max-width:none;margin:0;padding:var(--gp) 24px}
+.wp .what .manor{margin-bottom:-2.9vw}
+.bmt1{--iw:100vw}.bmt2{--iw:min(1720px,92vw)}.bmt3{--iw:min(1600px,92vw)}
+.bmt1 .bmq{margin:calc(var(--iw)*-.07) 0 calc(var(--iw)*-.017)}.bmt2 .bmq{margin:calc(var(--iw)*-.012) 0 calc(var(--iw)*-.014)}.bmt3 .bmq{margin:calc(var(--iw)*-.085) 0 calc(var(--iw)*-.05)}
+.wp .bmt4 .bmt{padding-top:calc(var(--gp)*.8);padding-bottom:var(--gp);margin:0}
+
+
+
+
+
+html body.wp .around.d2a:not(.hx){overflow:visible!important;overflow-x:clip!important}
+html{--hp:clamp(84px,7vw,136px);--hk:clamp(48px,4.2vw,80px)}
+html body.wp .hx .keepit>.ln.inv{margin-top:clamp(18px,1.55vw,28px)!important}
+html body.wp .hx .keepit>.ln.inv.hook{margin-top:var(--hk)!important}
+html body.wp .hx .keepit>.ln.inv:not(.two){margin-top:0!important}html body.wp .hx .keepit>.ln.inv.oaks{margin-top:0!important}
+html body.wp .hx .keepit .open1{margin-bottom:var(--hp)}html body.wp .bmt4 .clp{margin-top:0!important}html body.wp .hx .keepit .frost{margin-top:clamp(30px,3vw,56px);margin-bottom:0}html body.wp .hx .keepit>.ln.inv.oaks{padding-top:var(--hp)}
+@media(min-width:1000px){html body.wp .emap{padding-top:calc(clamp(120px,9.8vw,192px) + 5vw)!important}}
+@media(min-width:600px) and (max-width:1199px){html{--gp:122px}}
+@media(max-width:599px){html{--gp:92px;--hp:64px;--hk:42px}.wp .what .manor{margin-bottom:-4.7vw}.bmt1{--iw:112vw}.bmt2,.bmt3{--iw:150vw}}
+@media(prefers-reduced-motion:reduce){}
 </style><style>/*N1*/
 .wp .d2h .mapgo{margin:clamp(14px,1.3vw,22px) auto 0;padding:0}
 .d2h .mapgo a{font:500 15px/1.2 var(--sans);letter-spacing:.01em;text-decoration:none;min-height:44px;padding:0;border-bottom:1px solid var(--ink)}.d2h .mapgo a:hover{border-bottom-color:var(--claret)}
@@ -539,11 +581,10 @@ html body.wp .yrow h3{margin:9px 0 0;font-size:clamp(23px,1.75vw,30px)!important
   <p class="ldl">A magnificent manor house, centuries in the making, hidden in over 1,400&nbsp;acres of private English countryside.</p><p class="mapgo"><a href="#em">Walk it on the map</a></p></div>
 <img class="manor" src="img/w46-manor-1200.webp" srcset="img/w46-manor-1200.webp 1200w, img/w46-manor-2400.webp 2400w, img/w46-manor-3840.webp 3840w, img/w46-manor-5000.webp 5000w" sizes="(max-width:599px) 210vw, 128vw" width="2400" height="844" loading="lazy" alt="A painting of the old stone manor in a wooded valley, with sheep on the park"><div class="vgt"><h3>Now we’re opening the gates, not to the public, <br class="wbr">but to a limited number of families.</h3><p>A whole estate to enjoy in peace and quiet, until your children know every path by&nbsp;heart.</p></div></section>
 <section class="around d2a" aria-label="A day at Blythemere">
-<div class="d2r d2wide"><div class="d2p"><img src="img/w45-tree-1000.webp" srcset="img/w45-tree-1000.webp 1000w, img/w45-tree-2000.webp 2000w" sizes="(max-width:599px) 108vw, (max-width:1476px) 84vw, 1240px" width="2000" height="1248" loading="lazy" alt="A painting of children playing in a treehouse in an old oak, building a den and stroking a pony over the paddock fence, while a boy and a spaniel run ahead of his mum"></div><div class="d2w"><h3>Let them run on ahead.</h3><p>There’ll be ancient woods to build dens in, treehouses to climb and ponies to make friends with. No screens, just kids being kids again.</p></div></div>
-<div class="d2r d2s"><div class="d2w"><h3>You’ll only mean to stay for the morning.</h3><p>But there’ll be beautiful gardens to wander and a farm shop to lose an hour in. Then Sunday lunch at the sort of pub you’d drive an hour for: beef from the estate, roast potatoes done properly, and a table big enough for everyone.</p></div><div class="d2p"><img src="img/wp-shop-1600.webp" width="1600" height="649" loading="lazy" alt="A painting of the old stone pub with families eating outside, next to the farm shop in a timber barn"></div></div>
-<div class="fair"><h3>Something for everyone, from toddlers to grandparents.</h3><p>There’ll be cinema on the lawn in summer and a market at Christmas. Try clay shooting, fly a hawk, spend a morning at the cookery school, or find a quiet spot in the sun and do nothing at all.</p><div class="fairp"><img src="img/w16-days-1600.webp" width="1600" height="956" loading="lazy" alt="A painting of a summer fair on the lawn in front of the manor, with a white tent and families on picnic blankets"></div></div>
-<div class="club"><div class="clw"><h3>Best of all, it’ll be private.</h3><p>Once you’re through the gate, it’ll be kept for members and their guests alone. No day tickets. Just families who love it, coming back as often as they like.</p><p class="clgo"><a class="go" href="#join">Be the first to hear</a></p></div>
-<div class="clp"><img class="clg" src="img/w42-gate-1200.webp" srcset="img/w42-gate-700.webp 700w, img/w42-gate-1200.webp 1200w" sizes="(max-width:599px) 88vw, 40vw" width="1200" height="1500" loading="lazy" alt="Old stone gateposts and open iron gates, with a drive running between tall trees on a frosty morning"><div class="cll"><p>Dear family,</p><p>Come on a Tuesday, just for a walk. Stay for Sunday lunch. Bring your mum.</p><p>We’ll leave the gate open.</p><img src="img/ink/ink3-key-s.png" alt="" loading="lazy"></div><img class="clb" src="img/w42-boots-1000.webp" srcset="img/w42-boots-560.webp 560w, img/w42-boots-1000.webp 1000w" sizes="26vw" width="1000" height="1129" loading="lazy" alt="A spaniel tugging at a pile of muddy wellies on a stone doorstep"></div></div></section>
+<div class="bms bmt1"><div class="bmq"><img src="img/w45-tree-1000.webp" srcset="img/w45-tree-1000.webp 1000w, img/w45-tree-2000.webp 2000w" sizes="(max-width:599px) 112vw, 100vw" width="2000" height="1248" loading="lazy" alt="A painting of children playing in a treehouse in an old oak, building a den and stroking a pony over the paddock fence, while a boy and a spaniel run ahead of his mum"></div><div class="bmt"><h3>Let them run on ahead.</h3><p>There’ll be ancient woods to build dens in, treehouses to climb and ponies to make friends with. No screens, just kids being kids again.</p></div></div>
+<div class="bms bmt2"><div class="bmq"><img src="img/w47-pubshop-1200.webp" srcset="img/w47-pubshop-1200.webp 1200w, img/w47-pubshop-2000.webp 1929w" sizes="(max-width:599px) 150vw, 92vw" width="1929" height="779" loading="lazy" alt="A painting of the old stone pub with families eating outside, next to the farm shop in a timber barn"></div><div class="bmt"><h3>You’ll only mean to stay for the morning.</h3><p>But there’ll be beautiful gardens to wander and a farm shop to lose an hour in. Then Sunday lunch at the sort of pub you’d drive an hour for: beef from the estate, roast potatoes done properly, and a table big enough for everyone.</p></div></div>
+<div class="bms bmt3"><div class="bmq"><img src="img/w16-days-1600.webp" width="1600" height="956" loading="lazy" alt="A painting of a summer fair on the lawn in front of the manor, with a white tent and families on picnic blankets"></div><div class="bmt"><h3>Something for everyone, from toddlers to grandparents.</h3><p>There’ll be cinema on the lawn in summer and a market at Christmas. Try clay shooting, fly a hawk, spend a morning at the cookery school, or find a quiet spot in the sun and do nothing at all.</p></div></div>
+<div class="bms bmt4"><div class="clp"><img class="clg" src="img/w42-gate-1200.webp" srcset="img/w42-gate-700.webp 700w, img/w42-gate-1200.webp 1200w" sizes="(max-width:599px) 88vw, 40vw" width="1200" height="1500" loading="lazy" alt="Old stone gateposts and open iron gates, with a drive running between tall trees on a frosty morning"><div class="cll"><p>Dear family,</p><p>Come on a Tuesday, just for a walk. Stay for Sunday lunch. Bring your mum.</p><p>We’ll leave the gate open.</p><img src="img/ink/ink3-key-s.png" alt="" loading="lazy"></div><img class="clb" src="img/w42-boots-1000.webp" srcset="img/w42-boots-560.webp 560w, img/w42-boots-1000.webp 1000w" sizes="26vw" width="1000" height="1129" loading="lazy" alt="A spaniel tugging at a pile of muddy wellies on a stone doorstep"></div><div class="bmt"><h3>Best of all, it’ll be private.</h3><p>Once you’re through the gate, it’ll be kept for members and their guests alone. No day tickets. Just families who love it, coming back as often as they like.</p><p class="clgo"><a class="go" href="#join">Be the first to hear</a></p></div></div></section>
 <section class="around d2a hx" aria-label="Why we’re doing this"><div class="keepit"><div class="open1"><h2 class="hl">The best of England is worth keeping.</h2>
 <p class="ln inv">Blythemere is a project to protect a real piece of it, and to share it with families who’ll love it as much as we do.</p>
 <picture><source media="(max-width:760px)" srcset="img/w34-park-phone.webp"><img src="img/w34-park-1200.webp" srcset="img/w34-park-1200.webp 1200w, img/w34-park-2000.webp 2000w, img/w46-park-2714.webp 2714w" sizes="100vw" width="1996" height="1121" loading="lazy" alt="A black and white view across parkland, with cattle under old oaks and a great house in the mist behind"></picture></div>
@@ -723,7 +764,12 @@ figs.forEach(function(f){var s=f.style,x=parseFloat(m&&s.getPropertyValue('--mx'
 function draw(){q=0;var r=y.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight*.72-r.top)/(r.height*.82)));if(t>=(y._t||0)){y._t=t;y.style.setProperty('--dw',1-t);figs.forEach(function(f){if(t>=f._t-.02)f.classList.add('bmi')})}}
 near();draw();addEventListener('scroll',function(){q=q||requestAnimationFrame(draw)},{passive:true});addEventListener('resize',function(){near();draw()});
 var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bmi');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-d.querySelectorAll('.vgt,.d2r .d2p,.d2r .d2w,.fair h3,.fair p,.fairp,.clw,.yh,.yrow li,.emap h2,.mem .mt,.jr h2,.jr li,.fq h2').forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rise');o.observe(e)}});
+d.querySelectorAll('.vgt,.bmt,.bmt4 .clp,.yh,.yrow li,.emap h2,.mem .mt,.jr h2,.jr li,.fq h2').forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rise');o.observe(e)}});
 })();
+</script>
+<script>
+(function(){var d=document;if(!d.documentElement.classList.contains('mo')||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(E){E.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bmi');o.unobserve(e.target)}})},{threshold:.22});
+
+d.querySelectorAll('.bmq').forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('pnt');o.observe(e)}})})();
 </script>
 </body></html>
