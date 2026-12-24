@@ -396,6 +396,22 @@ main a:focus-visible,main button:focus-visible{outline-color:#923C2B}
 @media(max-width:599px){.by-top{width:164px!important}}
 @media(max-width:599px) and (max-height:600px){.by-top{width:142px!important}}
 </style>
+<style>
+/* 24 Dec: the original 22 December menu card, back as it was */
+#menu,#basket{background:#F1EDE3;--muted:#545746}
+#menu .mhead h2,#basket .mhead h2{color:#21201D}
+#menu .mhead p,#basket .mhead p{color:#545746}
+#menu .mcard,#basket .mcard{background:#FFFDF7;color:#2C351C;box-shadow:0 0 0 1px rgba(44,53,28,.07),0 2px 4px rgba(44,53,28,.06),0 12px 28px -6px rgba(44,53,28,.16)}
+.menu .mcard .mmast small{display:block;font:500 13px/1 "Jost",var(--sans);letter-spacing:.34em;margin:0 0 9px .5em}
+.menu .mcard .mmast b{font:600 28px/1.05 var(--sans);letter-spacing:-.02em}
+.menu .mcard .mmast h3{font:400 30px/1.2 "Libre Caslon Text",Georgia,serif;letter-spacing:0;margin:30px 0 6px}
+.menu .mcard .mmast span{font:500 14px/1.4 "Jost",var(--sans);letter-spacing:.14em!important;text-transform:uppercase!important;color:#545746}
+.menu .mcard h4{font:500 14px/1 "Jost",var(--sans);letter-spacing:.14em!important;text-transform:uppercase!important;color:#2C351C;border:0;padding:0;margin:40px 0 18px}
+.menu .mcard .mr b{font:400 18px/1.35 "Libre Caslon Text",Georgia,serif}
+.menu .mcard .mr i{font:400 17px/1.35 "Libre Caslon Text",Georgia,serif}
+.menu .mcard .mr span{font:400 15px/1.45 var(--sans);color:#4C5140}
+@media(max-width:560px){.menu .mcard .mmast h3{font-size:26px}.menu .mcard .mmast span{display:block;font-size:13px;letter-spacing:.06em!important}}
+</style>
 </head><body>
 
 <header class="top"><nav aria-label="Main"><button class="burger" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></nav><img class="by-top" src="../img/w34-logo-cream.svg" width="1427" height="457" alt="Blythemere"><a class="reglink" href="#register">Hear when we open</a></header>
@@ -445,27 +461,13 @@ main a:focus-visible,main button:focus-visible{outline-color:#923C2B}
       <h2 class="t">Sample menu</h2>
       <p>This is the sort of thing we’d cook in October.</p>
     </div>
-    <div class="mtabs" role="tablist" aria-label="Menus" id="menu-tabs"></div>
-    <div class="mcard"><div class="min" id="menu-card" role="tabpanel" tabindex="0"></div></div>
+    <div class="mcard"><div class="min"><div class="mmast"><small>THE</small><b>Lucky Pheasant</b><h3>Dinner</h3><span>Sample · An evening in October</span></div>
+      <h4>To start</h4><div class="mr"><b>Crab on toast</b><i>12</i></div><div class="mr"><b>Game terrine, quince, toast</b><i>10</i></div><div class="mr"><b>Leek and potato soup</b><i>8</i><span>Bread and salted butter</span></div>
+      <h4>Mains</h4><div class="mr"><b>Roast pheasant</b><i>24</i><span>Bread sauce, game chips, watercress</span></div><div class="mr"><b>Beef and ale pie</b><i>21</i><span>Mash, greens, gravy</span></div><div class="mr"><b>Whole plaice</b><i>24</i><span>Brown butter, capers, new potatoes</span></div><div class="mr"><b>Lamb shoulder, cooked overnight</b><i>25</i><span>White beans, greens. From the estate farm</span></div><div class="mr"><b>Baked squash and barley</b><i>18</i><span>Sage, brown butter, hard cheese</span></div><div class="mr"><b>Rib of beef for two</b><i>68</i><span>Chips, watercress, horseradish. From the estate farm</span></div>
+      <h4>Puddings</h4><div class="mr"><b>Apple crumble, custard</b><i>8</i></div><div class="mr"><b>Treacle tart, clotted cream</b><i>8</i></div><div class="mr"><b>Sticky toffee pudding</b><i>8</i></div><div class="mr"><b>Cheddar, blue and goat’s cheese</b><i>12</i><span>Oatcakes, chutney, an apple</span></div>
+      <div class="mfoot">A sample menu with sample prices. Both will change before we open. Game may contain shot. Tell us about allergies when you order.</div>
+    </div></div>
   </div>
-  <script>
-  (function(){
-    const D={"Lunch": {"title": "Lunch", "date": "Sample · A weekday in October", "secs": [["To start", [["Leek and potato soup", "Bread and salted butter", "8"], ["Potted ham, toast, pickles", "From the butcher next door", "9"], ["Beetroot, goat’s curd, walnuts", "", "9"]]], ["Mains", [["Beef and ale pie", "Mash, greens, gravy", "19"], ["Fish and chips", "Haddock, mushy peas, tartare sauce", "18"], ["Lamb hotpot", "Pickled red cabbage. From the estate farm", "20"], ["Ham, egg and chips", "Two eggs. From the butcher next door", "16"], ["Baked squash and barley", "Sage, brown butter, hard cheese", "16"]]], ["Puddings", [["Apple crumble, custard", "", "8"], ["Treacle tart, clotted cream", "", "8"], ["Sticky toffee pudding", "", "8"], ["Cheddar, blue and goat’s cheese", "Oatcakes, chutney, an apple", "12"]]]]}, "Dinner": {"title": "Dinner", "date": "Sample · An evening in October", "secs": [["To start", [["Crab on toast", "", "12"], ["Game terrine, quince, toast", "", "10"], ["Leek and potato soup", "Bread and salted butter", "8"]]], ["Mains", [["Roast pheasant", "Bread sauce, game chips, watercress", "24"], ["Beef and ale pie", "Mash, greens, gravy", "21"], ["Whole plaice", "Brown butter, capers, new potatoes", "24"], ["Lamb shoulder, cooked overnight", "White beans, greens. From the estate farm", "25"], ["Baked squash and barley", "Sage, brown butter, hard cheese", "18"], ["Rib of beef for two", "Chips, watercress, horseradish. From the estate farm", "68"]]], ["Puddings", [["Apple crumble, custard", "", "8"], ["Treacle tart, clotted cream", "", "8"], ["Sticky toffee pudding", "", "8"], ["Cheddar, blue and goat’s cheese", "Oatcakes, chutney, an apple", "12"]]]]}, "Sunday": {"title": "Sunday lunch", "date": "Sample · A Sunday in October", "secs": [["To start", [["Leek and potato soup", "Bread and salted butter", "8"], ["Potted ham, toast, pickles", "From the butcher next door", "9"], ["Smoked trout, horseradish, beetroot", "", "11"]]], ["Roasts", [["Rib of beef", "Horseradish. From the estate farm", "26"], ["Shoulder of pork", "Crackling, apple sauce", "23"], ["A whole chicken for the table", "Bread sauce. Serves four", "72"], ["Squash and chestnut pie", "Vegetable gravy", "19"]]], ["With all of them", [["Yorkshire pudding, roast potatoes, carrots, greens, gravy", "More gravy if you ask", ""]]], ["Puddings", [["Apple crumble, custard", "", "8"], ["Treacle tart, clotted cream", "", "8"], ["Sticky toffee pudding", "", "8"], ["Cheddar, blue and goat’s cheese", "Oatcakes, chutney, an apple", "12"]]]]}, "Bar": {"title": "At the bar", "date": "Sample · All day", "secs": [["Hot", [["Sausage roll, mustard", "From the butcher next door", "6"], ["Scotch egg", "Soft in the middle", "7"], ["Welsh rarebit", "On toasted sourdough", "9"], ["Chips", "", "5"]]], ["Cold", [["Pork pie, piccalilli", "From the deli next door", "7"], ["Ham and mustard sandwich", "", "9"], ["Cheddar and pickle sandwich", "", "8"], ["Pork scratchings", "", "4"]]]]}, "Children": {"title": "For children", "date": "Sample · Under 12s", "note": "Half portions of most things on the main menu, at half the price. Or:", "secs": [["Mains", [["Sausage, mash and peas", "From the butcher next door", "8"], ["Fish fingers, chips and peas", "", "8"], ["A small roast on Sundays", "With its own Yorkshire", "12"]]], ["Pudding", [["Ice cream, two scoops", "", "4"], ["A small crumble", "", "5"]]]]}};
-    const tabs=document.getElementById('menu-tabs'),card=document.getElementById('menu-card');
-    function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
-    function show(k){
-      tabs.querySelectorAll('button').forEach(b=>{const s=b.dataset.k===k;b.setAttribute('aria-selected',String(s));b.tabIndex=s?0:-1;if(s)card.setAttribute('aria-label',k+' menu')});
-      const m=D[k];card.textContent='';
-      const mast=el('div','mmast');mast.appendChild(el('b',null,'The Lucky Pheasant'));mast.appendChild(el('h3',null,m.title));mast.appendChild(el('span',null,m.date));card.appendChild(mast);
-      if(m.note)card.appendChild(el('p','mnote',m.note));
-      m.secs.forEach(([h,ds])=>{card.appendChild(el('h4',null,h));ds.forEach(([n,f,p])=>{const r=el('div','mr');r.appendChild(el('b',null,n));if(p)r.appendChild(el('i',null,p));if(f)r.appendChild(el('span',null,f));card.appendChild(r);});});
-      card.appendChild(el('div','mfoot','A sample menu with sample prices. Both will change before we open. Game may contain shot. Tell us about allergies when you order.'));
-    }
-    Object.keys(D).forEach(k=>{const b=el('button',null,k);b.dataset.k=k;b.setAttribute('role','tab');b.setAttribute('aria-controls','menu-card');b.addEventListener('keydown',e=>{const o=[...tabs.children],i=o.indexOf(b),n=e.key==='ArrowRight'?o[(i+1)%o.length]:e.key==='ArrowLeft'?o[(i-1+o.length)%o.length]:null;if(n){e.preventDefault();show(n.dataset.k);n.focus();}});b.addEventListener('click',()=>show(k));tabs.appendChild(b);});
-    show('Lunch');
-    document.querySelectorAll('a[data-tab]').forEach(a=>a.addEventListener('click',()=>{if(D[a.dataset.tab])show(a.dataset.tab);}));
-  })();
-  </script>
 </section>
 
 <div class="wrap">
