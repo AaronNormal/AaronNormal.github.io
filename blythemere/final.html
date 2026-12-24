@@ -512,7 +512,7 @@ html body.wp .yrow h3{margin:9px 0 0;font-size:clamp(23px,1.75vw,30px)!important
 /*movement: a slow rise, like turning a page*/
 .mo .rise{opacity:0;translate:0 26px;transition:opacity 1s ease,translate 1.1s cubic-bezier(.22,.7,.3,1)}.mo .rise.bmi{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){.mo .rise,.mo .bmy :is(.bmf){opacity:1!important;translate:none!important;transition:none}}
-/*WALK: big paintings on one centre line, each washing in like wet paint*/
+/*WALK: big paintings on one centre line*/
 .wp .what{position:relative;z-index:3;overflow:visible;overflow-x:clip}
 .wp .around.d2a:not(.hx){overflow-x:clip}
 .wp .vgt{padding-top:clamp(72px,7.2vw,132px);padding-bottom:clamp(56px,5.4vw,100px);margin:0 auto}
@@ -527,10 +527,9 @@ html body.wp .d2a .bmt .clgo{margin-top:clamp(26px,2.4vw,40px)}
 .bmt4 .clp{width:min(1080px,78vw)}.bmt4 .bmt{margin-top:clamp(56px,6vw,100px);margin-bottom:clamp(96px,9vw,160px)}
 @media(max-width:599px){.wp .vgt{padding:72px 24px 64px}html body.wp .vgt h3{font-size:29px!important}.bmq{width:100vw!important;overflow:hidden}.wp .bmq img{width:112%;max-width:none;margin-left:-6%}.wp .bmt2 .bmq img,.wp .bmt3 .bmq img{width:150%;margin-left:-25%}.bmt{margin:28px 0 88px}.bmt4 .clp{width:100vw;padding-bottom:84px}.bmt4 .bmt{margin-bottom:76px}}
 @media(min-width:600px) and (max-width:1199px){.wp .vgt{padding-top:84px;padding-bottom:64px}.wp .vgt .wbr{display:none}html body.wp .vgt h3{max-width:13.5em;margin-left:auto;margin-right:auto;font-size:34px!important;text-wrap:balance}.bmt{margin-top:30px;margin-bottom:104px}html body.wp .d2a .bmt p{max-width:27em}}
-@property --wash{syntax:'<percentage>';inherits:false;initial-value:150%}
-.pnt{-webkit-mask-image:radial-gradient(ellipse at 50% 58%,#000 calc(var(--wash) - 46%),transparent var(--wash));mask-image:radial-gradient(ellipse at 50% 58%,#000 calc(var(--wash) - 46%),transparent var(--wash));--wash:26%;opacity:0;transition:--wash 2.2s cubic-bezier(.3,.1,.2,1),opacity .9s ease}
-.pnt.bmi{--wash:150%;opacity:1}
-@media(prefers-reduced-motion:reduce){.pnt{-webkit-mask-image:none;mask-image:none;opacity:1;transition:none}}
+.pnt{opacity:0;transition:opacity .7s ease-out}
+.pnt.bmi{opacity:1}
+@media(prefers-reduced-motion:reduce){.pnt{opacity:1;transition:none}}
 
 /*GAPS: even gaps measured from the paint itself*/
 html{--gp:clamp(120px,9.8vw,192px)}
@@ -554,6 +553,22 @@ html body.wp .hx .keepit .open1{margin-bottom:var(--hp)}html body.wp .bmt4 .clp{
 @media(min-width:600px) and (max-width:1199px){html{--gp:122px}}
 @media(max-width:599px){html{--gp:92px;--hp:64px;--hk:42px}.wp .what .manor{margin-bottom:-4.7vw}.bmt1{--iw:112vw}.bmt2,.bmt3{--iw:150vw}}
 @media(prefers-reduced-motion:reduce){}
+
+/*YEAR: one quiet photograph with its title in the sky, then the pictures, three at a time, words centred*/
+.wp .bmy{aspect-ratio:2}
+.wp .bmy img{object-position:50% 0}
+html body.wp .bmy h2{top:7.5cqh;font-size:clamp(46px,5vw,96px)!important;line-height:1.05!important;color:#1b1b1a;letter-spacing:-.012em!important}
+.wp .yrt{padding:var(--gp) 0 var(--gp)}
+.wp .yh{padding-bottom:clamp(48px,4.6vw,88px)}
+.wp .yrow{gap:clamp(16px,2vw,38px)}
+.wp .yrow li{flex-basis:calc((100vw - 2*clamp(20px,4.6vw,88px) - 2*clamp(16px,2vw,38px))/3);text-align:center}
+.wp .yrow img{aspect-ratio:4/5}
+.wp .yrow .yk{margin-top:26px;color:#6b675f}
+html body.wp .yrow h3{text-align:center;margin-top:10px}
+.wp .yrow li>p:last-child{margin-left:auto;margin-right:auto;max-width:21em;text-align:center;text-wrap:balance}
+@media(max-width:760px){.wp .bmy{aspect-ratio:4/5}.wp .bmy img{object-position:57% 50%}html body.wp .bmy h2{top:26px;font-size:40px!important;padding:0 30px;text-wrap:balance}.wp .yrow{padding:0 11vw;scroll-padding-left:11vw;gap:16px}.wp .yrow li{flex-basis:78vw}.wp .yrow .yk{margin-top:20px}}
+.mo .rise{translate:0 8px;transition:opacity .7s ease-out,translate .7s ease-out}.mo .rise.bmi{translate:0 0}
+@media(prefers-reduced-motion:reduce){.mo .rise{translate:none;transition:none}}
 </style><style>/*N1*/
 .wp .d2h .mapgo{margin:clamp(14px,1.3vw,22px) auto 0;padding:0}
 .d2h .mapgo a{font:500 15px/1.2 var(--sans);letter-spacing:.01em;text-decoration:none;min-height:44px;padding:0;border-bottom:1px solid var(--ink)}.d2h .mapgo a:hover{border-bottom-color:var(--claret)}
@@ -598,11 +613,9 @@ html body.wp .hx .keepit .open1{margin-bottom:var(--hp)}html body.wp .bmt4 .clp{
 <p class="ln inv two hook last">Now it’s our turn, and we’d love your family to be part of it.</p>
 <p class="keepgo"><a class="go" href="#join">Be the first to hear</a></p></div>
 <div class="places">
-<div class="bmy"><picture><source media="(max-width:760px)" srcset="img/w46-year-phone.webp"><img src="img/w46-year-1600.webp" srcset="img/w46-year-1600.webp 1600w, img/w46-year-2560.webp 2560w, img/w46-year-3840.webp 3840w" sizes="100vw" width="3840" height="2160" loading="lazy" alt="An old black and white photograph of the manor and its fields, drawn on in red with a winding path, children with a kite, a net, a pumpkin and a sledge, and notes in the margins"></picture>
+<div class="bmy"><picture><img src="img/w46-year-1600.webp" srcset="img/w46-year-1600.webp 1600w, img/w46-year-2560.webp 2560w, img/w46-year-3840.webp 3840w" sizes="100vw" width="3840" height="2160" loading="lazy" alt="A black and white photograph of the manor in its valley, with old trees and open fields"></picture>
 <h2>A year at Blythemere</h2>
-<svg class="bmp bmd" viewBox="0 0 1600 900" fill="none" aria-hidden="true"><path pathLength="1" d="M-20 872C70 866 130 852 214 858C360 868 470 892 600 868C740 842 860 868 1000 850C1150 832 1300 846 1420 804C1560 754 1500 668 1360 652C1240 638 1150 636 1030 662C900 690 800 716 690 700C560 682 380 660 370 604C362 556 470 546 580 546C700 546 800 546 846 500"/></svg>
-<svg class="bmp bmm" viewBox="0 0 390 740" fill="none" aria-hidden="true"><path pathLength="1" d="M-8 716C70 730 190 716 270 690C370 658 384 616 300 584C230 560 60 580 36 548C10 510 150 524 250 516C350 508 372 478 300 462C230 448 120 480 60 462C10 440 60 414 130 408C180 404 206 398 214 374"/></svg>
-<div aria-hidden="true"><i class="bmf" style="--x:27.6%;--y:60%;--h:16;--a:0.998;--mx:21%;--my:58%;--mh:11;--u:url(img/w46-fig-kite.webp)"></i><span class="bmn" style="--x:37.4%;--y:67.4%;--r:-5deg;--mx:57%;--my:58.8%;">best hill <br>for kites</span><i class="bmf" style="--x:47.6%;--y:71.4%;--h:11.6;--a:0.698;--mx:83%;--my:65.6%;--mh:8.4;--u:url(img/w46-fig-net.webp)"></i><span class="bmn" style="--x:56.4%;--y:67.8%;--r:-4deg;--mx:40%;--my:66%;">shoes off, <br>in you go</span><i class="bmf" style="--x:67.6%;--y:70%;--h:5.6;--a:2.133;--mx:20%;--my:72.9%;--mh:4.2;--u:url(img/w46-fig-sheepdog.webp)"></i><span class="bmn" style="--x:84%;--y:66%;--r:-2deg;--mx:61%;--my:73.2%;">August. Come hungry.</span><i class="bmf" style="--x:88.8%;--y:80.8%;--h:13;--a:1.277;--mx:82%;--my:82.6%;--mh:8;--u:url(img/w46-fig-barrow.webp)"></i><span class="bmn" style="--x:77.2%;--y:79.2%;--r:-4deg;--mx:37%;--my:81.4%;">that one. <br>no, that one.</span><i class="bmf bmx" style="--x:57.5%;--y:84.8%;--h:16;--a:0.742;--u:url(img/w46-fig-parcel.webp)"></i><span class="bmn bmx" style="--x:65.8%;--y:88.6%;--r:-5deg;">one last <br>present</span><i class="bmf" style="--x:36.4%;--y:85.8%;--h:19.4;--a:0.452;--mx:18%;--my:89.8%;--mh:12.4;--u:url(img/w46-fig-shoulders.webp)"></i><span class="bmn" style="--x:44.4%;--y:82.6%;--r:-6deg;--mx:48%;--my:89%;">carry me?</span><i class="bmf bmx" style="--x:11.6%;--y:87.4%;--h:15;--a:1.121;--u:url(img/w46-fig-sledge.webp)"></i><span class="bmn bmx" style="--x:22.6%;--y:82.4%;--r:-6deg;">if it snows</span><i class="bmf bmx" style="--x:47%;--y:58%;--h:4.4;--a:1.844;--u:url(img/w46-fig-spaniel.webp)"></i></div></div>
+</div>
 <div class="yrt"><div class="yh"><h2 class="ys">Some of what we’re planning,<br>for families who join.</h2></div>
 <ul class="yrow" tabindex="0" aria-label="A year at Blythemere, seven pictures"><li><img src="img/w28-pigs-900.webp" srcset="img/w28-pigs-900.webp 900w, img/w28-pigs-1800.webp 1800w" sizes="(max-width:760px) 74vw, 27vw" width="1800" height="2251" loading="lazy" alt="Two children and their mum feeding the pigs with a farmer"><p class="yk">Spring mornings</p><h3>The pigs eat first.</h3><p>Come and give the farm team a hand. Your breakfast can wait.</p></li>
 <li><img src="img/w28-stream-900.webp" srcset="img/w28-stream-900.webp 900w, img/w28-stream-1800.webp 1800w" sizes="(max-width:760px) 74vw, 27vw" width="1800" height="2251" loading="lazy" alt="Two children and their mum paddling in a clear stream"><p class="yk">Summer afternoons</p><h3>Nowhere else to be.</h3><p>Shoes off, in you go.</p></li>
@@ -752,23 +765,17 @@ addEventListener('scroll',()=>{q=q||requestAnimationFrame(draw)},{passive:true})
 (function(){
 var d=document,row=d.querySelector('.yrow'),b=d.querySelectorAll('.yc button'),n=d.querySelector('.yc span'),li=row.children;
 function step(){return li[1].offsetLeft-li[0].offsetLeft}
-function upd(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4,i=end?li.length:Math.min(li.length,Math.round(row.scrollLeft/step())+1);n.textContent=i+' / '+li.length;b[0].disabled=row.scrollLeft<4;b[1].disabled=end}
+function upd(){var end=row.scrollLeft+row.clientWidth>=row.scrollWidth-4,v=innerWidth>760?3:1,i=end?li.length-v+1:Math.min(li.length-v+1,Math.round(row.scrollLeft/step())+1);n.textContent=(v>1?i+'–'+(i+v-1):i)+' / '+li.length;b[0].disabled=row.scrollLeft<4;b[1].disabled=end}
 b[0].onclick=function(){row.scrollBy({left:-step(),behavior:'smooth'})};b[1].onclick=function(){row.scrollBy({left:step(),behavior:'smooth'})};
 row.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 d.documentElement.classList.add('mo');
-var y=d.querySelector('.bmy'),figs=[].slice.call(y.querySelectorAll('.bmf,.bmn')),paths=y.querySelectorAll('path'),q=0;
-/* the path draws itself as you scroll, and each figure arrives when it reaches them */
-function near(){var m=innerWidth<=760,p=paths[m?1:0],L=p.getTotalLength(),vb=m?[390,740]:[1600,900],pts=[];for(var i=0;i<=80;i++){var c=p.getPointAtLength(L*i/80);pts.push([c.x/vb[0]*100,c.y/vb[1]*100])}
-figs.forEach(function(f){var s=f.style,x=parseFloat(m&&s.getPropertyValue('--mx')||s.getPropertyValue('--x')),t=parseFloat(m&&s.getPropertyValue('--my')||s.getPropertyValue('--y')),best=1e9;pts.forEach(function(c,i){var e=Math.pow(c[0]-x,2)*(m?.3:3)+Math.pow(c[1]-t,2);if(e<best){best=e;f._t=i/80}})})}
-function draw(){q=0;var r=y.getBoundingClientRect(),t=Math.max(0,Math.min(1,(innerHeight*.72-r.top)/(r.height*.82)));if(t>=(y._t||0)){y._t=t;y.style.setProperty('--dw',1-t);figs.forEach(function(f){if(t>=f._t-.02)f.classList.add('bmi')})}}
-near();draw();addEventListener('scroll',function(){q=q||requestAnimationFrame(draw)},{passive:true});addEventListener('resize',function(){near();draw()});
 var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bmi');o.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
-d.querySelectorAll('.vgt,.bmt,.bmt4 .clp,.yh,.yrow li,.emap h2,.mem .mt,.jr h2,.jr li,.fq h2').forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rise');o.observe(e)}});
+d.querySelectorAll('.vgt,.bmt,.bmt4 .clp,.yh,.emap h2,.mem .mt,.jr h2,.fq h2').forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('rise');o.observe(e)}});
 })();
 </script>
 <script>
-(function(){var d=document;if(!d.documentElement.classList.contains('mo')||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(E){E.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bmi');o.unobserve(e.target)}})},{threshold:.22});
+(function(){var d=document;if(!d.documentElement.classList.contains('mo')||!window.IntersectionObserver)return;var o=new IntersectionObserver(function(E){E.forEach(function(e){if(e.isIntersecting){e.target.classList.add('bmi');o.unobserve(e.target)}})},{rootMargin:'0px 0px 12% 0px'});
 
 d.querySelectorAll('.bmq').forEach(function(e){if(e.getBoundingClientRect().top>innerHeight){e.classList.add('pnt');o.observe(e)}})})();
 </script>
