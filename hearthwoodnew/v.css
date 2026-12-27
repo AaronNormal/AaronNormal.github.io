@@ -437,10 +437,10 @@ body.pale.woods .open small{font-weight:500}
 @media(max-width:760px){body.pale.woods .down::after{background:#1f3a2e}}
 @media(min-width:1001px) and (min-height:761px){body.pale.woods .open>div{padding-top:clamp(122px,14.6svh,170px)}body.pale.woods .open p{margin:16px auto 26px}}
 /* a school day, walked on our own map. Without motion it is the map with five short notes under it */
-@media(min-width:1001px){body.pale.woods .open p{max-width:590px}}
+@media(min-width:1001px){body.pale.woods .open p{max-width:660px}}
 .walk{position:relative;background:#dfe3d4}.walk-in,.walk-map{position:relative}.walk-map img{display:block;width:100%;height:auto}
 .walk-map .walk-night,.walk-map svg{position:absolute;inset:0;width:100%;height:100%}.walk-night{opacity:0}
-.walk mask path{fill:none;stroke:#fff;stroke-width:26;stroke-linecap:round}.walk .way{fill:none;stroke:#fffdf4;stroke-width:8;stroke-linecap:round;stroke-dasharray:1 17}
+.walk .way{fill:none;stroke:#fffdf4;stroke-width:8;stroke-linecap:round;stroke-dasharray:1 17}
 .walk ol{list-style:none;margin:0;padding:48px 24px;display:grid;gap:28px;text-align:center;background:#fff}
 .walk h3{font-family:Cormorant,Georgia,serif;font-weight:500;font-size:34px;line-height:1.1;margin:0;color:#1f3a2e}.walk li p{margin:8px auto 0;max-width:340px;font-size:17px;line-height:1.5;text-wrap:balance}
 .walk-me{display:none}.walk-cg{text-align:center;padding:16px 24px 0;margin:0}

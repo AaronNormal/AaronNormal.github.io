@@ -42,12 +42,14 @@
   /* a school day: the map follows a child from the front door to school, the pool, the lake and home again */
   var walk=$('.walk');
   if(walk&&!still){(function(){
-    var stage=$('.walk-map',walk),box=$('.walk-in',walk),me=$('.walk-me',walk),night=$('.walk-night',walk),li=$$('li',walk),masks=$$('mask path',walk),legs=[[.13,.33],[.39,.58],[.64,.76],[.81,.94]],wait=0,shown=-1;
-    var len=masks.map(function(p){var l=p.getTotalLength();p.style.strokeDasharray=l;p.style.strokeDashoffset=l;return l});
+    var stage=$('.walk-map',walk),box=$('.walk-in',walk),me=$('.walk-me',walk),night=$('.walk-night',walk),li=$$('li',walk),ways=$$('.way',walk),drawn=[],legs=[[.13,.33],[.39,.58],[.64,.76],[.81,.94]],wait=0,shown=-1;
+    var len=ways.map(function(p){return p.getTotalLength()});
+    /* one dash per dot walked so far, then nothing: only repaints when a new dot appears */
+    function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 17 ')+'1 9999':''}
     walk.classList.add('go');
     function go(){wait=0;var vw=box.clientWidth,vh=box.clientHeight,r=walk.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
-      var p=Math.max(0,Math.min(1,-r.top/(r.height-vh))),pt=masks[0].getPointAtLength(0),at=0;
-      legs.forEach(function(g,i){var q=ease((p-g[0])/(g[1]-g[0]));masks[i].style.strokeDashoffset=len[i]*(1-q);if(p>=g[0])pt=masks[i].getPointAtLength(len[i]*q);if(q>(i<3?.72:.3))at=i+1});
+      var p=Math.max(0,Math.min(1,-r.top/(r.height-vh))),pt=ways[0].getPointAtLength(0),at=0;
+      legs.forEach(function(g,i){var q=ease((p-g[0])/(g[1]-g[0]));dots(i,Math.floor(len[i]*q/18));if(p>=g[0])pt=ways[i].getPointAtLength(len[i]*q);if(q>(i<3?.72:.3))at=i+1});
       var cover=Math.max(vw/2576,vh/1438),near=Math.max(cover*1.05,vw/(vw<761?470:1180)),z=ease(p/.12),s=cover*Math.pow(near/cover,z),cx=1288+(pt.x-1288)*z,cy=719+(pt.y-719)*z;
       var x=Math.min(0,Math.max(vw-2576*s,vw/2-cx*s)),y=Math.min(0,Math.max(vh-1438*s,vh*.44-cy*s));
       stage.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
