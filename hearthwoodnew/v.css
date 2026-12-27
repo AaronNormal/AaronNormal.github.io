@@ -1,0 +1,418 @@
+/* Hearthwood, one stylesheet for all four pages */
+
+@font-face{font-family:"DM Sans";src:url(fonts/DMSans-normal-400.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+:root{color-scheme:only light;--ink:#1f2f28;--soft:#55635b;--navy:#1f3a2e;--mist:#f3f5f1;--line:#d8dfd8;
+--forest:#1f3a2e;--parchment:#fff;--amber:#1f3a2e;--muted:#55635b;--hdr:0px;--sans:"DM Sans",system-ui,sans-serif;--serif:"DM Sans",system-ui,sans-serif;--edge:40px;--max:1200px;--sec:120px;--ease:cubic-bezier(.2,.7,.2,1);--ease-out:cubic-bezier(.2,.7,.2,1)}
+*,*::before,*::after{box-sizing:border-box}*{margin:0}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#fff}
+body{font:400 18px/1.6 var(--sans);color:var(--ink);background:#fff;overflow-x:clip;-webkit-tap-highlight-color:rgba(31,58,46,.12)}
+img{display:block;max-width:100%;height:auto}main img{background-color:#e3e9e2}main .vmap img{background:none}ul,ol{list-style:none;padding:0}a{color:inherit}a,button,summary{touch-action:manipulation}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;font-variant-numeric:lining-nums;text-wrap:balance}h2{font-size:52px;line-height:1.08}h3{font-size:32px;line-height:1.15}p{color:var(--soft);text-wrap:pretty}b{font-weight:500;color:var(--ink)}
+[id]{scroll-margin-top:32px}a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.w{max-width:1280px;margin:0 auto;padding:0 48px}.mid{text-align:center;max-width:680px;margin:0 auto}.mid p{margin-top:16px;font-size:18px;text-wrap:balance}
+.skip{position:absolute;left:16px;top:-80px;z-index:20;background:#fff;color:var(--ink);padding:12px 18px}.skip:focus{top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:3px;background:var(--navy);color:#fff;text-decoration:none;font-size:17px;transition:background-color .2s,color .2s}.btn:hover{background:#2b4f3f}.btn:active{background:#14271f}
+.btn.white{background:#fff;color:var(--ink)}.btn.white:hover{background:#e9eee8}
+.ln{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px;text-decoration-color:#9caaa2}.ln:hover{text-decoration-color:currentColor}
+.acts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 32px;margin-top:48px}
+.sm{font-size:16px!important}.note{text-align:center;margin:32px auto 0;font-size:15px;max-width:70ch;text-wrap:balance}
+.logo{display:block;aspect-ratio:1120/793;background:currentColor;-webkit-mask:url(img/hearthwood-logo-stacked-cream.svg) center/contain no-repeat;mask:url(img/hearthwood-logo-stacked-cream.svg) center/contain no-repeat}
+/* header, over the opening picture */
+.top{position:absolute;inset:0 0 auto;z-index:5;color:#fff;height:112px;padding:0 40px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.top nav{display:flex;gap:34px}.top nav a{text-decoration:none;padding:12px 0}.top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}.top nav:last-of-type{justify-content:flex-end}.top .logo{width:112px;margin-top:14px}.burger{display:none}
+.menu{position:fixed;inset:0;z-index:40;background:var(--navy);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:80px 24px;overflow:auto;overscroll-behavior:contain}.menu[hidden]{display:none}.menu a:not(.btn){font:500 36px/1.2 var(--serif);text-decoration:none;padding:10px 16px}.menu .btn{margin-top:26px}.menu button{position:absolute;right:12px;top:22px;min-width:64px;min-height:48px}
+/* opening: a soft graduated shade behind the words, over the sky */
+.open>div::before{content:'';position:absolute;z-index:-1;inset:0 0 -8%;background:linear-gradient(rgba(20,72,128,.34),rgba(20,72,128,.3) 55%,rgba(20,72,128,.2) 82%,rgba(20,72,128,0))}
+.open{position:relative;height:max(100svh,63vw);min-height:640px;overflow:hidden;background:#4d86bd;color:#fff}.open img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.open>div{position:absolute;z-index:1;inset:0 0 auto;height:47%;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center}
+.open h1{font-size:clamp(56px,5.7vw,104px);line-height:1;max-width:11.5em}.open p{color:#fff;text-shadow:0 1px 14px rgba(24,46,70,.55);font-size:24px;line-height:1.4;margin:18px 0 28px}
+.sec{padding:96px 0}.sec.tint{background:var(--mist)}.sec.dark{background:var(--navy);color:#fff}.dark p{color:#d8dfd8}.sec.flush{padding-bottom:0}
+.intro{padding:96px 24px 96px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;text-align:center}.three img{width:100%;aspect-ratio:4/3;object-fit:cover}.three h3{margin-top:20px}.three p{margin-top:4px}.three .p{color:var(--ink);font-size:18px;margin-top:8px}.three a{display:block;text-decoration:none}.three a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.two{display:grid;grid-template-columns:1.62fr 1fr;gap:32px;margin-top:64px}.two img{width:100%;height:620px;object-fit:cover}.two.r{grid-template-columns:1fr 1.62fr}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:64px}.pair img{width:100%;height:480px;object-fit:cover}
+.big img{width:100%;height:680px;object-fit:cover}.big{margin-top:64px}figcaption{margin-top:16px;color:var(--soft);text-align:center}.dark figcaption{color:#d8dfd8}
+.full img{width:100%;height:min(92vh,900px);object-fit:cover;object-position:50% 60%}.cap{padding:64px 24px 96px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px;text-align:center}.facts h3{font-size:32px}.facts p{margin-top:4px;font-size:16px}
+/* one home at a time */
+.home{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:0;margin-top:32px;background:var(--mist)}.home:nth-of-type(even){grid-template-columns:1fr 1.7fr}.home:nth-of-type(even) img{order:2}.home img{width:100%;height:600px;object-fit:cover}.home div{padding:32px 32px;text-align:center}.home h2{font-size:42px}.home p{margin:12px auto 0;max-width:26ch}.home .p{color:var(--ink);font-size:21px;margin-top:24px}.home .p+p{margin-top:2px}
+/* drawn to built */
+.draw{padding-top:0}.draw img{width:100%;margin-top:48px}
+/* seven designs */
+.seven{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:64px}.seven-pic{position:relative;aspect-ratio:4/5;max-height:700px;width:100%;overflow:hidden;background:var(--mist)}.seven-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s}.seven-pic img.on{opacity:1}
+.seven-list li{border-bottom:1px solid var(--line)}.seven-list button{display:block;width:100%;text-align:left;padding:16px 0;color:var(--soft)}.seven-list b{display:block;font:500 32px/1.2 var(--serif);color:var(--ink)}.seven-list button:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.seven-list span{display:none;margin-top:4px}.seven-list [aria-pressed=true] span{display:block}.seven-list [aria-pressed=true] b{color:var(--navy)}
+/* plain lists */
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 48px;margin-top:64px;text-align:center}.items b{display:block;font:500 32px/1.2 var(--serif)}.items span{display:block;margin-top:8px;color:var(--soft);text-wrap:balance}.dark .items b{color:#fff}.dark .items span{color:#d8dfd8}
+.pays{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:64px;text-align:center}.pays>div{background:#fff;padding:48px 32px}.pays li{margin-top:12px;color:var(--soft);text-wrap:balance}
+.rows{max-width:760px;margin:48px auto 0;border-top:1px solid var(--line)}.rows div{display:flex;justify-content:space-between;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}.rows dt{color:var(--soft)}.rows dd{margin:0;text-align:right;font-size:18px}
+.fees{width:100%;max-width:820px;margin:48px auto 0;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}.fees th,.fees td{padding:16px 0;border-bottom:1px solid var(--line);font-weight:400}.fees thead th{font-size:15px;color:var(--soft)}.fees tbody th{font:500 32px/1.2 var(--serif)}.fees small{display:block;font:400 16px/1.5 var(--sans);color:var(--soft)}.fees td,.fees thead th+th{text-align:right;font-size:18px}.fees thead th+th{font-size:15px}
+/* ages */
+.tabs{display:flex;justify-content:center;gap:8px 32px;margin-top:48px;flex-wrap:wrap}.tabs button{min-height:48px;font-size:18px;color:var(--soft);border-bottom:1px solid transparent}.tabs button:hover{color:var(--ink)}.tabs [aria-selected=true]{color:var(--ink);border-color:currentColor}
+.age{margin-top:48px}.age[hidden]{display:none}.age>img{width:100%;height:600px;object-fit:cover}.age>p{max-width:34em;margin:32px auto 0;text-align:center;font-size:21px;color:var(--ink);text-wrap:balance}.age h3{text-align:center;margin-top:48px}.age .items{margin-top:48px;gap:32px 48px}.age h3+.items{margin-top:32px}.age .items b{font:500 18px/1.4 var(--sans)}.age .items span{margin-top:2px}
+.faq{max-width:820px;margin:0 auto;padding:96px 24px}.faq h2{text-align:center;margin-bottom:32px}details{border-bottom:1px solid var(--line)}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}.faq summary{font-size:18px;padding:20px 48px 20px 0;position:relative}.faq summary:hover{color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.faq summary::after{content:'';position:absolute;right:6px;top:29px;width:9px;height:9px;border:solid var(--soft);border-width:0 1px 1px 0;transform:rotate(45deg)}.faq [open] summary::after{transform:rotate(225deg);top:34px}.faq details>div{padding:0 48px 24px 0}.faq details p+p{margin-top:12px}
+.end{padding:0 24px 96px}.end .btn{margin-top:32px}
+footer{border-top:1px solid var(--line);padding:64px 0 64px;text-align:center}footer .logo{width:120px;margin:0 auto 32px;color:var(--ink)}footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-bottom:8px}footer li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}footer li a:hover{text-decoration:underline;text-underline-offset:6px}footer p{font-size:15px;max-width:78ch;margin:16px auto 0;text-wrap:balance}
+.pin{display:none}
+/* the working map */
+section#village.vill{padding:96px 0 96px!important}#village .vmap{margin-top:56px}#village .vkey-wrap{margin:26px auto 0;padding-inline:40px;max-width:1280px}#village .vkey-wrap>summary{font:400 17px/1.4 var(--sans);color:var(--ink);border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}#village .vkey b{color:var(--ink)}#village .vkey span{font-size:15px;line-height:1.5;color:var(--soft)}
+@media(max-width:1000px){.three,.pair,.two{gap:16px}.two img{height:480px}.big img,.age>img{height:500px}.pair img,.home img{height:400px}h2{font-size:44px}.home h2{font-size:32px}.home div{padding:20px}.seven{gap:32px}.items,.age .items{gap:32px 24px}.pays{gap:16px}.pays>div{padding:32px 16px}.top nav{gap:22px}}
+@media(max-width:760px){:root{--edge:20px}.w{padding:0 20px}h2,.home h2{font-size:38px}h3{font-size:32px}.sec{padding:64px 0}.mid p{font-size:18px}
+.top{height:88px;display:flex;justify-content:center}.top nav{display:none}.top .logo{width:100px;margin-top:20px}.burger{display:flex;align-items:center;justify-content:center;position:absolute;right:10px;top:22px;min-width:64px;min-height:48px}
+.d{display:none}.open{height:100svh;min-height:600px;max-height:900px}.open h1{font-size:clamp(38px,12.4vw,56px)}.open p{font-size:24px;line-height:1.35;margin:16px 0 24px;max-width:25ch}.open>div{height:auto;min-height:62%;padding-top:104px}.open .btn{min-width:260px}
+.intro{padding:64px 24px 64px}.three{grid-template-columns:1fr;gap:48px;margin-top:48px}.two,.two.r,.pair{grid-template-columns:1fr;gap:16px;margin-top:32px}.two img,.pair img{height:auto;aspect-ratio:4/3}.two img.t{aspect-ratio:4/5}.pair:has(figcaption){gap:32px}
+.draw{padding-top:0}.draw .w{padding:0}.draw .mid{padding:0 20px}.draw img{margin-top:32px;aspect-ratio:1.18;object-fit:cover;object-position:58% 50%}.big{margin-top:32px}.big img{height:auto;aspect-ratio:1}.full img{height:auto;aspect-ratio:1}.cap{padding:48px 24px 64px}.facts{grid-template-columns:1fr;gap:24px;margin-top:32px}
+.home,.home:nth-of-type(even){grid-template-columns:1fr;margin-top:20px}.home:nth-of-type(even) img{order:0}.home img{height:auto;aspect-ratio:4/3}.home div{padding:32px 20px 32px}.home .p{margin-top:16px}
+.seven{grid-template-columns:1fr;gap:12px;margin-top:32px}.seven-pic{aspect-ratio:1;margin:0 -20px;width:calc(100% + 40px)}.seven-list button{text-align:center;min-height:48px}
+.items,.age .items{grid-template-columns:1fr;gap:32px;margin-top:48px}.pays{grid-template-columns:1fr;margin-top:32px}.rows{margin-top:32px}.rows div{padding:16px 0}.rows dd{font-size:18px}.fees{margin-top:32px}.fees tbody th{font-size:24px}.fees td{font-size:18px}
+.tabs{gap:0 24px;margin-top:32px}.tabs button{font-size:18px}.age{margin-top:32px}.age>img{height:auto;aspect-ratio:4/3;margin:0 -20px;width:calc(100% + 40px);max-width:none}.age>p{font-size:18px;margin-top:24px}
+.faq{padding:64px 20px}.end{padding-bottom:96px}footer ul{gap:0 24px;max-width:300px;margin-inline:auto}footer ul+ul li:first-child{width:100%}footer{padding-bottom:96px}
+section#village.vill{padding:64px 0 64px!important}#village .vmap{margin-top:36px}#village .vkey-wrap{padding-inline:20px}
+.pin{display:flex;position:fixed;z-index:8;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:54px;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 6px 22px rgba(20,38,56,.28);transform:translateY(90px);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}.pin.on{transform:none;visibility:visible}}
+@media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.open{height:100svh;max-height:1100px}.open>div{height:55%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+.under{margin-top:48px;font-size:18px}.under+.acts{margin-top:16px}.acts.last{padding-bottom:96px}.cap .ln{margin-top:24px;color:var(--ink)}
+#village .vkey-wrap{border-bottom:0}.rows dd{white-space:nowrap}
+@media(max-width:760px){.acts.last{padding-bottom:64px}.under{padding:0 4px;margin-top:32px}}
+@media(max-width:760px){:root{--sc:1fr}#village .vmap{margin-bottom:84px}#village .vtour{bottom:-66px}}
+@media(max-width:350px){.rows div{gap:12px}.rows dt,.rows dd{font-size:15px}}
+/* phones on their side and short windows: the words start below the header */
+@media(min-width:761px) and (max-height:640px){.open>div{height:auto;min-height:47%;padding-top:124px}.open h1{font-size:46px}.open p{margin:12px 0 20px}.open .btn{min-height:50px}}
+.quiz-home{display:none}
+
+/* the evening: the opening view again, and the lights come on as you reach it. --e is 0 (day) to 1 (evening) */
+.eve{--e:1;padding:0;text-align:center;color:#fff;background:#1f3a2e}.js .eve{height:190svh}.eve-in{position:sticky;top:0;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}.eve picture{position:absolute;inset:0}.eve img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}.eve .dusk{opacity:var(--e)}.eve .dusk img{background:none}
+.eve-t{position:absolute;inset:0 0 auto;height:50%;padding:0 24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.eve-t::before{content:'';position:absolute;z-index:-1;inset:0 0 -12%;background:linear-gradient(rgba(16,52,98,.3),rgba(16,52,98,.36) 62%,rgba(16,52,98,0))}.eve picture{z-index:-2}
+.eve h2{color:#fff;font-size:clamp(48px,4.8vw,84px);line-height:1.02}.eve p{color:#fff;font-size:20px;line-height:1.5;margin:18px auto 0;max-width:34em;text-wrap:balance;text-shadow:0 1px 14px rgba(24,46,70,.55)}.eve .btn{margin-top:28px}
+@media(max-width:760px){.end.eve{padding:0}.eve h2{font-size:clamp(36px,11vw,50px)}.eve p{font-size:17px}.eve-t{height:auto;padding-top:88px}.js .eve{height:170svh}}
+@media(min-width:761px) and (max-height:640px){.eve-in{min-height:0}.eve-t{height:auto;padding-top:64px}.eve h2{font-size:44px}.eve p{font-size:17px}}
+/* the drawing becomes the house. --p is how much of the drawing still shows */
+.plan{margin-top:48px}.plan-in{--p:50%;position:relative;aspect-ratio:1.6;overflow:hidden}.draw .plan img{margin:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 62%}.plan-d{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}.plan-d img{background:#fff}
+.plan i{position:absolute;top:0;bottom:0;left:var(--p);width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 0 1px rgba(20,38,56,.18)}
+.plan input{position:absolute;inset:auto -26px 28px;width:calc(100% + 52px);height:52px;margin:0;background:none;appearance:none;-webkit-appearance:none;pointer-events:none;touch-action:pan-y}
+.plan input::-webkit-slider-runnable-track{height:52px;background:none}.plan input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:52px;height:52px;border-radius:50%;cursor:ew-resize;background:var(--navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") 50%/24px no-repeat;border:2px solid #fff}
+.plan input::-moz-range-track{height:52px;background:none}.plan input::-moz-range-thumb{pointer-events:auto;width:48px;height:48px;border-radius:50%;cursor:ew-resize;background:var(--navy);border:2px solid #fff}
+.plan input:focus-visible{outline:none}.plan input:focus-visible::-webkit-slider-thumb{outline:3px solid var(--navy);outline-offset:3px}
+@media(max-width:760px){.plan{margin-top:32px}.plan-in{aspect-ratio:1}}
+@media(prefers-reduced-motion:reduce){.js .eve{height:auto}}
+
+/* 27 Dec: one centred opening block, brighter colours, pictures edge to edge */
+.open>div{height:auto;top:clamp(132px,19svh,240px);justify-content:center}.open>div::before{inset:-260px 0 -110px}.open h1{font-size:clamp(56px,5.9vw,112px);max-width:none}.open p{margin:20px 0 30px;text-shadow:0 1px 16px rgba(14,54,100,.5)}.d{display:none}
+.sec{padding:96px 0}.intro{max-width:900px;padding:96px 24px 64px}.intro h2{font-size:clamp(40px,5vw,84px);line-height:1.02}.intro p{font-size:21px}.intro .sm{margin-top:12px}
+.bleed{padding:0 16px}.three{margin-top:0;gap:16px}.three img{aspect-ratio:1.12}.three h3{font-size:32px;margin-top:24px}.three .p{font-size:21px}.acts.last{padding-bottom:96px}
+.full img{height:auto}.full>img{height:min(94vh,56vw);object-position:50% 55%}.cap{max-width:860px;padding:64px 24px 64px}.cap h2{font-size:clamp(40px,4.4vw,72px);line-height:1.04}.full:has(>.cap:last-child) .cap{padding-bottom:96px}
+.two,.pair{gap:16px;margin-top:64px}.two img{height:min(50vw,760px)}.pair img{height:min(34vw,620px)}.two.flat{margin-top:0;padding-bottom:16px}.pair.last{padding-bottom:16px}
+.mos{display:grid;grid-template-columns:1.92fr 1fr;grid-template-rows:1fr 1fr;gap:16px;margin-top:64px;height:min(56vw,920px)}.mos img{width:100%;height:100%;min-height:0;object-fit:cover}.mos img:first-child{grid-row:1/3}.mos.r{grid-template-columns:1fr 1.92fr}.mos.r img:first-child{grid-column:2}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.trio img{width:100%;aspect-ratio:1.2;object-fit:cover}.stack{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:64px}.stack img{width:100%;height:min(44vw,720px);object-fit:cover}
+.cards figcaption{font-size:18px;margin-top:24px}.cards b{display:block;font:500 32px/1.2 var(--serif);margin-bottom:8px}.items b{font-size:32px}.items.tight{margin-top:0;padding-bottom:96px}
+.over{position:relative;height:max(94svh,54vw);min-height:640px;overflow:hidden;background:#6f9fcb;color:#fff;text-align:center}.over picture,.over img{display:block;width:100%;height:100%}.over img{object-fit:cover;object-position:50% 100%}.over>div{position:absolute;z-index:1;inset:0 0 auto;padding:84px 24px 0}.over>div::before{content:'';position:absolute;z-index:-1;inset:0 0 -90px;background:linear-gradient(rgba(22,78,136,.62),rgba(22,78,136,.5) 62%,rgba(22,78,136,0))}.over h2{font-size:clamp(40px,5.2vw,88px);line-height:1.02;max-width:14em;margin:0 auto}.over p{color:#fff;font-size:20px;max-width:36em;margin:18px auto 0;text-wrap:balance;text-shadow:0 1px 14px rgba(14,54,100,.5)}.over .tiny{font-size:16px;margin-top:10px}.over .btn{margin-top:28px}
+.figs{display:grid;grid-template-columns:1fr 1fr;margin-top:64px;text-align:center}.figs div+div{border-left:1px solid var(--line)}.figs dt{color:var(--soft);font-size:18px}.figs dd{margin:12px 0 0;font:500 clamp(56px,6.4vw,96px)/1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.02em;color:var(--navy)}.figs span{display:block;font-size:.46em;letter-spacing:-.01em;margin-top:12px}
+.side{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;background:var(--mist)}.side img{width:100%;height:min(46vw,760px);object-fit:cover}.side>div{padding:48px 48px;text-align:center}.side p{margin:16px auto 0;font-size:18px;max-width:26em;text-wrap:balance}
+#sizes{max-width:none;padding:0 16px}.home{margin-top:16px}.home img{height:min(46vw,780px)}.home h2{font-size:clamp(38px,3.9vw,64px)}.home p{font-size:18px}.home .p{font-size:24px}#sizes .acts{padding-bottom:0}
+.age>img{height:min(50vw,760px)}#life .w{max-width:1680px}.age .items{max-width:1200px;margin-inline:auto}.draw .w{max-width:1680px;padding:0 16px}.plan-in{aspect-ratio:1.75}
+.bar{display:none}
+@media(min-width:761px){.bar{position:fixed;z-index:8;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:72px;padding:0 24px 0 40px;background:#fff;box-shadow:0 1px 0 var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .28s var(--ease),visibility .28s}.bar.on{transform:none;visibility:visible}.bar nav{display:flex;gap:clamp(16px,2.4vw,36px)}.bar nav a{text-decoration:none;padding:12px 0}.bar nav a:hover,.bar [aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}.bar .btn{min-height:48px;padding:0 24px;font-size:16px;white-space:nowrap}[id]{scroll-margin-top:96px}}
+@media(max-width:1000px){.cap{padding:64px 24px 48px}.bar{padding:0 14px 0 20px}.bar nav{font-size:15px}.side>div{padding:32px}}
+@media(max-width:760px){.sec{padding:64px 0}.open h1{font-size:clamp(40px,13vw,58px);max-width:7.2em}.open p{font-size:21px;margin:16px 0 24px}.open>div{min-height:0;padding:0 20px;top:calc(104px + (100svh - 640px)*.16)}.open .btn{min-width:280px}
+.intro{padding:64px 24px 48px}.intro h2{font-size:44px}.intro p{font-size:18px}.bleed{padding:0}.three{gap:48px}.three img{aspect-ratio:1.15}.three h3{font-size:32px;margin-top:20px}.acts.last{padding-bottom:64px}
+.full>img{height:auto;aspect-ratio:.92}.cap,.full:has(>.cap:last-child) .cap{padding:48px 24px}.full:has(>.cap:last-child) .cap{padding-bottom:64px}.cap h2,.over h2{font-size:42px}
+.two,.pair,.stack{grid-template-columns:1fr;gap:8px;margin-top:32px}.two img,.pair img,.stack img{height:auto;aspect-ratio:1.15}.two img.t{aspect-ratio:.9}.two.flat,.pair.last{padding-bottom:8px}
+.mos,.mos.r{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:8px;height:auto;margin-top:32px}.mos img{aspect-ratio:1}.mos img:first-child,.mos.r img:first-child{grid-row:1;grid-column:1/3;aspect-ratio:1.05}
+.trio{grid-template-columns:1fr 1fr;gap:8px}.trio img{aspect-ratio:1}.trio img:first-child{grid-column:1/3;aspect-ratio:1.25}.cards{gap:32px}.items.tight{padding-bottom:64px}
+.over{height:max(100svh,170vw);max-height:960px;min-height:640px}.over>div{padding:64px 22px 0}.over p{font-size:18px}
+.figs{grid-template-columns:1fr;margin-top:32px}.figs div{padding:32px 0}.figs div+div{border-left:0;border-top:1px solid var(--line)}.figs dd{font-size:68px}
+.side{grid-template-columns:1fr}.side img{height:auto;aspect-ratio:1.15}.side>div{padding:48px 24px 64px}#sizes{padding:0}.home,.home:nth-of-type(even){margin-top:0}.home img{height:auto;aspect-ratio:1.15}.home h2{font-size:38px}.age>img{height:auto;aspect-ratio:1.1}.draw .w{padding:0}.plan-in{aspect-ratio:.95}
+.pin{left:50%;right:auto;min-height:50px;padding:0 26px;white-space:nowrap;transform:translate(-50%,90px)}.pin.on{transform:translate(-50%,0)}}
+@media(min-width:761px) and (max-height:640px){.open>div{min-height:0;top:112px;padding-top:0}.over>div{padding-top:92px}}
+.mid{padding-inline:24px}.draw{padding-top:0}.over{background:#2b4f3f}
+.sub.open h1{font-size:clamp(52px,5.2vw,96px)}.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{height:42%}.eve-t{height:46%}.eve p{text-wrap:balance}
+@media(max-width:760px){.mid{padding-inline:20px}.sub.open h1{font-size:clamp(38px,12vw,54px);max-width:8.6em}.open p{text-wrap:balance}.cards figcaption{padding:0 24px;text-wrap:balance}.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{height:auto}}
+@media(min-width:761px) and (max-height:640px){.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{height:auto}.sub.open h1{font-size:46px}}
+/* the shade behind white words deepens the sky's own blue (multiply) instead of laying grey over it, so it reads clearly and stays fresh */
+.open,.over{isolation:isolate}.open picture,.over picture{position:absolute;inset:0;z-index:-2}.open>div,.over>div{z-index:auto}
+.open>div::before,.over>div::before,.eve-t::before{mix-blend-mode:multiply;background:linear-gradient(#76abe0,#6ea5dc 55%,#7db0e2 74%,#b9d5f0 88%,#fff)}
+.eve-t::before{background:linear-gradient(#7fa9d6,#7ba6d4 70%,#fff)}
+.open p,.over p,.eve p{text-shadow:0 0 18px rgba(10,60,118,.55),0 1px 3px rgba(10,60,118,.35)}.over p{font-size:24px;line-height:1.45;max-width:31em}
+@media(max-width:760px){.open p{font-size:24px;line-height:1.3}.over p{font-size:19px}#where>div{padding-top:48px}#where h2{font-size:38px}#where p{font-size:18px;margin-top:16px}}
+.open>div::before{background:linear-gradient(#86b6e6,#7dafe0 55%,#8dbbe7 74%,#c3dbf2 88%,#fff)}.over>div::before{background:linear-gradient(#70a6dc,#679fd7 60%,#76abdf 78%,#b9d5f0 90%,#fff)}.eve-t::before{background:linear-gradient(#79a5d4,#74a1d1 70%,#fff);opacity:calc(1 - .55*var(--e))}
+@media(min-width:761px){.over>div{padding-top:116px}#where img{object-position:50% 12%}#where p{font-size:21px}}
+.eve-t::before{background:linear-gradient(#79a5d4,#6c9acb 75%,#fff);opacity:calc(1 - .18*var(--e))}.over>div::before{background:linear-gradient(#6ca3da,#6199d2 62%,#6ca3da 82%,#b4d2ee 92%,#fff)}
+@media(min-width:761px){.eve p{font-size:24px;line-height:1.45;max-width:29em}.over:not(.sky) img{object-position:50% 30%}#where p{font-size:24px}}
+@media(max-width:760px){.over>div::before{inset:0 0 -130px}.eve p{font-size:18px}}
+@media(min-width:761px){.over:not(.sky){height:max(100svh,69vw)}.over:not(.sky) img{object-position:50% 72%}}
+@media(max-width:760px){.over>div::before{background:linear-gradient(#659dd5,#5a93cc 70%,#6ca3da 84%,#b4d2ee 93%,#fff)}.eve-t::before{background:linear-gradient(#739fcf,#6694c6 75%,#fff)}}
+@media(max-width:380px){#where>div{padding-top:48px}#where h2{font-size:32px}#where p{font-size:18px;line-height:1.4}.over{height:max(100svh,190vw)}}
+/* opening: exactly one screen, edge to edge, with the words dead centre both ways and a chevron leading down */
+.open,.sub.open{height:100svh;min-height:540px;max-height:none}
+.open>div,.sub.open>div{inset:0;top:0;height:auto;min-height:0;padding:0 24px;justify-content:center}
+.open>div::before{inset:0;background:linear-gradient(#8fbce9,#7fb0e1 44%,#86b6e4 56%,#b9d5f0 64%,#fff 72%)}
+.open h1{margin:0}.open .btn{margin:0}
+.down{position:absolute;z-index:2;left:50%;bottom:max(14px,env(safe-area-inset-bottom));width:56px;height:56px;margin-left:-32px;border-radius:50%}
+.down::after{content:'';position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-13px 0 0 -9px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);filter:drop-shadow(0 1px 3px rgba(0,20,40,.7))}
+.down:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+@media(prefers-reduced-motion:no-preference){.down::after{animation:down 2.4s var(--ease) infinite}@keyframes down{0%,60%,100%{translate:0 0}30%{translate:0 7px}}}
+@media(min-width:761px) and (max-height:640px){.open>div,.sub.open>div{top:40px;padding:0 24px}}
+.down::before{content:'';position:absolute;inset:6px;border-radius:50%;background:rgba(13,38,64,.42)}
+.sub.open>div::before{background:linear-gradient(#b4d3f1,#86b6e4 40%,#86b6e4 56%,#b9d5f0 64%,#fff 72%)}
+@media(min-width:761px) and (max-width:1000px){.top{padding:0 24px}.top nav{gap:20px;font-size:15px}.top nav a{white-space:nowrap}}
+
+/* 27 Dec: photographed skies are left alone. Only a soft shade sits behind the words, faded out before the edges, never a blue tint */
+.open>div::before,.over>div::before,.eve-t::before{mix-blend-mode:normal;opacity:1;background:none}
+.open>div::before,.sub.open>div::before{mix-blend-mode:normal;opacity:1;inset:0;background:radial-gradient(48% 38% at 50% 50%,rgba(20,44,72,.36),rgba(20,44,72,.28) 45%,rgba(20,44,72,.1) 76%,rgba(20,44,72,0))}
+.p-index .open img{object-position:92% 50%}
+.over>div::before,.eve-t::before{inset:0 0 -110px;background:linear-gradient(rgba(20,44,72,.36),rgba(20,44,72,.33) 62%,rgba(20,44,72,0))}
+.open h1,.over h2,.eve h2{text-shadow:0 1px 26px rgba(12,28,46,.42)}.open p,.over p,.eve p{text-shadow:0 0 16px rgba(12,28,46,.55),0 1px 3px rgba(12,28,46,.4)}
+.open p{max-width:30em}.open h1{max-width:11.5em;text-wrap:balance}
+/* a band of the village that drifts sideways as you scroll; on phones you swipe it */
+.band{overflow-x:auto;scrollbar-width:none;padding-bottom:96px}.band::-webkit-scrollbar{display:none}.band-in{display:flex;gap:14px;width:max-content;padding:0 14px}.band figure{margin:0;width:clamp(300px,30vw,620px)}.band img{display:block;width:100%;aspect-ratio:1.25;object-fit:cover}.band figcaption{margin-top:16px;text-align:center;font:500 24px/1.2 var(--serif);color:var(--navy)}
+@media(max-width:760px){.band{padding-bottom:64px;scroll-snap-type:x mandatory}.band-in{gap:8px;padding:0 20px}.band figure{width:78vw;scroll-snap-align:center}.intro p{text-wrap:pretty}.sub.open h1,.open h1{max-width:9em}.open p{font-size:20px;line-height:1.35}}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){@keyframes band{from{transform:none}to{transform:translateX(calc(100vw - 100%))}}}}
+@media(max-width:760px){.open>div::before,.sub.open>div::before{background:radial-gradient(95% 34% at 50% 50%,rgba(20,44,72,.36),rgba(20,44,72,.28) 50%,rgba(20,44,72,.1) 78%,rgba(20,44,72,0))}.p-index .open img{object-position:50% 50%}}
+@media(min-width:1001px){.sub.open p{max-width:none}}
+.open h1,.over h2,.eve h2{text-shadow:0 0 5px rgba(14,36,62,.3),0 1px 22px rgba(14,36,62,.6)}.open p,.over p,.eve p{text-shadow:0 0 3px rgba(14,36,62,.55),0 0 9px rgba(14,36,62,.55),0 0 22px rgba(14,36,62,.55)}.open p,.over p,.eve p{font-weight:500}
+@media(min-width:761px) and (max-width:1000px){.open>div::before,.sub.open>div::before{background:radial-gradient(85% 36% at 50% 50%,rgba(20,44,72,.48),rgba(20,44,72,.38) 50%,rgba(20,44,72,.12) 78%,rgba(20,44,72,0))}}
+
+/* 27 Dec, wording and layout round: heading over the homes, club beside its picture, three costs, lodges note */
+.mid.lead{padding:96px 24px 48px;max-width:860px}.side.wide{grid-template-columns:1.6fr 1fr}.side.wide img{height:min(52vw,860px)}.side.wide+.bleed{padding-top:16px;padding-bottom:16px}.side .ln{margin:0}
+.lodges{padding-top:64px;padding-bottom:96px}.lodges h3{font-size:32px}.fees td.tbc{color:var(--soft)}
+@media(min-width:1001px){#cost .w{max-width:1440px}#cost .figs{grid-template-columns:repeat(3,1fr)}#cost .figs dd{font-size:clamp(48px,5vw,76px)}#cost .tbc dd{font-size:clamp(34px,3.2vw,48px);line-height:1.1;padding-top:.32em}#cost .tbc span{font-size:.72em}}
+@media(max-width:1000px){#cost .figs{grid-template-columns:1fr}#cost .figs div{padding:32px 0}#cost .figs div+div{border-left:0;border-top:1px solid var(--line)}#cost .tbc dd{font-size:40px}#cost .tbc span{font-size:.7em}}
+@media(max-width:760px){.mid.lead{padding:64px 24px 32px}.side.wide{grid-template-columns:1fr}.side.wide img{height:auto;aspect-ratio:1.05}.side.wide+.bleed{padding:8px 0}.lodges{padding-top:48px;padding-bottom:64px}.lodges h3{font-size:32px}}
+
+/* 27 Dec evening: one finer headline face (Marcellus, close to the logo lettering), pill buttons, no smudge behind the opening words */
+h1,h2,h3{font-weight:400;letter-spacing:-.012em}
+.btn,.bar .btn,.pin{border-radius:99px;font-weight:500}.btn{font-size:16px;min-height:54px}
+.open h1,.over h2,.eve h2{text-shadow:0 0 44px rgba(14,40,74,.28)}.open p,.over p,.eve p{font-weight:400;text-shadow:0 0 14px rgba(14,40,74,.42)}
+.open>div::before,.sub.open>div::before{background:radial-gradient(62% 40% at 50% 50%,rgba(16,44,80,.42),rgba(16,44,80,.32) 48%,rgba(16,44,80,.1) 78%,rgba(16,44,80,0))}
+.down::before{background:none}
+@media(min-width:1001px){.open h1,.sub.open h1{font-size:clamp(50px,5.3vw,104px);line-height:1.06;max-width:none;white-space:nowrap}.open p,.sub.open p{font-size:clamp(18px,1.32vw,23px);line-height:1.5;max-width:none;margin:24px 0 34px}}
+@media(min-width:761px) and (max-width:1000px){.open h1,.sub.open h1{font-size:66px;line-height:1.05}.open p,.sub.open p{font-size:19px;margin:22px 0 30px}}
+@media(min-width:761px){.top nav{align-items:center;font-size:16px}.top nav:last-of-type a:last-child{border:1px solid rgba(255,255,255,.75);border-radius:99px;padding:11px 22px;transition:background-color .2s,color .2s}.top nav:last-of-type a:last-child:hover{background:#fff;color:var(--ink);text-decoration:none}}
+@media(max-width:760px){.open h1,.sub.open h1{font-size:clamp(40px,12.3vw,54px);line-height:1.04}.open p,.sub.open p{font-size:18px;line-height:1.45;margin:18px 0 28px;max-width:19em}.open .btn{min-width:0;padding:0 32px}.open>div::before,.sub.open>div::before{background:radial-gradient(110% 36% at 50% 50%,rgba(16,44,80,.42),rgba(16,44,80,.32) 48%,rgba(16,44,80,.1) 78%,rgba(16,44,80,0))}}
+@media(min-width:761px){.eve h2{max-width:13em;margin-inline:auto;text-wrap:balance}}
+
+/* 27 Dec evening: opening words at the top in clear sky, so nothing covers the village */
+h1,h2,h3{letter-spacing:-.018em}h2{font-size:46px;line-height:1.14}h3{font-size:32px}
+.open>div,.sub.open>div{justify-content:flex-start;padding-top:clamp(140px,18.4svh,230px)}
+.open>div::before,.sub.open>div::before{background:linear-gradient(rgba(14,52,100,.4),rgba(14,52,100,.31) 34%,rgba(14,52,100,0) 60%)}
+.p-index .open img{object-position:88% 100%}
+.over h2,.eve h2{font-size:clamp(40px,4.4vw,74px);line-height:1.1}.figs dd{font-size:clamp(50px,5.4vw,82px)}.cards b{font-size:32px}.items b,.seven-list b{font-size:24px}.band figcaption{font-size:21px}
+@media(min-width:1001px){.open h1{font-size:clamp(44px,4.5vw,92px);line-height:1.1}.sub.open h1{font-size:clamp(42px,4.1vw,84px);line-height:1.1}.open p,.sub.open p{margin:16px 0 28px}}
+@media(min-width:761px) and (max-width:1000px){.open h1,.sub.open h1{font-size:56px;line-height:1.1}.open p,.sub.open p{margin:18px 0 28px}h2{font-size:40px}}
+@media(max-width:760px){h2{font-size:32px}.over h2,.eve h2{font-size:clamp(33px,9.6vw,42px)}.open>div,.sub.open>div{padding-top:clamp(112px,15.5svh,150px)}.open h1,.sub.open h1{font-size:clamp(35px,10.3vw,46px);line-height:1.12}.open p,.sub.open p{margin:14px 0 24px}.open>div::before,.sub.open>div::before{background:linear-gradient(rgba(14,52,100,.4),rgba(14,52,100,.34) 42%,rgba(14,52,100,0) 66%)}.p-index .open img{object-position:58% 100%}}
+@media(min-width:761px) and (max-height:640px){.open>div,.sub.open>div{padding-top:112px}}
+
+/* 27 Dec, later: one crisp modern font for everything (DM Sans), clean sky, no tint and no shadow behind words */
+h1,h2,h3,.figs dd,.cards b,.items b,.seven-list b{font-family:"DM Sans",system-ui,sans-serif;font-weight:500;letter-spacing:-.032em}
+h2{font-size:42px;line-height:1.12}h3,.cards b{font-size:24px;line-height:1.25;letter-spacing:-.02em}.items b,.seven-list b{font-size:21px;letter-spacing:-.018em}
+.open h1,.over h2,.eve h2,.open p,.over p,.eve p{text-shadow:none}
+.open>div::before,.sub.open>div::before{background:none}
+.over h2,.eve h2{font-size:clamp(38px,4.1vw,70px);line-height:1.08}
+@media(min-width:1001px){.open h1{font-size:clamp(42px,4.55vw,92px);line-height:1.08}.sub.open h1{font-size:clamp(40px,4.2vw,84px);line-height:1.08}.open p,.sub.open p{margin:18px 0 28px}}
+@media(min-width:761px) and (max-width:1000px){.open h1,.sub.open h1{font-size:52px;line-height:1.08}h2{font-size:37px}}
+@media(max-width:760px){h2{font-size:32px;line-height:1.14}h3,.cards b{font-size:21px}.items b,.seven-list b{font-size:18px}.over h2,.eve h2{font-size:clamp(32px,9vw,40px)}.open h1,.sub.open h1{font-size:clamp(34px,9.8vw,44px);line-height:1.1}.open p,.sub.open p{margin:14px 0 22px}}
+.fees tbody th,.seven-list b,.menu a:not(.btn){letter-spacing:-.02em}.fees tbody th{font-size:21px}
+.over>div::before,.eve-t::before{background:linear-gradient(rgba(22,78,138,.52),rgba(22,78,138,.46) 62%,rgba(22,78,138,0))}
+.over>div::before,.eve-t::before{background:none}.open p,.sub.open p,.over p,.eve p{font-weight:500}
+@media(min-width:761px) and (max-width:1000px){.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{height:auto;justify-content:flex-start;padding-top:96px}.p-homes.open>div,.p-homes .open>div{padding-top:128px}.eve p{font-size:20px}}
+
+/* 27 Dec night: the live site's own logo, larger, with Family Village readable; one warm button; a finer arrow; a calm arrival */
+.logo{aspect-ratio:859/134;-webkit-mask-image:url(img/hearthwood-wordmark.svg);mask-image:url(img/hearthwood-wordmark.svg)}
+.top{height:auto;padding-top:26px;padding-bottom:0}.top .logo{width:clamp(262px,20.5vw,340px);margin:0}footer .logo{width:260px;margin-bottom:32px}
+.btn,.btn.white{background:#1f3a2e;color:#fff}.btn:hover,.btn.white:hover{background:#1f3a2e}.btn:active,.btn.white:active{background:#14271f}
+.btn[href="#quiz"]:not(.pin)::after{content:'';flex:none;width:18px;height:12px;margin-left:12px;background:currentColor;-webkit-mask:var(--arw) center/contain no-repeat;mask:var(--arw) center/contain no-repeat;transition:transform .25s var(--ease)}
+:root{--arw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 6h15.5M11.8 1.3 16.5 6l-4.7 4.7'/%3E%3C/svg%3E");--chv:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 14' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 17 12.5 32.5 1.5'/%3E%3C/svg%3E")}
+@media(hover:hover){.btn[href="#quiz"]:hover::after{transform:translateX(4px)}}
+.open .btn{min-height:58px;font-size:17px;padding:0 32px}
+.down::after{width:34px;height:14px;margin:-7px 0 0 -17px;border:0;transform:none;background:#fff;-webkit-mask:var(--chv) center/contain no-repeat;mask:var(--chv) center/contain no-repeat;filter:none}
+@media(prefers-reduced-motion:no-preference){
+.down::after{animation:bob 2.8s cubic-bezier(.45,.05,.55,.95) 1.6s infinite}@keyframes bob{0%,100%{translate:0 -3px}50%{translate:0 5px}}
+.open h1,.open p,.open .btn{animation:rise .8s var(--ease) both}.open p{animation-delay:.12s}.open .btn{animation-delay:.24s}@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.open picture{display:block;height:100%;animation:settle 2.6s cubic-bezier(.16,.7,.3,1) both;transform-origin:50% 70%}@keyframes settle{from{transform:scale(1.05)}}}
+@media(min-width:761px){.bar .logo{width:206px;flex:none;color:var(--navy)}}
+@media(max-width:760px){.bar .logo{display:none}.top{height:auto;padding-top:22px}.top .logo{width:min(228px,58vw);margin:0}.burger{top:14px}}
+/* tablets take the phone header: logo in the middle, one menu button */
+@media(min-width:761px) and (max-width:1100px){.top{display:flex;justify-content:center;padding-top:28px}.top nav{display:none}.top .logo{width:300px}.burger{display:flex;align-items:center;justify-content:center;position:absolute;right:24px;top:24px;min-height:48px;font-size:0;min-width:48px}.burger::before{content:'';width:28px;height:10px;border:solid #fff;border-width:1.75px 0}.p-index .open img{object-position:44% 100%}}
+@media(max-width:760px) and (max-height:700px){.open>div,.sub.open>div{padding-top:88px}.open p,.sub.open p{font-size:17px;line-height:1.4;margin:10px 0 18px}.open .btn{min-height:54px}.open h1,.sub.open h1{font-size:33px}.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{justify-content:flex-start;padding-top:44px}.eve p{font-size:16.5px;line-height:1.42;margin-top:12px}}
+@media(max-width:760px){.burger{font-size:0;min-width:48px;right:12px}.burger::before{content:'';width:24px;height:9px;border:solid #fff;border-width:1.75px 0}}
+
+/* 27 Dec, Aaron approved: white button with navy words on the four openings; navy everywhere else, no gold */
+.open .btn,.open .btn.white{background:#fff;color:#1f3a2e}.open .btn:hover,.open .btn.white:hover{background:#e9eee8}.open .btn:active,.open .btn.white:active{background:#dbe2da}
+/* 27 Dec, Aaron approved: buttons on the blue bands match the opening (white, navy words); navy on white and pale sections and on the sticky bar */
+.eve .btn,.over .btn{background:#fff;color:#1f3a2e}.eve .btn:hover,.over .btn:hover{background:#e9eee8}.eve .btn:active,.over .btn:active{background:#dbe2da}
+/* 27 Dec, no gold: white button in the phone menu, white and navy labels on the night map (its lamp glow stays) */
+.menu .btn{background:#fff;color:#1f3a2e}.menu .btn:hover{background:#e9eee8}.menu .btn:active{background:#dbe2da}
+.vmap.night .vmap-mode button[aria-pressed="true"]{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}.vmap.night .vpin:not(.on)::after{background:rgba(31,58,46,.92);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.25)}.vtour-done u{color:#fff}
+
+/* 27 Dec, fixes from the live v new audit: planning line under the buttons, brochure pages, rooms, fuller footer */
+.open small,.eve small,.over small{display:block;color:#fff;font-size:15px;line-height:1.45;font-weight:500;margin-top:16px;text-wrap:balance}.over small{max-width:30em;margin-inline:auto;margin-top:20px}
+.cg{font-size:15px;line-height:1.5;text-align:center;margin:24px auto 0;max-width:60ch;padding:0 24px;text-wrap:balance}
+.after-band{padding-bottom:96px}.after-band .acts{margin-top:0}.band{padding-bottom:64px}#village>.acts{margin-top:48px;padding:0 24px}.bleed>.cg{margin-top:24px}
+.rooms-h{padding:64px 24px 32px}.rooms-h h3{font-size:32px;letter-spacing:-.026em}.rooms figcaption{font-size:18px;color:var(--ink);margin-top:16px}.three-up{margin-top:64px}.trio.cards{gap:16px}.three-up figcaption{padding:0 24px;text-wrap:balance}
+.ages-in{padding-top:48px}.ages-in p{margin-top:0}.agelinks{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}.agelinks a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);color:var(--navy);font-weight:500;text-decoration:none;white-space:nowrap;transition:background-color .2s}.agelinks a:hover{background:var(--mist)}.ages-in+.acts{margin-top:32px}
+.ask{text-align:center;margin-top:48px;text-wrap:balance}.ask a{color:var(--navy);text-underline-offset:4px}
+.broch .mid{max-width:760px}.pages{display:grid;grid-template-columns:repeat(3,minmax(0,360px));justify-content:center;gap:48px;margin-top:64px;padding:0 48px}.pages img{width:100%;border-radius:2px;background:#fff;box-shadow:0 1px 2px rgba(31,58,46,.12),0 18px 44px rgba(31,58,46,.16)}.pages figcaption{font-size:18px;color:var(--ink);margin-top:24px}
+#cost .tbc dd{font-size:clamp(26px,2.3vw,34px);line-height:1.2;letter-spacing:-.026em;max-width:11em;margin-inline:auto;text-wrap:balance}#cost .tbc span{font-size:18px;letter-spacing:0;color:var(--soft);font-weight:400;margin-top:16px}
+footer{background:#1f3a2e;color:#fff;border:0;text-align:left;padding:96px 0 64px}.ft{display:grid;grid-template-columns:1.9fr 1fr 1.35fr .7fr;gap:48px}footer .logo{width:min(340px,100%);margin:0 0 24px;color:#fff}footer p,footer .ft-a p{color:#dbe5dd;margin:0;text-wrap:pretty}footer .ft-a p{font-size:18px;max-width:22em}
+footer h2{font-size:16px;line-height:1.4;letter-spacing:0;font-weight:600;color:#fff;margin-bottom:12px}footer ul{display:block;margin:0;max-width:none}footer li{color:#dbe5dd;font-size:16px}footer li a{color:#fff;min-height:40px;font-size:16px}footer li a[href^="mailto"]{display:flex;min-height:32px;margin-bottom:12px;white-space:nowrap}
+.ft-s{margin-top:64px;padding-top:32px;border-top:1px solid rgba(255,255,255,.2)}footer .ft-s p{font-size:15px;line-height:1.6;max-width:96ch}footer .ft-s p+p{margin-top:16px}
+@media(max-width:1000px){.ft{grid-template-columns:1fr 1fr 1fr;gap:48px 32px}.ft-a{grid-column:1/-1}.pages{gap:20px;padding:0 20px}}
+@media(max-width:760px){.open small,.eve small,.over small{font-size:14.5px;margin-top:14px}.after-band{padding-bottom:64px}.band{padding-bottom:32px}.rooms-h{padding:48px 24px 24px}.rooms-h h3{font-size:24px}.rooms{row-gap:32px}.rooms figure:first-child{grid-column:1/3}.rooms figure:not(:first-child) img{aspect-ratio:1}.rooms figure:first-child img{aspect-ratio:1.25}.rooms figcaption{font-size:16px;margin-top:12px}
+.trio.three-up{grid-template-columns:1fr;gap:32px;margin-top:32px}.three-up img,.three-up figure:first-child img{aspect-ratio:1.25}.ages-in{padding-top:32px}.agelinks{max-width:300px;margin-inline:auto}.agelinks a{flex:1 1 calc(50% - 4px);justify-content:center;padding:0 12px}
+.pages{display:flex;justify-content:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 19vw 32px;margin-top:32px}.pages::-webkit-scrollbar{display:none}.pages figure{flex:0 0 62vw;scroll-snap-align:center}.broch .acts{margin-top:12px}.pages figcaption{font-size:18px;margin-top:16px}
+footer{padding:64px 0 96px}.ft{grid-template-columns:1fr 1fr;gap:32px 20px}footer ul{max-width:none;margin:0}footer ul+ul li:first-child{width:auto}.ft>nav:nth-of-type(2){grid-column:1/-1;grid-row:3}footer li a{min-height:44px}.ft-s{margin-top:48px}footer .logo{width:260px}}
+@media(max-width:760px) and (max-height:700px){.open small{margin-top:10px}}
+@media(prefers-reduced-motion:no-preference){.open small{animation:rise .8s var(--ease) .34s both}}
+/* one type scale: lead, section, item. One place for the closing words. */
+.intro h2{font-size:clamp(48px,4.5vw,76px);line-height:1.06}h2,.cap h2,.side h2,.mid.lead h2{font-size:clamp(38px,3.2vw,52px);line-height:1.1}.over h2,.eve h2{font-size:clamp(40px,3.9vw,66px);line-height:1.08}footer h2{font-size:16px;line-height:1.4}.home h2{font-size:clamp(32px,2.8vw,46px)}
+.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{height:auto;justify-content:flex-start;padding-top:clamp(44px,10svh,124px)}
+.soc{display:flex;gap:24px}.after-band .cg{margin-top:0}.home p,.intro p{text-wrap:balance}.band{padding-bottom:32px}
+@media(min-width:1001px){.eve p{max-width:36em;font-size:21px}}
+@media(max-width:760px){.intro h2{font-size:clamp(35px,10vw,42px)}h2,.cap h2,.side h2,.mid.lead h2,.home h2{font-size:clamp(29px,8.2vw,34px);line-height:1.12}.over h2,.eve h2{font-size:clamp(32px,9vw,38px)}footer h2{font-size:16px}.open>div,.sub.open>div{padding-top:clamp(96px,12.6svh,128px)}.band{padding-bottom:24px}}
+@media(max-width:760px) and (max-height:700px){.open>div,.sub.open>div{padding-top:84px}}
+@media(max-width:760px) and (max-height:700px){.open>div,.sub.open>div{padding-top:74px}.open h1,.sub.open h1{font-size:31px;line-height:1.08}.open p,.sub.open p{margin:8px 0 14px;font-size:16.5px}.open .btn,.eve .btn{min-height:50px}.open small,.eve small{margin-top:9px}.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{padding-top:26px}.eve h2{font-size:29px}.eve p{font-size:16px;margin-top:9px}.eve .btn{margin-top:16px}}
+@media(min-width:1001px) and (max-height:800px){.open>div,.sub.open>div{padding-top:108px}.open h1,.sub.open h1{font-size:clamp(40px,4.1vw,64px)}.open p,.sub.open p{margin:12px 0 18px}.open .btn{min-height:52px}.open small,.eve small,.over small{margin-top:11px}.over>div{padding-top:52px}.over h2,.eve h2{font-size:44px}.over p,#where p{font-size:20px;margin-top:12px}.over .btn{margin-top:18px}.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{padding-top:30px}.eve p{font-size:18.5px;margin-top:12px}.eve .btn{margin-top:16px;min-height:52px}}
+@media(max-width:760px) and (min-height:701px){.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{padding-top:clamp(36px,6svh,60px)}.eve p{font-size:17px;margin-top:12px}.eve .btn{margin-top:18px}.eve small{margin-top:11px}}
+@media(min-width:1001px){#where>div{padding-top:min(9.4svh,116px)}.over small{max-width:none}}
+@media(min-width:1001px) and (max-height:800px){.open h1,.sub.open h1{font-size:clamp(38px,min(4.1vw,7.4svh),58px)}.open>div,.sub.open>div{padding-top:102px}}
+footer li a[href^="mailto"]{min-height:44px;margin:-8px 0 2px}
+.end-cg{margin-top:0;padding-bottom:96px}.acts.last:has(+.end-cg){padding-bottom:24px}.eg{text-align:center;font-size:18px;color:var(--ink);margin:48px auto 0;max-width:36em;text-wrap:balance}.cap .agelinks{margin-top:32px}.trio.rooms+.end-cg{margin-top:32px}
+footer .btn.white{background:#fff;color:#1f3a2e;margin-top:32px}footer .btn.white:hover{background:#e9eee8}footer li a[href^="mailto"],.soc a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-decoration-thickness:1px;text-underline-offset:5px}
+@media(max-width:760px){.end-cg{padding-bottom:64px}.eg{font-size:18px;margin-top:20px}footer .btn.white{margin-top:24px}}
+/* 27 Dec late: the brochure rises at the foot of the last view; map labels; questions button */
+.peek{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;justify-content:center;align-items:flex-end;gap:22px;width:min(700px,92vw);pointer-events:none}.peek>div{flex:1 1 0;height:clamp(150px,34svh,340px);overflow:hidden;background:#fff;color:var(--ink);border-radius:6px 6px 0 0;box-shadow:0 14px 40px rgba(16,40,64,.34)}.peek b{display:block;font:500 16px/1 var(--sans);padding:14px 6px 13px;text-align:center}.peek img{height:auto!important;object-position:50% 0!important}
+.faq .acts{margin-top:48px;padding:0}.faq summary{text-wrap:balance}
+#village .vtour-go{background:#fff;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}#village .vtour-go:hover{background:#f3f5f1;color:var(--navy)}#village .vtour-go small{border-left-color:rgba(31,58,46,.3);opacity:1}
+@media(max-width:767px){#village .vmap:not(.zl) .vpin:is([data-l="Lake Club"],[data-l="Parking"])::after{opacity:1!important}#village .vmap:not(.zl) .vpin:is([data-l="Rapids"],[data-l="Entrance"]):not(.on){opacity:0;pointer-events:none}}
+@media(max-width:760px){.peek{gap:10px;width:calc(100vw - 32px)}.peek>div{height:clamp(110px,27svh,232px)}.peek b{font-size:14px;padding:11px 2px 10px}}
+@media(max-height:640px){.peek{display:none}}
+@media(min-width:1001px){#where>div{padding-top:min(7.6svh,96px)}.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{padding-top:clamp(24px,8svh,110px)}}
+@media(min-width:1001px) and (max-height:800px){.open>div,.sub.open>div{padding-top:94px}.open p,.sub.open p{margin:9px 0 14px}.open small{margin-top:8px}.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{padding-top:20px}.eve .btn{margin-top:14px}.eve small{margin-top:8px}}
+.btn{white-space:nowrap}@media(max-width:350px){.btn{padding-inline:24px!important;font-size:16px!important}}@media(min-width:761px) and (max-width:1000px){footer .btn.white{justify-self:start;width:max-content}}
+.after-band .acts+.cg{margin-top:32px}.ages-l{margin-top:32px;font-size:18px;color:var(--ink)}.cap .ages-l+.agelinks{margin-top:16px}.eg b{font-weight:600;color:var(--navy);white-space:nowrap}.eg{max-width:44em}.ft-a p{text-wrap:balance}
+@media(max-width:760px){.trio.rooms{display:flex!important;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px}.trio.rooms::-webkit-scrollbar{display:none}.trio.rooms figure,.trio.rooms figure:first-child{flex:0 0 78vw;grid-column:auto;scroll-snap-align:center}.trio.rooms figure img,.trio.rooms figure:first-child img,.trio.rooms figure:not(:first-child) img{aspect-ratio:1.25!important}}
+.cg.under{margin:16px auto 0;padding:0 24px;text-align:center}
+@media(min-width:1001px) and (max-height:700px){.open>div,.sub.open>div{padding-top:84px}.open h1,.sub.open h1{font-size:42px}.open p,.sub.open p{font-size:18px;margin:5px 0 11px}.open .btn{min-height:48px}.open small{margin-top:6px}.p-index .open img{object-position:88% 92%}}
+@media(min-width:1001px) and (max-height:700px){.open>div,.sub.open>div{padding-top:60px}.p-index .open img{object-position:88% 87%}.p-homes .sub.open img,.p-school .sub.open img,.p-village .sub.open img,.sub.open img{object-position:50% 72%}.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{padding-top:8px}.eve h2{font-size:38px}.eve p{font-size:17px;margin-top:6px}.eve .btn{margin-top:10px;min-height:46px}.eve small{margin-top:5px}.eve img{object-position:50% 72%}}
+@media(min-width:1001px) and (max-height:800px){.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{padding-top:44px}}@media(min-width:1001px) and (max-height:700px){.eve-t,.p-homes .eve-t,.p-school .eve-t,.p-village .eve-t{padding-top:30px}.open h1,.sub.open h1{font-size:40px}.p-index .open img{object-position:88% 84%}.p-village .sub.open img{object-position:50% 64%}}
+@media(min-width:1001px) and (max-height:660px){.open>div,.sub.open>div{padding-top:58px}.open p,.sub.open p{margin:3px 0 9px}.open .btn{min-height:46px}.open small{margin-top:4px}}
+
+.suite.rooms{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:min(52vw,880px)}.suite.rooms figure{margin:0;display:flex;flex-direction:column;min-height:0}.suite.rooms figure:first-child{grid-row:1/3}.suite.rooms img{width:100%;flex:1;min-height:0;object-fit:cover;aspect-ratio:auto!important}.suite.rooms figure:first-child img{height:0}.suite.rooms figure:not(:first-child) img{height:0;object-position:50% 45%}.suite.rooms+.end-cg,.suite.rooms+.acts{margin-top:48px}
+@media(max-width:760px){.suite.rooms{grid-template-columns:1fr;grid-template-rows:none;gap:32px;height:auto}.suite.rooms figure,.suite.rooms figure:first-child{grid-row:auto;grid-column:auto;min-width:0}.suite.rooms figure img,.suite.rooms figure:first-child img,.suite.rooms figure:not(:first-child) img{height:auto;aspect-ratio:1.25!important}}
+.three a p+p{margin-top:4px}.pays .amt{font-size:21px;font-weight:500;color:var(--navy);margin-top:16px;line-height:1.3;text-wrap:balance}.eg+.eg{margin-top:16px}
+
+.bandw{position:relative}.band{scroll-snap-type:x proximity;scroll-padding:16px}.band figure{scroll-snap-align:start}
+.bn{position:absolute;top:calc(clamp(300px,30vw,620px)*.4);transform:translateY(-50%);width:56px;height:56px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(31,58,46,.16),0 10px 26px rgba(31,58,46,.2);cursor:pointer;transition:opacity .2s,background-color .2s}.bn.prev{left:24px}.bn.next{right:24px}.bn:hover{background:var(--mist)}.bn[disabled]{opacity:0;pointer-events:none}.bn::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border:solid var(--navy);border-width:2px 2px 0 0;transform:translate(-68%,-50%) rotate(45deg)}.bn.prev::before{transform:translate(-32%,-50%) rotate(225deg)}
+.mo{display:grid;grid-template-columns:1fr 1fr;max-width:760px;margin:64px auto 0;background:#fff;text-align:center}.mo div{padding:32px 32px;display:flex;flex-direction:column;align-items:center}.mo div+div{border-left:1px solid var(--line)}.mo dd{margin:0;font-size:32px;font-weight:500;letter-spacing:-.028em;line-height:1.1;color:var(--navy)}.mo span{font-size:18px;letter-spacing:-.01em}.mo dt{margin-top:12px;font-size:18px;color:var(--soft);max-width:17em;text-wrap:balance}.mo+.eg{margin-top:32px}
+.agelinks a::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:1.75px 1.75px 0 0;transform:rotate(45deg);margin-left:10px;flex:none}
+@media(max-width:760px){.bn{display:none}.band{scroll-snap-type:x mandatory}.band figure{scroll-snap-align:center}.mo{grid-template-columns:1fr;margin-top:32px}.mo div{padding:24px 16px}.mo div+div{border-left:0;border-top:1px solid var(--line)}
+.suite.rooms{display:flex!important;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 20px}.suite.rooms::-webkit-scrollbar{display:none}.suite.rooms figure,.suite.rooms figure:first-child{flex:0 0 78vw;scroll-snap-align:center}}
+@media(min-width:1001px) and (min-height:641px) and (max-height:700px){.open>div,.sub.open>div{padding-top:98px}}
+
+/* 27 Dec, one menu: two lines become a cross in the same place, same logo, same navy as the footer */
+.burger,.menu .x{font-size:0}.burger::before{content:'';width:24px;height:8px;border:solid currentColor;border-width:2px 0}.top .burger{color:#fff}
+.menu{background:#1f3a2e;gap:8px;padding:96px 24px 48px}.menu a:not(.btn):not(.logo){font-size:32px;line-height:1.25;padding:8px 16px}.menu .btn{margin-top:32px}
+.menu .logo{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:min(228px,58vw);margin:0;color:#fff}.menu .x{right:12px;top:14px;min-width:48px}.menu .x::before,.menu .x::after{content:'';position:absolute;left:12px;top:23px;width:24px;height:2px;background:currentColor;transform:rotate(45deg)}.menu .x::after{transform:rotate(-45deg)}
+.bar{padding:0 40px}.bar .burger{display:none;color:var(--navy)}.top nav{gap:32px}
+@media(max-width:760px){.bar{position:fixed;z-index:8;inset:0 0 auto;display:flex;align-items:center;justify-content:center;height:64px;padding:0;background:#fff;box-shadow:0 1px 0 var(--line);transform:translateY(-100%);visibility:hidden;transition:transform .28s var(--ease),visibility .28s}.bar.on{transform:none;visibility:visible}.bar nav,.bar>.btn{display:none}.bar .logo{display:block;width:176px;margin:0;color:var(--navy)}.bar .burger{display:flex;align-items:center;justify-content:center;position:absolute;right:12px;top:8px;min-width:48px;min-height:48px}}
+@media(min-width:761px) and (max-width:1100px){.menu .logo{top:28px;width:300px}.menu .x{right:24px;top:24px}}
+@media(max-height:560px){.menu{justify-content:flex-start}}
+/* opening words on the same scale, a little higher so they sit on open sky above a nearer village */
+.open .btn{font-size:16px;min-height:56px}.open p,.sub.open p{margin:16px 0 32px}.open small{margin-top:16px}
+@media(min-width:1001px) and (min-height:801px){.p-index .open>div{padding-top:clamp(120px,14svh,152px)}}
+@media(max-width:760px){.open p,.sub.open p{margin:16px 0 24px}.open small{font-size:15px;margin-top:12px}}
+@media(max-width:760px) and (max-height:700px){.open p,.sub.open p{margin:8px 0 16px}.open small{margin-top:8px}}
+@media(min-width:1001px) and (max-height:800px){.open p,.sub.open p{margin:8px 0 16px}.open small{margin-top:8px}.p-index .open img{object-position:50% 100%}}
+@media(min-width:1001px) and (max-height:660px){.open p,.sub.open p{margin:4px 0 8px}.open small{margin-top:4px}.open .btn{min-height:48px}}
+@media(min-width:1001px) and (min-height:801px){.p-index .open h1{font-size:clamp(42px,4.1vw,84px)}}
+@media(min-width:1001px) and (max-height:700px){.p-index .open img{object-position:50% 91%}}
+@media(max-width:760px) and (max-height:700px){.p-index .open img{object-position:50% 45%}}
+@media(max-width:760px){.over p,.eve p{font-size:18px}.eve small,.over small{font-size:15px}}
+@media(max-width:760px) and (max-height:700px){.eve p{font-size:16px}}
+@media(max-width:760px) and (max-height:640px){.down{display:none}}
+summary{font-size:18px}
+@media(min-width:1001px) and (min-aspect-ratio:17/10){.p-index .open img{object-position:50% 84%}}
+@media(max-width:760px) and (max-height:700px){.p-index .open img{object-position:50% 18%}}
+@media(min-width:1001px) and (max-height:760px){.p-index .open .btn{min-height:48px}.p-index .open p{margin:4px 0 12px}.p-index .open small{margin-top:4px}}
+@media(max-width:760px) and (max-height:700px){#where{min-height:760px}}
+@media(min-width:1500px){.eve p{margin-bottom:24px}.eve small{margin-top:12px}}
+@media(min-width:1001px) and (min-aspect-ratio:17/10){body[class] .eve-t{padding-top:clamp(28px,4svh,48px)}body .eve p{margin-bottom:0}body .eve .btn{margin-top:24px}body .eve small{margin-top:8px}}
+@media(min-width:1001px) and (min-aspect-ratio:17/10) and (min-height:801px){.p-village .sub.open>div{padding-top:116px}.p-village .sub.open p{margin:12px 0 16px}.p-village .sub.open small{margin-top:8px}}
+@media(min-width:1001px) and (min-aspect-ratio:17/10) and (min-height:701px) and (max-height:800px){.p-village .sub.open>div{padding-top:92px}.p-village .sub.open h1{font-size:52px}.p-village .sub.open p{margin:4px 0 12px}.p-village .sub.open small{margin-top:4px}.p-village .sub.open .btn{min-height:48px}}
+@media(min-width:1001px) and (min-aspect-ratio:17/10) and (max-height:800px){body[class] .eve-t{padding-top:20px}body .eve .btn{margin-top:16px;min-height:48px}body .eve small{margin-top:4px}}
+/* the second opening: a real pale sky, so the words, logo, menu and button are navy */
+.pale .top{color:#1f3a2e}.pale .top .burger{color:#1f3a2e}.pale .top nav:last-of-type a:last-child{border-color:rgba(31,58,46,.55)}.pale .top nav:last-of-type a:last-child:hover{background:#1f3a2e;color:#fff}
+.pale .open h1,.pale .open p,.pale .open small{color:#1f3a2e}.pale .open .btn,.pale .open .btn.white{background:#1f3a2e;color:#fff}.pale .open .btn:hover,.pale .open .btn.white:hover{background:#1f3a2e}.pale .open .btn:active{background:#14271f}
+.pale .down::after{background:#1f3a2e}
+@media(min-width:1001px) and (min-aspect-ratio:17/10){.pale .open h1{font-size:clamp(38px,3.35vw,76px)}.pale .open p{font-size:clamp(17px,1.12vw,22px)}.pale .open img{object-position:50% 46%}}
+@media(min-width:1001px) and (max-height:760px){.pale .open img{object-position:50% 30%}.pale .open>div{padding-top:88px}}
+@media(max-width:760px) and (min-height:701px){.pale .open>div{padding-top:clamp(84px,11svh,112px)}}
+@media(max-width:760px) and (max-height:700px){.pale .open img{object-position:50% 14%}}
+@media(min-width:1001px) and (min-height:661px) and (max-height:760px){.pale .open>div{padding-top:96px}.pale .open h1{margin:0}.pale .open p{margin:8px 0 16px}.pale .open small{margin-top:8px}}
+@media(max-width:760px) and (max-height:700px){body[class] .eve-t{padding-top:16px}}
+/* calm and roomy: DM Sans headline, small light text, clean sky; live's facts on a white strip (laptops). On short laptops the photo keeps the whole screen and the strip follows it */
+.pale .open h1{letter-spacing:-.025em;margin:0}.pale .open p{font-weight:400}.pale .open small{font-weight:400;font-size:14px;margin-top:16px}.pale .open .btn{min-height:50px;padding:0 28px;font-size:16px;font-weight:500}.pale .top nav a{font-weight:400}.strip{display:none}
+@media(min-width:1001px){.pale .open{--s:72px;height:max(100svh,760px);min-height:0;max-height:1080px}.pale .open>div{top:0;padding-top:clamp(148px,18.5svh,196px)}.pale .open h1{font-size:clamp(42px,3.4vw,68px);line-height:1.1}.pale .open p{font-size:clamp(17px,1.2vw,21px);margin:20px 0 32px}.pale .open picture{height:calc(100% - var(--s))}.pale .open img{object-position:50% 70%}.pale .down{bottom:calc(var(--s) + 12px)}
+.pale .strip{position:absolute;z-index:2;left:0;right:0;bottom:0;margin:0;padding:0 40px;height:var(--s);list-style:none;display:flex;justify-content:center;align-items:center;gap:clamp(28px,5vw,96px);background:#fff;font-size:15px;white-space:nowrap}.pale .strip li{display:flex;align-items:baseline;gap:8px}.pale .strip b{font-weight:500;font-size:19px;letter-spacing:-.01em;color:#1f3a2e}.pale .strip span{color:#55635b}}
+@media(min-width:1001px) and (max-height:800px){.pale .open{height:calc(max(100svh,700px) + var(--s))}.pale .open>div{padding-top:148px}.pale .open h1{font-size:clamp(42px,3.3vw,52px)}.pale .open p{margin:16px 0 28px}.pale .open .btn{min-height:50px}.pale .open img{object-position:50% 40%}}
+@media(min-width:1001px) and (min-aspect-ratio:17/10) and (min-height:801px){.pale .open img{object-position:50% 45%}}
+@media(min-width:761px) and (max-width:1000px){.pale .open p{margin:20px 0 32px}}
+@media(max-width:760px){.pale .open p{margin:16px 0 24px}}
+@media(max-width:760px) and (max-height:700px){.pale .open p{margin:8px 0 16px}.pale .open small{margin-top:10px}}
+/* one headline font everywhere: Cormorant, as on live, the ads and the logo. DM Sans for everything you read. Prices stay in DM Sans, where figures are easiest to compare */
+@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond-normal-500.woff2) format('woff2');font-weight:500;font-display:swap}
+body h1,body main h2,body .three h3,body .rooms-h h3,body .facts h3,body .lodges h3,body .pays h3{font-family:Cormorant,Georgia,serif;font-weight:500;letter-spacing:-.012em;line-height:1.06;font-variant-numeric:lining-nums;text-wrap:balance}
+body .mid h2,body .side h2,body .faq h2{font-size:clamp(38px,3.8vw,58px)}body .intro h2{font-size:clamp(44px,5vw,76px)}body .over h2,body .eve-t h2{font-size:clamp(42px,4.5vw,68px)}body .home h2{font-size:clamp(38px,3.3vw,50px)}
+body .three h3,body .rooms-h h3,body .facts h3,body .lodges h3{font-size:clamp(32px,2.7vw,40px)}body .pays h3{font-size:30px}
+body .sub.open h1{font-size:clamp(50px,4.8vw,76px)}body.pale .open h1{letter-spacing:-.012em;line-height:1.04;font-size:clamp(50px,4.4vw,84px)}
+.pale .strip b{font-family:Cormorant,Georgia,serif;font-size:25px;font-weight:500;letter-spacing:0;font-variant-numeric:lining-nums}
+@media(max-width:760px){body h1,body.pale .open h1,body .sub.open h1{font-size:clamp(42px,12.6vw,54px)}}
+@media(max-width:760px) and (max-height:700px){body h1,body.pale .open h1,body .sub.open h1{font-size:42px}}
+/* warm opening, as on live: white logo and white words on the sunlit woods, and a dark strip of facts that closes the picture */
+.woods .top,.woods .top .burger,.woods .open h1,.woods .open p,.woods .open small{color:#fff}.woods .top nav:last-of-type a:last-child{border-color:rgba(255,255,255,.6)}.woods .top nav:last-of-type a:last-child:hover{background:#fff;color:#1f3a2e}
+.woods .open .btn,.woods .open .btn.white{background:#fff;color:#1f3a2e}.woods .open .btn:hover,.woods .open .btn.white:hover{background:#eceee8}.woods .open .btn:active{background:#dfe2da}.woods .down::after{background:#fff}
+.woods .open p,.woods .open small{text-shadow:none}.woods .strip{background:#1f3a2e;color:#fff}.woods .strip b,.woods .strip span{color:#fff}.woods .strip span{opacity:.86}
+@media(min-width:1001px){.pale.woods .open>div{padding-top:clamp(120px,15svh,164px)}.pale.woods .open p{margin:14px 0 22px}.pale.woods .open img,.pale.woods .open picture img{object-position:4% 100%}}
+@media(max-width:760px){.pale.woods .open img{object-position:42% 100%}}
+@media(max-width:760px){.pale.woods .open>div{padding-top:88px}.pale.woods .open h1{font-size:clamp(38px,11.4vw,48px)}.pale.woods .open p{font-size:18px;margin:12px 0 18px}.pale.woods .open small{margin-top:10px}}
+@media(max-width:760px) and (max-height:800px){.pale.woods .open{height:810px;max-height:none}.pale.woods .open p{font-size:17px}}
+@media(max-width:380px){.pale.woods .open h1{font-size:40px}.pale.woods .open p{font-size:16px}}
+/* phones and tablets: the photo keeps the whole screen and the same four facts follow it, two by two */
+@media(max-width:1000px){.pale.woods .open{--s:148px;--ph:clamp(810px,100svh,1100px);height:calc(var(--ph) + var(--s));max-height:none;min-height:0}.pale.woods .open picture{bottom:var(--s);height:var(--ph)}.pale.woods .down{bottom:calc(var(--s) + 14px)}
+.pale.woods .strip{position:absolute;z-index:2;left:0;right:0;bottom:0;margin:0;padding:20px 20px;height:var(--s);list-style:none;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:16px 12px;text-align:center}.pale.woods .strip li{display:flex;flex-direction:column;gap:2px}.pale.woods .strip b{font-size:24px;line-height:1.1}.pale.woods .strip span{font-size:14px;line-height:1.35}}
+@media(min-width:761px) and (max-width:1000px){.pale.woods .open{--s:104px}.pale.woods .strip{grid-template-columns:repeat(4,auto);justify-content:space-around}}
+@media(min-width:761px) and (max-width:1000px){.pale.woods .open h1{font-size:56px}.pale.woods .open p{font-size:20px}.pale.woods .open>div{padding-top:150px}}
+@media(min-width:1001px) and (min-aspect-ratio:19/10){.pale.woods .open h1{font-size:clamp(46px,3.6vw,76px)}.pale.woods .open>div{padding-top:clamp(112px,13svh,140px)}}
+@media(min-width:2000px){.pale.woods .open{max-height:1260px}}
+/* 27 Dec, night: room to breathe. Openings keep real gaps on short windows and simply run taller; sections get more height. */
+@media(min-width:1001px){
+body[class] .open,body[class] .sub.open{height:max(100svh,820px);min-height:820px;max-height:1240px}
+body[class] .open>div,body[class] .sub.open>div{top:0;padding:clamp(164px,18svh,210px) 40px 0;min-height:0;height:auto}
+body[class] .open h1,body[class] .sub.open h1{font-size:clamp(52px,4.5vw,80px);line-height:1.06;margin:0}
+body[class] .open p,body[class] .sub.open p{font-size:20px;line-height:1.5;margin:20px 0 34px;max-width:none}
+body[class] .open .btn{min-height:58px}body[class] .open small{margin-top:22px;font-size:15px}
+body[class] .sec{padding:152px 0}body[class] .sec.draw{padding-top:0}body[class] .intro{padding:152px 24px 104px}
+body[class] section#village.vill,body[class] .faq{padding:152px 0!important}
+body[class] .sec h2+p,body[class] .full h2+p,body[class] .intro h2+p,body[class] .vill h2+p,body[class] .bleed h2+p{margin-top:24px}
+body[class] .over>div{padding-top:136px}body[class] .over p{margin-top:22px}body[class] .over .btn{margin-top:34px}body[class] .over small{margin-top:22px}
+body[class] .eve .eve-t{padding-top:136px}body[class] .eve p{margin-top:22px}body[class] .eve .btn{margin-top:34px;min-height:58px}body[class] .eve small{margin-top:22px}
+}
+@media(max-width:1000px){
+body[class] .sec{padding:96px 0}body[class] .sec.draw{padding-top:0}body[class] .intro{padding:96px 24px 64px}
+body[class] section#village.vill,body[class] .faq{padding-top:96px!important;padding-bottom:96px!important}
+body[class] .sec h2+p,body[class] .full h2+p,body[class] .intro h2+p,body[class] .vill h2+p,body[class] .bleed h2+p{margin-top:20px}
+}
+@media(min-width:1001px){body[class] .cap{padding:96px 24px 96px}body[class] .full:has(>.cap:last-child) .cap{padding-bottom:152px}body[class] .side>div{padding:72px 56px}body[class] .side .btn{margin-top:36px}body[class] .faq summary{padding-block:26px}body[class] .faq h2{margin-bottom:48px}body[class] .after-band{padding-bottom:152px}body[class] .mid.lead{padding:152px 24px 80px}}
+@media(max-width:1000px){body[class] .cap{padding:64px 24px 64px}body[class] .full:has(>.cap:last-child) .cap{padding-bottom:96px}}
+/* homepage opening: same gaps as the other pages, taller photo so the words sit in open sky */
+@media(min-width:1001px){
+body.pale.woods .open{--s:76px;height:calc(max(100svh - var(--s),min(61vw,1120px)) + var(--s));max-height:none}
+body.pale.woods .open>div{padding-top:clamp(150px,17svh,196px)}body.pale.woods .open h1{font-size:clamp(52px,4.5vw,80px)}body.pale.woods .open p{margin:20px 0 34px}body.pale.woods .open small{margin-top:22px}
+body.pale.woods .open img,body.pale.woods .open picture img{object-position:50% 100%}
+body[class] .sub.open>div{padding-top:clamp(150px,17svh,196px)}
+body[class] .down{left:62%}}
+@media(max-width:760px){body.pale.woods .open img{object-position:50% 100%}body.pale.woods .open small{margin-top:16px}body.pale.woods .open p{margin:14px 0 24px}}
+body[class] .open p{font-weight:500}body[class] .open small{font-weight:600}
+@media(min-width:1001px){body[class] .open p,body.pale.woods .open p{font-size:22px}body[class] .open small{font-size:16px}body[class] .down{bottom:18px}}
+@media(min-width:1001px){body[class] .eve .eve-t{padding-top:clamp(52px,11.5svh,132px)}body[class] .eve p{margin-top:clamp(8px,1.8svh,20px)}body[class] .eve .btn{margin-top:clamp(16px,3.2svh,34px);min-height:clamp(50px,6.6svh,58px)}body[class] .eve small{margin-top:clamp(8px,1.8svh,20px)}}
+@media(min-width:1001px) and (max-height:720px){body[class] .eve .eve-t{padding-top:36px}body[class] .eve h2{font-size:46px}body[class] .eve p{margin-top:6px}body[class] .eve .btn{margin-top:14px;min-height:48px}body[class] .eve small{margin-top:8px}}
+@media(min-width:1001px) and (max-height:760px){body[class] .open>div,body[class] .sub.open>div,body.pale.woods .open>div{padding-top:140px}body[class] .open p,body.pale.woods .open p{margin:16px 0 28px}body[class] .open small,body.pale.woods .open small{margin-top:16px}}
+@media(min-width:1001px) and (max-height:760px){body.pale.woods .open{height:calc(max(100svh,54.5vw) + var(--s))}body.pale.woods .open p{font-size:20px;margin:12px 0 24px}body.pale.woods .open>div{padding-top:128px}body.pale.woods .open small{margin-top:14px}}

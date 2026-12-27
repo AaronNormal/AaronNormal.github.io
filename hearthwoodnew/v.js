@@ -1,0 +1,50 @@
+/* menu, pinned button, seven designs, ages, brochure questions */
+(function(){
+  var d=document,b=d.body,$=function(s,c){return(c||d).querySelector(s)},$$=function(s,c){return[].slice.call((c||d).querySelectorAll(s))};
+  function lock(on,keep){$$('body > *').forEach(function(e){if(e!==keep&&e.tagName!=='SCRIPT')e.inert=on})}
+  var menu=$('.menu'),burgers=$$('.burger'),burger=burgers[0];
+  function setMenu(on){menu.hidden=!on;burgers.forEach(function(x){x.setAttribute('aria-expanded',on)});lock(on,menu);b.style.overflow=on?'hidden':'';(on?$('button',menu):burger).focus({preventScroll:true,focusVisible:false})}
+  burgers.forEach(function(x){x.addEventListener('click',function(){burger=x;setMenu(true)})});
+  menu.addEventListener('click',function(e){if(e.target.closest('a,button'))setMenu(false)});
+  matchMedia('(min-width:1101px)').addEventListener('change',function(m){if(m.matches&&!menu.hidden)setMenu(false)});
+  /* phone button: away while another brochure button is on screen */
+  var pin=$('.pin'),seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});pin.classList.toggle('on',!seen.size)});
+  $$('main .btn,.tabs,.vmap').forEach(function(e){io.observe(e)});
+  /* laptop bar: arrives once the opening picture has gone, away over the evening and the map tour */
+  var bar=$('.bar');var past=false,end=false,small=matchMedia('(max-width:760px)'),up=false,last=0,setBar=function(){bar.classList.toggle('on',past&&!end&&(!small.matches||up))};
+  /* phones: the logo and menu come back as soon as you scroll up */
+  addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<8)return;var u=y<last;last=y;if(u!==up){up=u;setBar()}},{passive:true});new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;setBar()},{rootMargin:'-90px 0px 0px'}).observe($('.open'));
+  /* the closing picture has its own button, and the bar would sit on its headline */
+  new IntersectionObserver(function(es){end=es[0].isIntersecting;setBar()},{rootMargin:'-90px 0px -80% 0px'}).observe($('.eve'));
+  /* photos start loading well before they are reached, so quick scrolling never shows a gap */
+  addEventListener('load',function(){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}})},{rootMargin:innerWidth<761?'900px 0px':'2600px 0px'});$$('main > section:not(.open) img[loading=lazy]').forEach(function(i){if(!i.closest('.age[hidden],.seven-pic'))near.observe(i)})});
+  /* two moments that follow the scroll: evening falls over the village, and the drawing becomes the house */
+  var eve=$('.eve'),plan=$('.plan-in'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,due=0;
+  function cut(v){plan.style.setProperty('--p',v+'%');$('input',plan).value=v}
+  function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  function paint(){due=0;var h=innerHeight,r=eve.getBoundingClientRect();if(r.top<h&&r.bottom>0)eve.style.setProperty('--e',ease(-r.top/(r.height-h)*1.25-.05).toFixed(3));
+    if(plan&&!held){r=plan.getBoundingClientRect();if(r.top<h&&r.bottom>0)cut(Math.round((92-84*ease((h*.62-r.top)/(h*.55)))*10)/10)}}
+  if(plan)$('input',plan).addEventListener('input',function(){held=true;plan.style.setProperty('--p',this.value+'%')});
+  if(!still){d.documentElement.classList.add('js');addEventListener('scroll',function(){if(!due)due=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);paint()}
+  /* seven designs */
+  /* the row of village pictures: two arrows on a laptop, a swipe on a phone */
+  var row=$('.band'),bp=$('.bn.prev'),bn=$('.bn.next');
+  if(row&&bn){var ends=function(){bp.disabled=row.scrollLeft<20;bn.disabled=row.scrollLeft>row.scrollWidth-row.clientWidth-20},go=function(k){row.scrollBy({left:k*(row.firstElementChild.firstElementChild.offsetWidth+14)*2,behavior:still?'auto':'smooth'})};
+    bn.addEventListener('click',function(){go(1)});bp.addEventListener('click',function(){go(-1)});row.addEventListener('scroll',ends,{passive:true});addEventListener('resize',ends);ends()}
+  var pics=$$('.seven-pic img'),names=$$('.seven-list button');
+  names.forEach(function(n,i){function go(){names.forEach(function(x,j){x.setAttribute('aria-pressed',j===i)});pics.forEach(function(p,j){p.classList.toggle('on',j===i);p.setAttribute('aria-hidden',j!==i)})}
+    n.addEventListener('click',go)});
+  if(names.length){var pre=new IntersectionObserver(function(es){if(es[0].isIntersecting){pre.disconnect();pics.forEach(function(p){p.loading='eager'})}},{rootMargin:'500px'});pre.observe($('.seven'))}
+  /* ages: the choice is kept in the address, so a link opens on the right one */
+  var tabs=$$('[role=tab]');
+  function tab(i,focus,keep){tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});if(focus)tabs[i].focus();if(keep)try{history.replaceState(history.state,'','#'+tabs[i].dataset.age)}catch(e){}}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){tab(i,false,true)});t.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tabs.length)%tabs.length,true,true)}});if(location.hash==='#'+t.dataset.age){tab(i);$('#life').scrollIntoView()}});
+  /* brochure questions open over the page, as on the live site */
+  var modal=$('#qmodal'),inner=$('.qmodal-body'),card=$('.quiz-section'),home=card.parentNode,open=false,y0=0,from=null;
+  function show(where){if(open)return;open=true;y0=scrollY;from=d.activeElement;inner.appendChild(card);modal.hidden=false;b.classList.add('qopen');lock(true,modal);modal.scrollTop=0;$('.qmodal-close').focus({preventScroll:true,focusVisible:false});try{history.pushState({hwq:1},'')}catch(e){}if(window.hwTrack)hwTrack('quiz_opened',{where:where});if(window.hwQuizOpened)hwQuizOpened()}
+  function hide(back){if(!open)return;open=false;home.appendChild(card);modal.hidden=true;b.classList.remove('qopen');lock(false);scrollTo({top:y0,behavior:'instant'});if(from&&d.contains(from))from.focus({preventScroll:true});if(!back)try{history.back()}catch(e){}}
+  d.addEventListener('click',function(e){var a=e.target.closest('a[href="#quiz"]');if(!a)return;e.preventDefault();show(a.dataset.cta||'other')});
+  $('.qmodal-close').addEventListener('click',function(){hide(false)});
+  d.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(open)hide(false);else if(!menu.hidden)setMenu(false)});
+  addEventListener('popstate',function(){if(open)hide(true)});
+})();
