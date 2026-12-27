@@ -416,3 +416,23 @@ body[class] .open p{font-weight:500}body[class] .open small{font-weight:600}
 @media(min-width:1001px) and (max-height:720px){body[class] .eve .eve-t{padding-top:36px}body[class] .eve h2{font-size:46px}body[class] .eve p{margin-top:6px}body[class] .eve .btn{margin-top:14px;min-height:48px}body[class] .eve small{margin-top:8px}}
 @media(min-width:1001px) and (max-height:760px){body[class] .open>div,body[class] .sub.open>div,body.pale.woods .open>div{padding-top:140px}body[class] .open p,body.pale.woods .open p{margin:16px 0 28px}body[class] .open small,body.pale.woods .open small{margin-top:16px}}
 @media(min-width:1001px) and (max-height:760px){body.pale.woods .open{height:calc(max(100svh,54.5vw) + var(--s))}body.pale.woods .open p{font-size:20px;margin:12px 0 24px}body.pale.woods .open>div{padding-top:128px}body.pale.woods .open small{margin-top:14px}}
+/* hero 19: smaller headline, two short lines, more photo */
+@media(min-width:1001px){
+body.pale.woods .open>div{padding-top:clamp(136px,16.5svh,186px)}
+body.pale.woods .open h1{font-size:clamp(46px,3.55vw,66px);line-height:1.08;letter-spacing:-.008em}
+body.pale.woods .open p{font-size:19px;line-height:1.5;max-width:540px;margin:20px auto 30px;text-wrap:balance}
+body.pale.woods .open .btn{min-height:54px;font-size:16px;padding:0 28px}
+body.pale.woods .open small{font-size:15px;margin-top:16px}}
+@media(min-width:1001px) and (max-height:760px){body.pale.woods .open>div{padding-top:120px}body.pale.woods .open p{font-size:18px;margin:14px auto 22px}body.pale.woods .open .btn{min-height:52px}body.pale.woods .open small{margin-top:12px}}
+@media(max-width:760px){body.pale.woods .open h1{font-size:clamp(36px,10.2vw,42px);line-height:1.08}body.pale.woods .open p{font-size:17px;max-width:320px;margin:12px auto 22px;text-wrap:balance}}
+@media(max-width:760px){body.pale.woods .open img{object-position:50% 0}}
+/* bright morning: dark green words on the natural sky */
+.woods .top,.woods .top .burger,.woods .open h1,.woods .open p,.woods .open small{color:#17301f}
+.woods .top nav:last-of-type a:last-child{border-color:rgba(23,48,31,.55)}.woods .top nav:last-of-type a:last-child:hover{background:#1f3a2e;color:#fff}
+.woods .open .btn,.woods .open .btn.white{background:#1f3a2e;color:#fff}.woods .open .btn:hover,.woods .open .btn.white:hover{background:#2c5040}.woods .open .btn:active{background:#14271e}
+/* hero 19, after scoring: facts strip fully on screen on tall laptops, quieter planning line, arrow you can see on phones */
+@media(min-width:1001px) and (min-height:761px){body.pale.woods .open{height:calc(max(100svh - var(--s),min(56vw,1120px)) + var(--s))}}
+body.pale.woods .open small{font-weight:500}
+@media(min-width:1001px){body.pale.woods .down{left:50%}}
+@media(max-width:760px){body.pale.woods .down::after{background:#1f3a2e}}
+@media(min-width:1001px) and (min-height:761px){body.pale.woods .open>div{padding-top:clamp(122px,14.6svh,170px)}body.pale.woods .open p{margin:16px auto 26px}}
