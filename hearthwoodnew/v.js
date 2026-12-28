@@ -42,7 +42,7 @@
   /* a school day: the map follows a child from the front door to school, the pool, the lake and home again */
   var walk=$('.walk');
   if(walk&&!still){(function(){
-    var stage=$('.walk-map',walk),box=$('.walk-in',walk),me=$('.walk-me',walk),night=$('.walk-night',walk),li=$$('li',walk),ways=$$('.way',walk),drawn=[],legs=[[.13,.33],[.39,.58],[.64,.76],[.81,.94]],wait=0,shown=-1;
+    var stage=$('.walk-map',walk),box=$('.walk-in',walk),me=$('.walk-me',walk),night=$('.walk-night',walk),li=$$('li',walk),ways=$$('.way',walk),drawn=[],legs=[[.13,.33],[.39,.58],[.64,.76],[.81,.94]],wait=0,shown=-1,mist=d.createElement('i');mist.className='walk-mist';mist.setAttribute('aria-hidden','true');box.insertBefore(mist,me);
     var len=ways.map(function(p){return p.getTotalLength()});
     /* one dash per dot walked so far, then nothing: only repaints when a new dot appears */
     function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 17 ')+'1 9999':''}
@@ -55,6 +55,7 @@
       stage.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
       me.style.transform='translate3d('+(x+pt.x*s).toFixed(1)+'px,'+(y+pt.y*s).toFixed(1)+'px,0)';me.style.opacity=ease((p-.05)/.06);
       night.style.opacity=ease((p-.72)/.2);
+      mist.style.transform='translate3d('+(x+pt.x*s).toFixed(1)+'px,'+(y+pt.y*s).toFixed(1)+'px,0)';mist.style.opacity=z*(1-ease((p-.72)/.14));
       if(at!==shown){shown=at;li.forEach(function(l,i){l.classList.toggle('on',i===at)})}}
     function ask(){if(!wait)wait=requestAnimationFrame(go)}
     addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);go();

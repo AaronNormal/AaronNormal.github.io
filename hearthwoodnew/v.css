@@ -514,3 +514,15 @@ body.pale.woods .open.open small{font-weight:500}
 /* lighter small type: the headline carries the weight */
 body.pale.woods .open.open p{font-weight:400;letter-spacing:0}
 @media(min-width:1001px){body.pale.woods .open.open p,body.p-index.pale.woods .open.open p{font-size:18px;line-height:28px;max-width:590px}}
+/* 28 Dec, after the opening: one thing at a time. Morning mist clears around the child on the map; one whole picture in the middle of the row, starting still on the zip wire */
+.walk-mist{display:none}.walk.go .walk-mist{display:block;position:absolute;left:-150vmax;top:-150vmax;width:300vmax;height:300vmax;opacity:0;will-change:transform;pointer-events:none;background:radial-gradient(circle closest-side,rgba(251,250,243,0) 9%,rgba(251,250,243,.36) 25%,rgba(251,250,243,.56) 40%)}
+.band-h{text-align:center;padding:104px 24px 48px}.band-h h2{margin:0}.walk-cg{padding-bottom:0}
+@media(min-width:761px){.walk.go{height:420vh;height:420svh}.bandw{--h:clamp(320px,min(70svh,44vw),720px)}.band-in{gap:24px;padding:0 calc((100vw - var(--h)*1.5)/2)}.band img,.band .zip img{width:calc(var(--h)*1.5)}.band figcaption{text-align:center}}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.bandw{height:calc(var(--h) + 38px + 2900px)}.bandw .band{top:calc(50svh - var(--h)/2 + 18px)}.bandw .band-in{animation-range:contain 7% contain 94%}}}
+@media(max-width:760px){.walk.go{height:380vh;height:380svh}.band-h{padding:64px 24px 28px}.walk.go .walk-mist{background:radial-gradient(circle closest-side,rgba(251,250,243,0) 7%,rgba(251,250,243,.32) 19%,rgba(251,250,243,.52) 32%)}}
+.after-band{padding-top:40px}
+/* the bar on tablets: the page names no longer run into the logo */
+@media(min-width:921px) and (max-width:1120px){.bar{padding:0 24px;gap:20px}.bar .logo{width:168px}.bar nav{gap:18px;font-size:15px;white-space:nowrap}.bar .btn{padding:0 18px;font-size:15px}}
+@media(min-width:761px) and (max-width:920px){.bar{padding:0 72px 0 24px}.bar nav{display:none}.bar .burger{display:flex;align-items:center;justify-content:center;position:absolute;right:12px;top:12px;min-width:48px;min-height:48px}}
+/* one note leaves before the next arrives */
+.walk.go li{transition:opacity .16s,visibility .16s}.walk.go li.on{transition:opacity .28s .16s,visibility 0s .16s}
