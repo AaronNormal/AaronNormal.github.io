@@ -694,3 +694,12 @@ body.pale .strip b{font-size:20px!important;letter-spacing:-.02em!important}
 .idea-t{padding:0}.idea-top picture{min-height:0}.idea-top img{position:static;height:auto;aspect-ratio:1.12;object-position:30% 70%}
 .idea-3{margin-top:clamp(72px,7vw,112px)}}
 @media(min-width:761px) and (max-width:1000px){.idea-top{padding:0 24px;grid-template-columns:1fr 1fr}.idea-top img{aspect-ratio:.8;object-position:12% 60%}}
+
+/* 28 Dec: the three pictures come straight after the opening, under one headline that says what is special */
+.know.idea{padding-top:clamp(72px,7vw,112px)}
+.idea-h{max-width:860px;margin:0 auto;padding:0 40px;text-align:center}
+body .idea.know .idea-h h2{text-align:center;text-wrap:balance}
+.know.idea .idea-h p{font-size:19px;line-height:31px;max-width:680px;margin:20px auto 0;text-wrap:balance}
+.idea-3,.know.idea .idea-3{margin-top:clamp(40px,4.4vw,64px)}
+@media(max-width:760px){.know.idea{padding-top:64px}.idea-h{padding:0 20px}.know.idea .idea-h p{font-size:18px;line-height:29px;margin-top:16px}}
+
