@@ -613,3 +613,41 @@ body .know h2,body.p-index .mid.intro h2{font:500 clamp(36px,3.6vw,54px)/1.08 Co
 @media(max-width:760px){.know{padding:72px 0 8px}.know-t{margin-bottom:40px}body .know h2{font-size:38px;line-height:1.06}.know .know-t p{font-size:17px;line-height:27px;margin-top:16px}.know-w img{height:auto;min-height:0;aspect-ratio:5/4;object-position:50% 62%}.know-w>div{padding-top:20px}.know-2{grid-template-columns:1fr;gap:44px;margin-top:40px;padding:0}.know-2 img{aspect-ratio:1;margin-bottom:18px;object-position:50% 60%}.know-2 a+a img{object-position:50% 30%}.know-2 a>:not(img){margin-inline:auto;padding-inline:24px}.know h3{font-size:29px}.know .cg{margin-top:36px}}
 /* 28 Dec, hero a touch bigger on desktop, Aaron's OK: headline 46 to 54 at 1470, sentence 17 to 19, button 56 tall. Phones unchanged */
 @media(min-width:1001px){body.p-index.pale.woods:not(.ink) .open.open h1{font-size:clamp(49px,3.66vw,66px)}body.p-index.pale.woods:not(.ink) .open.open p{font-size:19px;max-width:640px}body.p-index.pale.woods:not(.ink) .open.open .btn{min-height:56px}}
+/* 28 Dec: on taller desktop windows the words come down a little, so they sit evenly between the logo and the roof. Short laptops unchanged */
+@media(min-width:1001px) and (min-height:761px){body.p-index.pale.woods:not(.ink) .open.open>div{margin-top:clamp(0px,(100svh - 760px)*.15,36px)}}
+/* 28 Dec: homes page, Aaron picked it. Clean sans headings, one width, more room, no number strip */
+body.p-homes.p-homes.pale.woods .open.open{--s:0px!important}
+body.p-homes main section:not(.open):not(.end) :is(h2,h3){font-family:"DM Sans",system-ui,sans-serif;font-weight:500;letter-spacing:-.03em;color:#1b1d1c}
+body.p-homes main section:not(.open):not(.end) h2{font-size:clamp(30px,2.9vw,42px);line-height:1.14}
+body.p-homes main section:not(.open):not(.end) h3{font-size:22px;line-height:1.3;letter-spacing:-.02em}
+body.p-homes .mid.intro{padding:128px 24px 72px}
+body.p-homes .mid.intro h2{font-size:clamp(34px,3.3vw,48px)!important}
+body.p-homes :is(.sec,.sec.tint,.sec.draw){background:#fff;padding:128px 0 0}
+body.p-homes #sizes{max-width:1320px;margin:0 auto;padding:0 40px}
+body.p-homes .home,body.p-homes .home:nth-of-type(even){background:none;margin:0 0 88px;gap:72px;align-items:center}
+body.p-homes .home{grid-template-columns:1.75fr 1fr}
+body.p-homes .home:nth-of-type(even){grid-template-columns:1fr 1.75fr}
+body.p-homes .home img{height:auto;aspect-ratio:3/2}
+body.p-homes .home div{padding:0;text-align:left}
+body.p-homes .home h2{font-size:32px!important;margin:0}
+body.p-homes .home p{margin:10px 0 0;max-width:none;font-size:17px;line-height:27px;color:#4a4f4c}
+body.p-homes .home .p{font-size:22px;line-height:30px;color:#1b1d1c;margin-top:28px;padding-top:28px;border-top:1px solid #dfe2de}
+body.p-homes .home .p::first-letter{text-transform:uppercase}
+body.p-homes .bleed{max-width:1320px;margin-inline:auto;padding-inline:40px}
+body.p-homes .bleed>*{padding-inline:0}
+body.p-homes .mos,body.p-homes .trio{gap:24px}
+body.p-homes .pays{gap:24px}
+body.p-homes .pays>div{background:#f5f6f4;text-align:left;padding:36px 32px}
+body.p-homes .pays li{text-align:left}
+body.p-homes .faq{padding-top:128px}
+body.p-homes .end{margin-top:0}
+@media(max-width:760px){
+body.p-homes .mid.intro{padding:80px 20px 48px}
+body.p-homes :is(.sec,.sec.tint,.sec.draw),body.p-homes .faq{padding-top:80px}
+body.p-homes #sizes{padding:0}
+body.p-homes .home,body.p-homes .home:nth-of-type(even){grid-template-columns:1fr;gap:24px;margin-bottom:56px}
+body.p-homes .home div{padding:0 20px}
+body.p-homes .home h2{font-size:28px!important}
+body.p-homes .home .p{margin-top:20px;padding-top:20px}
+body.p-homes .bleed{padding-inline:0}}
+@media(min-width:761px){body.p-homes .draw .w,body.p-homes .sec.tint>.w,body.p-homes .sec>.w{max-width:1320px;margin-inline:auto;padding-inline:40px}body.p-homes .draw .plan{margin-inline:0;width:100%;max-width:none}}
