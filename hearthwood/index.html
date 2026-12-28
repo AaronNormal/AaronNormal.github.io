@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="v3.css?v=1228d">
+<link rel="stylesheet" href="board.css?v=1228f">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -37,82 +37,80 @@
   </form>
 </div>
 <div id="dash-root" hidden>
-<div class="hw v3">
-  <header class="v-top">
-    <h1>Founding families</h1>
-    <div class="v-tabs" role="tablist" aria-label="Dashboard">
+<div class="hx">
+  <h1>Hearthwood</h1>
+  <div class="topbar" id="week">
+    <div class="tabs" role="tablist" aria-label="Dashboard">
       <button type="button" role="tab" id="t-overview" data-tab="overview" aria-controls="tab-overview" aria-selected="true">Overview</button>
       <button type="button" role="tab" id="t-ads" data-tab="ads" aria-controls="tab-ads" aria-selected="false">Ads</button>
       <button type="button" role="tab" id="t-website" data-tab="website" aria-controls="tab-website" aria-selected="false">Website</button>
       <button type="button" role="tab" id="t-families" data-tab="families" aria-controls="tab-families" aria-selected="false">Families</button>
       <button type="button" role="tab" id="t-social" data-tab="social" aria-controls="tab-social" aria-selected="false">Social</button>
     </div>
-  </header>
-  <div class="v-week" id="week" role="group" aria-label="Week">
-    <button type="button" data-act="older" aria-label="Week before">‹</button><select data-act="pickweek" data-draw="wk-sel" data-source="efficiency" aria-label="Choose a week"></select><button type="button" data-act="newer" aria-label="Week after">›</button>
-    <span class="hw-muted" data-draw="wk-vs" data-source="efficiency">—</span>
+    <div class="week" role="group" aria-label="Week">
+      <button type="button" data-act="older" aria-label="Week before">‹</button><select data-act="pickweek" data-draw="wk-sel" data-source="efficiency" aria-label="Choose a week"></select><button type="button" data-act="newer" aria-label="Week after">›</button>
+    </div>
   </div>
 
-  <div role="tabpanel" id="tab-overview" aria-labelledby="t-overview" class="v-panel">
-    <section id="totals"><h2>Since launch <span class="v-sub">with <span data-draw="tot-week" data-source="efficiency">—</span> underneath</span></h2><div class="v-tots" data-draw="totals" data-source="leads efficiency spend"></div></section>
-    <section id="next"><h2>What to do next</h2><ol class="v-do" data-draw="n-do" data-source="cro"></ol></section>
-    <section id="weeks"><h2>Week by week</h2><div class="v-scroll"><table class="v-weeks" data-draw="wk-table" data-source="leads efficiency visitors"></table></div>
-      <p class="hw-muted"><span class="up">Green</span> is better and <span class="dn">red</span> is worse, shown only when the change is too big to be chance. Amber numbers are the best week.</p></section>
-    <section id="days"><h2 data-draw="day-title" data-source="leads">—</h2><p class="hw-muted">Pick any row above to see it here.</p><div class="v-chart" data-draw="day-chart" data-source="leads efficiency visitors"></div></section>
-    <div class="v-half"><section id="slipping"><h2>What slipped</h2><ul class="v-list" data-draw="n-work" data-source="cro"></ul></section>
-    <section id="well"><h2>What went well</h2><ul class="v-list" data-draw="n-good" data-source="cro"></ul></section></div>
+  <div role="tabpanel" id="tab-overview" aria-labelledby="t-overview" class="panel">
+    <section id="totals" class="open"><h2 class="say" data-draw="verdict" data-source="leads efficiency">—</h2><div class="why" data-draw="verdict-why" data-source="leads efficiency visitors"></div></section>
+    <section id="numbers"><div class="tots" data-draw="totals" data-source="leads efficiency spend"></div>
+      <p class="key"><span><b class="pill good">Better</b></span><span><b class="pill bad">Worse</b></span><span><b class="pill warn">Looks worse</b> but could be chance</span><span>Plain grey is no real change</span></p></section>
+    <section id="next"><h2>What to do next</h2><p class="mut">Each button opens Claude with the job written out. Claude shows you the plan first and waits for your yes.</p><ol class="acts" data-draw="n-do" data-source="cro"></ol></section>
+    <section id="weeks"><h2>Week by week</h2><p class="mut">Pick a week to open it. Pick a row to see it day by day underneath.</p><div class="scroll"><table class="weeks" data-draw="wk-table" data-source="leads efficiency visitors"></table></div>
+      <h3 class="under" id="days" data-draw="day-title" data-source="leads">—</h3><div class="chart" data-draw="day-chart" data-source="leads efficiency visitors"></div></section>
+    <div class="half"><section id="well"><h2>What went well</h2><ul class="list" data-draw="n-good" data-source="cro"></ul></section>
+    <section id="slipping"><h2>What slipped</h2><ul class="list" data-draw="n-work" data-source="cro"></ul></section></div>
   </div>
 
-  <div role="tabpanel" id="tab-ads" aria-labelledby="t-ads" class="v-panel" hidden>
-    <section id="ads"><div class="v-row"><h2>Which ads are working</h2><div class="v-seg" role="group" aria-label="Dates" data-draw="ad-switch" data-source="efficiency"></div></div>
-      <p data-draw="ad-line" data-source="spend adweeks leads">—</p>
-      <div class="v-scroll"><table class="v-ads" data-source="spend adweeks leads"><thead><tr><th>Ad</th><th>Value</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Spent</th><th class="num">Perfect families</th><th class="num">Cost per perfect family</th></tr></thead><tbody data-draw="ad-table"></tbody></table></div></section>
-    <section id="ad-ideas"><h2>What to do with the ads</h2><ul class="v-do" data-draw="n-ads" data-source="cro"></ul></section>
-    <section id="ad-when"><h2>When and who, since launch</h2><div class="v-two">
-      <div class="v-scroll"><table data-source="hourly leads"><thead><tr><th>Time of day</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Perfect</th><th class="num">Share of spend</th></tr></thead><tbody data-draw="hours"></tbody></table></div>
-      <div class="v-scroll"><table data-source="demo"><thead><tr><th>Who saw the ads</th><th class="num">Share of spend</th><th class="num">Cost per family</th></tr></thead><tbody data-draw="who-gender"></tbody><tbody data-draw="who-age"></tbody></table></div></div>
-      <p class="hw-muted">Meta only sees families who accept cookies, so use age and gender to compare groups, not to count families.</p></section>
+  <div role="tabpanel" id="tab-ads" aria-labelledby="t-ads" class="panel" hidden>
+    <section id="ads"><div class="row"><h2>Which ads are working</h2><div class="seg" role="group" aria-label="Dates" data-draw="ad-switch" data-source="efficiency"></div></div>
+      <p class="mut" data-draw="ad-line" data-source="spend adweeks leads">—</p>
+      <div class="scroll"><table class="ads" data-source="spend adweeks leads"><thead><tr><th>Ad</th><th>Verdict</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Perfect families</th><th class="num">Cost per perfect family</th><th class="num">Spent</th></tr></thead><tbody data-draw="ad-table"></tbody></table></div></section>
+    <section id="ad-ideas"><h2>What to do with the ads</h2><ul class="acts" data-draw="n-ads" data-source="cro"></ul></section>
+    <div class="half"><section id="ad-when"><h2>Best time of day</h2><p class="mut">Since launch, by when each family joined.</p><table data-source="hourly leads"><thead><tr><th>Time</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Against average</th></tr></thead><tbody data-draw="hours"></tbody></table></section>
+    <section id="ad-who"><h2>Who costs least to reach</h2><p class="mut">Since launch, from Meta’s own count. It misses people who refuse cookies, so use it to compare groups.</p><table data-source="demo"><thead><tr><th>Group</th><th class="num">Share of spend</th><th class="num">Against average</th></tr></thead><tbody data-draw="who-gender"></tbody><tbody data-draw="who-age"></tbody></table></section></div>
   </div>
 
-  <div role="tabpanel" id="tab-website" aria-labelledby="t-website" class="v-panel" hidden>
-    <section id="quizzes"><h2>The two quizzes, side by side</h2><div class="v-scroll"><table class="v-quiz" data-source="leads adweeks conversion"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">Change</th><th class="num">Quiz 2</th><th class="num">Change</th></tr></thead><tbody data-draw="quizzes"></tbody></table></div></section>
-    <section id="funnel"><div class="v-row"><h2>Where people leave, since launch</h2><div class="v-seg" role="group" aria-label="Which quiz" data-draw="fun-switch" data-source="conversion"></div></div><p data-draw="fun-line" data-source="conversion">—</p><div class="v-funnel" data-draw="funnel" data-source="conversion"></div></section>
-    <section id="web-ideas"><h2>What to test on the website</h2><ul class="v-do" data-draw="n-web" data-source="cro"></ul></section>
-    <section id="sources"><h2>Which visitors join, since launch</h2><div class="v-scroll"><table data-source="conversion"><thead><tr><th>Where they came from</th><th class="num">Visitors</th><th class="num">Open the quiz</th><th class="num">Join</th></tr></thead><tbody data-draw="sources"></tbody></table></div>
-      <p class="hw-muted">Opens, joins and steps for each quiz cover visitors who accept cookies.</p></section>
+  <div role="tabpanel" id="tab-website" aria-labelledby="t-website" class="panel" hidden>
+    <section id="quizzes"><h2>The two quizzes, side by side</h2><p class="mut">Quiz 1 is on the main website. Quiz 2 is the newer version we are testing with its own ads. Opens and joins here only count people who accept cookies, so they won’t match Overview.</p><div class="scroll"><table class="quiz" data-source="leads adweeks conversion"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">On the week before</th><th class="num">Quiz 2</th><th class="num">On the week before</th></tr></thead><tbody data-draw="quizzes"></tbody></table></div></section>
+    <section id="funnel"><div class="row"><h2>Where people leave the quiz</h2><div class="seg" role="group" aria-label="Which quiz" data-draw="fun-switch" data-source="conversion"></div></div><p class="mut" data-draw="fun-line" data-source="conversion">—</p><div class="steps" data-draw="funnel" data-source="conversion"></div>
+      <details class="fold"><summary>See every question</summary><div class="steps" data-draw="funnel-all" data-source="conversion"></div></details></section>
+    <section id="web-ideas"><h2>What to test on the website</h2><ul class="acts" data-draw="n-web" data-source="cro"></ul></section>
+    <section id="sources"><h2>Which visitors are most likely to join</h2><p class="mut">Out of every 100 visitors from each place, how many join. Since launch.</p><div class="scroll"><table data-source="conversion"><thead><tr><th>Where they came from</th><th class="barcell"></th><th class="num">Join</th><th class="num">Open a quiz</th><th class="num">Visitors</th></tr></thead><tbody data-draw="sources"></tbody></table></div></section>
   </div>
 
-  <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="v-panel" hidden>
-    <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p>Children at an independent school, or a mix, and £900,000 or more to spend on a home.</p><p data-draw="pf-line" data-source="leads spend">—</p>
-      <div class="v-scroll"><table class="v-perfect" data-source="leads"><thead><tr><th></th><th></th><th class="barcell"></th><th class="num">Perfect families</th><th class="num">Everyone</th></tr></thead><tbody data-draw="pf-table"></tbody></table></div>
-      <p class="hw-muted">Bars show perfect families. The amber line is everyone.</p></section>
-    <section id="fam-ideas"><h2>How to win more of them</h2><ul class="v-do" data-draw="n-fam" data-source="cro"></ul></section>
-    <section id="told-us"><h2>What they told us</h2><div class="v-row v-left" data-draw="who-switch" data-source="leads"></div><div data-draw="answers" data-source="leads" class="v-answers"></div>
-      <details class="v-fold"><summary>Planned estate charge for each home</summary><p class="hw-muted">Placeholders from the financial model, to test with families.</p><div class="v-scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
-    <section id="where"><h2>Where they live, and the seven possible sites</h2><div class="v-map"><div><div class="v-mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="v-key hw-muted" data-draw="map-key"></p></div>
-      <div><div class="v-scroll"><table class="v-sites" data-source="leads sites"><thead><tr><th>Site</th><th class="num">Within an hour</th><th class="num">Within two hours</th><th class="num">Would move there</th></tr></thead><tbody data-draw="site-rows"></tbody></table></div><p class="hw-muted">Pick a site to see an hour and two hours around it.</p><p class="hw-muted" data-draw="map-note" data-source="leads"></p><p><a href="village.html">Open the village map</a>, one house per family.</p></div></div></section>
+  <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="panel" hidden>
+    <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p class="mut">A perfect family has a child at an independent school, or a mix, and £900,000 or more to spend. <span data-draw="pf-line" data-source="leads">—</span></p>
+      <p class="key"><span><i class="sw pf"></i>Perfect families</span><span><i class="sw ev"></i>Everyone who joined</span></p>
+      <div class="half in"><div><h3>What sets them apart</h3><div data-draw="pf-apart" data-source="leads"></div></div><div><h3>What they share with everyone</h3><div data-draw="pf-same" data-source="leads"></div></div></div></section>
+    <section id="fam-ideas"><h2>How to win more of them</h2><ul class="acts" data-draw="n-fam" data-source="cro"></ul></section>
+    <section id="told-us"><h2>What families told us</h2><p class="mut">The most picked answers in the quiz. Many questions let people pick more than one, so they can add up to more than 100%.</p><div class="row left" data-draw="who-switch" data-source="leads"></div><div class="seg wide" role="group" aria-label="Topic" data-draw="topic-switch" data-source="leads"></div><div data-draw="answers" data-source="leads"></div></section>
+    <section id="where"><h2>Where they live, and our seven possible sites</h2><p class="mut">The darker the blue, the more families live there. Each number is a site, and the black one is our first choice. Pick a site to see an hour and two hours around it.</p><div class="map"><div><div class="mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="key" data-draw="map-key"></p></div>
+      <div><div class="scroll"><table class="sites" data-source="leads sites"><thead><tr><th>Site</th><th class="num">Live within an hour</th><th class="num">Live within two hours</th><th class="num">Would move that far</th></tr></thead><tbody data-draw="site-rows"></tbody></table></div><p class="mut" data-draw="map-note" data-source="leads"></p><p><a href="village.html">Open the village map</a>, one house per family.</p></div></div>
+      <details class="fold"><summary>Planned estate charge for each home</summary><p class="mut">Early figures from the financial model, to test with families.</p><div class="scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
   </div>
 
-  <div role="tabpanel" id="tab-social" aria-labelledby="t-social" class="v-panel" hidden>
-    <section id="social"><div class="v-row"><h2 class="v-say" data-draw="soc-say" data-source="social">—</h2><div class="v-seg" role="group" aria-label="Which account" data-draw="soc-switch" data-source="social"></div></div>
-      <div class="v-scroll"><table class="v-weeks" data-draw="soc-table" data-source="social"></table></div><p class="hw-muted" data-draw="soc-note" data-source="social">—</p></section>
-    <section id="soc-days"><h2 data-draw="soc-day-title" data-source="social">—</h2><div class="v-chart" data-draw="soc-day" data-source="social"></div></section>
-    <section id="soc-ideas"><h2>What to do on social</h2><ul class="v-do" data-draw="n-soc" data-source="cro"></ul></section>
+  <div role="tabpanel" id="tab-social" aria-labelledby="t-social" class="panel" hidden>
+    <section id="social"><div class="row"><div><h2 data-draw="soc-say" data-source="social">—</h2><p class="mut" data-draw="soc-split" data-source="social">—</p></div><div class="seg" role="group" aria-label="Which account" data-draw="soc-switch" data-source="social"></div></div>
+      <div class="scroll"><table class="weeks" data-draw="soc-table" data-source="social"></table></div><p class="mut" data-draw="soc-note" data-source="social">—</p>
+      <h3 class="under" id="soc-days" data-draw="soc-day-title" data-source="social">—</h3><div class="chart" data-draw="soc-day" data-source="social"></div></section>
+    <section id="soc-ideas"><h2>What to do on social</h2><ul class="acts" data-draw="n-soc" data-source="cro"></ul></section>
   </div>
 
-  <footer><details class="v-fold"><summary>How this is counted</summary><ul>
-    <li>A family is someone who finished either quiz and left their details. Every figure counts both quizzes together, except where it says Quiz 1 or Quiz 2. Our own tests are left out.</li>
-    <li>Cost per family is all ad spend divided by all families, including the ones who came for free.</li>
-    <li>A perfect family has a child at an independent school, or a mix, and £900,000 or more to spend. Hot is the quiz’s own score: they can afford a home and are rarely in the city.</li>
-    <li>In the ads table, good value is at least 10% under the average ad and expensive is more than half as much again. An ad needs 5 families to be judged.</li>
-    <li>Families are live. Ad spend, visitors and social are copied once a day, last up to <span data-draw="foot-date" data-source="efficiency">—</span>. The notes are written by Claude each Monday.</li>
+  <footer><details class="fold"><summary>How this is counted</summary><ul>
+    <li>Every figure counts both quizzes together, except where it says Quiz 1 or Quiz 2. Our own tests are left out.</li>
+    <li>Cost per family includes families who came for free, so it is lower than the cost straight from an ad.</li>
+    <li>A change is marked better or worse only when it is at least 10% and too big to be chance, about nine times in ten.</li>
+    <li>Quiz steps and visitor sources only cover people who accept cookies.</li>
+    <li>Families are live. Ad spend, visitors and social are copied once a day, last up to <span data-draw="foot-date" data-source="efficiency">—</span>. Claude writes the notes and actions each Monday.</li>
   </ul></details></footer>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228d"></script>
+<script src="dash-shim.js?v=1228f"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228d"></script>
+<script src="page.js?v=1228f"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');

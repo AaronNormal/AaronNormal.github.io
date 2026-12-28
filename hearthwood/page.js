@@ -18,7 +18,7 @@
   });
 
   // ---------- small helpers ----------
-  const S = {tab: 'overview', wk: null, m: 'families', sm: 'follows', pf: 'both', ads: 'week', quiz: '1', who: 'all', q: 'all', site: null};
+  const S = {tab: 'overview', wk: null, m: 'families', sm: 'follows', pf: 'both', ads: 'week', quiz: '1', who: 'all', q: 'all', site: null, topic: '0'};
   const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : null; };
   const waiting = (ids) => { for (const id of ids) { const s = dash.data(id).status; if (s !== 'ok') return s === 'error' ? 'This part didn’t load. Refresh the page to try again.' : 'Loading…'; } return ''; };
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -67,10 +67,10 @@
   };
   // key, name, number style, good direction (1 up, -1 down, 0 neither), what it means
   const ROWS = [
-    ['families', 'Families joined', num, 1, 'Both quizzes together'], ['cost', 'Cost per family', money, -1, 'All ad spend, all families'], ['spend', 'Ad spend', money, 0],
-    ['perfect', 'Perfect families', num, 1, 'Independent school, £900k+'], ['pcost', 'Cost per perfect family', money, -1], ['hot', 'Hot families', num, 1, 'Can afford it, work from home'],
-    ['visitors', 'Website visitors', num, 0], ['open', 'Visitors who open the quiz', pc1, 1], ['finish', 'Openers who join', pc1, 1], ['confirmed', 'Confirmed their email', pc0, 1]];
-  const SOC = [['follows', 'New followers', num, 1], ['views', 'Views', num, 1], ['visits', 'Profile visits', num, 1], ['link_clicks', 'Link clicks', num, 1, 'To the website'], ['per1k', 'New followers per 1,000 views', one, 1], ['clicks1k', 'Link clicks per 1,000 views', one, 1]];
+    ['families', 'Families joined', num, 1, 'Finished either quiz'], ['cost', 'Cost per family', money, -1, 'Ad spend divided by all families'], ['spend', 'Ad spend', money, 0, 'All ads together'],
+    ['perfect', 'Perfect families', num, 1, 'Independent school and £900k or more'], ['pcost', 'Cost per perfect family', money, -1, 'Ad spend divided by perfect families'], ['hot', 'Hot families', num, 1, 'Can afford it and mostly work from home'],
+    ['visitors', 'Website visitors', num, 0, 'Different people each day'], ['open', 'Visitors who open a quiz', pc1, 1, 'Out of all visitors'], ['finish', 'Openers who join', pc1, 1, 'Out of everyone who opens a quiz'], ['confirmed', 'Confirmed their email', pc0, 1, 'Out of families who joined']];
+  const SOC = [['follows', 'New followers', num, 1, 'People who followed us'], ['views', 'Views', num, 1, 'Times our posts were seen'], ['visits', 'Profile visits', num, 1, 'People who opened our page'], ['link_clicks', 'Link clicks', num, 1, 'Taps through to the website'], ['per1k', 'Followers per 1,000 views', one, 1, 'How well views turn into followers'], ['clicks1k', 'Clicks per 1,000 views', one, 1, 'How well views turn into website visits']];
   const social = (ds) => {
     const D = new Set(ds), r = rows('social').filter((x) => D.has(x.date) && (S.pf === 'both' || x.platform === S.pf)); if (!r.length) return {};
     const t = (k) => (r.some((x) => !blank(x[k])) ? sum(r, (x) => x[k]) : null), v = t('views');
@@ -87,29 +87,35 @@
     const q = (x[0] + y[0]) / (x[1] + y[1]); return x[1] >= 20 && y[1] >= 20 && Math.abs(x[0] / x[1] - y[0] / y[1]) / Math.sqrt(Math.max(q * (1 - q), 1e-9) * (1 / x[1] + 1 / y[1])) >= 1.64;
   };
   const costReal = (p, a, b, x, y) => Math.abs(p) >= 10 && x && y && x[0] >= 10 && y[0] >= 10 && Math.abs(Math.log(a / b)) / Math.sqrt(1 / x[0] + 1 / y[0]) >= 1.64;
+  // green: really better. red: really worse. amber: looks worse, could be chance. grey: no real change, or neither good nor bad.
+  const RATE = /^(open|finish|confirmed|join|perf|conf|per1k|clicks1k)$/, COST = /cost/;
   const change = (now, was, k, good) => {
     const a = now[k], b = was[k]; if (a == null || b == null || !b) return ['', ''];
-    const p = Math.round((a / b - 1) * 100), x = (now.base || {})[k], y = (was.base || {})[k];
-    return [p === 0 ? 'Same' : (p > 0 ? '+' : '−') + Math.abs(p) + '%', good && (/cost|^c$/.test(k) ? costReal(p, a, b, x, y) : real(p, x, y)) ? (p * good > 0 ? 'good' : 'bad') : 'flat', p];
+    const p = Math.round((a / b - 1) * 100), n = Math.abs(p), x = (now.base || {})[k], y = (was.base || {})[k];
+    if (n < 3) return ['No change', 'flat', 0];
+    const sure = good && (COST.test(k) ? costReal(p, a, b, x, y) : real(p, x, y));
+    const word = COST.test(k) ? (p < 0 ? 'cheaper' : 'dearer') : RATE.test(k) ? (p < 0 ? 'lower' : 'higher') : p > 0 ? 'more' : k === 'spend' ? 'less' : 'fewer';
+    return [`${n}% ${word}`, sure ? (p * good > 0 ? 'good' : 'bad') : good && p * good < 0 && n >= 5 ? 'warn' : 'flat', COST.test(k) ? 0 : p];
   };
+  const WHY = {good: 'Better, and too big a change to be chance', bad: 'Worse, and too big a change to be chance', warn: 'Looks worse, but it could be chance', flat: ''};
   const showChange = (d, [text, tone, p]) => {
-    d.className = 'num chg ' + tone; d.replaceChildren(); if (!text) return;
-    if (tone !== 'flat') { const i = el('i', p > 0 ? '▲' : '▼'); i.setAttribute('aria-hidden', 'true'); d.append(i); d.title = tone === 'good' ? 'Better than the week before' : 'Worse than the week before'; }
-    d.append(document.createTextNode(text));
+    d.className = 'num chg ' + tone; d.replaceChildren(); if (!text) return; d.title = WHY[tone] || ''; const s = el('span', null, 'pill');
+    if (tone !== 'flat' && p) { const i = el('i', p > 0 ? '▲' : '▼'); i.setAttribute('aria-hidden', 'true'); s.append(i); }
+    s.append(document.createTextNode(text)); d.append(s);
   };
   const matrix = (t, list, get, keep, cur, act, all) => {
     const ws = weeks(), W = chosen(ws), shown = ws.slice(-7); if (!shown.includes(W)) shown.unshift(W);
     const i0 = shown.indexOf(W), use = (w) => w.days.filter(keep), vals = shown.map((w) => get(use(w))), nowDays = use(W), was = W.mon === FIRST ? {} : get(before(nowDays));
     const cls = (i) => (i === i0 ? ' on' : i === i0 - 1 ? ' prev' : ' far');
     const head = el('thead'), hr = head.insertRow(); hr.append(el('th', ''));
-    shown.forEach((w, i) => { const th = el('th', null, 'num wk' + cls(i)), d = use(w); th.append(btn(d.length ? ends(d) : ends(w.days), 'week', w.mon, i === i0, 'v-wk')); hr.append(th); });
-    hr.append(el('th', 'Change', 'num')); if (all) hr.append(el('th', 'Since launch', 'num all'));
+    shown.forEach((w, i) => { const th = el('th', null, 'num wk' + cls(i)), d = use(w); th.append(btn(d.length ? ends(d) : ends(w.days), 'week', w.mon, i === i0, 'wkb')); hr.append(th); });
+    hr.append(el('th', 'On the week before', 'num')); if (all) hr.append(el('th', 'Since launch', 'num all'));
     const body = el('tbody');
     for (const [k, name, f, good, note] of list) {
       const tr = body.insertRow(), c = tr.insertCell(); if (k === cur) tr.className = 'cur';
-      c.append(btn(name, act, k, k === cur, 'v-row')); if (note) c.append(el('small', note));
-      const full = vals.map((v, i) => (use(shown[i]).length === 7 ? v[k] : null)).filter((v) => v != null), best = good && full.length > 1 ? (good > 0 ? Math.max(...full) : Math.min(...full)) : null;
-      vals.forEach((v, i) => { const d = tr.insertCell(); d.className = 'num wk' + cls(i) + (best != null && v[k] === best ? ' best' : ''); d.textContent = f(v[k]); });
+      c.append(btn(name, act, k, k === cur, 'rowb')); if (note) c.append(el('small', note));
+      
+      vals.forEach((v, i) => { const d = tr.insertCell(); d.className = 'num wk' + cls(i); d.textContent = f(v[k]); });
       showChange(tr.insertCell(), change(vals[i0], was, k, good));
       if (all) { const a = tr.insertCell(); a.className = 'num all'; a.textContent = f(all[k]); }
     }
@@ -146,27 +152,43 @@
     const ws = weeks(), W = chosen(ws), i = ws.indexOf(W); e.textContent = W.mon === FIRST ? 'The first full week' : 'compared with ' + ends(before(W.days));
     document.querySelectorAll('[data-act=older]').forEach((b) => { b.disabled = i === 0; }); document.querySelectorAll('[data-act=newer]').forEach((b) => { b.disabled = i === ws.length - 1; });
   });
+  const latest = () => { const ws = weeks(), W = chosen(ws); return W === ws.filter((w) => w.days.length === 7).pop(); };
+  draw('verdict', BASE, (e) => {
+    const W = chosen(weeks()); if (W.mon === FIRST) { e.textContent = 'The first full week'; e.className = 'say'; return; }
+    const a = figures(W.days), b = figures(before(W.days)), tone = (k) => change(a, b, k, ROWS.find((r) => r[0] === k)[3])[1], v = ['families', 'cost', 'perfect', 'pcost'].map(tone), n = v.filter((x) => x === 'good').length - v.filter((x) => x === 'bad').length;
+    e.textContent = n > 0 ? 'Heading the right way' : n < 0 ? 'Heading the wrong way' : 'Holding steady'; e.className = 'say';
+  });
+  draw('verdict-why', BASE, (e) => {
+    const W = chosen(weeks()); e.replaceChildren(); if (W.mon === FIRST) return;
+    const a = figures(W.days), b = figures(before(W.days)), of = (t) => ROWS.filter((r) => change(a, b, r[0], r[3])[1] === t).map((r) => r[1].toLowerCase());
+    for (const [t, l] of [['good', 'Better'], ['bad', 'Worse'], ['warn', 'Keep an eye on']]) { const x = of(t); if (!x.length) continue; const p = el('p'); p.append(el('b', l, 'pill ' + t), document.createTextNode(x.join(', '))); e.append(p); }
+  });
   draw('totals', BASE, (box) => {
-    const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()); box.replaceChildren();
+    const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()), when = latest() ? 'last week' : W.days.length < 7 ? 'this week so far' : 'that week'; box.replaceChildren();
     for (const k of ['families', 'cost', 'spend', 'perfect', 'pcost', 'hot']) {
-      const [, name, f, good] = ROWS.find((x) => x[0] === k), d = el('div', null, 'v-tot'), n = el('p', null, 'now'), c = el('span'); showChange(c, change(now, was, k, good)); c.classList.remove('num');
-      n.append(el('b', f(now[k])), c); d.append(el('h3', name), el('p', f(all[k]), 'big'), n); box.append(d);
+      const [, name, f, good, note] = ROWS.find((x) => x[0] === k), d = el('div', null, 'tot'), c = el('span'), n = el('p', null, 'now'), big = el('p', f(all[k]), 'big'); showChange(c, change(now, was, k, good)); c.classList.remove('num');
+      n.append(el('b', f(now[k])), document.createTextNode(' ' + when)); big.append(el('small', 'since launch')); d.append(el('h3', name), el('p', note, 'mut'), big, n, c); box.append(d);
     }
   });
-
-  draw('tot-week', ['efficiency'], (e) => { e.textContent = ends(chosen(weeks()).days); });
 
   // ---------- written notes ----------
   // what happened belongs to the chosen week; what to do next is always the newest advice
   const notes = (name, kind) => draw(name, ['efficiency', 'cro'], (e) => {
     const W = chosen(weeks()), r = rows('cro').filter((x) => x.kind === kind && x.week_to === W.sun); e.replaceChildren();
-    if (!r.length) { e.append(el('li', 'Nothing was written for this week.', 'hw-muted')); return; }
+    if (!r.length) { e.append(el('li', 'Nothing was written for this week.', 'mut')); return; }
     for (const x of r) { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); e.append(li); }
   });
   notes('n-good', 'good'); notes('n-work', 'work');
+  // "next" holds: button label | the job, in words, for Claude. The button opens Claude with it typed in; nothing runs until it is sent.
+  // The Claude copy may only open web links, so there the job opens as a chat. On mockups94 it opens in Claude Code.
+  const CODE = /(^|\.)mockups94\.xyz$|^127\./.test(location.hostname);
   const actions = (name, kind) => draw(name, ['cro'], (e) => {
-    const all = rows('cro').filter((x) => x.kind === kind), last = all.map((x) => x.week_to).sort().pop();
-    e.replaceChildren(...all.filter((x) => x.week_to === last).map((x) => { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); return li; }));
+    const cro = rows('cro'), all = cro.filter((x) => x.kind === kind), last = all.map((x) => x.week_to).sort().pop(), folder = (cro.find((x) => x.kind === 'folder') || {}).title;
+    e.replaceChildren(...all.filter((x) => x.week_to === last).map((x) => {
+      const li = el('li'), d = el('div'), [label, job] = String(x.next || '').split(' | '); d.append(el('b', x.title), el('span', x.note)); li.append(d);
+      if (job) { const a = el('a', label, 'go'); if (CODE) a.href = 'claude://code/new?q=' + encodeURIComponent(job) + (folder ? '&folder=' + encodeURIComponent(folder) : ''); else { a.href = 'https://claude.ai/new?q=' + encodeURIComponent(job); a.target = '_blank'; a.rel = 'noopener'; } a.setAttribute('aria-label', `${label}: ${x.title}. Opens Claude`); li.append(a); }
+      return li;
+    }));
   });
   actions('n-do', 'do'); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
 
@@ -185,28 +207,31 @@
   };
   const ADS = ['leads', 'efficiency', 'spend', 'adweeks'];
   draw('ad-switch', ADS, (e) => e.replaceChildren(btn(ends(chosen(weeks()).days), 'ads', 'week', S.ads === 'week'), btn('Since launch', 'ads', 'all', S.ads === 'all')));
-  draw('ad-line', ADS, (e) => { const {known, avg} = adList(); e.textContent = known ? `Straight from an ad, a family cost ${money(avg)}. The Overview figure is lower because it also counts families who came for free.` : 'Spend for each ad is added once the week is over.'; });
+  draw('ad-line', ADS, (e) => { const {known, avg} = adList(); e.textContent = known ? `Each ad is judged against the average, ${money(avg)} for a family who came straight from an ad.` : 'Spend for each ad is added once the week is over.'; });
   draw('ad-table', ADS, (tb) => {
     const {list, known, avg} = adList(); tb.replaceChildren(); if (!known) return;
     const finder = list.filter((x) => x.p >= 5).sort((x, y) => x.pc - y.pc)[0];
     for (const a of list.filter((x) => x.s >= 5).sort((x, y) => y.s - x.s)) {
-      const tr = tb.insertRow(), [n, sm] = adName(a.r), c = tr.insertCell(); c.append(el('span', n, 'v-name'), el('small', sm));
-      const v = a === finder ? ['Best for perfect families', 'good'] : !a.f && a.s >= avg * 4 ? ['No families', 'bad'] : a.f < 5 ? ['Too few to judge', 'flat'] : a.c <= avg * 0.9 ? ['Good value', 'good'] : a.c <= avg * 1.5 ? ['About average', 'flat'] : ['Expensive', 'bad'];
-      const vc = tr.insertCell(); vc.className = 'chg ' + v[1]; vc.textContent = v[0];
-      [[num(a.f)], [money(a.c), 'strong'], ['£' + num(a.s)], [num(a.p)], [money(a.pc), 'strong']].forEach(([t, k]) => { const d = tr.insertCell(); d.className = 'num' + (k ? ' ' + k : ''); d.textContent = t; });
+      const tr = tb.insertRow(), [n, sm] = adName(a.r), c = tr.insertCell(); c.append(el('span', n, 'strong'), el('small', sm));
+      const v = a === finder ? ['Best for perfect families', 'good'] : !a.f && a.s >= avg * 4 ? ['No families', 'bad'] : a.f < 5 ? ['Too few to judge', 'flat'] : a.c <= avg * 0.9 ? ['Good value', 'good'] : a.c <= avg * 1.2 ? ['About average', 'flat'] : a.c <= avg * 1.5 ? ['A little dear', 'warn'] : ['Expensive', 'bad'];
+      const vc = tr.insertCell(), put = (t, k) => { const d = tr.insertCell(); d.className = 'num ' + (k || ''); d.textContent = t; }; vc.className = 'chg ' + v[1]; vc.append(el('span', v[0], 'pill'));
+      put(num(a.f)); put(money(a.c), 'strong'); put(num(a.p)); put(money(a.pc), 'strong'); put('£' + num(a.s), 'dim');
     }
   });
   const tableRows = (tb, list) => { tb.replaceChildren(); for (const r of list) { const tr = tb.insertRow(); r.forEach((v, i) => { const d = tr.insertCell(); d.textContent = v; d.className = i ? 'num' : 'strong'; }); } };
+  const versus = (d, p, few) => { const n = Math.abs(p); d.className = 'num chg ' + (few || n < 10 ? 'flat' : p < 0 ? 'good' : n > 25 ? 'bad' : 'warn'); d.append(el('span', few ? 'Too few to say' : n < 10 ? 'About average' : `${n}% ${p < 0 ? 'cheaper' : 'dearer'}`, 'pill')); };
   draw('hours', ['hourly', 'leads'], (tb) => {
-    const h = rows('hourly'), from = h[0].from, to = h[0].to, fam = rows('leads').filter((r) => r.source === 'meta' && day(r) >= from && day(r) <= to), all = sum(h, (r) => r.spend);
-    tableRows(tb, [['Midnight to 5am', 0, 5], ['5am to 9am', 5, 9], ['9am to 5pm', 9, 17], ['5pm to 8pm', 17, 20], ['8pm to midnight', 20, 24]].map(([n, a, b]) => {
-      const s = sum(h.filter((r) => +r.hour >= a && +r.hour < b), (r) => r.spend), f = fam.filter((r) => { const x = +String(r.joined).slice(11, 13); return x >= a && x < b; }); return [n, num(f.length), money(f.length ? s / f.length : null), num(f.filter(perfect).length), pc0(rate(s, all))]; }));
+    const h = rows('hourly'), from = h[0].from, to = h[0].to, fam = rows('leads').filter((r) => r.source === 'meta' && day(r) >= from && day(r) <= to), avg = sum(h, (r) => r.spend) / fam.length; tb.replaceChildren();
+    for (const [n, a, b] of [['Midnight to 5am', 0, 5], ['5am to 9am', 5, 9], ['9am to 5pm', 9, 17], ['5pm to 8pm', 17, 20], ['8pm to midnight', 20, 24]]) {
+      const s = sum(h.filter((r) => +r.hour >= a && +r.hour < b), (r) => r.spend), f = fam.filter((r) => { const x = +String(r.joined).slice(11, 13); return x >= a && x < b; }).length, tr = tb.insertRow();
+      [[n, 'strong'], [num(f), 'num'], [money(s / f), 'num']].forEach(([t, c]) => { const d = tr.insertCell(); d.textContent = t; d.className = c; }); versus(tr.insertCell(), Math.round((s / f / avg - 1) * 100), f < 20);
+    }
   });
   const demo = (name, k, order) => draw(name, ['demo'], (tb) => {
-    const d = rows('demo'), s = sum(d, (r) => r.spend), l = sum(d, (r) => r.meta_leads);
-    tableRows(tb, order.map((g) => { const x = d.filter((r) => r[k] === g), xs = sum(x, (r) => r.spend), xl = sum(x, (r) => r.meta_leads), p = xl ? Math.round((xs / xl / (s / l) - 1) * 100) : 0; return [g === 'Unknown' ? 'Not known' : g.replace('-', ' to '), pc0(rate(xs, s)), xl < 5 ? 'Too few to say' : Math.abs(p) < 5 ? 'Average' : `${Math.abs(p)}% ${p < 0 ? 'cheaper' : 'dearer'}`]; }));
+    const d = rows('demo'), s = sum(d, (r) => r.spend), l = sum(d, (r) => r.meta_leads); tb.replaceChildren();
+    for (const [g, n] of order) { const x = d.filter((r) => r[k] === g), xs = sum(x, (r) => r.spend), xl = sum(x, (r) => r.meta_leads), tr = tb.insertRow(), c = tr.insertCell(), e = tr.insertCell(); c.textContent = n; c.className = 'strong'; e.textContent = pc0(rate(xs, s)); e.className = 'num'; versus(tr.insertCell(), xl ? Math.round((xs / xl / (s / l) - 1) * 100) : 0, xl < 15); }
   });
-  demo('who-gender', 'gender', ['Female', 'Male', 'Unknown']); demo('who-age', 'age', ['18-24', '25-34', '35-44', '45-54', '55-64', '65+']);
+  demo('who-gender', 'gender', [['Female', 'Women'], ['Male', 'Men']]); demo('who-age', 'age', ['25-34', '35-44', '45-54', '55-64'].map((a) => [a, 'Aged ' + a.replace('-', ' to ')]));
 
   // ---------- website ----------
   draw('quizzes', ['leads', 'efficiency', 'adweeks', 'conversion'], (tb) => {
@@ -217,8 +242,8 @@
         base: {f: [w.length], cost: [f], open: p ? [+p.n2, +p.n1] : null, join: p ? [+p.n4, +p.n2] : null, perf: [w.filter(perfect).length, w.length], conf: [w.filter(yes).length, w.length]}};
     };
     const N = ['1', '2'].map((k) => q(k, W.days, W.mon)), P = ['1', '2'].map((k) => (W.mon === FIRST ? {} : q(k, before(W.days), shift(W.mon, -7)))); tb.replaceChildren();
-    for (const [l, k, f, good] of [['Families joined', 'f', num, 1], ['Cost per family, straight from its ads', 'cost', money, -1], ['Visitors who open it', 'open', pc0, 1], ['Openers who join', 'join', pc0, 1], ['Perfect families', 'perf', pc0, 1], ['Confirmed their email', 'conf', pc0, 1]]) {
-      const tr = tb.insertRow(); tr.insertCell().append(el('span', l, 'v-name'));
+    for (const [l, k, f, good, note] of [['Families joined', 'f', num, 1, 'Finished this quiz'], ['Cost per family', 'cost', money, -1, 'Families straight from its ads'], ['Visitors who open it', 'open', pc0, 1, 'Out of everyone who saw the page'], ['Openers who join', 'join', pc0, 1, 'Out of everyone who opened it'], ['Share who are perfect', 'perf', pc0, 1, 'Independent school and £900k or more'], ['Confirmed their email', 'conf', pc0, 1, 'Share of the families who joined']]) {
+      const tr = tb.insertRow(); tr.insertCell().append(el('span', l, 'strong'), el('small', note));
       N.forEach((n, i) => { const d = tr.insertCell(); d.className = 'num strong'; d.textContent = f(n[k]); showChange(tr.insertCell(), change(n, P[i], k, good)); });
     }
   });
@@ -228,15 +253,16 @@
     const L = [['Opened the quiz', +top.n2], ...steps.map((s) => [s.label, +s.n1]), ['Joined', +top.n4]].map((r, i, a) => ({l: r[0], n: r[1], lost: i ? Math.max(0, a[i - 1][1] - r[1]) : 0, pct: i ? rate(Math.max(0, a[i - 1][1] - r[1]), a[i - 1][1]) : 0, of: a[0][1], from: i ? a[i - 1][0] : ''}));
     return {L, big: L.filter((x) => x.pct >= 10)};
   };
-  draw('fun-line', ['conversion'], (e) => { const {L, big} = funnel(), last = L[L.length - 1]; e.textContent = `${pc0(rate(last.n, last.of))} of people who open Quiz ${S.quiz} go on to join. Red marks the steps where one in ten or more leave.`; });
-  draw('funnel', ['conversion'], (box) => {
-    const {L, big} = funnel(); box.replaceChildren();
-    for (const r of L) { const d = el('div', null, 'v-step' + (big.includes(r) ? ' big' : '')), t = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = Math.max(1, (100 * r.n) / r.of) + '%'; t.append(f); d.append(el('span', r.l, 'l'), t, el('span', num(r.n), 'n'), el('span', r.pct >= 5 ? `${Math.round(r.pct)}% left` : '', 'x')); box.append(d); }
-  });
+  const stages = (L) => { const mid = Math.round((L.length - 1) / 2), at = [0, 1, mid, L.length - 2, L.length - 1], nm = ['Opened the quiz', 'Reached the first question', 'Got halfway', 'Reached the last screen', 'Joined']; return at.map((i, j) => { const from = j ? L[at[j - 1]].n : L[0].n, lost = Math.max(0, from - L[i].n); return {l: nm[j], n: L[i].n, of: L[0].n, lost, pct: j ? rate(lost, from) : 0}; }); };
+  const steps = (box, list, worst) => { box.replaceChildren(); for (const r of list) { const d = el('div', null, 'step' + (r === worst ? ' big' : '')), t = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = Math.max(1, (100 * r.n) / r.of) + '%'; t.append(f); d.append(el('span', r.l, 'l'), t, el('span', num(r.n), 'n'), el('span', r.pct >= 3 ? `${num(r.lost)} left` : '', 'x')); box.append(d); } };
+  draw('fun-line', ['conversion'], (e) => { const L = funnel().L, g = stages(L), w = [...g].sort((a, b) => b.lost - a.lost)[0]; e.textContent = `${num(rate(g[4].n, g[0].n))} in 100 people who open Quiz ${S.quiz} go on to join. Most are lost before they ${w.l === 'Reached the first question' ? 'reach the first question' : w.l === 'Got halfway' ? 'get halfway' : w.l === 'Joined' ? 'send their details' : 'reach the last screen'}, shown in red.`; });
+  draw('funnel', ['conversion'], (box) => { const g = stages(funnel().L); steps(box, g, [...g].sort((a, b) => b.lost - a.lost)[0]); });
+  draw('funnel-all', ['conversion'], (box) => steps(box, funnel().L, null));
   draw('sources', ['conversion'], (tb) => {
     const g = (k) => (k === 'launch' ? 'Quiz 1 main ads' : /^launch_q2/.test(k) ? 'Quiz 2 main ads' : k === 'christmas' ? 'Christmas ads' : k === 'reel' ? 'Reel ad' : /^areas/.test(k) ? 'Top towns ads' : /^(bighouses|big_homes)/.test(k) ? 'Big homes ads' : /chatgpt|^cmpn_/.test(k) ? 'ChatGPT ads' : /instagram/.test(k) ? 'Instagram profile' : /facebook/.test(k) ? 'Facebook page' : /google|bing|duckduckgo|yahoo/.test(k) ? 'Search' : /mumsnet/.test(k) ? 'Mumsnet' : k === 'ref:direct' ? 'Typed the address' : null);
     const G = new Map(); for (const r of rows('conversion').filter((x) => x.kind === 'src')) { const n = g(r.key); if (!n) continue; const o = G.get(n) || [0, 0, 0]; o[0] += +r.n1 || 0; o[1] += +r.n2 || 0; o[2] += +r.n4 || 0; G.set(n, o); }
-    tableRows(tb, [...G].filter(([, n]) => n[0] >= 40).sort((a, b) => b[1][2] / b[1][0] - a[1][2] / a[1][0]).map(([n, v]) => [n, num(v[0]), pc0(rate(v[1], v[0])), pc0(rate(v[2], v[0]))]));
+    const L = [...G].filter(([, n]) => n[0] >= 100).map(([n, v]) => ({n, v: v[0], o: rate(v[1], v[0]), j: rate(v[2], v[0])})).sort((a, b) => b.j - a.j), max = L[0].j; tb.replaceChildren();
+    for (const x of L) { const tr = tb.insertRow(), c = tr.insertCell(), b = tr.insertCell(), t = el('div', null, 'trk'), f = el('div', null, 'fl'); c.textContent = x.n; c.className = 'strong'; f.style.width = (100 * x.j) / max + '%'; t.append(f); b.append(t); b.className = 'barcell'; [[pc0(x.j), 'num strong'], [pc0(x.o), 'num'], [num(x.v), 'num dim']].forEach(([y, k]) => { const d = tr.insertCell(); d.textContent = y; d.className = k; }); }
   });
 
   // ---------- families ----------
@@ -244,41 +270,40 @@
   const FAM = ['leads', 'efficiency'];
   const people = () => { const W = chosen(weeks()), D = new Set(W.days); return upTo().filter((r) => (S.q === 'all' || String(r.quiz) === S.q) && (S.who === 'all' || (S.who === 'week' ? D.has(day(r)) : perfect(r)))); };
   const top = (list, k, n) => { const c = new Map(); let base = 0; for (const r of list) { const v = [...new Set(arr(r[k]))]; if (!v.length) continue; base++; v.forEach((x) => c.set(x, (c.get(x) || 0) + 1)); } return {base, list: [...c].sort((a, b) => b[1] - a[1]).slice(0, n || 99).map(([a, m]) => ({a, n: m, p: rate(m, base)}))}; };
-  draw('pf-title', FAM, (e) => { const all = upTo(), p = all.filter(perfect); e.textContent = `The perfect family: ${num(p.length)} so far, ${pc0(rate(p.length, all.length))} of everyone`; });
+  draw('pf-title', FAM, (e) => { const all = upTo(), p = all.filter(perfect); e.textContent = `${num(p.length)} perfect families so far, ${num(rate(p.length, all.length))} in every 100`; });
   // traits are picked by hand; the shares are worked out live, perfect families against everyone
   const TRAITS = [
     ['Money', [['Own a home with over £500,000 equity', (r) => r.own_home, (r) => r.own_home === 'Yes, with over £500,000 equity'], ['Could spend £1.2 million or more', (r) => r.budget, (r) => RICH.has(r.budget) && r.budget !== '£900,000 to £1.2 million']]],
-    ['Children', [['Two or more children', (r) => r.children, (r) => /^(2|3|4|5)/.test(r.children)], ['A child aged 4 to 10', (r) => r.ages, (r) => arr(r.ages).some((a) => a === '4 to 6' || a === '7 to 10')], ['A child aged 11 to 17', (r) => r.ages, (r) => arr(r.ages).some((a) => /^(11|13|16)/.test(a))]]],
+    ['Children', [['Have two or more children', (r) => r.children, (r) => /^(2|3|4|5)/.test(r.children)], ['Have a child aged 4 to 10', (r) => r.ages, (r) => arr(r.ages).some((a) => a === '4 to 6' || a === '7 to 10')], ['Have a child aged 11 to 17', (r) => r.ages, (r) => arr(r.ages).some((a) => /^(11|13|16)/.test(a))]]],
     ['Life', [['In the city two or more days a week', (r) => r.city_days, (r) => r.city_days === 'Every day' || r.city_days === 'Two or three days a week'], ['Would move two hours or further', (r) => r.move_far, (r) => r.move_far === 'Up to two hours away' || r.move_far === 'Anywhere in England']]],
-    ['Wants', [['A great education, a walk away', (r) => r.childhood, (r) => arr(r.childhood).includes('A great education, a walk away')], ['Safe to roam free, with no cars', (r) => r.childhood, (r) => arr(r.childhood).includes('Safe to roam free, with no cars')], ['Village traditions', (r) => r.priorities, (r) => arr(r.priorities).includes('Village traditions')]]],
-    ['Worries', [['The location', (r) => r.worry, (r) => arr(r.worry).includes('The location')], ['The price and the charge', (r) => r.worry, (r) => arr(r.worry).includes('The price and the charge')], ['The quality of the school', (r) => r.worry, (r) => arr(r.worry).includes('The quality of the school')]]]];
-  draw('pf-table', FAM, (tb) => {
-    const all = upTo(), p = all.filter(perfect), share = (l, has, is) => { const a = l.filter(has); return rate(a.filter(is).length, a.length); }; tb.replaceChildren();
-    for (const [g, list] of TRAITS) list.forEach(([l, has, is], i) => {
-      const tr = tb.insertRow(), a = share(p, has, is), b = share(all, has, is); if (!i) tr.className = 'first';
-      const h = tr.insertCell(); h.className = 'grp'; h.textContent = i ? '' : g; const n = tr.insertCell(); n.className = 'strong'; n.textContent = l;
-      const c = tr.insertCell(), t = el('div', null, 'v-pair'), f = el('i'), m = el('b'); c.className = 'barcell'; f.style.width = a + '%'; m.style.left = b + '%'; t.append(f, m); c.append(t);
-      [pc0(a), pc0(b)].forEach((v, j) => { const d = tr.insertCell(); d.className = 'num' + (j ? '' : ' strong'); d.textContent = v; });
-    });
+    ['Wants', [['Want a great education, a walk away', (r) => r.childhood, (r) => arr(r.childhood).includes('A great education, a walk away')], ['Want children safe to roam, with no cars', (r) => r.childhood, (r) => arr(r.childhood).includes('Safe to roam free, with no cars')], ['Want village traditions', (r) => r.priorities, (r) => arr(r.priorities).includes('Village traditions')]]],
+    ['Worries', [['Worry about the location', (r) => r.worry, (r) => arr(r.worry).includes('The location')], ['Worry about the price and the charge', (r) => r.worry, (r) => arr(r.worry).includes('The price and the charge')], ['Worry about the quality of the school', (r) => r.worry, (r) => arr(r.worry).includes('The quality of the school')]]]];
+  // two plain bars for each trait: what sets them apart first (10 points or more from everyone), then what they share
+  const traits = (name, apart) => draw(name, FAM, (box) => {
+    const all = upTo(), p = all.filter(perfect), share = (l, has, is) => { const a = l.filter(has); return rate(a.filter(is).length, a.length); };
+    const list = TRAITS.flatMap(([, t]) => t).map(([l, has, is]) => ({l, a: share(p, has, is), b: share(all, has, is)})).filter((x) => (Math.abs(x.a - x.b) >= 9.5) === apart).sort((x, y) => (apart ? Math.abs(y.a - y.b) - Math.abs(x.a - x.b) : y.a - x.a));
+    box.replaceChildren(...list.map((x) => { const d = el('div', null, 'trait'), bar = (v, k) => { const r = el('div', null, 'two ' + k), t = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = v + '%'; t.append(f); r.append(t, el('span', pc0(v), 'n')); return r; }; d.append(el('span', x.l, 'l'), bar(x.a, 'pf'), bar(x.b, 'ev')); return d; }));
   });
+  traits('pf-apart', true); traits('pf-same', false);
   draw('pf-line', FAM, (e) => { const a = top(upTo().filter(perfect), 'area', 4).list.map((x) => x.a); e.textContent = `Most live in ${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}.`; });
-  draw('who-switch', FAM, (e) => { const g = (l, list) => { const d = el('div', null, 'v-seg'); d.setAttribute('role', 'group'); d.setAttribute('aria-label', l); d.append(...list); return d; };
-    e.replaceChildren(g('Which families', [btn('Everyone', 'who', 'all', S.who === 'all'), btn(ends(chosen(weeks()).days), 'who', 'week', S.who === 'week'), btn('Perfect families', 'who', 'perfect', S.who === 'perfect')]), g('Which quiz', [btn('Both quizzes', 'q', 'all', S.q === 'all'), btn('Quiz 1', 'q', '1', S.q === '1'), btn('Quiz 2', 'q', '2', S.q === '2')]), el('span', num(people().length) + ' families', 'hw-muted')); });
+  draw('who-switch', FAM, (e) => { const g = (l, list) => { const d = el('div', null, 'seg'); d.setAttribute('role', 'group'); d.setAttribute('aria-label', l); d.append(...list); return d; };
+    e.replaceChildren(g('Which families', [btn('Everyone', 'who', 'all', S.who === 'all'), btn(ends(chosen(weeks()).days), 'who', 'week', S.who === 'week'), btn('Perfect families', 'who', 'perfect', S.who === 'perfect')]), g('Which quiz', [btn('Both quizzes', 'q', 'all', S.q === 'all'), btn('Quiz 1', 'q', '1', S.q === '1'), btn('Quiz 2', 'q', '2', S.q === '2')]), el('span', num(people().length) + ' families', 'mut')); });
   const Q = [
     ['Home and money', [['budget', 'Budget for a home'], ['own_home', 'Own their home now'], ['estate_charge', 'A fair yearly estate charge'], ['rooms', 'Extra rooms they want']]],
     ['Children and school', [['children', 'How many children'], ['ages', 'Families with a child aged'], ['school_now', 'School now'], ['fees_now', 'School fees they pay now']]],
     ['The life they want', [['childhood', 'The childhood they want'], ['priorities', 'What matters most'], ['adults_love', 'What parents would love'], ['kids_love', 'What children would love']]],
     ['Moving', [['worry', 'What worries them'], ['move_far', 'How far they would move'], ['city_days', 'Days in the city'], ['school_planned', 'School planned for younger children']]]];
+  draw('topic-switch', FAM, (e) => e.replaceChildren(...Q.map(([g], i) => btn(g, 'topic', String(i), S.topic === String(i)))));
   draw('answers', FAM, (box) => {
     const P = people(); box.replaceChildren();
-    for (const [g, qs] of Q) {
-      const sec = el('div', null, 'v-group'), grid = el('div', null, 'v-qs'); sec.append(el('h3', g), grid);
+    for (const [, qs] of [Q[+S.topic]]) {
+      const sec = el('div', null, 'group'), grid = el('div', null, 'qs'); sec.append(grid);
       for (const [k, l] of qs) {
-        const t = top(P, k), d = el('div', null, 'v-q'); if (!t.base) continue; d.append(el('h4', l));
-        const line = (x) => { const r = el('div', null, 'v-a'), tr = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = x.p + '%'; tr.append(f); r.append(el('span', x.a, 'l'), el('span', pc0(x.p), 'n'), tr); return r; };
+        const t = top(P, k), d = el('div', null, 'q'); if (!t.base) continue; d.append(el('h3', l));
+        const line = (x) => { const r = el('div', null, 'a'), tr = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = x.p + '%'; tr.append(f); r.append(el('span', x.a, 'l'), el('span', pc0(x.p), 'n'), tr); return r; };
         d.append(...t.list.slice(0, 4).map(line));
         if (t.list.length > 4) { const m = el('details'); m.append(el('summary', `${t.list.length - 4} more`), ...t.list.slice(4).map(line)); d.append(m); }
-        if (P.length - t.base > P.length * 0.1) d.append(el('p', `Asked of ${num(t.base)} families`, 'hw-muted'));
+        if (P.length - t.base > P.length * 0.1) d.append(el('p', `Asked of ${num(t.base)} families`, 'mut'));
         grid.append(d);
       }
       box.append(sec);
@@ -289,7 +314,7 @@
   // ---------- map: families as shaded areas, sites as numbered pins ----------
   const proj = (lat, lng) => { const M = window.HW_MAP; return [(lng + 11) * 60 * M.k, (M.yy0 - (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI) * 60 * M.k]; };
   const miles = (a, b, c, d) => { const r = Math.PI / 180, h = Math.sin(((c - a) * r) / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2; return 7917.6 * Math.asin(Math.sqrt(h)); };
-  const FOCUS = '1', VIEW = [172, 335, 282, 345], SHADE = [[1, '#cfe0d5'], [4, '#9dbfa9'], [10, '#5f8f74'], [20, '#1f3a2e']];
+  const FOCUS = '1', VIEW = [172, 335, 282, 345], SHADE = [[1, '#d3e7ff'], [4, '#8fc3ff'], [10, '#3395ff'], [20, '#0055b3']];
   const placed = () => { const look = new Map(rows('outcodes').map((o) => [o.outcode, o])); return people().map((r) => ({r, o: look.get(r.outcode)})).filter((x) => x.o).map(({r, o}) => ({lat: +o.lat, lng: +o.lng, area: r.area || o.town, far: r.move_far})); };
   const sites = () => { const P = placed(); return rows('sites').map((s) => { let a = 0, b = 0, c = 0; for (const p of P) { const d = miles(p.lat, p.lng, +s.lat, +s.lng); if (d <= 45) a++; if (d <= 90) b++; if (p.far === 'Anywhere in England' || (p.far === 'Up to an hour away' && d <= 45) || (p.far === 'Up to two hours away' && d <= 90)) c++; } return {s, id: String(s.site), a, b, c}; }).sort((x, y) => y.c - x.c); };
   const MAP = [...FAM, 'outcodes', 'sites'];
@@ -313,14 +338,15 @@
     tb.replaceChildren();
     for (const x of sites()) {
       const tr = tb.insertRow(), on = x.id === S.site, c = tr.insertCell(); if (on) tr.className = 'cur';
-      const b = btn(null, 'site', x.id, on, 'v-site' + (x.id === FOCUS ? ' focus' : '')); b.append(el('i', x.id), el('span', x.s.name)); c.append(b, el('small', x.id === FOCUS ? x.s.area + ' · our focus' : x.s.area)); if (on) c.append(el('small', x.s.travel));
+      const b = btn(null, 'site', x.id, on, 'siteb' + (x.id === FOCUS ? ' focus' : '')); b.append(el('i', x.id), el('span', x.s.name)); c.append(b, el('small', x.id === FOCUS ? x.s.area + ' · our first choice' : x.s.area)); if (on) c.append(el('small', x.s.travel));
       [x.a, x.b, x.c].forEach((v, i) => { const d = tr.insertCell(); d.className = 'num' + (i === 2 ? ' strong' : ''); d.textContent = num(v); });
     }
   });
   draw('map-note', MAP, (e) => { e.textContent = `${num(placed().length)} of ${num(people().length)} families gave a postcode we can place. One hour is 45 miles and two hours is 90, in a straight line, so treat it as a rough guide.`; });
 
   // ---------- social ----------
-  draw('soc-say', ['efficiency', 'social'], (e) => { const r = rows('social'), l = (p) => r.filter((x) => x.platform === p && !blank(x.total)).sort((a, b) => (a.date < b.date ? 1 : -1))[0], i = l('instagram'), f = l('facebook'); e.textContent = `${num(+i.total + +f.total)} followers: ${num(+i.total)} on Instagram, ${num(+f.total)} on Facebook.`; });
+  draw('soc-say', ['efficiency', 'social'], (e) => { const r = rows('social'), l = (p) => r.filter((x) => x.platform === p && !blank(x.total)).sort((a, b) => (a.date < b.date ? 1 : -1))[0], i = l('instagram'), f = l('facebook'); e.textContent = `${num(+i.total + +f.total)} followers`; });
+  draw('soc-split', ['efficiency', 'social'], (e) => { const r = rows('social'), l = (p) => r.filter((x) => x.platform === p && !blank(x.total)).sort((a, b) => (a.date < b.date ? 1 : -1))[0]; e.textContent = `${num(+l('instagram').total)} on Instagram and ${num(+l('facebook').total)} on Facebook`; });
   draw('soc-switch', ['social'], (e) => e.replaceChildren(...[['both', 'Both'], ['instagram', 'Instagram'], ['facebook', 'Facebook']].map(([k, l]) => btn(l, 'pf', k, S.pf === k))));
   draw('soc-note', ['efficiency', 'social'], (e) => { const W = chosen(weeks()), ok = wholeDays(), d = W.days.filter((x) => ok.has(x)); e.textContent = (d.length < W.days.length ? (d.length ? `Full figures run to ${nice(d[d.length - 1])}, so the change compares the same days of the week before. ` : 'No full days from Instagram and Facebook yet for this week. ') : '') + 'Views, visits and clicks may include people who saw an ad.'; });
   draw('foot-date', ['efficiency'], (e) => { e.textContent = nice(lastDay()); });
