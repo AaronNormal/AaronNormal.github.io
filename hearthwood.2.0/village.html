@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Life at Hearthwood</title>
+<meta name="claude:search" content="The new village life page in the Hearthwood redesign preview. An interactive map with 12 places, what there is for each age, the village club, energy and wildlife, and common questions.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Explore the Hearthwood village map, see what there is for every age, and how the club, the woods and the lake fit together.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="img/icon-hw-48.png" sizes="48x48">
+<link rel="preload" href="fonts/CormorantGaramond-normal-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/DMSans-normal-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="quiz.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body class="p-village">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <nav class="nav l" aria-label="Main">
+    <a href="homes.html">Homes</a>
+    <a href="school.html">The school</a>
+  </nav>
+  <a class="brand" href="index.html" aria-label="Hearthwood Family Village, homepage"><b aria-hidden="true">HEARTHWOOD</b><i aria-hidden="true">FAMILY VILLAGE</i></a>
+  <nav class="nav r" aria-label="More">
+    <a href="village.html" aria-current="page">Village life</a>
+    <a href="index.html#questions">Questions</a>
+  </nav>
+  <a class="btn" href="#quiz" data-cta="header">Get your family brochure</a>
+  <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span aria-hidden="true"><i></i><i></i><i></i></span></button>
+</header>
+<nav class="menu" id="menu" aria-label="Menu" hidden>
+  <a href="homes.html">Homes</a>
+  <a href="school.html">The school</a>
+  <a href="village.html">Village life</a>
+  <a href="index.html#questions">Questions</a>
+  <a class="btn" href="#quiz" data-cta="menu">Get your family brochure</a>
+</nav>
+<main id="main">
+<section class="page-top" id="village" aria-labelledby="h1">
+  <div class="wrap"><div class="head">
+    <h1 id="h1">Explore the village</h1>
+    <p class="lead">Homes in the woods, a club by the lake and the school at the centre. Pick a place, or take the tour.</p>
+  </div></div>
+  <div id="map"><div class="vmap">
+      <div class="vmap-view" role="region" aria-label="Village map. Drag to explore, pinch or use the buttons to zoom." tabindex="0"><div class="vmap-stage">
+      <img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/vmap45-1600.webp" data-hi="img/vmap45-3168.webp" width="3168" height="1768" alt="Illustrated map of Hearthwood: homes, the school, the clubs, the lake, Adventure Woods and the lodges" decoding="async" draggable="false">
+      <img class="vmap-night" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-night="img/vmapnight45-1600.webp img/vmapnight45-3168.webp" width="3168" height="1768" alt="" aria-hidden="true" decoding="async" draggable="false">
+      <span class="vtw" style="left:50.74%;top:53.2%;--d:3.4s;--o:-0.6s" aria-hidden="true"></span><span class="vtw" style="left:52.64%;top:53.49%;--d:4.0s;--o:-0.3s" aria-hidden="true"></span><span class="vtw" style="left:54.53%;top:53.94%;--d:3.8s;--o:-1.5s" aria-hidden="true"></span><span class="vtw" style="left:56.43%;top:54.51%;--d:2.9s;--o:-2.0s" aria-hidden="true"></span><span class="vtw" style="left:58.32%;top:55.24%;--d:2.9s;--o:-1.7s" aria-hidden="true"></span><span class="vtw" style="left:60.22%;top:56.09%;--d:2.9s;--o:-0.4s" aria-hidden="true"></span><span class="vtw" style="left:62.11%;top:57.16%;--d:3.6s;--o:-3.3s" aria-hidden="true"></span><span class="vtw" style="left:63.76%;top:58.64%;--d:3.0s;--o:-0.9s" aria-hidden="true"></span><span class="vtw" style="left:65.27%;top:63.39%;--d:3.9s;--o:-3.8s" aria-hidden="true"></span><span class="vtw" style="left:64.83%;top:66.22%;--d:3.8s;--o:-1.6s" aria-hidden="true"></span><span class="vtw" style="left:64.32%;top:69.5%;--d:4.6s;--o:-0.2s" aria-hidden="true"></span><span class="vtw" style="left:63.82%;top:72.89%;--d:4.3s;--o:-1.2s" aria-hidden="true"></span><span class="vtw" style="left:63.44%;top:76.17%;--d:3.1s;--o:-0.5s" aria-hidden="true"></span><span class="vtw" style="left:35.64%;top:77.3%;--d:3.4s;--o:-3.3s" aria-hidden="true"></span><span class="vtw" style="left:36.78%;top:76.91%;--d:3.1s;--o:-2.3s" aria-hidden="true"></span><span class="vtw" style="left:37.85%;top:76.57%;--d:4.0s;--o:-1.5s" aria-hidden="true"></span><span class="vtw" style="left:38.93%;top:76.12%;--d:3.8s;--o:-0.3s" aria-hidden="true"></span>
+      <button class="vpin" type="button" style="left:15.5%;top:58%" data-l="Homes">1</button>
+      <button class="vpin" type="button" style="left:18%;top:46%" data-l="Village Green">2</button>
+      <button class="vpin" type="button" style="left:34%;top:24%" data-l="School">3</button>
+      <button class="vpin" type="button" style="left:37.5%;top:63%" data-l="Lake Club">4</button>
+      <button class="vpin" type="button" style="left:42.5%;top:77%" data-l="The Lake">5</button>
+      <button class="vpin" type="button" style="left:57.5%;top:40%" data-l="Village Club">6</button>
+      <button class="vpin" type="button" style="left:66.5%;top:43%" data-l="Rapids">7</button>
+      <button class="vpin" type="button" style="left:68%;top:33.5%" data-l="Adventure Woods">8</button>
+      <button class="vpin" type="button" style="left:84%;top:20%" data-l="Lodges">9</button>
+      <button class="vpin" type="button" style="left:71.5%;top:78%" data-l="Farm">10</button>
+      <button class="vpin" type="button" style="left:26%;top:86%" data-l="Entrance">11</button>
+      <button class="vpin" type="button" style="left:36.5%;top:87%" data-l="Parking">12</button>
+      </div></div>
+      <div class="vmap-mode" role="group" aria-label="Time of day"><button type="button" data-mode="day" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><span>Day</span></button><button type="button" data-mode="night" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></svg><span>Night</span></button></div>
+      <div class="vmap-ctl"><button type="button" data-z="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" data-z="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button type="button" data-z="home" aria-label="Show the whole map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
+      <p class="vmap-hint" aria-hidden="true"><span class="t">Drag to explore, or tap a place.</span><span class="d">Drag to explore, or click a place.</span></p>
+      <div class="vtour"><button type="button" class="vtour-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>Take the tour<small>12 stops</small></button><p class="vtour-n" hidden><span></span><i><b></b></i></p><a class="vtour-done" href="#quiz" data-cta="map-done" hidden>You’ve seen the whole village. <u>Get your family brochure</u></a></div>
+      <div class="vcard" role="status" aria-live="polite" hidden><i></i><b></b><span></span><div class="vcard-nav"><button type="button" data-step="-1" aria-label="Previous place">&#8249;</button><button type="button" class="vnext" data-step="1"><em>Next stop</em> &#8250;</button></div><a class="vcard-cta" href="#quiz" data-cta="map-card" hidden>Seen enough? Get your family brochure</a><button type="button" class="vcard-x" aria-label="Close">&#215;</button></div>
+    </div>
+    <details class="vkey-wrap"><summary>See all 12 places</summary>
+    <ol class="key vkey">
+      <li><i>1</i><div><b>Residences</b><span class="vk-price">Family homes from £714k to £1.47m, plus a yearly estate charge for the club, grounds and security</span></div></li>
+      <li><i>2</i><div><b>The Village Green</b><span>Benches, an old stone cross and room for a kickabout, with homes all round</span></div></li>
+      <li><i>3</i><div><b>Hearthwood School</b><span>An independent school at the heart of the village, a walk from home</span></div></li>
+      <li><i>4</i><div><b>The Lake Club</b><span>The village’s own club on the water, with a terrace and a playground</span></div></li>
+      <li><i>5</i><div><b>The Lake</b><span>Kayaks, paddleboards, boats and quiet fishing swims</span></div></li>
+      <li><i>6</i><div><b>The Village Club</b><span>Pool, gym, climbing, a hair salon, barbers and nail bar, plus shops and a restaurant</span></div></li>
+      <li><i>7</i><div><b>Outdoor Rapids</b><span>A rapids river and flume running out of the club pool, beside a sun terrace</span></div></li>
+      <li><i>8</i><div><b>Adventure Woods</b><span>High ropes, zip wire, quad bikes and a driving range</span></div></li>
+      <li><i>9</i><div><b>Woodland Lodges</b><span>Around 1,000 holiday lodges across the lake, in their own woods with their own pool</span></div></li>
+      <li><i>10</i><div><b>The Village Farm</b><span>Goats, donkeys and alpacas to feed, and a stone barn farm shop with a café</span></div></li>
+      <li><i>11</i><div><b>The Village Entrance</b><span>The village’s own stone entrance, with parking tucked behind hedges</span></div></li>
+      <li><i>12</i><div><b>Village Parking</b><span>Car barns with charging, a shuttle stop and a bike hub where the village road ends</span></div></li>
+    </ol>
+    </details>
+  </div>
+  <p class="cap mid wrap">Proposed village, subject to planning. Images are illustrative.</p>
+</section>
+
+<section class="sec wrap" aria-labelledby="safe-h">
+  <div class="split">
+    <span class="pic low"><img src="img/wall-t-1080.webp" srcset="img/wall-t-800.webp 800w, img/wall-t-1080.webp 1080w, img/wall-t-1400.webp 1400w, img/wall-t-2200.webp 1856w" sizes="(min-width:900px) 620px, 100vw" width="1856" height="1659" alt="Two neighbours chatting over a garden wall while their children cycle down the lane" loading="lazy" decoding="async"></span>
+    <div class="stack"><h2 id="safe-h">Let them out on their bikes, like our parents did</h2>
+      <p class="lead">Cars stay at the edge of the village, and the estate team keeps an eye on things day and night. They come home muddy, happy and ready for bed.</p>
+      <p>Vetted staff and round&#8288;-&#8288;the&#8288;-&#8288;clock security are planned too.</p>
+      <p>And the year has all the good bits: bonfire night on the green, carols and winter lights at Christmas, and a summer fair.</p>
+      <p class="small">Computer generated image.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" id="life" aria-labelledby="life-h">
+  <div class="head"><h2 id="life-h">No more driving to clubs. <br class="lg">It’s all next door.</h2></div>
+  <div class="tabs" role="tablist" aria-label="Choose an age">
+    <button type="button" role="tab" id="t1" aria-controls="a1" aria-selected="true">Little ones</button><button type="button" role="tab" id="t2" aria-controls="a2" aria-selected="false" tabindex="-1">5 to 11s</button><button type="button" role="tab" id="t3" aria-controls="a3" aria-selected="false" tabindex="-1">Teens</button><button type="button" role="tab" id="t4" aria-controls="a4" aria-selected="false" tabindex="-1">Grown-ups</button>
+  </div>
+<div class="age" role="tabpanel" id="a1" aria-labelledby="t1" tabindex="0"><span class="pic"><img src="img/terrace-t-1080.webp" srcset="img/terrace-t-800.webp 800w, img/terrace-t-1080.webp 1080w, img/terrace-t-1400.webp 1400w, img/terrace-t-2200.webp 1856w" sizes="(min-width:900px) 540px, 92vw" width="1856" height="2304" alt="A family having breakfast outside at the club" loading="lazy" decoding="async"></span><div><p class="lead">The childhood you hoped to give them: outdoors, unhurried and surrounded by friends.</p><ul class="plain one"><li><b>First swims</b><span>A warm, calm pool, with baby and toddler swim times before the busy hours.</span></li><li><b>Forest tots</b><span>Wellies on, puddles found, and home happy and tired in time for a nap.</span></li><li><b>Indoors and out</b><span>Music, stories and garden adventures every morning, while you finish your coffee in peace.</span></li><li><b>Wobbly first rides</b><span>Scooters and balance bikes on lanes with no cars.</span></li><li><b>Soft play</b><span>Somewhere to burn off energy when it’s pouring outside.</span></li><li><b>Messy play</b><span>Paint, clay and glitter everywhere, and someone else does the clearing up.</span></li></ul></div></div>
+<div class="age" role="tabpanel" id="a2" aria-labelledby="t2" tabindex="0" hidden><span class="pic"><img src="img/den-t-1080.webp" srcset="img/den-t-800.webp 800w, img/den-t-1080.webp 1080w, img/den-t-1400.webp 1400w, img/den-t-2200.webp 1856w" sizes="(min-width:900px) 540px, 92vw" width="1856" height="2304" alt="Children building a den in the woods with a leader close by" loading="lazy" decoding="async"></span><div><p class="lead">Off the screens and out with friends. Straight from school to sport, the lake and the woods, all a bike ride away.</p><h3>After school</h3><ul class="plain one"><li><b>Swimming lessons</b><span>From first widths to swimming club, a walk from home.</span></li><li><b>Field sports</b><span>Proper coaching, real pitches, and teammates from their own street.</span></li><li><b>Clip and climb</b><span>Our very own clip and climb hall, open after school and at weekends.</span></li></ul><h3>Weekends</h3><ul class="plain one"><li><b>Forest school</b><span>Den building, campfires and climbing trees.</span></li><li><b>Bikes everywhere</b><span>Bike to school, to the lake and to a friend’s for dinner. No cars on the lanes, so you can let them go.</span></li><li><b>High ropes</b><span>A zip wire and treetop course for the brave ones.</span></li><li><b>Kayaking</b><span>Kayaks and paddleboards on the lake, all summer long.</span></li><li><b>Mini quads</b><span>Junior quad bikes on their own track, helmets on and an instructor alongside.</span></li><li><b>Competitions</b><span>Leagues, tournaments and sports days, with the whole village cheering.</span></li></ul><h3>When it rains</h3><ul class="plain one"><li><b>Indoor sports</b><span>Badminton, basketball, gymnastics, dance, martial arts and a climbing wall, whatever the weather.</span></li><li><b>Bowling and laser tag</b><span>Ten-pin bowling, laser tag and a games hall for rainy afternoons.</span></li><li><b>Kids’ club</b><span>Art, clay and making things after school, while you take an hour at the spa.</span></li><li><b>Holiday clubs</b><span>Half term and the summer holidays, on site and a walk from home, so the six weeks plan themselves.</span></li></ul></div></div>
+<div class="age" role="tabpanel" id="a3" aria-labelledby="t3" tabindex="0" hidden><span class="pic"><img src="img/padel-t-1080.webp" srcset="img/padel-t-800.webp 800w, img/padel-t-1080.webp 1080w, img/padel-t-1400.webp 1400w, img/padel-t-2200.webp 1856w" sizes="(min-width:900px) 540px, 92vw" width="1856" height="2304" alt="Teenagers playing doubles on an indoor padel court" loading="lazy" decoding="async"></span><div><p class="lead">Freedom, friends and a bit of adrenaline. All of it on the doorstep, none of it needing a lift.</p><ul class="plain one"><li><b>Padel and tennis</b><span>Glass padel courts indoors and tennis courts outside, so there’s always a game on.</span></li><li><b>Bikes and quad bikes</b><span>Mountain bike trails through the woods and a quad bike track out on the estate.</span></li><li><b>Team sport</b><span>Rugby, hockey, football and cricket, with coaching.</span></li><li><b>Evenings on the lake</b><span>Paddleboards and kayaks on the lake on long, light evenings.</span></li><li><b>Their own space</b><span>Somewhere that’s theirs at the club: sofas, music and no parents.</span></li><li><b>Film nights</b><span>Films, games and friends in their own room at the club on Friday nights, with staff close by.</span></li><li><b>Train with mates</b><span>Gym sessions with friends and a coach who gets them.</span></li></ul></div></div>
+<div class="age" role="tabpanel" id="a4" aria-labelledby="t4" tabindex="0" hidden><span class="pic"><img src="img/pool-t-1080.webp" srcset="img/pool-t-800.webp 800w, img/pool-t-1080.webp 1080w, img/pool-t-1400.webp 1400w, img/pool-t-2200.webp 1856w" sizes="(min-width:900px) 540px, 92vw" width="1856" height="2304" alt="A calm lap pool with mist outside the tall windows" loading="lazy" decoding="async"></span><div><p class="lead">More time together, every day. No school run, no club taxi, and friends a walk away while the children are busy.</p><ul class="plain one"><li><b>Gym</b><span>A beautifully equipped gym looking out onto the woods, with classes and coaches.</span></li><li><b>Spa</b><span>An hour that’s just yours. A hot pool, the sauna and the lake at dusk.</span></li><li><b>Padel socials</b><span>Doubles and leagues with the neighbours, then a drink on the terrace.</span></li><li><b>Dining</b><span>Our own pub by the lake and kitchens run by local cooks, not chains. Family dinner at the club on nights nobody wants to cook, and date night with no one driving.</span></li><li><b>Friday nights</b><span>The week is done. A glass of wine by the fire with friends who live round the corner.</span></li><li><b>Work from the club</b><span>Swap the commute for a walk to the club: flat white, fast wifi and a booth for calls.</span></li><li><b>Run club</b><span>Saturday run club round the lake, then coffee at the club. Or yoga on the jetty.</span></li><li><b>Summer on the terrace</b><span>Warm, relaxed evenings, great food and the sun going down over the green.</span></li><li><b>Driving range</b><span>Covered bays at golden hour, with a drink in hand.</span></li><li><b>Clay shooting</b><span>Coached clay pigeon shooting out on the estate.</span></li></ul></div></div>
+  <p class="cap mid">Planned activities. The final programme will be confirmed as plans develop. Computer generated images.</p>
+</section>
+
+<section class="sec wrap" aria-labelledby="club-h">
+  <div class="big first"><span class="pic"><img src="img/club_day-1080.webp" srcset="img/club_day-800.webp 800w, img/club_day-1080.webp 1080w, img/club_day-1400.webp 1400w, img/club_day-2496.webp 2496w" sizes="(min-width:1424px) 1280px, (min-width:700px) 92vw, 100vw" width="2496" height="1664" alt="The Village Club, with a playground, courts and children on bikes" loading="lazy" decoding="async"></span></div>
+  <div class="split start under-pic">
+    <h2 id="club-h">The club, a walk from every front door</h2>
+    <div class="stack"><p class="lead">A calm pool, gym and studio for you, with a hair salon, barbers and nail bar. Kids’ clubs and holiday activities for them. Friends who just turn up.</p>
+      <p>The club is included in your estate charge. Everything else is pay as you go, with 10%&nbsp;off all year.</p>
+      <p class="small">Computer generated image.</p></div>
+  </div>
+</section>
+
+<section class="sec wrap" aria-labelledby="eco-h">
+  <div class="head"><h2 id="eco-h">Lower bills, <br>and a lighter footprint</h2><p class="lead">Planned to make much of its own clean energy, with homes that stay warm for less.</p></div>
+  <ul class="plain c3">
+    <li><b>Warm homes, smaller bills</b><span>Every home is warmed from the ground beneath it, by ground source heat. Warm in winter, cool in summer.</span></li>
+    <li><b>Our own solar farm</b><span>A solar farm where sheep graze between the panels, with a battery to store the power.</span></li>
+    <li><b>One team looks after it all</b><span>One estate team looks after the heat, power, water and waste.</span></li>
+    <li><b>Cars stay at the edge</b><span>Quiet lanes made for walking and cycling.</span></li>
+    <li><b>More woodland, not less</b><span>More trees, meadows and ponds than before a single home was built.</span></li>
+    <li><b>Food from close by</b><span>A market garden and farm shop, stocked by local farms.</span></li>
+  </ul>
+  <p class="cap mid">Planned features, subject to planning and final design. Savings are early estimates and will be confirmed as plans develop.</p>
+</section>
+
+<section class="sec wrap" id="questions" aria-labelledby="q-h">
+  <div class="head"><h2 id="q-h">Questions about village life</h2></div>
+  <div class="qs">
+    <details><summary>Is it a gated village?</summary><div><p>No. Hedges and woods mark the edge, and footpaths lead out into the fields and the next village. Cars stay at the edge, and the estate team looks after security day and night.</p></div></details>
+    <details><summary>Who are the woodland lodges for?</summary><div><p>They’re holiday retreats for visiting families, set in their own woods and separate from village life. They also make the village work: guests help pay for the sport and leisure that residents enjoy every day, keeping the estate charge lower and the standard high for the long term. If your family comes to visit, there’ll be a lodge for them too.</p></div></details>
+    <details><summary>Will the pool get busy?</summary><div><p>The village is 385 homes, so it stays calm even in the summer holidays. Little ones get their own swim times before the busy hours.</p></div></details>
+    <details><summary>Do we have to book activities weeks ahead?</summary><div><p>No. The courts, the climbing hall, bikes and the lake are walk in. Lessons and clubs open for booking a week ahead, so you can decide on the day.</p></div></details>
+    <details><summary>Can we bring our dog?</summary><div><p>Yes. Dogs are welcome in the village and the woods on a lead, with open areas to run off the lead.</p></div></details>
+    <details><summary>Can we get about if someone in the family has a disability?</summary><div><p>Yes. Homes are planned with step-free paths, and anyone with a Blue Badge or medical need will be able to drive and park at their home. The club, the school and the pool are planned step-free too, with a hoist and a gentle ramp into the water.</p></div></details>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="close-h">
+  <div class="close-w">
+    <h2 id="close-h">Could you live here?</h2>
+    <p>Answer a few questions about your family and we’ll make you a brochure: your home, your school fees and a week here for each of you.</p>
+    <a class="pages" href="#quiz" data-cta="pages" aria-label="Get your family brochure. Sample pages: your home, your school fees and your week here">
+      <span><img src="img/pop/page-home.webp" alt="" width="480" height="679" loading="lazy" decoding="async">Your home</span>
+      <span><img src="img/pop/page-fees.webp" alt="" width="480" height="679" loading="lazy" decoding="async">Your school fees</span>
+      <span><img src="img/pop/page-week.webp" alt="" width="480" height="679" loading="lazy" decoding="async">Your week here</span>
+    </a>
+    <a class="btn" href="#quiz" data-cta="closing">Get your family brochure</a>
+  </div>
+  <picture><source media="(max-width:759px)" srcset="img/close-t-900.webp 900w, img/close-t-1170.webp 1170w, img/close-t-1356.webp 1356w" sizes="100vw"><source media="(max-width:1099px)" srcset="img/close-m-1100.webp 1100w, img/close-m-1600.webp 1600w" sizes="100vw"><img src="img/close-w-1600.webp" srcset="img/close-w-1600.webp 1600w, img/close-w-2400.webp 2400w" sizes="100vw" width="1600" height="1297" alt="Lakeside homes, with children cycling home along the path" loading="lazy" decoding="async"></picture>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-g">
+      <div class="foot-first">
+        <a href="index.html"><img src="img/hearthwood-logo-stacked-cream.svg" width="1120" height="793" alt="Hearthwood Family Village" loading="lazy" decoding="async"></a>
+        <p>A proposed family village, with a school at its heart.</p>
+      </div>
+      <nav aria-label="Pages"><h2>Explore</h2><ul>
+        <li><a href="homes.html">Homes</a></li><li><a href="school.html">The school</a></li><li><a href="village.html">Village life</a></li><li><a href="index.html#questions">Questions</a></li><li><a href="#quiz" data-cta="footer">Get your family brochure</a></li><li><a href="https://wa.me/?text=Have%20you%20seen%20this%3F%20A%20new%20family%20village%20with%20its%20own%20school%2C%20car-free%20lanes%20and%20a%20lake.%20Thought%20of%20you.%20https%3A%2F%2Fhearthwoodvillage.co.uk%2F" target="_blank" rel="noopener">Share with a friend</a></li>
+      </ul></nav>
+      <nav aria-label="Legal"><h2>Legal</h2><ul>
+        <li><a href="https://hearthwoodvillage.co.uk/privacy" target="_blank" rel="noopener">Privacy notice</a></li><li><a href="https://hearthwoodvillage.co.uk/cookies" target="_blank" rel="noopener">Cookie policy</a></li><li><a href="https://hearthwoodvillage.co.uk/terms" target="_blank" rel="noopener">Terms of use</a></li>
+      </ul></nav>
+      <div><h2>Get in touch</h2><ul>
+        <li class="foot-mail">Families<br><a href="mailto:hello@hearthwoodvillage.co.uk">hello@hearthwoodvillage.co.uk</a></li>
+        <li class="foot-mail">Partners<br><a href="mailto:partners@hearthwoodvillage.co.uk">partners@hearthwoodvillage.co.uk</a></li>
+        <li class="foot-soc"><a href="https://www.instagram.com/hearthwoodestates/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/hearthwoodvillage" target="_blank" rel="noopener">Facebook</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <p>Proposed village, subject to planning. Illustrations are concept only, not an approved design or an actual site. Prices, the estate charge and journey times are estimates and may change.</p>
+      <p>Hearthwood is a working name of Summit Dynamics Limited, registered in England and Wales, company number 16149775. Registered office: C/O Delta House Limited, Phoenix Business Centre, Rosslyn Crescent, Harrow, Middlesex, England, HA1 2SP.</p>
+      <p>© 2026 Hearthwood Family Village</p>
+    </div>
+  </div>
+</footer>
+<div class="stick"><a class="btn" href="#quiz" data-cta="sticky">Get your family brochure</a></div>
+<div class="quiz-home" hidden><section class="quiz-section" id="quiz-start"></section></div>
+<div class="qmodal" id="qmodal" role="dialog" aria-modal="true" aria-label="Get your family brochure" hidden>
+  <div class="qmodal-top"><button type="button" class="qmodal-close" aria-label="Close the questionnaire">&times;</button></div>
+  <div class="qmodal-body"></div>
+</div>
+<script src="rules.js" defer></script>
+<script src="quiz.js" defer></script>
+<script src="site.js" defer></script>
+<script src="map.js" defer></script>
+</body>
+</html>
