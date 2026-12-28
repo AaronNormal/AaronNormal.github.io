@@ -83,13 +83,6 @@
     r.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();go(Math.max(0,Math.min(fs.length-1,at+d)))});
   });
 
-  /* the school: pick an age, its row opens and its photo fades in */
-  (function(){
-    var s=$('.prosp');if(!s)return;var rs=$$('.yr',s),im=$$('.prosp-p img',s);
-    im.forEach(function(e){e.removeAttribute('loading')});
-    rs.forEach(function(r,i){$('button',r).addEventListener('click',function(){rs.forEach(function(e,n){e.classList.toggle('on',n===i);$('button',e).setAttribute('aria-expanded',n===i)});im.forEach(function(e,n){e.classList.toggle('on',n===i)})})});
-  })();
-
   /* photos start loading well before they are reached, so quick scrolling never shows a gap */
   addEventListener('load',function(){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}})},{rootMargin:innerWidth<761?'900px 0px':'2600px 0px'});$$('main > section:not(.open) img[loading=lazy]').forEach(function(i){if(!i.closest('.age[hidden],.seven-pic'))near.observe(i)})});
   /* two moments that follow the scroll: evening falls over the village, and the drawing becomes the house */
