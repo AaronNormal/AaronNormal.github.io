@@ -95,3 +95,9 @@
 .hx section.open{gap:0}.hx section.open>.say+.mut{margin-top:12px}.hx section.open .why{margin-top:24px;gap:10px}.hx section.open .why:empty{display:none}
 .hx .why p{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;align-items:baseline}.hx .why p>.pill{min-width:58px;box-sizing:border-box;text-align:center}.hx .why p>.pill{justify-self:start}.hx .why:has(.warn) p{grid-template-columns:124px minmax(0,1fr)}
 .hx .say .party{font-size:.72em;margin-left:.3em;letter-spacing:0;line-height:1;vertical-align:.06em}
+
+/* pictures beside ads and posts */
+.hx .wp{display:flex;align-items:center;gap:14px}.hx .pic{flex:none;width:48px;height:48px;border-radius:8px;background:var(--fill);object-fit:cover;display:block}.hx .wp .chg{display:block;margin-top:4px}.hx button.txt{border:0;background:none;padding:8px 0;min-height:44px;color:var(--link);font:inherit;font-size:15px;font-weight:500;cursor:pointer}.hx .wp .only{display:none}
+@media (max-width:640px){.hx .wp{gap:10px}.hx .pic{width:40px;height:40px}.hx .posts th:nth-child(4),.hx .posts td:nth-child(4){display:table-cell!important}}
+@media (max-width:640px){.hx .won th:nth-child(2),.hx .won td:nth-child(2){display:none}.hx .wp .only{display:block}.hx .posts th,.hx .posts td{padding-inline:4px}.hx .posts th{font-size:13px}.hx .ads th:first-child,.hx .ads td:first-child{padding-left:0}.hx .ads th:nth-child(4),.hx .ads td:nth-child(4){padding-right:0}.hx .wp .pill{white-space:nowrap}.hx .posts .num{width:1%}}
+@media (max-width:640px){.hx .posts .pic{width:32px;height:32px}.hx .posts .wp{gap:8px}}

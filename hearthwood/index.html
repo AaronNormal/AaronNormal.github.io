@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228q">
+<link rel="stylesheet" href="board.css?v=1228r">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -67,11 +67,11 @@
   </div>
 
   <div role="tabpanel" id="tab-ads" aria-labelledby="t-ads" class="panel" hidden>
-    <section id="ads"><div class="row"><h2>Which ads are working</h2><div class="seg" role="group" aria-label="Dates" data-draw="ad-switch" data-source="efficiency"></div></div>
+    <section id="ads"><div class="row"><h2>Which ads find perfect families</h2><div class="seg" role="group" aria-label="Dates" data-draw="ad-switch" data-source="efficiency"></div></div>
       <p class="mut" data-draw="ad-line" data-source="spend adweeks leads">—</p>
-      <div class="scroll"><table class="ads" data-source="spend adweeks leads"><thead><tr><th>Ad</th><th>Verdict</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Perfect families</th><th class="num">Cost per perfect family</th><th class="num">Spent</th></tr></thead><tbody data-draw="ad-table"></tbody></table></div></section>
+      <div class="scroll"><table class="ads won" data-source="spend adweeks leads"><thead><tr><th>Ad</th><th>Verdict</th><th class="num">Perfect families</th><th class="num">Cost per perfect family</th><th class="num">All families</th><th class="num">Cost per family</th><th class="num">Spent</th></tr></thead><tbody data-draw="ad-table"></tbody></table></div><p data-draw="ad-more" data-source="spend adweeks"></p></section>
     <section id="ad-ideas"><h2>What to do with the ads</h2><ul class="acts" data-draw="n-ads" data-source="cro"></ul></section>
-    <div class="half"><section id="ad-when"><h2>Best time of day</h2><p class="mut">Since launch, by when each family joined.</p><table data-source="hourly leads"><thead><tr><th>Time</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Against average</th></tr></thead><tbody data-draw="hours"></tbody></table></section>
+    <div class="half"><section id="ad-when"><h2>Best time of day</h2><p class="mut">Since launch, by when each perfect family joined.</p><table data-source="hourly leads"><thead><tr><th>Time</th><th class="num">Perfect families</th><th class="num">Cost each</th><th class="num">Against average</th></tr></thead><tbody data-draw="hours"></tbody></table></section>
     <section id="ad-who"><h2>Who costs least to reach</h2><p class="mut">Since launch, from Meta’s own count. It misses people who refuse cookies, so use it to compare groups.</p><table data-source="demo"><thead><tr><th>Group</th><th class="num">Share of spend</th><th class="num">Against average</th></tr></thead><tbody data-draw="who-gender"></tbody><tbody data-draw="who-age"></tbody></table></section></div>
   </div>
 
@@ -121,6 +121,9 @@
     <section id="social"><div class="row"><div><h2 data-draw="soc-say" data-source="social">—</h2><p class="mut" data-draw="soc-split" data-source="social">—</p></div><div class="seg" role="group" aria-label="Which account" data-draw="soc-switch" data-source="social"></div></div>
       <div class="scroll"><table class="weeks" data-draw="soc-table" data-source="social"></table></div><p class="mut" data-draw="soc-note" data-source="social">—</p>
       <h3 class="under" id="soc-days" data-draw="soc-day-title" data-source="social">—</h3><div class="chart" data-draw="soc-day" data-source="social"></div></section>
+    <section id="posts"><h2 data-draw="post-say" data-source="posts">—</h2><p class="mut" data-draw="post-line" data-source="posts">—</p>
+      <div class="scroll"><table class="ads posts" data-source="posts"><thead><tr><th>Post</th><th class="num">Shares and saves</th><th class="num">New followers</th><th class="num">Website clicks</th><th class="num">Views</th></tr></thead><tbody data-draw="post-table"></tbody></table></div>
+      <p class="mut">New followers are from Instagram and website clicks are from Facebook. Families can’t be matched to one post, because Instagram sends everyone through the link in our profile.</p></section>
     <section id="soc-ideas"><h2>What to do on social</h2><ul class="acts" data-draw="n-soc" data-source="cro"></ul></section>
   </div>
 
@@ -134,9 +137,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228q"></script>
+<script src="dash-shim.js?v=1228r"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228q"></script>
+<script src="page.js?v=1228r"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
