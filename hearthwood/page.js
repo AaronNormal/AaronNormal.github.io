@@ -210,7 +210,9 @@
   actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social'); actions('n-mail', 'mail'); actions('n-wait', 'wait');
   // people who wrote to hello@ and have had no reply: a total only, counted from the inbox
   const unread = () => rows('groups').find((r) => r.kind === 'wait' && r.name === 'people'), wrote = (n) => `${num(n)} ${n === 1 ? 'person is' : 'people are'} waiting for a reply`;
-  draw('em-wait-say', ['groups'], (e) => { const w = unread(), n = w ? +w.n : 0; document.getElementById('em-wait').hidden = !n; e.textContent = wrote(n); const b = document.getElementById('t-email-n'); b.hidden = !n; b.textContent = num(n); b.setAttribute('aria-label', wrote(n)); });
+  draw('em-wait-say', ['groups'], (e) => { e.textContent = wrote(+(unread() || {n: 0}).n); });
+  // Claude's page never draws a hidden part, so a hidden card can't show itself: this always-visible spot in the Email tab shows both the card and the count
+  names.push('em-n'); dash.draw('em-n', (e) => { const w = rows('groups') && unread(), n = w ? +w.n : 0; document.getElementById('em-wait').hidden = !n; if (!n) return e.replaceChildren(); const c = el('span', num(n), 'cnt'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', wrote(n)); e.replaceChildren(c); });
   draw('em-wait-line', ['groups'], (e) => { const w = unread(), o = rows('groups').find((r) => r.kind === 'wait' && r.name === 'oldest'); if (w && o) e.textContent = `They wrote to hello@ and we found no reply. The oldest is from ${nice(o.to)}. Last checked ${nice(w.to)}.`; });
 
   // ---------- search and AI ----------
@@ -287,7 +289,7 @@
       put(num(a.p), 'strong'); put(money(a.pc), 'strong'); put(num(a.f)); put(money(a.c)); put('£' + num(a.s), 'dim');
     }
   });
-  draw('ad-more', ADS, (e) => { const n = adList().list.filter((x) => x.s >= 5).length - 8; e.hidden = n < 1; e.replaceChildren(btn(S.adAll ? 'Show fewer ads' : `Show ${n} more ads`, 'adAll', S.adAll ? '' : 'y', null, 'txt')); });
+  draw('ad-more', ADS, (e) => { const n = adList().list.filter((x) => x.s >= 5).length - 8; if (n < 1) return e.replaceChildren(); e.replaceChildren(btn(S.adAll ? 'Show fewer ads' : `Show ${n} more ads`, 'adAll', S.adAll ? '' : 'y', null, 'txt')); });
   const tableRows = (tb, list) => { tb.replaceChildren(); for (const r of list) { const tr = tb.insertRow(); r.forEach((v, i) => { const d = tr.insertCell(); d.textContent = v; d.className = i ? 'num' : 'strong'; }); } };
   const versus = (d, p, few) => { const n = Math.abs(p); d.className = 'num chg ' + (few || n < 10 ? 'flat' : p < 0 ? 'good' : n > 25 ? 'bad' : 'warn'); d.append(el('span', few ? 'Too few to say' : n < 10 ? 'About average' : `${n}% ${p < 0 ? 'cheaper' : 'dearer'}`, 'pill')); };
   draw('hours', ['hourly', 'leads'], (tb) => {
