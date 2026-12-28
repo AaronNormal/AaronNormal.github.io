@@ -531,4 +531,22 @@ body.pale.woods .open.open p{font-weight:400;letter-spacing:0}
 @media(min-width:761px){.bandw{--h:clamp(300px,min(60svh,44vw),700px)}.bn{top:calc(var(--t) + 86px + var(--h)/2)}.band-pin h2{font-size:clamp(34px,3.2vw,50px);line-height:52px;padding-bottom:28px}}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){.bandw{padding-top:0;margin-top:88px;height:calc(var(--h) + 121px + 2900px)}.band-pin{position:sticky;top:calc(50svh + 36px - (var(--h) + 121px)/2)}.bandw .band{position:static}}}
 @media(max-width:760px){.bandw{padding-top:64px}.band-pin h2{padding-bottom:28px}.band figcaption{font-size:16px}}
-@media(min-width:1101px){.top nav:first-of-type{display:none}.top nav:last-of-type a:not(:last-child){display:none}.top .burger{display:flex;position:static;grid-column:1;grid-row:1;justify-self:start;min-width:0;min-height:44px;padding:0;gap:14px;font-size:16px;font-weight:500;letter-spacing:.01em;background:none;border:0;cursor:pointer;align-items:center;justify-content:flex-start}.top .burger::before{width:22px;height:8px;flex:none}.top .burger::after{content:'Menu';font-size:16px}}
+/* header, all sizes: Menu, logo, Brochure, lined up on the word Hearthwood */
+body{--lw:clamp(262px,20.5vw,340px);--gx:40px}
+body .top.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:start;padding:26px var(--gx) 0;height:auto}
+body .top.top .logo{width:var(--lw);margin:0;grid-column:2;grid-row:1}
+body .top.top nav:first-of-type,body .top.top nav:last-of-type a:not(:last-child){display:none}
+body .top.top nav:last-of-type{display:flex;grid-column:3;grid-row:1;justify-self:end}
+body .top.top .burger,body .top.top nav:last-of-type a:last-child{display:flex;align-items:center;height:48px;min-height:0;min-width:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font-size:16px;font-weight:500;line-height:1;white-space:nowrap;margin-top:calc(var(--lw)*.0415 - 24px)}
+body .top.top nav:last-of-type a:last-child:hover{background:none;color:inherit;text-decoration:underline;text-underline-offset:7px}
+body .top.top .burger,body .bar.bar .burger{position:static;grid-column:1;grid-row:1;justify-self:start;gap:12px;cursor:pointer}
+body .top.top .burger::before,body .bar.bar .burger::before{content:"";flex:none;width:22px;height:13.5px;border:0;background:linear-gradient(currentColor,currentColor) 0 0/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 6px/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 12px/100% 1.5px no-repeat}
+body .top.top .burger::after,body .bar.bar .burger::after{content:"Menu"}
+body .bar.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 var(--gx)}
+body .bar.bar nav{display:none}body .bar.bar .logo{grid-column:2;grid-row:1}body .bar.bar .btn{grid-column:3;grid-row:1;justify-self:end}
+body .bar.bar .burger{display:flex;align-items:center;height:48px;min-height:0;min-width:0;padding:0;font-size:16px;font-weight:500;line-height:1}
+body .menu .x{right:auto;left:calc(var(--gx) - 13px)}
+@media(min-width:761px) and (max-width:1100px){body{--lw:270px}}
+@media(max-width:760px){body{--lw:min(162px,41.5vw);--gx:20px}body .top.top{padding-top:22px}body .top.top .burger,body .bar.bar .burger{gap:9px}body .bar.bar .logo{width:162px}body .bar.bar .btn{display:none}body.pale.woods .open.open picture::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:120px;background:linear-gradient(rgba(70,101,134,.95),rgba(70,101,134,.88) 34%,rgba(70,101,134,.5) 62%,rgba(70,101,134,0))}}
+@media(max-width:350px){body{--lw:120px}body .top.top .burger::before{display:none}}
+@media(min-width:761px) and (max-width:920px){body .bar.bar .logo{width:168px}body .bar.bar .btn{padding:0 16px;font-size:15px}}
