@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228v">
+<link rel="stylesheet" href="board.css?v=1228w">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -56,7 +56,7 @@
 
   <div role="tabpanel" id="tab-overview" aria-labelledby="t-overview" class="panel">
     <section id="totals" class="open"><h2 class="say" data-draw="verdict" data-source="leads efficiency">—</h2><p class="mut">The goal is the most perfect families, for the least money each.</p><div class="why" data-draw="verdict-why" data-source="leads efficiency visitors"></div></section>
-    <section id="numbers"><div class="tots" data-draw="totals" data-source="leads efficiency spend"></div>
+    <section id="numbers"><div class="tots" data-draw="totals" data-source="leads efficiency spend"></div><p class="mut" data-draw="newer" data-source="leads efficiency">—</p>
       <p class="key"><span><b class="pill good">Better</b></span><span><b class="pill bad">Worse</b></span><span><b class="pill warn">Looks worse</b> but could be chance</span><span>Plain grey is no real change</span></p></section>
     <section id="next"><h2>What to do next</h2><p class="mut">Each button opens Claude with the job written out. Claude shows you the plan first and waits for your yes.</p><ol class="acts" data-draw="n-do" data-source="cro"></ol>
       <details class="fold more"><summary>See more jobs</summary><ol class="acts" data-draw="n-do-more" data-source="cro"></ol></details></section>
@@ -86,7 +86,7 @@
   </div>
 
   <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="panel" hidden>
-    <section id="where"><h2>Where families live, and our seven possible sites</h2><p class="mut">The darker the blue, the more families live there. Each number is a site, and the black one is our first choice. Pick a site to see an hour and two hours around it.</p><div class="map"><div><div class="mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="key" data-draw="map-key"></p></div>
+    <section id="where"><div class="row"><h2 data-draw="map-title" data-source="leads outcodes sites efficiency">—</h2><div class="seg" role="group" aria-label="Families on the map" data-draw="map-switch"></div></div><p class="mut">Worked out from where each family lives and how far they said they would move. Darker areas have more families, and the black number is our first choice.</p><div class="map"><div><div class="mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="key" data-draw="map-key"></p></div>
       <div><details class="fold ph" open><summary>Compare the seven sites</summary><div class="scroll"><table class="sites" data-source="leads sites"><thead><tr><th>Site</th><th class="num">Live within an hour</th><th class="num">Live within two hours</th><th class="num">Would move that far</th></tr></thead><tbody data-draw="site-rows"></tbody></table></div><p class="mut" data-draw="map-note" data-source="leads"></p></details><p><a href="village.html">Open the village map</a>, one house per family.</p></div></div>
       <details class="fold"><summary>Planned estate charge for each home</summary><p class="mut">Early figures from the financial model, to test with families.</p><div class="scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
     <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p class="mut">A perfect family has a child at a private school, or a mix of private and state, and £900,000 or more to spend. <span data-draw="pf-line" data-source="leads">—</span></p>
@@ -133,14 +133,14 @@
     <li>Cost per family includes families who came for free, so it is lower than the cost straight from an ad.</li>
     <li>A change is marked better or worse only when it is at least 10% and too big to be chance, about nine times in ten.</li>
     <li>Quiz steps and visitor sources only cover people who accept cookies.</li>
-    <li>Families are live. Ad spend, visitors and social are copied once a day, last up to <span data-draw="foot-date" data-source="efficiency">—</span>. Claude writes the notes and actions each Monday.</li>
+    <li>Ad spend, visitors and social are copied once a day, last up to <span data-draw="foot-date" data-source="efficiency">—</span>. Family totals stop on the same day, so the costs are fair. Claude writes the notes and actions each Monday.</li>
   </ul></details></footer>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228v"></script>
+<script src="dash-shim.js?v=1228w"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228v"></script>
+<script src="page.js?v=1228w"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
