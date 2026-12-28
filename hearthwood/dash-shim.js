@@ -87,10 +87,12 @@
     window.HW_ALL = leads.map((l) => ({...l, quiz: l.quiz ? String(l.quiz) : '1'}));
     window.HW_SET_QUIZ = (q, quiet) => {
       window.HW_QUIZ = q;
-      const rows = q === 'all' ? window.HW_ALL : window.HW_ALL.filter((l) => l.quiz === q);
+      // the Families tab can also show only the chosen week; the other tabs always use everyone
+      const fam = window.HW_TAB === 'families', wk = fam && window.HW_FAM === 'week' ? new Set(window.HW_DAYS || []) : null;
+      const rows = window.HW_ALL.filter((l) => (!fam || q === 'all' || l.quiz === q) && (!wk || wk.has(String(l.joined).slice(0, 10))));
       raw.leads = {status: 'ok', data: rows, columns: rows[0] ? Object.keys(rows[0]) : Object.keys(window.HW_ALL[0] || {}), message: '', refreshing: false, truncated: false, meta: null};
       const n = {all: window.HW_ALL.length, '1': window.HW_ALL.filter((l) => l.quiz === '1').length, '2': window.HW_ALL.filter((l) => l.quiz === '2').length};
-      document.querySelectorAll('.hw-quiz button').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.q === q)); const c = b.querySelector('b'); if (c) c.textContent = n[b.dataset.q]; });
+      document.querySelectorAll('.hw-quiz button[data-q]').forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.q === q)); const c = b.querySelector('b'); if (c) c.textContent = n[b.dataset.q]; });
       if (!quiet) render();
     };
     window.HW_SET_QUIZ(window.HW_QUIZ || 'all', true);

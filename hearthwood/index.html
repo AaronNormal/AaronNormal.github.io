@@ -54,6 +54,27 @@
 .ig-d.blank{visibility:hidden}.ig-d.fut{background:transparent;opacity:.45}
 @media (max-width:520px){.ig-d .t{display:none}.ig-d b{font-size:13px}.ig-m{padding:12px}}
 </style>
+<style>.cro-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.cro-cols h3{margin:0 0 12px}.cro-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}.cro-cols li b{color:var(--hw-ink)}.cro-cols li p{margin:2px 0 0;font-size:14px}.cro-cols .cro-next{color:var(--hw-muted)}</style><style>
+.s-week{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:0;z-index:20;background:var(--hw-page);padding:10px 0;margin:-14px 0 -18px}
+.s-week button{width:42px;height:42px;border:1px solid var(--hw-line);background:var(--hw-card);border-radius:99px;font:inherit;font-size:22px;line-height:1;color:var(--hw-forest);cursor:pointer}.s-week button:disabled{opacity:.35;cursor:default}
+.s-week select{height:42px;border:1px solid var(--hw-line);background:var(--hw-card);border-radius:99px;font:inherit;font-weight:650;color:var(--hw-ink);padding:0 16px;cursor:pointer}.s-week span{margin-left:8px}
+.s-headrow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.s-left{justify-content:flex-start}
+.s-off{font-size:12.5px;color:var(--hw-muted);margin-left:8px}.hw .s-now small{font-weight:500}.s-now small.s-good{color:#1d5a3b}.s-now small.s-bad{color:var(--hw-red)}
+.s-top{gap:16px}.s-panel{display:flex;flex-direction:column;gap:36px}.s-panel[hidden]{display:none}
+.s-tabs{display:flex;gap:22px;border-bottom:1px solid var(--hw-line);overflow-x:auto;scrollbar-width:none}
+.s-tabs button{border:0;background:none;font:inherit;font-weight:600;color:var(--hw-muted);padding:10px 0 12px;cursor:pointer;white-space:nowrap;box-shadow:inset 0 0 0 transparent}
+.s-tabs button[aria-selected=true]{color:var(--hw-ink);box-shadow:inset 0 -2px 0 var(--hw-forest)}
+.s-tabs button:focus-visible{outline:2px solid var(--hw-forest);outline-offset:-2px;border-radius:4px}
+.s-name{font-weight:600;color:var(--hw-ink)}.s-table small{display:block;color:var(--hw-muted);font-size:12.5px}
+.hw td.s-now{font-weight:650;color:var(--hw-ink);font-size:16px}.hw td.s-was,.hw td.s-all{color:var(--hw-muted)}
+.s-chip{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.s-chip.good{background:var(--hw-forest-soft);color:#1d5a3b}.s-chip.bad{background:var(--hw-red-soft);color:var(--hw-red)}.s-chip.flat{background:var(--hw-grey-soft);color:#4a4e47}
+.hw details.s-fold{font-size:15px;color:var(--hw-text);border-top:1px solid var(--hw-line);padding-top:12px}.hw .s-fold summary{font-size:15px;padding:4px 0}.s-body{display:flex;flex-direction:column;gap:14px;padding-top:12px}.s-body ul{margin:0;padding-left:18px}
+@media (max-width:640px){.hw th.s-was,.hw td.s-was{display:none}.s-table th,.s-table td{padding:10px 10px}.s-tabs{gap:18px}.s-ads td:first-child{min-width:138px}}
+@media (max-width:640px){.s-ads{min-width:0}.s-ads th:nth-child(n+5),.s-ads td:nth-child(n+5),.s-ads th:nth-child(4),.s-ads td:nth-child(4){display:none}.s-week span{margin-left:0;flex-basis:100%}.s-ads td:first-child{min-width:0}}
+.cro-col{background:var(--hw-card);border:1px solid var(--hw-line);border-radius:14px;padding:18px 20px}
+@media (max-width:460px){.hw th.s-all,.hw td.s-all{display:none}}
+</style>
 </head>
 <body>
 <div class="gate" id="gate">
@@ -68,117 +89,34 @@
 <div id="dash-root" hidden>
 
 <div class="hw">
-  <header class="hw-sec" id="top">
-    <div class="hw-head">
-      <span class="hw-eyebrow">Hearthwood Village</span>
-      <h1>Founding families</h1>
+  <header class="hw-sec s-top">
+    <h1>Founding families</h1>
+    <div class="s-tabs" role="tablist" aria-label="Dashboard">
+      <button type="button" role="tab" id="t-overview" data-tab="overview" aria-controls="tab-overview">Overview</button><button type="button" role="tab" id="t-ads" data-tab="ads" aria-controls="tab-ads">Ads</button><button type="button" role="tab" id="t-website" data-tab="website" aria-controls="tab-website">Website</button><button type="button" role="tab" id="t-families" data-tab="families" aria-controls="tab-families">Families</button><button type="button" role="tab" id="t-social" data-tab="social" aria-controls="tab-social">Social</button>
     </div>
-    <div class="hw-quiz" role="group" aria-label="Which quiz">
-      <button type="button" data-q="all" aria-pressed="true">All <b>—</b></button><button type="button" data-q="1" aria-pressed="false">Quiz 1 <b>—</b></button><button type="button" data-q="2" aria-pressed="false">Quiz 2 <b>—</b></button>
-    </div>
-    <p class="hw-lead" data-draw="takeaway">—</p>
-    <p class="hw-updated">Families update live every time this page opens. Ad spend and visitors are refreshed each morning, last up to <span data-draw="through" data-source="spend" data-field="through" data-row="0">—</span>.</p>
-    <nav class="hw-jump" aria-label="Jump to">
-      <a href="#ads">Ads</a><a href="#map-section">Map and sites</a><a href="#answers-section">Answers</a><a href="#suggestions">Suggestions</a><a href="#estate">Estate charge</a><a href="#timeline-section">Each day</a><a href="#instagram">Social</a><a href="#conversion">Drop-off</a><a href="#regions-section">Areas</a><a href="#notes">Notes</a><a href="#village">Village map</a>
-    </nav>
   </header>
 
-  <section class="hw-sec" id="efficiency">
-    <div class="hw-head"><span class="hw-eyebrow">This week</span><h2>Cost per family is <span data-draw="eff-change" data-source="eff" data-field="change" data-row="0">—</span> the week before</h2></div>
-    <div class="hw-tiles">
-      <div class="hw-tile"><span class="hw-lbl">Cost per family</span><span class="hw-big" data-draw="eff-cost" data-source="eff" data-field="cost" data-row="0">—</span><span class="hw-sub">was <span data-draw="eff-cost-before" data-source="eff" data-field="cost_before" data-row="0">—</span></span></div>
-      <div class="hw-tile"><span class="hw-lbl">Families joined</span><span class="hw-big" data-draw="eff-families" data-source="eff" data-field="families" data-row="0">—</span><span class="hw-sub"><span data-draw="eff-families-change" data-source="eff" data-field="families_change" data-row="0">—</span>, was <span data-draw="eff-families-before" data-source="eff" data-field="families_before" data-row="0">—</span></span></div>
-      <div class="hw-tile"><span class="hw-lbl">Meta spend</span><span class="hw-big" data-draw="eff-spend" data-source="eff" data-field="spend" data-row="0">—</span><span class="hw-sub"><span data-draw="eff-spend-change" data-source="eff" data-field="spend_change" data-row="0">—</span>, was <span data-draw="eff-spend-before" data-source="eff" data-field="spend_before" data-row="0">—</span></span></div>
-    </div>
-    <p class="hw-muted"><span data-draw="eff-dates" data-source="eff" data-field="dates" data-row="0">—</span>, against <span data-draw="eff-dates-before" data-source="eff" data-field="dates_before" data-row="0">—</span>. Counts every family from both quizzes, free ones included.</p>
-  </section>
+  <div class="s-week" id="wk" role="group" aria-label="Week"><button type="button" id="wk-old" aria-label="Week before">‹</button><select id="wk-sel" aria-label="Choose a week"></select><button type="button" id="wk-new" aria-label="Week after">›</button><span class="hw-muted" id="wk-vs"></span></div>
 
-  <section class="hw-sec" id="cro">
-    <style>.cro-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.cro-cols h3{margin:0 0 12px}.cro-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}.cro-cols li b{color:var(--hw-ink)}.cro-cols li p{margin:2px 0 0;font-size:14px}.cro-cols .cro-next{color:var(--hw-muted)}</style>
-    <div class="hw-head"><span class="hw-eyebrow">Conversion</span><h2>How well visitors turn into families</h2></div>
-    <div class="hw-tablewrap">
-      <table data-source="conv" data-row-key="week">
-        <thead><tr><th data-field="week">Week</th><th class="num" data-field="visitors_join">Visitors who join</th><th class="num" data-field="opened">Open the quiz</th><th class="num" data-field="openers_join">Openers who join</th><th class="num" data-field="visitors">Visitors</th><th class="num" data-field="families">Families</th></tr></thead>
-        <tbody data-draw="conv-rows"></tbody>
-      </table>
-    </div>
-    <div class="cro-cols">
-      <div class="hw-card"><h3>Going well</h3><ul data-draw="cro-good" data-source="cro"></ul></div>
-      <div class="hw-card"><h3>Needs work</h3><ul data-draw="cro-work" data-source="cro"></ul></div>
-      <div class="hw-card"><h3>Small tests to try</h3><ul data-draw="cro-test" data-source="cro"></ul></div>
-    </div>
-    <p class="hw-muted">Notes written by Claude as a conversion rate expert, from the week to <span data-draw="cro-week" data-source="cro" data-field="week_to" data-row="0">—</span>. Tests are ideas, not running yet. Figures for a single quiz, page or ad only count visitors who accept cookies.</p>
-  </section>
+  <div role="tabpanel" id="tab-overview" aria-labelledby="t-overview" class="s-panel">
+    <section class="hw-sec"><h2 id="s-line"></h2>
+      <div class="hw-tablewrap"><table class="s-table"><thead><tr><th></th><th class="num">This week</th><th class="num">Change</th><th class="num s-was">Week before</th><th class="num s-all">Since launch</th></tr></thead><tbody id="s-score"></tbody></table></div>
+    </section>
+    <section class="hw-sec" id="s-do"><h2>What to do about it</h2><div class="cro-cols">
+      <div class="cro-col"><h3>Needs work</h3><ul class="cro-list" id="n-work"></ul></div><div class="cro-col"><h3>Small tests to try</h3><ul class="cro-list" id="n-test"></ul></div><div class="cro-col"><h3>Going well</h3><ul class="cro-list" id="n-good"></ul></div></div>
+      <p class="hw-muted">Written by Claude as a conversion rate expert. The tests are ideas and are not running.</p></section>
+    <section class="hw-sec"><div class="s-headrow"><h2>Over time</h2><div class="ig-seg" id="s-by" role="group" aria-label="Weeks or days"></div></div><div class="hw-trend-pick" id="s-pick" role="group" aria-label="Which figure"></div><div class="hw-card hw-chart" id="s-days"></div></section>
+  </div>
 
-  <section class="hw-sec" id="village">
-    <div class="hw-vh"><h2>Village map</h2><a href="village.html">Open full page</a></div>
-    <iframe id="village-frame" title="Village map: one house per founding family" loading="lazy"></iframe>
-  </section>
-
-  <section class="hw-sec" id="headline">
-    <div class="hw-tiles">
-      <div class="hw-tile">
-        <span class="hw-lbl">Founding families
-          <span class="hw-info"><button type="button" aria-label="What is a founding family?">i</button>
-            <span class="pop" role="tooltip">A founding family is a household that finished the Hearthwood quiz and left their details to join the founding families list. It's free and commits them to nothing. They hear first about the village and get priority when homes are released. Test sign-ups by the team are left out.</span></span>
-        </span>
-        <span class="hw-big" data-draw="k-families" data-source="kpi" data-field="families" data-row="0">—</span>
-        <span class="hw-sub"><span data-draw="k-last7" data-source="kpi" data-field="last7" data-row="0">—</span> in the last 7 days</span>
-      </div>
-      <div class="hw-tile">
-        <span class="hw-lbl">Spend to date
-          <span class="hw-info"><button type="button" aria-label="What spend to date includes">i</button>
-            <span class="pop" role="tooltip">Everything spent on ads since launch: Meta (read from Ads Manager each morning) plus the ChatGPT test ad, paused on 15 Nov.</span></span>
-        </span>
-        <span class="hw-big" data-draw="c-spend2" data-source="cost" data-field="spend_all" data-row="0">—</span>
-        <span class="hw-sub"><span data-draw="c-smeta" data-source="cost" data-field="spend_meta" data-row="0">—</span> Meta, <span data-draw="c-sother" data-source="cost" data-field="spend_other" data-row="0">—</span> ChatGPT, to <span data-draw="c-through" data-source="spend">—</span></span>
-      </div>
-      <div class="hw-tile">
-        <span class="hw-lbl">CAC
-          <span class="hw-info"><button type="button" aria-label="How CAC is worked out">i</button>
-            <span class="pop" role="tooltip">Cost to acquire a founding family: all ad spend to date divided by every founding family, including the ones from Instagram, direct visits and shared links. The line below counts only families who came from an ad.</span></span>
-        </span>
-        <span class="hw-big" data-draw="c-cac" data-source="cost" data-field="cac_all" data-row="0">—</span>
-        <span class="hw-sub"><span data-draw="c-cpl" data-source="cost" data-field="cpl_all" data-row="0">—</span> per family from ads</span>
-      </div>
-      <div class="hw-tile">
-        <span class="hw-lbl">Cost per family, Meta</span>
-        <span class="hw-big" data-draw="c-cplm" data-source="cost" data-field="cpl_meta" data-row="0">—</span>
-        <span class="hw-sub"><span data-draw="c-fm" data-source="cost" data-field="families_meta" data-row="0">—</span> families from <span data-draw="c-sm" data-source="cost" data-field="spend_meta" data-row="0">—</span></span>
-      </div>
-      <div class="hw-tile">
-        <span class="hw-lbl">Confirmed their email</span>
-        <span class="hw-big" data-draw="k-conf" data-source="kpi" data-field="confirmed_pct" data-row="0">—</span>
-        <span class="hw-sub"><span data-draw="k-confn" data-source="kpi" data-field="confirmed" data-row="0">—</span> families sent the brochure</span>
-      </div>
-      <div class="hw-tile">
-        <span class="hw-lbl">Hot leads</span>
-        <span class="hw-big" data-draw="k-hot" data-source="kpi" data-field="hot" data-row="0">—</span>
-        <span class="hw-sub"><span data-draw="k-warm" data-source="kpi" data-field="warm" data-row="0">—</span> warm, <span data-draw="k-cold" data-source="kpi" data-field="cold" data-row="0">—</span> cold</span>
-      </div>
-    </div>
-    <div class="hw-tiles">
-      <div class="hw-tile"><span class="hw-lbl">Children per family</span><span class="hw-mid" data-draw="k-kids" data-source="kpi" data-field="avg_children" data-row="0">—</span><span class="hw-sub">on average</span></div>
-      <div class="hw-tile"><span class="hw-lbl">Typical budget</span><span class="hw-mid" data-draw="k-budget" data-source="kpi" data-field="median_budget" data-row="0">—</span><span class="hw-sub"><span data-draw="k-big" data-source="kpi" data-field="over_700k_pct" data-row="0">—</span> could spend £700k or more</span></div>
-      <div class="hw-tile"><span class="hw-lbl">Own a home with £500k+ equity</span><span class="hw-mid" data-draw="k-equity" data-source="kpi" data-field="equity_pct" data-row="0">—</span><span class="hw-sub">of families who answered</span></div>
-      <div class="hw-tile"><span class="hw-lbl">Already pay for school</span><span class="hw-mid" data-draw="k-indep" data-source="kpi" data-field="indep_pct" data-row="0">—</span><span class="hw-sub">independent or a mix</span></div>
-    </div>
-  </section>
-
-  <section class="hw-sec" id="ads">
-    <div class="hw-head"><span class="hw-eyebrow">Ads</span><h2>What to do with each ad</h2></div>
-    <p class="hw-muted">Each ad is judged against the Meta average of <b data-draw="c-cplm2" data-source="cost" data-field="cpl_meta" data-row="0">—</b> per family. An ad needs at least 3 families before its cost is reliable. Meta splits the budget between ads in the same ad set itself, so some ads get almost no spend. A cheap early result on a low-spend ad can mean it deserves more budget, not that it's failing.</p>
-    <div class="hw-advice" data-draw="advice" data-source="adstats"></div>
-    <div class="hw-tablewrap">
-      <table data-source="adstats" data-row-key="ad">
-        <thead><tr><th data-field="verdict">Verdict</th><th data-field="ad_name">Ad</th><th data-field="campaign">Campaign</th><th class="num" data-field="spend">Spent</th><th class="num" data-field="families">Families</th><th class="num" data-field="cpl">Cost per family</th><th class="num" data-field="confirmed">Confirmed email</th></tr></thead>
-        <tbody data-draw="ad-rows"></tbody>
-      </table>
-    </div>
-    <p class="hw-muted">Free channels so far: <span data-draw="free">—</span>. Ads that are switched off with no spend aren't listed.</p>
-
-    <div class="hw-head" style="margin-top:18px"><h3>When Meta spends your money</h3></div>
-    <p class="hw-muted">Spend per hour across <span data-range="hourly">the whole campaign</span> (UK time), with the Meta families who joined in that hour. Hover over a bar for the numbers.</p>
+  <div role="tabpanel" id="tab-ads" aria-labelledby="t-ads" class="s-panel" hidden>
+    <section class="hw-sec"><h2>Which ads are working</h2><p id="a-line"></p>
+      <div id="a-tab" class="hw-tablewrap"><table class="s-table s-ads"><thead><tr><th>Ad</th><th></th><th class="num">Cost per family</th><th class="num">Families</th><th class="num">Spent</th><th class="num">Hot</th><th class="num">Cost per hot family</th></tr></thead><tbody id="a-on"></tbody></table></div>
+      <p class="hw-muted" id="a-barely"></p>
+      <p class="hw-muted">Good value means at least 10% cheaper than the week's average ad. Expensive means more than half as much again. An ad needs 5 families in the week to be judged.</p>
+    </section>
+    <section class="hw-sec"><h2>Since launch</h2>
+      <details class="s-fold"><summary>Every ad</summary><div class="s-body"><div class="hw-tablewrap"><table class="s-table"><thead><tr><th>Ad</th><th class="num">Cost per family</th><th class="num">Families</th><th class="num">Spent</th></tr></thead><tbody id="a-all"></tbody></table></div></div></details>
+      <details class="s-fold"><summary>Time of day</summary><div class="s-body"><p class="hw-muted">Spend per hour across <span data-range="hourly">the whole campaign</span> (UK time), with the Meta families who joined in that hour. Hover over a bar for the numbers.</p>
     <div class="hw-card hw-chart" id="hourly-chart" data-draw="hourly" data-source="byhour"></div>
     <div class="hw-tablewrap">
       <table data-source="hourblocks" data-row-key="block">
@@ -186,30 +124,45 @@
         <tbody data-draw="block-rows"></tbody>
       </table>
     </div>
-    <p class="hw-muted">Meta spends more in the early morning and late evening because that's when people scroll most, and it does bring families then. The one gap is midnight to 5am: <b data-draw="blk" data-block="Midnight to 5am" data-f="spend_txt" data-source="hourblocks" data-field="spend_txt" data-where="block=Midnight%20to%205am">—</b> spent and <b data-draw="blk" data-block="Midnight to 5am" data-f="families" data-source="hourblocks" data-field="families" data-where="block=Midnight%20to%205am">—</b> families. Daily budgets can't be switched off for set hours. A lifetime budget can, so that's the fix if the pattern holds. Over <span data-range="hourly">the whole campaign</span> that block has taken <b data-live="night-share">—</b> of all ad spend, so it is worth checking against the families it brings before switching to a lifetime budget.</p>
-
-    <div class="hw-head" style="margin-top:18px"><h3>Who's seeing the ads</h3></div>
-    <p class="hw-muted">Meta's split of spend by gender and age group, all campaigns, <span data-range="demo">since launch</span>. "Families (Meta count)" is what Meta could see: it only counts people who accept cookies, so it finds about two in three of the real families. Use it to compare groups, not as a total.</p>
+    </div></details>
+      <details class="s-fold"><summary>Age and gender</summary><div class="s-body"><p class="hw-muted">Who Meta shows the ads to, <span data-range="demo">since launch</span>. Meta only sees families who accept cookies, so use this to compare groups.</p>
     <div class="hw-demo">
       <div class="hw-tablewrap">
         <table data-source="demo_gender" data-row-key="group">
-          <thead><tr><th data-field="group">Gender</th><th data-field="spend_share">Share of spend</th><th class="num" data-field="spend">Spent</th><th class="num" data-field="leads">Families (Meta count)</th><th class="num" data-field="cpl">Cost per family</th></tr></thead>
+          <thead><tr><th data-field="group">Gender</th><th data-field="spend_share">Share of spend</th><th class="num" data-field="spend">Spent</th><th class="num" data-field="leads">Families Meta saw</th><th class="num" data-field="cpl">Against average</th></tr></thead>
           <tbody data-draw="demo-gender"></tbody>
         </table>
       </div>
       <div class="hw-tablewrap">
         <table data-source="demo_age" data-row-key="group">
-          <thead><tr><th data-field="group">Age</th><th data-field="spend_share">Share of spend</th><th class="num" data-field="spend">Spent</th><th class="num" data-field="leads">Families (Meta count)</th><th class="num" data-field="cpl">Cost per family</th></tr></thead>
+          <thead><tr><th data-field="group">Age</th><th data-field="spend_share">Share of spend</th><th class="num" data-field="spend">Spent</th><th class="num" data-field="leads">Families Meta saw</th><th class="num" data-field="cpl">Against average</th></tr></thead>
           <tbody data-draw="demo-age"></tbody>
         </table>
       </div>
     </div>
     <p class="hw-muted" data-draw="demo-note">—</p>
-  </section>
+  </div></details>
+    </section>
+  </div>
 
-  <section class="hw-sec" id="estate">
-    <div class="hw-head"><span class="hw-eyebrow">Price</span><h2>What the estate charge covers</h2></div>
-    <p class="hw-muted">Planned yearly charges from the financial model. These are placeholders to test with families, and the quiz answers are beside them.</p>
+  <div role="tabpanel" id="tab-website" aria-labelledby="t-website" class="s-panel" hidden>
+    <section class="hw-sec"><h2>The two quizzes</h2><div class="hw-tablewrap"><table class="s-table"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">Quiz 2</th></tr></thead><tbody id="w-quiz"></tbody></table></div></section>
+    <section class="hw-sec" id="conversion"><div class="s-headrow"><h2>Where people leave the quiz, since launch</h2><div class="ig-seg" role="group" aria-label="Which quiz" id="cv-q"></div></div><p id="cv-why"></p><div class="cv-fun" id="cv-fun"></div><p class="hw-muted" id="cv-note"></p></section>
+    <section class="hw-sec"><h2>Which visitors are most likely to join, since launch</h2><div class="hw-tablewrap"><table class="cv-t" id="cv-src"></table></div></section>
+  </div>
+
+  <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="s-panel" hidden>
+    <section class="hw-sec"><h2>Who they are</h2>
+      <div class="s-headrow s-left"><div class="hw-quiz" role="group" aria-label="Which families"><button type="button" data-fam="all">Everyone so far</button><button type="button" data-fam="week" id="f-week"></button></div>
+      <div class="hw-quiz" role="group" aria-label="Which quiz"><button type="button" data-q="all" aria-pressed="true">Both quizzes</button><button type="button" data-q="1" aria-pressed="false">Quiz 1</button><button type="button" data-q="2" aria-pressed="false">Quiz 2</button></div></div>
+      <div class="hw-tiles">
+      <div class="hw-tile"><span class="hw-lbl">Children per family</span><span class="hw-mid" data-draw="k-kids" data-source="kpi" data-field="avg_children" data-row="0">—</span><span class="hw-sub">on average</span></div>
+      <div class="hw-tile"><span class="hw-lbl">Typical budget</span><span class="hw-mid" data-draw="k-budget" data-source="kpi" data-field="median_budget" data-row="0">—</span><span class="hw-sub"><span data-draw="k-big" data-source="kpi" data-field="over_700k_pct" data-row="0">—</span> could spend £700k or more</span></div>
+      <div class="hw-tile"><span class="hw-lbl">Own a home with £500k+ equity</span><span class="hw-mid" data-draw="k-equity" data-source="kpi" data-field="equity_pct" data-row="0">—</span><span class="hw-sub">of families who answered</span></div>
+      <div class="hw-tile"><span class="hw-lbl">Already pay for school</span><span class="hw-mid" data-draw="k-indep" data-source="kpi" data-field="indep_pct" data-row="0">—</span><span class="hw-sub">independent or a mix</span></div>
+    </div>
+  <p><a href="village.html">Open the village map</a>, one house per family.</p></section>
+    <section class="hw-sec"><h2>What they told us</h2><div class="hw-qgrid" data-draw="questions"></div><details class="s-fold"><summary>Planned estate charge</summary><div class="s-body"><p class="hw-muted">Planned yearly charges from the financial model. These are placeholders to test with families, and the quiz answers are beside them.</p>
     <div class="hw-tablewrap">
       <table data-source="estate" data-row-key="home">
         <thead><tr><th data-field="home">Home</th><th class="num" data-field="homes">Homes</th><th class="num" data-field="estate_fee">Estate &amp; amenity fee</th><th class="num" data-field="club">Residents' club</th><th class="num" data-field="heat">Heat network</th><th class="num" data-field="total">Total a year</th><th class="num" data-field="per_month">Per month</th></tr></thead>
@@ -229,11 +182,8 @@
         <li><b>Not included:</b> the energy you use (billed at local rates, generally cheaper because most is made on the estate), council tax, school fees, and extras such as private lessons and food.</li>
       </ul>
     </div>
-  </section>
-
-  <section class="hw-sec" id="map-section">
-    <div class="hw-head"><span class="hw-eyebrow">Location</span><h2>Where families live, and the 7 possible sites</h2></div>
-    <p class="hw-muted">Hover over a site to see where it is, and click it to zoom in. Site 1 (Shottle), the one we're focusing on, is in red. The dashed rings show about an hour's drive (45 miles) and about two hours (90 miles). Green dots are families. Postcodes were only asked from 14 Nov, so <span data-draw="m-mapped" data-source="kpi" data-field="with_postcode" data-row="0">—</span> of <span data-draw="m-total" data-source="kpi" data-field="families" data-row="0">—</span> families are on the map.</p>
+  </div></details></section>
+    <section class="hw-sec" id="map-section"><h2>Where they live, and the 7 possible sites</h2><p class="hw-muted">Hover over a site to see where it is, and click it to zoom in. Site 1 (Shottle), the one we're focusing on, is in red. The dashed rings show about an hour's drive (45 miles) and about two hours (90 miles). Green dots are families. Postcodes were only asked from 14 Nov, so <span data-draw="m-mapped" data-source="kpi" data-field="with_postcode" data-row="0">—</span> of <span data-draw="m-total" data-source="kpi" data-field="families" data-row="0">—</span> families are on the map.</p>
     <div class="hw-mapgrid">
       <div class="hw-map" id="uk-map" data-draw="map" data-source="places sites reach"></div>
       <div class="hw-sec" style="gap:12px">
@@ -248,183 +198,34 @@
       </table>
     </div>
     <p class="hw-muted">"Would move this far" uses each family's own answer: up to an hour counts 45 miles, up to two hours 90 miles, and anywhere in England counts every site. Straight-line miles, so a rough guide.</p>
-  </section>
-
-  <section class="hw-sec" id="answers-section">
-    <div class="hw-head"><span class="hw-eyebrow">The quiz</span><h2>What families answered</h2></div>
-    <p class="hw-muted">Answers run from most to least picked, except where they have a natural order, like budget bands. Percentages are of families who answered. Where they could pick several, the numbers add up to more than 100%.</p>
-    <div class="hw-qgrid" data-draw="questions" data-source="answers"></div>
-  </section>
-
-
-  <section class="hw-sec" id="quiz-split">
-    <div class="hw-head"><span class="hw-eyebrow">Quiz 1 vs Quiz 2</span><h2>How each quiz is doing</h2></div>
-    <p class="hw-muted" id="qs-note">Live. Families come from the database (test sign-ups left out). Spend comes from Ads Manager: Quiz 2 gets the Quiz 2 and Big houses ads, Quiz 1 gets every other ad. Visitor and step numbers come from PostHog, which only sees people who accepted cookies, so they run low.</p>
-    <div class="hw-tiles" id="qs-tiles"></div>
-    <div class="hw-card" style="overflow-x:auto">
-      <h3>The path (PostHog, people)</h3>
-      <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums">
-        <thead><tr style="text-align:left;color:var(--hw-muted)"><th style="padding:6px 8px 6px 0">Step</th><th style="padding:6px 8px">Quiz 1 (homepage)</th><th style="padding:6px 8px">Quiz 2 (/v2)</th></tr></thead>
-        <tbody id="qs-path"></tbody>
+  <details class="s-fold"><summary>Families by area</summary><div class="s-body"><div class="hw-tablewrap">
+      <table data-source="areas" data-row-key="area">
+        <thead><tr><th data-field="area">Area</th><th data-field="districts">Postcode districts</th><th class="num" data-field="n">Families</th></tr></thead>
+        <tbody data-draw="area-rows"></tbody>
       </table>
     </div>
-    <div class="hw-card" style="overflow-x:auto">
-      <h3>Families a day, last 14 days</h3>
-      <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:10px;font-variant-numeric:tabular-nums" id="qs-days"></table>
-    </div>
-    <div class="hw-card">
-      <h3>What the numbers say</h3>
-      <ol style="margin:10px 0 0;padding-left:20px;display:grid;gap:10px;max-width:90ch" id="qs-why"></ol>
-    </div>
-  </section>
+  </div></details></section>
+  </div>
 
-  <section class="hw-sec" id="suggestions">
-    <div class="hw-head"><span class="hw-eyebrow">Next steps</span><h2>What the data suggests</h2></div>
-    <p class="hw-muted">First written on 16 Nov 2026 from 53 families. The percentages are live, from all <b data-live="families">—</b> families now. Each idea has a line on what has happened since (checked 8 Dec 2026). Idea 5 is worked out live from the spend and visitor files.</p>
-
-    <div class="hw-idea">
-      <div class="hw-idea-head"><span class="hw-num">1</span><div><h3>Refresh the main carousel around time and freedom</h3><p class="hw-muted">These are the two things almost every family picked. Each slide below shows a headline, what to photograph, and the answer behind it.<span style="display:block;margin-top:6px;color:var(--hw-ink)"><b>Since 16 Nov:</b> the Reel ad ("Live where after school looks like this") and the two Christmas ads carry this theme and are running now. The cards below are still unused ideas.</span></p></div></div>
-      <div class="hw-carousel"><figure class="hw-slide">
-          <div class="hw-frame"><span class="lbl">Cover</span><span class="hl">Car-free streets. More time together.</span></div>
-          <figcaption><span class="show">Show: children cycling down a quiet lane, parents walking behind</span><span class="hw-stat"><b data-draw="ans" data-q="childhood" data-a="More time together as a family" data-source="answers" data-field="pct" data-where="q=childhood&amp;answer=More%20time%20together%20as%20a%20family">—</b> want more time together</span></figcaption>
-        </figure><figure class="hw-slide">
-          <div class="hw-frame"><span class="lbl">Slide 2</span><span class="hl">Walk them to school. No traffic.</span></div>
-          <figcaption><span class="show">Show: a parent and child walking hand in hand to the school gate</span><span class="hw-stat"><b data-draw="ans" data-q="childhood" data-a="A great education, a walk away" data-source="answers" data-field="pct" data-where="q=childhood&amp;answer=A%20great%20education%2C%20a%20walk%20away">—</b> want school a walk away</span></figcaption>
-        </figure><figure class="hw-slide">
-          <div class="hw-frame"><span class="lbl">Slide 3</span><span class="hl">Swimming after school, five minutes away.</span></div>
-          <figcaption><span class="show">Show: children jumping into the indoor pool</span><span class="hw-stat"><b data-draw="ans" data-q="kids_love" data-a="Go swimming" data-source="answers" data-field="pct" data-where="q=kids_love&amp;answer=Go%20swimming">—</b> say their children would love swimming</span></figcaption>
-        </figure><figure class="hw-slide">
-          <div class="hw-frame"><span class="lbl">Slide 4</span><span class="hl">Dens in the woods. Home for tea.</span></div>
-          <figcaption><span class="show">Show: two children building a den between trees</span><span class="hw-stat"><b data-draw="ans" data-q="kids_love" data-a="Build dens in the woods" data-source="answers" data-field="pct" data-where="q=kids_love&amp;answer=Build%20dens%20in%20the%20woods">—</b> picked dens in the woods</span></figcaption>
-        </figure><figure class="hw-slide">
-          <div class="hw-frame end"><span class="lbl">End</span><span class="hl">Could you live here? Register your interest.</span></div>
-          <figcaption><span class="show">Show: the village green at golden hour</span><span class="hw-stat ghost">Call to action</span></figcaption>
-        </figure></div>
-    </div>
-
-    <div class="hw-idea">
-      <div class="hw-idea-head"><span class="hw-num">2</span><div><h3>Make the school carousel next</h3><p class="hw-muted">School is the gap in the launch set, and it's one of the top answers.<span style="display:block;margin-top:6px;color:var(--hw-ink)"><b>Since 16 Nov:</b> still not made. The /school page that would back it up is built on a branch but not live yet.</span></p></div></div>
-      <div class="hw-carousel"><figure class="hw-slide">
-          <div class="hw-frame"><span class="lbl">Cover</span><span class="hl">A school at the end of the lane.</span></div>
-          <figcaption><span class="show">Show: a child with a backpack walking up a tree-lined lane</span><span class="hw-stat"><b data-draw="ans" data-q="priorities" data-a="Independent school" data-source="answers" data-field="pct" data-where="q=priorities&amp;answer=Independent%20school">—</b> say an independent school matters most</span></figcaption>
-        </figure><figure class="hw-slide">
-          <div class="hw-frame"><span class="lbl">Slide 2</span><span class="hl">No school run.</span></div>
-          <figcaption><span class="show">Show: children cycling to school together, no cars in sight</span><span class="hw-stat"><b data-draw="ans" data-q="childhood" data-a="Safe to roam free, with no cars" data-source="answers" data-field="pct" data-where="q=childhood&amp;answer=Safe%20to%20roam%20free%2C%20with%20no%20cars">—</b> want them safe to roam</span></figcaption>
-        </figure><figure class="hw-slide">
-          <div class="hw-frame"><span class="lbl">Slide 3</span><span class="hl">Lessons, then clubs, sport and adventure.</span></div>
-          <figcaption><span class="show">Show: after-school football on the playing field</span><span class="hw-stat"><b data-draw="ans" data-q="childhood" data-a="Sport, clubs and adventure" data-source="answers" data-field="pct" data-where="q=childhood&amp;answer=Sport%2C%20clubs%20and%20adventure">—</b> want sport, clubs and adventure</span></figcaption>
-        </figure><figure class="hw-slide">
-          <div class="hw-frame"><span class="lbl">Slide 4</span><span class="hl">A lodge in the woods for the grandparents.</span></div>
-          <figcaption><span class="show">Show: grandparents arriving at a woodland lodge, children running to meet them</span><span class="hw-stat"><b data-draw="ans" data-q="rooms" data-a="A guest room for grandparents" data-source="answers" data-field="pct" data-where="q=rooms&amp;answer=A%20guest%20room%20for%20grandparents">—</b> want room for grandparents</span></figcaption>
-        </figure><figure class="hw-slide">
-          <div class="hw-frame end"><span class="lbl">End</span><span class="hl">Could you live here? Register your interest.</span></div>
-          <figcaption><span class="show">Show: the school building across the green</span><span class="hw-stat ghost">Call to action</span></figcaption>
-        </figure></div>
-    </div>
-
-    <div class="hw-idea">
-      <div class="hw-idea-head"><span class="hw-num">3</span><div><h3>Answer the biggest worries on the website</h3><p class="hw-muted">Each worry, the change to make, and example wording. The examples reuse what the site and FAQs already say. Lines in [brackets] need Eren.<span style="display:block;margin-top:6px;color:var(--hw-ink)"><b>Since 16 Nov:</b> "Where will it be?" is in the homepage FAQs, and the price line now says the charge is "for the club, grounds and security". The /how-it-works and /school pages are built on a branch, not live. The rules and resale answers still need Eren.</span></p></div></div>
-      <div class="hw-fixes"><div class="hw-fix">
-        <div class="hw-fix-stat"><span class="n"><b data-draw="ans" data-q="worry" data-a="The location" data-source="answers" data-field="pct" data-where="q=worry&amp;answer=The%20location">—</b></span><span class="w">worry about the location</span></div>
-        <div class="hw-fix-body"><h4>Move "Where will it be?" up, right under the first screen</h4>
-          <div class="hw-snippet"><span class="tag">Example</span><b>Where will it be?</b><p>In the English countryside, within easy reach of major cities by train. We're choosing between several sites, and your postcode helps us decide. Founding families hear first.</p></div></div>
-      </div><div class="hw-fix">
-        <div class="hw-fix-stat"><span class="n"><b data-draw="ans" data-q="worry" data-a="The price and the charge" data-source="answers" data-field="pct" data-where="q=worry&amp;answer=The%20price%20and%20the%20charge">—</b></span><span class="w">worry about the price and the charge</span></div>
-        <div class="hw-fix-body"><h4>Put what the charge covers right next to the price</h4>
-          <div class="hw-snippet"><span class="tag">Example</span><b>Homes from £700k to £1.5m, plus an estate charge that covers:</b><p>The residents' club · parkland and play areas · estate care and security · upkeep of gardens, paths and shared spaces.</p></div></div>
-      </div><div class="hw-fix">
-        <div class="hw-fix-stat"><span class="n"><b data-draw="ans" data-q="worry" data-a="Schools and the move" data-source="answers" data-field="pct" data-where="q=worry&amp;answer=Schools%20and%20the%20move">—</b></span><span class="w">worry about schools and the move</span></div>
-        <div class="hw-fix-body"><h4>Add a short school places answer to the school section</h4>
-          <div class="hw-snippet"><span class="tag">Example</span><b>How do school places work?</b><p>Resident families get priority for places at Hearthwood School. [Eren to add how a mid-year move would work.]</p></div></div>
-      </div><div class="hw-fix">
-        <div class="hw-fix-stat"><span class="n"><b data-draw="ans" data-q="worry" data-a="Rules about how we live" data-source="answers" data-field="pct" data-where="q=worry&amp;answer=Rules%20about%20how%20we%20live">—</b></span><span class="w">worry about rules (and <b data-draw="ans" data-q="worry" data-a="Resale value later" data-source="answers" data-field="pct" data-where="q=worry&amp;answer=Resale%20value%20later">—</b> about resale)</span></div>
-        <div class="hw-fix-body"><h4>Add two FAQs: village rules and selling later</h4>
-          <div class="hw-snippet"><span class="tag">Example</span><b>Are there lots of rules? / Can we sell our home later?</b><p>[Eren to write both answers. Keep them short and plain.]</p></div></div>
-      </div></div>
-    </div>
-
-    <div class="hw-idea">
-      <div class="hw-idea-head"><span class="hw-num">4</span><div><h3>For the plan</h3><p class="hw-muted">Points to share with Eren.<span style="display:block;margin-top:6px;color:var(--hw-ink)"><b>Since 16 Nov:</b> the numbers below are live; the points still stand.</span></p></div></div>
-      <div class="hw-tiles">
-        <div class="hw-tile"><span class="hw-big"><b data-draw="ans" data-q="budget" data-a="£700,000 to £900,000" data-source="answers" data-field="pct" data-where="q=budget&amp;answer=%C2%A3700%2C000%20to%20%C2%A3900%2C000">—</b></span><span class="hw-sub">chose £700k to £900k, and <b data-draw="ans" data-q="budget" data-a="£900,000 to £1.2 million" data-source="answers" data-field="pct" data-where="q=budget&amp;answer=%C2%A3900%2C000%20to%20%C2%A31.2%20million">—</b> £900k to £1.2m. That fits the £700k to £1.5m the site shows.</span></div>
-        <div class="hw-tile"><span class="hw-big"><b data-draw="ans" data-q="rooms" data-a="A guest room for grandparents" data-source="answers" data-field="pct" data-where="q=rooms&amp;answer=A%20guest%20room%20for%20grandparents">—</b></span><span class="hw-sub">want a guest room for grandparents in the home. The site offers a lodge in the woods instead. Worth checking which they mean.</span></div>
-        <div class="hw-tile"><span class="hw-big"><b data-draw="ans" data-q="rooms" data-a="A home office" data-source="answers" data-field="pct" data-where="q=rooms&amp;answer=A%20home%20office">—</b></span><span class="hw-sub">want a home office, and <b data-draw="ans" data-q="rooms" data-a="A playroom or snug" data-source="answers" data-field="pct" data-where="q=rooms&amp;answer=A%20playroom%20or%20snug">—</b> a playroom or snug.</span></div>
-        <div class="hw-tile"><span class="hw-big"><b data-draw="ans" data-q="move_far" data-a="Up to an hour away" data-source="answers" data-field="pct" data-where="q=move_far&amp;answer=Up%20to%20an%20hour%20away">—</b></span><span class="hw-sub">would only move up to an hour away, so the site choice decides who joins. See the map.</span></div>
-      </div>
-    </div>
-    <div class="hw-idea" id="idea-live">
-      <div class="hw-idea-head"><span class="hw-num">5</span><div><h3>Put the money where families come cheapest</h3><p class="hw-muted">Worked out live from Meta spend, the families in the database and PostHog visitors. Ads need at least 3 families to be judged.</p></div></div>
-      <div class="hw-tiles" id="idea5-tiles"></div>
-    </div>
-  </section>
-
-  <section class="hw-sec" id="timeline-section">
-    <div class="hw-head"><span class="hw-eyebrow">Momentum</span><h2>Families joining each day</h2></div>
-    <div class="hw-card hw-chart" id="daily-chart" data-draw="daily" data-source="daily"></div>
-    <p>On the days with full tracking, <b data-draw="f-vis" data-source="funnel" data-field="visitors" data-row="0">—</b> people visited, <b data-draw="f-open" data-source="funnel" data-field="opened" data-row="0">—</b> opened the quiz (<b data-draw="f-openpct" data-source="funnel" data-field="open_pct" data-row="0">—</b>) and <b data-draw="f-join" data-source="funnel" data-field="joined" data-row="0">—</b> joined (<b data-draw="f-joinpct" data-source="funnel" data-field="join_pct" data-row="0">—</b> of those who opened it).</p>
-    <p class="hw-muted"><span data-draw="k-ms" data-source="kpi" data-field="ms_confirm_pct" data-row="0">—</span> of families with Hotmail, Outlook or Live addresses confirmed their email, against <span data-draw="k-nonms" data-source="kpi" data-field="other_confirm_pct" data-row="0">—</span> for everyone else. The confirmation email most likely lands in their Junk folder.</p>
-    <div class="hw-head" style="margin-top:18px"><h2>Every figure, day by day</h2></div>
-    <div class="hw-trend-pick" role="group" aria-label="Which figure to chart" data-draw="trend-pick" data-source="trend"></div>
-    <div class="hw-card hw-chart" data-draw="trend" data-source="trend"></div>
-    <div class="hw-tablewrap">
-      <table data-source="trend" data-row-key="day">
-        <thead><tr><th data-field="day">Day</th><th class="num" data-field="visitors">Visitors</th><th class="num" data-field="opened">Opened quiz</th><th class="num" data-field="open_pct">Open rate</th><th class="num" data-field="families">Families</th><th class="num" data-field="join_pct">Join rate</th><th class="num" data-field="confirm_pct">Confirmed</th></tr></thead>
-        <tbody data-draw="trend-rows"></tbody>
-      </table>
-    </div>
-    <p class="hw-muted">▲ up or ▼ down on the day before. Visitors and quiz opens come from the 9am Slack digest for the whole site; families and confirmations are live and follow the quiz switch at the top. Open rate = opened ÷ visitors, join rate = families ÷ opened, confirmed = families who confirmed their email.</p>
-  </section>
-
-  <section class="hw-sec" id="instagram">
-    <div class="hw-head"><span class="hw-eyebrow">Social</span><h2>Instagram and Facebook, day by day</h2></div>
+  <div role="tabpanel" id="tab-social" aria-labelledby="t-social" class="s-panel" hidden><section class="hw-sec" id="instagram">
+    <div class="hw-head"><h2>Instagram and Facebook</h2><p class="hw-muted" id="ig-dates"></p></div>
     <div class="hw-tiles" id="ig-tiles"></div>
     <div class="ig-why" id="ig-why"></div>
     <div class="ig-bar"><div class="ig-seg" role="group" aria-label="Which account" id="ig-pf"></div><div class="ig-seg" role="group" aria-label="What to show" id="ig-ms"></div></div>
     <div class="ig-cal" id="ig-cal"></div>
     <div class="hw-tablewrap"><table id="ig-fun"></table></div>
     <p class="hw-muted" id="ig-foot"></p>
-  </section>
-  <section class="hw-sec" id="conversion">
-    <div class="hw-head"><span class="hw-eyebrow">Website</span><h2>Where people drop off</h2></div>
-    <p class="hw-muted" id="cv-note"></p>
-    <div class="cv-why" id="cv-why"></div>
-    <div class="ig-bar"><div class="ig-seg" role="group" aria-label="Which quiz" id="cv-q"></div></div>
-    <div class="cv-fun" id="cv-fun"></div>
-    <div class="hw-head" style="margin-top:8px"><h2>Which sources bring families</h2></div>
-    <div class="hw-tablewrap"><table class="cv-t" id="cv-src"></table></div>
-    <div class="hw-head" style="margin-top:8px"><h2>Week by week</h2></div>
-    <div class="hw-tablewrap"><table class="cv-t" id="cv-wk"></table></div>
-  </section>
-  <section class="hw-sec" id="regions-section">
-    <div class="hw-head"><span class="hw-eyebrow">Areas</span><h2>Where the most families live</h2></div>
-    <div class="hw-tablewrap">
-      <table data-source="areas" data-row-key="area">
-        <thead><tr><th data-field="area">Area</th><th data-field="districts">Postcode districts</th><th class="num" data-field="n">Families</th></tr></thead>
-        <tbody data-draw="area-rows"></tbody>
-      </table>
-    </div>
-  </section>
+  </section></div>
 
-  <details class="hw-sec" id="notes">
-    <summary>What's counted and what's left out</summary>
-    <ul>
-      <li>The site only saves people once they finish the quiz, so families who stopped partway aren't counted.</li>
-      <li>Test sign-ups are left out: every one marked as a test, plus 6 of Aaron's and the team's that weren't marked.</li>
-      <li>Names, emails and phone numbers never reach this page. Locations are postcode districts only (like RH12).</li>
-      <li>Cost per family uses spend and families up to the same day, so families who joined today count from tomorrow.</li>
-      <li>Visitor numbers are the Plausible figures from the 9am Slack digest.</li>
-      <li>Sites 1, 2, 5 and 6 sit by the named place. Sites 3, 4 and 7 have no spot chosen yet, so their pins sit in the middle of the area.</li>
-    </ul>
-  </details>
+  <footer class="hw-sec"><details class="s-fold"><summary>How this is counted</summary><div class="s-body"><ul><li><b>A family</b> is someone who finished either quiz and left their details. Unfinished quizzes and the team’s own tests are left out.</li><li><b>Families</b> are live. Ad spend and visitors are copied once a day, last up to <span id="foot-date">—</span>.</li><li><b>Cost per family</b> is all ad spend divided by every family. The Ads page shows the cost of families who came straight from an ad.</li><li><b>Visitors</b> come from Plausible, which counts everyone. The quiz steps come from PostHog, which only counts people who accept cookies.</li><li>Names, emails and phone numbers are never on this page.</li></ul></div></details></footer>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1206i"></script>
+<script src="dash-shim.js?v=1228b"></script>
 <script src="uk.js"></script>
-<script src="app.js?v=1127a"></script>
-<script src="eff.js?v=1228a"></script>
+<script src="app.js?v=1228b"></script>
 <script src="conv.js?v=1228a"></script>
-<script src="cro.js?v=1228a"></script>
+<script src="simple.js?v=1228b"></script>
 <script>
 window.HW_CV = () => {
   const csv = (window.HW_FILES || {}).conversion, sec = document.getElementById('conversion');
@@ -432,38 +233,24 @@ window.HW_CV = () => {
   const R = csv.trim().split('\n').slice(1).map((l) => { const c = l.split(','); return {kind: c[0], q: c[1], key: c[2], label: c[3], n: [c[4], c[5], c[6], c[7]].map((v) => (v === '' ? null : +v)), from: c[8], to: c[9]}; });
   const pc = (a, b) => (b ? Math.round(a / b * 100) : 0), nice = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
   const r0 = R[0];
-  document.getElementById('cv-note').textContent = `From PostHog, ${nice(r0.from)} to ${nice(r0.to)}. PostHog only counts visitors who accept cookies, so the totals are lower than the real ones (lead counts come from Slack). The percentages between steps are what to read.`;
+  document.getElementById('cv-note').textContent = `${nice(r0.from)} to ${nice(r0.to)}, people who accept cookies. Each bar is the share of openers still there.`;
   let q = window.HW_CV_Q || '1';
   const seg = document.getElementById('cv-q'); seg.innerHTML = [['1', 'Quiz 1'], ['2', 'Quiz 2']].map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="${k === q}">${l}</button>`).join('');
   seg.querySelectorAll('button').forEach((b) => b.onclick = () => { window.HW_CV_Q = b.dataset.k; window.HW_CV(); });
   // funnel for the chosen quiz: visit, opened, started, each step, joined
   const top = R.find((r) => r.kind === 'top' && r.q === q), steps = R.filter((r) => r.kind === 'step' && r.q === q).sort((a, b) => a.n[1] - b.n[1]);
-  const rows = [['Visited the site', top.n[0], 'top'], ['Opened the quiz', top.n[1], 'top'], ['Started it', top.n[2], 'top'], ...steps.map((s) => [s.label, s.n[0], 'step']), ['Joined the founding families', top.n[3], 'top']];
+  const rows = [['Opened the quiz', top.n[1], 'top'], ...steps.map((s) => [s.label, s.n[0], 'step']), ['Joined the founding families', top.n[3], 'top']];
   const drops = rows.map((r, i) => (i ? pc(rows[i - 1][1] - r[1], rows[i - 1][1]) : 0));
   // biggest drop inside the quiz itself (after Started)
-  let worst = -1; rows.forEach((r, i) => { if (i > 3 && (worst < 0 || drops[i] > drops[worst])) worst = i; });
-  document.getElementById('cv-fun').innerHTML = rows.map((r, i) => `<div class="cv-r${r[2] === 'top' ? ' top' : ''}${i === worst ? ' hi' : ''}${i === 3 || i === rows.length - 1 ? ' sep' : ''}"><div class="l">${r[0]}</div><div><div class="b" style="width:${Math.max(1, r[1] / rows[0][1] * 100)}%"></div></div><div class="n"><b>${r[1]}</b> · ${pc(r[1], rows[0][1])}% of visitors${i > 0 && drops[i] >= 3 ? ` · ${drops[i]}% lost here` : ''}</div></div>`).join('');
+  let worst = -1; rows.forEach((r, i) => { if (i > 0 && (worst < 0 || drops[i] > drops[worst])) worst = i; });
+  document.getElementById('cv-fun').innerHTML = rows.map((r, i) => `<div class="cv-r${r[2] === 'top' ? ' top' : ''}${i === worst ? ' hi' : ''}${i === rows.length - 1 ? ' sep' : ''}"><div class="l">${r[0]}</div><div><div class="b" style="width:${Math.max(1, r[1] / rows[0][1] * 100)}%"></div></div><div class="n"><b>${r[1]}</b> · ${pc(r[1], rows[0][1])}%${i > 0 && drops[i] >= 3 ? ` · ${drops[i]}% lost here` : ''}</div></div>`).join('');
   // sources grouped into plain names
-  const grp = (k) => k === 'launch' ? 'Launch ads' : k === 'launch_q2' ? 'Quiz 2 ads' : k === 'christmas' ? 'Christmas ads' : k === 'reel' ? 'Reel ad' : /^areas/.test(k) ? 'Top towns ads' : /^bighouses/.test(k) ? 'Big houses ads' : /chatgpt|^cmpn_/.test(k) ? 'ChatGPT ads' : /instagram/.test(k) ? 'Instagram (bio and posts)' : /facebook/.test(k) ? 'Facebook (page and posts)' : /google|bing|duckduckgo|yahoo/.test(k) ? 'Search engines' : /mumsnet/.test(k) ? 'Mumsnet' : /hearthwoodvillage/.test(k) ? 'Hearthwood pages' : 'Direct or shared link';
+  const grp = (k) => k === 'launch' ? 'Launch ads' : /^launch_q2/.test(k) ? 'Quiz 2 ads' : k === 'christmas' ? 'Christmas ads' : k === 'reel' ? 'Reel ad' : /^areas/.test(k) ? 'Top towns ads' : /^(bighouses|big_homes)/.test(k) ? 'Big homes ads' : /chatgpt|^cmpn_/.test(k) ? 'ChatGPT ads' : /instagram/.test(k) ? 'Instagram (bio and posts)' : /facebook/.test(k) ? 'Facebook (page and posts)' : /google|bing|duckduckgo|yahoo/.test(k) ? 'Search engines' : /mumsnet/.test(k) ? 'Mumsnet' : /hearthwoodvillage/.test(k) ? 'Hearthwood pages' : 'Direct or shared link';
   const G = new Map(); R.filter((r) => r.kind === 'src').forEach((r) => { const g = grp(r.key); const o = G.get(g) || [0, 0, 0, 0]; r.n.forEach((v, i) => { o[i] += v || 0; }); G.set(g, o); });
   const src = [...G.entries()].sort((a, b) => b[1][0] - a[1][0]), bestR = Math.max(...src.filter(([, n]) => n[0] >= 30).map(([, n]) => n[3] / n[0]), .01);
-  document.getElementById('cv-src').innerHTML = `<thead><tr><th>Source (first visit)</th><th>Visitors</th><th>Opened quiz</th><th>Joined</th><th>Visitors who join</th></tr></thead><tbody>${src.map(([g, n]) => `<tr><td>${g}</td><td>${n[0]}</td><td>${n[1]} <span class="hw-muted">(${pc(n[1], n[0])}%)</span></td><td>${n[3]}</td><td><span class="bar" style="width:${Math.round(n[3] / n[0] / bestR * 60)}px"></span><b>${pc(n[3], n[0])}%</b></td></tr>`).join('')}</tbody>`;
-  const W = R.filter((r) => r.kind === 'week'), wks = [...new Set(W.map((r) => r.key))].sort();
-  const cell = (r) => (r && r.n[0] >= 20 ? `${pc(r.n[3], r.n[0])}% <span class="hw-muted">(${r.n[3]} of ${r.n[0]})</span>` : '<span class="hw-muted">—</span>');
-  document.getElementById('cv-wk').innerHTML = `<thead><tr><th>Week starting</th><th>Quiz 1: visitors who join</th><th>Quiz 2: visitors who join</th></tr></thead><tbody>${wks.map((w) => `<tr><td>${nice(w)}</td><td>${cell(W.find((r) => r.key === w && r.q === '1'))}</td><td>${cell(W.find((r) => r.key === w && r.q === '2'))}</td></tr>`).join('')}</tbody>`;
-  // what this tells us: computed for both quizzes, whichever is selected
-  const worstOf = (qq) => { const st = R.filter((r) => r.kind === 'step' && r.q === qq).sort((a, b) => a.n[1] - b.n[1]); let w = null; st.forEach((s, i) => { if (i) { const d = pc(st[i - 1].n[0] - s.n[0], st[i - 1].n[0]); if (!w || d > w.d) w = {d, from: st[i - 1].label, to: s.label, a: st[i - 1].n[0], b: s.n[0]}; } }); return w; };
-  const w1 = worstOf('1'), w2 = worstOf('2'), t1 = R.find((r) => r.kind === 'top' && r.q === '1'), t2 = R.find((r) => r.kind === 'top' && r.q === '2');
-  const big = src.filter(([g, n]) => n[0] >= 40 && g !== 'Hearthwood pages'), hi = [...big].sort((a, b) => b[1][3] / b[1][0] - a[1][3] / a[1][0]), lo = hi[hi.length - 1];
-  const D = R.filter((r) => r.kind === 'dev'), mob = D.filter((r) => r.key === 'Mobile').reduce((a, r) => a + r.n[0], 0), all = D.reduce((a, r) => a + r.n[0], 0);
-  const L = [
-    `<b>Opening the quiz is the biggest leak.</b> Only ${pc(t1.n[1] + t2.n[1], t1.n[0] + t2.n[0])}% of visitors open it. Of those who start, ${pc(t1.n[3], t1.n[2])}% join on Quiz 1 and ${pc(t2.n[3], t2.n[2])}% on Quiz 2.`,
-    w2 ? `<b>Quiz 2 loses ${w2.d}% straight after “${w2.from}”.</b> ${w2.a} people reached it and ${w2.b} went on to “${w2.to}”. This is the biggest single drop in Quiz 2.` : '',
-    w1 ? `<b>Quiz 1 has no big leak inside the quiz:</b> its biggest drop is ${w1.d}%, after “${w1.from}” (${w1.a} to ${w1.b}).` : '',
-    hi.length ? `<b>${hi[0][0]} converts best:</b> ${pc(hi[0][1][3], hi[0][1][0])}% of its visitors join, against ${pc(lo[1][3], lo[1][0])}% from ${lo[0]}.` : '',
-    `<b>${pc(mob, all)}% of visitors are on a phone,</b> so every change should be checked on a phone first.`
-  ].filter(Boolean);
-  document.getElementById('cv-why').innerHTML = `<h3>What this tells us</h3><ul>${L.map((l) => `<li>${l}</li>`).join('')}</ul>`;
+  const mean = src.reduce((s, [, n]) => s + n[3], 0) / src.reduce((s, [, n]) => s + n[0], 0), like = (n) => { const x = n[3] / n[0] / mean; return n[0] < 40 ? 'Too few to say' : x >= 1.15 ? `${x.toFixed(1)} times the average` : x <= .85 ? (n[3] ? `${x.toFixed(1)} times the average` : 'None joined') : 'About average'; };
+  document.getElementById('cv-src').innerHTML = `<thead><tr><th>Where they came from</th><th>Visitors</th><th>Joined</th><th>Likelihood of joining</th></tr></thead><tbody>${src.filter(([g]) => g !== 'Hearthwood pages').sort((a, b) => (b[1][0] >= 40) - (a[1][0] >= 40) || b[1][3] / b[1][0] - a[1][3] / a[1][0]).map(([g, n]) => `<tr><td>${g}</td><td>${n[0]}</td><td>${n[3]}</td><td><b>${like(n)}</b></td></tr>`).join('')}</tbody>`;
+  document.getElementById('cv-why').textContent = `Quiz ${q} loses most people right after “${rows[worst - 1][0]}”: ${drops[worst]}% go no further.`;
 };
 </script>
 <script>
@@ -479,94 +266,26 @@ window.HW_RANGES = () => {
     if (/^\d{4}-\d\d-\d\d$/.test(f) && /^\d{4}-\d\d-\d\d$/.test(t)) el.textContent = fmt(f) + ' to ' + fmt(t);
   });
 };
-window.HW_LIVE = () => {
-  const F = window.HW_FILES || {}, ALL = window.HW_ALL || [];
-  const parse = (t) => { if (!t) return []; const L = t.trim().split('\n'), h = L[0].split(','); return L.slice(1).map((l) => { const c = l.split(','), o = {}; h.forEach((k, i) => o[k] = c[i]); return o; }); };
-  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-  const gbp = (n) => '£' + (n >= 100 ? Math.round(n).toLocaleString('en-GB') : n.toFixed(2));
-  const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '—';
-  const M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const dd = (d) => +d.slice(8, 10) + ' ' + M[+d.slice(5, 7) - 1];
-  const set = (sel, v) => document.querySelectorAll(sel).forEach((el) => el.textContent = v);
-  set('[data-live="families"]', ALL.length || '—');
-  const hr = parse(F.hourly);
-  if (hr.length) { const tot = hr.reduce((a, r) => a + +r.spend, 0), night = hr.filter((r) => +r.hour < 5).reduce((a, r) => a + +r.spend, 0); set('[data-live="night-share"]', gbp(night) + ' (' + pct(night, tot) + ')'); }
-  const sp = parse(F.spend), quizOf = (c) => /^(launch_q2|bighouses)/.test(c || '') ? '2' : '1';
-  const spendQ = {'1': 0, '2': 0}, keys = new Set(), through = {};
-  sp.forEach((r) => { spendQ[quizOf(r.campaign)] += +r.spend; keys.add(r.campaign); });
-  const lastSpend = sp.filter((r) => r.channel === 'Meta ads').map((r) => r.through).sort().pop() || '';
-  const famQ = (q) => ALL.filter((l) => l.quiz === q), adFam = (q) => famQ(q).filter((l) => keys.has(l.campaign || '') && String(l.joined).slice(0, 10) <= lastSpend);
-  const day = (l) => String(l.joined).slice(0, 10);
-  const days = [...new Set(ALL.map(day))].sort(); const last = days[days.length - 1] || '';
-  const back = (n) => { const d = new Date(last + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return d.toISOString().slice(0, 10); };
-  const inRange = (l, a, b) => day(l) > a && day(l) <= b;
-  const tilesEl = document.getElementById('qs-tiles');
-  if (tilesEl && ALL.length) {
-    const cpf = (q) => { const n = adFam(q).length; return n ? spendQ[q] / n : null; };
-    const wk = (q) => { const a = [...Array(7)].map((_, i) => back(6 - i)); return a.map((d) => famQ(q).filter((l) => day(l) === d).length).join(', '); };
-    const t1 = cpf('1'), t2 = cpf('2');
-    tilesEl.innerHTML = ['1', '2'].map((q) => `<div class="hw-tile"><span class="hw-muted">Quiz ${q} families, all time</span><span class="hw-big">${famQ(q).length}</span><span class="hw-muted">Last 7 days: ${wk(q)} a day.</span></div>`).join('') +
-      `<div class="hw-tile"><span class="hw-muted">Cost per family from ads, to ${lastSpend ? dd(lastSpend) : '—'}</span><span class="hw-big">${t1 ? gbp(t1) : '—'} vs ${t2 ? gbp(t2) : '—'}</span><span class="hw-muted">Quiz 1 ${gbp(spendQ['1'])} for ${adFam('1').length} families from its ads. Quiz 2 ${gbp(spendQ['2'])} for ${adFam('2').length}.</span></div>`;
-  }
-  const cv = parse(F.conversion), top = (q) => cv.find((r) => r.kind === 'top' && r.quiz === q);
-  const pathEl = document.getElementById('qs-path');
-  if (pathEl && top('1') && top('2')) {
-    const a = top('1'), b = top('2'), td = 'style="padding:6px 8px"', tr = '<tr style="border-top:1px solid var(--hw-line)"><td style="padding:6px 8px 6px 0">';
-    const row = (l, f) => tr + l + '</td><td ' + td + '>' + f(a, '1') + '</td><td ' + td + '>' + f(b, '2') + '</td></tr>';
-    pathEl.innerHTML = row('Visitors to the page', (r) => r.n1) + row('Opened the quiz', (r) => `${r.n2} (${pct(+r.n2, +r.n1)})`) +
-      row('Answered the first question', (r) => `${r.n3} (${pct(+r.n3, +r.n2)} of opened)`) + row('Joined the founding list (PostHog)', (r) => `${r.n4} (${pct(+r.n4, +r.n3)} of started)`) +
-      row('Families in the database', (r, q) => String(famQ(q).length));
-  }
-  const daysEl = document.getElementById('qs-days');
-  if (daysEl && ALL.length) {
-    const d14 = [...Array(14)].map((_, i) => back(13 - i)), th = 'style="padding:6px 6px;text-align:right;color:var(--hw-muted);font-weight:400"', tdc = 'style="padding:6px 6px;text-align:right"';
-    daysEl.innerHTML = '<thead><tr><th style="padding:6px 8px 6px 0;text-align:left"></th>' + d14.map((d) => `<th ${th}>${dd(d)}</th>`).join('') + '</tr></thead><tbody>' +
-      ['1', '2'].map((q) => `<tr style="border-top:1px solid var(--hw-line)"><td style="padding:6px 8px 6px 0">Quiz ${q}</td>` + d14.map((d) => `<td ${tdc}>${famQ(q).filter((l) => day(l) === d).length}</td>`).join('') + '</tr>').join('') + '</tbody>';
-  }
-  const whyEl = document.getElementById('qs-why');
-  if (whyEl && ALL.length && top('1') && top('2')) {
-    const out = [], c1 = adFam('1').length ? spendQ['1'] / adFam('1').length : 0, c2 = adFam('2').length ? spendQ['2'] / adFam('2').length : 0;
-    if (c1 && c2) { const hi = c1 > c2 ? 1 : 2, lo = 3 - hi, r = Math.max(c1, c2) / Math.min(c1, c2); out.push(`<b>Quiz ${lo} brings families more cheaply.</b> ${gbp(Math.min(c1, c2))} per family from its ads against ${gbp(Math.max(c1, c2))} for Quiz ${hi}, about ${r.toFixed(1)} times as much. Quiz 2 also asks income and deposit, so check lead quality in the village map before moving money.`); }
-    const w = (q, a, b) => famQ(q).filter((l) => inRange(l, a, b)).length;
-    ['1', '2'].forEach((q) => { const now = w(q, back(7), last), before = w(q, back(14), back(7)); out.push(`<b>Quiz ${q}: ${now} families in the last 7 days</b>, against ${before} the 7 days before (${now >= before ? 'up' : 'down'} ${Math.abs(now - before)}).`); });
-    const a = top('1'), b = top('2'); out.push(`<b>Opening the quiz.</b> ${pct(+a.n2, +a.n1)} of Quiz 1 visitors open it, ${pct(+b.n2, +b.n1)} on Quiz 2. Of those who start, ${pct(+a.n4, +a.n3)} and ${pct(+b.n4, +b.n3)} reach the end and join (PostHog count).`);
-    ['1', '2'].forEach((q) => { const st = cv.filter((r) => r.kind === 'step' && r.quiz === q).sort((x, y) => +x.n2 - +y.n2); let best = null; for (let i = 1; i < st.length; i++) { const lost = +st[i - 1].n1 - +st[i].n1, share = +st[i - 1].n1 >= 20 ? lost / +st[i - 1].n1 : 0; if (!best || share > best.share) best = {lost, share, from: st[i - 1], to: st[i]}; } if (best && best.lost > 0) out.push(`<b>Quiz ${q}'s biggest leak:</b> ${esc(best.from.label)} to ${esc(best.to.label)}, ${best.from.n1} down to ${best.to.n1} (${pct(best.lost, +best.from.n1)} leave there).`); });
-    out.push('<b>Counting.</b> PostHog only sees people who accept cookies, so its visitor and join numbers run low. The families row and the tiles come from the database and are the real count.');
-    whyEl.innerHTML = out.map((x) => `<li>${x}</li>`).join('');
-  }
-  const i5 = document.getElementById('idea5-tiles');
-  if (i5 && ALL.length) {
-    const grp = (k) => k === 'launch' ? 'Launch ads' : k === 'launch_q2' ? 'Quiz 2 ads' : k === 'christmas' ? 'Christmas ads' : k === 'reel' ? 'Reel ad' : /^areas/.test(k) ? 'Top towns ads' : /^bighouses/.test(k) ? 'Big houses ads' : /^cmpn_/.test(k) ? 'ChatGPT ad' : k;
-    const g = {}; sp.forEach((r) => { const n = grp(r.campaign); g[n] = g[n] || {spend: 0, fam: 0, on: false, keys: new Set()}; g[n].spend += +r.spend; g[n].keys.add(r.campaign); if (r.status === 'On') g[n].on = true; });
-    Object.values(g).forEach((v) => v.fam = ALL.filter((l) => v.keys.has(l.campaign || '') && String(l.joined).slice(0, 10) <= lastSpend).length);
-    const judged = Object.entries(g).filter(([, v]) => v.fam >= 3 && v.spend > 0).map(([n, v]) => ({n, ...v, cpf: v.spend / v.fam})).sort((a, b) => a.cpf - b.cpf);
-    const tile = (big, sub) => `<div class="hw-tile"><span class="hw-big">${big}</span><span class="hw-sub">${sub}</span></div>`;
-    const tl = [];
-    if (judged.length) { const b = judged[0], w = judged[judged.length - 1]; tl.push(tile(gbp(b.cpf), `per family from <b>${esc(b.n)}</b> (${gbp(b.spend)} for ${b.fam}), the cheapest ads so far${b.on ? ', still running' : ', now off'}.`)); if (w !== b) tl.push(tile(gbp(w.cpf), `per family from <b>${esc(w.n)}</b> (${gbp(w.spend)} for ${w.fam}), the dearest${w.on ? ', still running: worth a look' : ', now off'}.`)); }
-    const src = cv.filter((r) => r.kind === 'src' && /^ref:/.test(r.key) && +r.n1 >= 40 && !/hearthwoodvillage|direct/.test(r.key)).map((r) => ({k: r.key.slice(4).replace(/^(www|l|m|lm)\./, ''), v: +r.n1, j: +r.n4})).sort((a, b) => b.j / b.v - a.j / a.v);
-    if (src.length) { const b = src[0], w = src[src.length - 1]; tl.push(tile(pct(b.j, b.v), `of visitors from <b>${esc(b.k)}</b> joined (${b.j} of ${b.v}), the best free source. Free, so more posts there pay.`)); if (w !== b) tl.push(tile(pct(w.j, w.v), `of visitors from <b>${esc(w.k)}</b> joined (${w.j} of ${w.v}), the weakest free source with 40+ visitors.`)); }
-    i5.innerHTML = tl.join('');
-  }
-};
 window.HW_IG = () => {
   const csv = (window.HW_FILES || {}).social; const sec = document.getElementById('instagram');
   if (!csv) { sec.hidden = true; return; } sec.hidden = false;
   const K = ['views', 'reach', 'interactions', 'link_clicks', 'visits', 'follows', 'total'];
-  const rows = csv.trim().split('\n').slice(1).map((l) => { const c = l.split(','); const r = {date: c[0], pf: c[1], part: c[10] === 'yes'}; K.forEach((k, i) => { r[k] = c[2 + i] === '' ? null : +c[2 + i]; }); return r; });
+  const rows = csv.trim().split('\n').slice(1).map((l) => { const c = l.split(','); const r = {date: c[0], pf: c[1], part: c[9] === 'yes'}; K.forEach((k, i) => { r[k] = c[2 + i] === '' ? null : +c[2 + i]; }); return r; });
   const dates = [...new Set(rows.map((r) => r.date))].sort();
-  const get = (pf, d) => { const a = rows.filter((r) => r.date === d && (pf === 'both' || r.pf === pf)); if (!a.length) return null; const o = {date: d, part: a.some((r) => r.part)}; K.forEach((k) => { const v = a.map((r) => r[k]).filter((x) => x != null); o[k] = v.length ? v.reduce((x, y) => x + y, 0) : null; }); return o; };
+  const get = (pf, d) => { const a = rows.filter((r) => r.date === d && (pf === 'both' || r.pf === pf)); if (!a.length) return null; const o = {date: d, part: a.some((r) => r.part)}; K.forEach((k) => { const v = a.map((r) => r[k]).filter((x) => x != null); o[k] = v.length && (k !== 'total' || v.length === a.length) ? v.reduce((x, y) => x + y, 0) : null; }); return o; };
   const fam = new Map(); (window.HW_ALL || []).forEach((r) => { const d = String(r.joined || '').slice(0, 10); fam.set(d, (fam.get(d) || 0) + 1); });
-  const full = dates.filter((d) => !get('both', d).part), wk = full.slice(-7), before = full.slice(0, -7);
+  const full = dates.filter((d) => !get('both', d).part), want = window.HW_DAYS || full.slice(-7), wk = want.filter((d) => full.includes(d)), back = (d) => new Date(Date.parse(d + 'T00:00:00Z') - 7 * 864e5).toISOString().slice(0, 10), before = wk.map(back).filter((d) => full.includes(d));
+  if (!wk.length) { document.getElementById('ig-dates').textContent = 'No full days from Instagram and Facebook yet for this week.'; return; }
   const sum = (pf, ds, k) => ds.reduce((a, d) => a + (get(pf, d)[k] || 0), 0), avg = (pf, ds, k) => sum(pf, ds, k) / Math.max(ds.length, 1);
   const per1k = (pf, ds, k = 'follows') => sum(pf, ds, k) / Math.max(sum(pf, ds, 'views'), 1) * 1000;
   const lastD = dates[dates.length - 1], igNow = get('instagram', lastD).total, fbNow = get('facebook', lastD).total;
   const f0 = (n) => Math.round(n).toLocaleString('en-GB'), f1 = (n) => n.toFixed(1), x = (a, b) => (b ? (a / b).toFixed(1) + '×' : '—');
   document.getElementById('ig-tiles').innerHTML =
     `<div class="hw-tile"><span class="hw-lbl">Followers now</span><span class="hw-big">${igNow + fbNow}</span><span class="hw-sub">Instagram ${igNow} · Facebook ${fbNow}</span></div>` +
-    `<div class="hw-tile"><span class="hw-lbl">New followers, last 7 days</span><span class="hw-big">+${f0(sum('both', wk, 'follows'))}</span><span class="hw-sub">${f1(avg('both', wk, 'follows'))} a day, against ${f1(avg('both', before, 'follows'))} before</span></div>` +
-    `<div class="hw-tile"><span class="hw-lbl">Views, last 7 days</span><span class="hw-big">${f0(sum('both', wk, 'views'))}</span><span class="hw-sub">${f0(avg('both', wk, 'views'))} a day, against ${f0(avg('both', before, 'views'))} before</span></div>` +
-    `<div class="hw-tile"><span class="hw-lbl">Link clicks, last 7 days</span><span class="hw-big">${f0(sum('both', wk, 'link_clicks'))}</span><span class="hw-sub">to the website</span></div>` +
-    `<div class="hw-tile"><span class="hw-lbl">Followers per 1,000 views</span><span class="hw-big">${f1(per1k('both', wk))}</span><span class="hw-sub">${f1(per1k('both', before))} before</span></div>`;
+    `<div class="hw-tile"><span class="hw-lbl">New followers</span><span class="hw-big">+${f0(sum('both', wk, 'follows'))}</span><span class="hw-sub">${f1(avg('both', wk, 'follows'))} a day, was ${f1(avg('both', before, 'follows'))}</span></div>` +
+    `<div class="hw-tile"><span class="hw-lbl">Views</span><span class="hw-big">${f0(sum('both', wk, 'views'))}</span><span class="hw-sub">${f0(avg('both', wk, 'views'))} a day, was ${f0(avg('both', before, 'views'))}</span></div>` +
+    `<div class="hw-tile"><span class="hw-lbl">Link clicks</span><span class="hw-big">${f0(sum('both', wk, 'link_clicks'))}</span><span class="hw-sub">to the website</span></div>` +
+    `<div class="hw-tile"><span class="hw-lbl">Followers per 1,000 views</span><span class="hw-big">${f1(per1k('both', wk))}</span><span class="hw-sub">was ${f1(per1k('both', before))}</span></div>`;
   // what the numbers say: only facts worked out from the figures
   const pts = full.map((d) => ({v: get('both', d).views, f: get('both', d).follows, c: get('both', d).link_clicks, n: fam.get(d) || 0}));
   const top = (k) => [...pts].sort((a, b) => b[k] - a[k]), q = Math.max(3, Math.round(pts.length / 4));
@@ -578,13 +297,14 @@ window.HW_IG = () => {
     `<b>Views drive followers.</b> On the ${q} days with the most views, ${f1(m(hiV, 'f'))} people followed a day; on the other days, ${f1(m(loV, 'f'))}. More views is the main way to grow followers.`,
     `<b>${ig >= fb ? 'Instagram' : 'Facebook'} turns views into followers better.</b> ${f1(ig)} followers per 1,000 views on Instagram against ${f1(fb)} on Facebook. ${fbc > igc ? 'Facebook' : 'Instagram'} sends more people to the website: ${f1(fbc)} link clicks per 1,000 views on Facebook against ${f1(igc)} on Instagram.`,
     `<b>The profile is where people decide.</b> About ${f0(igvf)} in every 100 people who open the Instagram profile follow it, so the bio, pinned posts and the first row of posts matter.`,
-    (window.HW_ALL ? `<b>Clicks bring families.</b> On the ${q} days with the most link clicks, ${f1(m(hiC, 'n'))} families joined a day; on the other days, ${f1(m(loC, 'n'))}.` : '')
+    (window.HW_ALL ? `<b>More clicks, more families.</b> On the ${q} days with the most link clicks, ${f1(m(hiC, 'n'))} families joined a day; on the other days, ${f1(m(loC, 'n'))}.` : '')
   ].filter(Boolean);
   document.getElementById('ig-why').innerHTML = `<h3>What this tells us</h3><ul>${L.map((l) => `<li>${l}</li>`).join('')}</ul>`;
   // funnel table
   const fr = (pf, nm) => { const v = sum(pf, wk, 'views'), vi = sum(pf, wk, 'visits'), fo = sum(pf, wk, 'follows'), c = sum(pf, wk, 'link_clicks'); return `<tr><td>${nm}</td><td>${f0(v)}</td><td>${f0(vi)}</td><td>${f0(fo)}</td><td>${vi ? f0(fo / vi * 100) + '%' : '—'}</td><td>${f0(c)}</td><td>${v ? f1(c / v * 1000) : '—'}</td></tr>`; };
-  const famWk = wk.reduce((a, d) => a + (fam.get(d) || 0), 0);
-  document.getElementById('ig-fun').innerHTML = `<thead><tr><th>Last 7 full days</th><th>Views</th><th>Profile visits</th><th>New followers</th><th>Visits that follow</th><th>Link clicks</th><th>Clicks per 1,000 views</th></tr></thead><tbody>${fr('instagram', 'Instagram')}${fr('facebook', 'Facebook')}${fr('both', '<b>Both</b>')}</tbody>` + (window.HW_ALL ? `<tfoot><tr><td colspan="7" style="text-align:left;color:var(--hw-muted)">Families who joined in the same 7 days (all channels): <b style="color:var(--hw-ink)">${famWk}</b></td></tr></tfoot>` : '');
+  const s7 = (d) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', {day: 'numeric', month: 'short'}), nice7 = `${s7(wk[0])} to ${s7(wk[wk.length - 1])}`;
+  document.getElementById('ig-dates').textContent = wk.length < want.length ? `${nice7}. The rest of the week isn’t complete yet, so it is compared with the same days before.` : '';
+  document.getElementById('ig-fun').innerHTML = `<thead><tr><th>${nice7}</th><th>Views</th><th>Profile visits</th><th>New followers</th><th>Visits that follow</th><th>Link clicks</th><th>Clicks per 1,000 views</th></tr></thead><tbody>${fr('instagram', 'Instagram')}${fr('facebook', 'Facebook')}${fr('both', '<b>Both</b>')}</tbody>`;
   // calendar with account + measure switches
   const MS = [['follows', 'New followers'], ['views', 'Views'], ['link_clicks', 'Link clicks'], ['visits', 'Profile visits']], PF = [['both', 'Both'], ['instagram', 'Instagram'], ['facebook', 'Facebook']];
   let pf = window.HW_IG_PF || 'both', ms = window.HW_IG_MS || 'follows';
@@ -601,7 +321,7 @@ window.HW_IG = () => {
     for (let d = 1; d <= days; d++) {
       const key = `${mo.getFullYear()}-${String(mo.getMonth() + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`, r = get(pf, key);
       if (!r || r[ms] == null) { const after = new Date(key + 'T12:00:00') > end; g += `<div class="ig-d ${after || r ? 'fut' : 'pre'}"><span>${d}</span></div>`; continue; }
-      tot += r[ms]; const [bg, dk] = shade(r[ms]); const small = ms === 'follows' ? r.total : (r.follows != null ? '+' + r.follows : '');
+      tot += r[ms]; const [bg, dk] = shade(r[ms]); const small = ms === 'follows' ? (r.total ?? '') : (r.follows != null ? '+' + r.follows : '');
       g += `<div class="ig-d has${dk ? ' dark' : ''}${r.part ? ' part' : ''}" style="background:${bg}" title="${nice(key)}: ${f0(r[ms])} ${lab}${r.part ? ' so far today' : ''}${ms !== 'follows' && r.follows != null ? ', ' + r.follows + ' new followers' : ''}${r.total != null ? ', ' + r.total + ' followers in all' : ''}"><span>${d}</span><b>${ms === 'follows' ? '+' : ''}${r[ms] >= 1000 ? f1(r[ms] / 1000) + 'k' : r[ms]}</b><span class="t">${small}</span></div>`;
     }
     html += `<div class="ig-m"><h3>${mo.toLocaleDateString('en-GB', {month: 'long', year: 'numeric'})} <span class="hw-muted" style="font-weight:400">· ${ms === 'follows' ? '+' : ''}${f0(tot)} ${lab}</span></h3><div class="ig-g">${g}</div></div>`;
@@ -625,15 +345,14 @@ window.HW_IG = () => {
       try { window.HW_IG && window.HW_IG(); } catch (e) { console.error(e); }
       try { window.HW_CV && window.HW_CV(); } catch (e) { console.error(e); }
       try { window.HW_RANGES && window.HW_RANGES(); } catch (e) { console.error(e); }
-      try { window.HW_LIVE && window.HW_LIVE(); } catch (e) { console.error(e); }
-      const vf = document.getElementById('village-frame'); if (vf && !vf.src) vf.src = 'village.html?embed=1';
+      window.HW_TABS();
     } catch (e) {
       try { sessionStorage.removeItem('hw-pw'); } catch (x) {}
       err.textContent = quiet ? '' : e.message; go.disabled = false; pw.focus();
     }
   };
   form.addEventListener('submit', (e) => { e.preventDefault(); open(pw.value, false); });
-  document.querySelectorAll('.hw-quiz button').forEach((b) => b.addEventListener('click', () => window.HW_SET_QUIZ && window.HW_SET_QUIZ(b.dataset.q)));
+  document.querySelectorAll('.hw-quiz button[data-q]').forEach((b) => b.addEventListener('click', () => window.HW_SET_QUIZ && window.HW_SET_QUIZ(b.dataset.q)));
   let saved = null; try { saved = sessionStorage.getItem('hw-pw'); } catch (e) {}
   if (saved) open(saved, true); else pw.focus();
 })();

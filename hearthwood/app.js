@@ -744,7 +744,7 @@ const hwDemo = (key, order) => (rows) => {
     const x = g.get(k); x.spend += +r.spend; x.impressions += +r.impressions; x.leads += +r.meta_leads;
   }
   return [...g.values()].map((x) => ({group: x.group, spend: Math.round(100 * x.spend) / 100, spend_share: total ? Math.round((100 * x.spend) / total) : 0,
-    impressions: x.impressions, leads: x.leads, cpl: x.leads ? '£' + (x.spend / x.leads).toFixed(2) : 'none yet'}))
+    impressions: x.impressions, leads: x.leads, cpl: (() => { const all = d3.sum(rows, (r) => +r.meta_leads); if (x.leads < 5 || !all) return 'Too few to say'; const p = Math.round((x.spend / x.leads / (total / all) - 1) * 100); return Math.abs(p) < 5 ? 'About the same' : `${Math.abs(p)}% ${p < 0 ? 'cheaper' : 'dearer'}`; })()}))
     .sort((a, b) => (order ? order.indexOf(a.group) - order.indexOf(b.group) : b.spend - a.spend));
 };
 dash.calc('demo_gender', {inputs: ['demo'], title: 'Meta spend by gender', description: "Spend, impressions and Meta's own lead count by gender, all campaigns.", fn: (demo) => hwDemo('gender', ['Female', 'Male', 'Unknown'])(demo)});
@@ -773,11 +773,11 @@ dash.draw('demo-note', (el) => {
   const top = [...a.data].sort((x, y) => y.spend - x.spend)[0];
   if (top) parts.push(`${top.group.replace('-', ' to ')} year olds get the most (${top.spend_share}%).`);
   const best = a.data.filter((x) => x.leads >= 3).sort((x, y) => x.spend / x.leads - y.spend / y.leads)[0];
-  if (best && best !== top) parts.push(`${best.group.replace('-', ' to ')} year olds are the cheapest per family (${best.cpl}).`);
+  if (best && best !== top) parts.push(`${best.group.replace('-', ' to ')} year olds are the cheapest per family.`);
   const old = a.data.filter((x) => x.group === '55-64' || x.group === '65+');
   const os = old.reduce((t, x) => t + x.spend, 0), ol = old.reduce((t, x) => t + x.leads, 0);
   if (os > 0) parts.push(`Over-55s took £${os.toFixed(2)} for ${ol} ${ol === 1 ? 'family' : 'families'}.`);
-  parts.push("These are housing ads, so Meta doesn't allow targeting by age or gender. The way to steer it is the ads themselves: show parents in their 30s and 40s with young children, and Meta finds more people like them. Only 3 days of data, so treat this as early signs.");
+  parts.push("These are housing ads, so Meta doesn't allow targeting by age or gender. The way to steer it is the ads themselves: show parents in their 30s and 40s with young children, and Meta finds more people like them.");
   el.textContent = parts.join(' ');
 });
 
