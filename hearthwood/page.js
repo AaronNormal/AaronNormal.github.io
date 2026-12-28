@@ -163,10 +163,11 @@
     const a = figures(W.days), b = figures(before(W.days)), tone = (k) => change(a, b, k, ROWS.find((r) => r[0] === k)[3])[1], score = (ks) => ks.map(tone).reduce((t, x) => t + (x === 'good') - (x === 'bad'), 0), n = score(['perfect', 'pcost']) || score(['families', 'cost']);
     const best = record(W, 'perfect') && record(W, 'pcost'); e.textContent = best ? 'Best week yet' : n > 0 ? 'Getting closer to the goal' : n < 0 ? 'Moving away from the goal' : 'Holding steady'; e.className = 'say'; if (best) { const p = el('span', '🎉', 'party'); p.setAttribute('aria-hidden', 'true'); e.append(p); }
   });
+  // the numbers below already show what got better, so this only names what to watch
   draw('verdict-why', BASE, (e) => {
     const W = chosen(weeks()); e.replaceChildren(); if (W.mon === FIRST) return;
-    const a = figures(W.days), b = figures(before(W.days)), of = (t) => ROWS.filter((r) => change(a, b, r[0], r[3])[1] === t).map((r) => r[1].toLowerCase());
-    for (const [t, l] of [['good', 'Better'], ['bad', 'Worse'], ['warn', 'Keep an eye on']]) { const x = of(t); if (!x.length) continue; const p = el('p'); p.append(el('b', l, 'pill ' + t), document.createTextNode(x.join(', '))); e.append(p); }
+    const a = figures(W.days), b = figures(before(W.days)), of = (t) => ROWS.filter((r) => change(a, b, r[0], r[3])[1] === t).map((r) => r[1].toLowerCase()), bad = of('bad'), x = (bad.length ? bad : of('warn')).slice(0, 3); if (!x.length) return;
+    const p = el('p'); p.append(el('b', 'Watch', 'pill ' + (bad.length ? 'bad' : 'warn')), document.createTextNode(x.join(', '))); e.append(p);
   });
   draw('totals', BASE, (box) => {
     const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()), when = latest() ? 'last week' : W.days.length < 7 ? 'this week so far' : 'that week'; box.replaceChildren();
@@ -435,10 +436,16 @@
   draw('foot-date', ['efficiency'], (e) => { e.textContent = nice(lastDay()); });
 
   // ---------- clicks ----------
+  // tabs where picking a week changes nothing
+  const NOWEEK = new Set(['email']);
+  // long detail starts folded on a phone and stays open on a computer
+  const small = window.matchMedia('(max-width:640px)'), folds = () => document.querySelectorAll('details.ph').forEach((d) => { d.open = !small.matches; }); small.addEventListener('change', folds); folds();
   const tab = (id, focus) => {
     const T = [...document.querySelectorAll('[role=tab]')]; if (!T.some((t) => t.dataset.tab === id)) id = 'overview'; S.tab = id;
     T.forEach((t) => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
-    document.querySelectorAll('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== 'tab-' + id; }); again();
+    document.querySelectorAll('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== 'tab-' + id; });
+    const wk = document.getElementById('week').querySelector('.week'); wk.classList.toggle('off', NOWEEK.has(id));
+    const row = document.querySelector('.tabs'), on = document.getElementById('t-' + id); if (row && on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; again();
   };
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest('[data-tab]'); if (t) { tab(t.dataset.tab); const g = t.dataset.go && document.getElementById(t.dataset.go); if (g) g.scrollIntoView({block: 'start'}); return; }

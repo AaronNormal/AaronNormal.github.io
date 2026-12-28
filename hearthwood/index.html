@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228t">
+<link rel="stylesheet" href="board.css?v=1228u">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -80,9 +80,9 @@
     <section id="funnel"><div class="row"><h2>Where people leave the quiz</h2><div class="seg" role="group" aria-label="Which quiz" data-draw="fun-switch" data-source="conversion"></div></div><p class="mut" data-draw="fun-line" data-source="conversion">—</p><div class="steps" data-draw="funnel" data-source="conversion"></div>
       <details class="fold"><summary>See every question</summary><div class="steps" data-draw="funnel-all" data-source="conversion"></div></details></section>
     <section id="web-ideas"><h2>What to test on the website</h2><ul class="acts" data-draw="n-web" data-source="cro"></ul></section>
-    <section id="use"><h2>How people use the page</h2><p class="mut"><span data-draw="use-when" data-source="efficiency"></span> Counts taps and scrolling from visitors who accept cookies.</p><h3 data-draw="scr-line" data-source="cro">—</h3><div class="steps scr" data-draw="scr" data-source="cro"></div><ul class="list" data-draw="n-use" data-source="cro"></ul></section>
-    <section id="devices"><h2>What they open it on</h2><p class="mut" data-draw="dev-line" data-source="cro">—</p><div class="scroll"><table class="devs" data-source="cro"><thead><tr><th>Opened on</th><th class="num">Visitors</th><th class="num">Open a quiz</th><th class="num">On the week before</th><th class="num">Join</th></tr></thead><tbody data-draw="devices"></tbody></table></div></section>
-    <section id="sources"><h2>Which visitors are most likely to join</h2><p class="mut">Out of every 100 visitors from each place, how many join. Since launch.</p><div class="scroll"><table data-source="conversion"><thead><tr><th>Where they came from</th><th class="barcell"></th><th class="num">Join</th><th class="num">Open a quiz</th><th class="num">Visitors</th></tr></thead><tbody data-draw="sources"></tbody></table></div></section>
+    <section id="use"><h2>How people use the page</h2><p class="mut"><span data-draw="use-when" data-source="efficiency"></span> Counts taps and scrolling from visitors who accept cookies.</p><h3 data-draw="scr-line" data-source="cro">—</h3><details class="fold ph" open><summary>See how far they scroll and what they tap</summary><div class="steps scr" data-draw="scr" data-source="cro"></div><ul class="list" data-draw="n-use" data-source="cro"></ul></details></section>
+    <section id="devices"><h2>What they open it on</h2><p class="mut" data-draw="dev-line" data-source="cro">—</p><details class="fold ph" open><summary>See each device</summary><div class="scroll"><table class="devs" data-source="cro"><thead><tr><th>Opened on</th><th class="num">Visitors</th><th class="num">Open a quiz</th><th class="num">On the week before</th><th class="num">Join</th></tr></thead><tbody data-draw="devices"></tbody></table></div></details></section>
+    <section id="sources"><h2>Which visitors are most likely to join</h2><p class="mut">Out of every 100 visitors from each place, how many join. Since launch.</p><details class="fold ph" open><summary>See every source</summary><div class="scroll"><table data-source="conversion"><thead><tr><th>Where they came from</th><th class="barcell"></th><th class="num">Join</th><th class="num">Open a quiz</th><th class="num">Visitors</th></tr></thead><tbody data-draw="sources"></tbody></table></div></details></section>
   </div>
 
   <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="panel" hidden>
@@ -91,9 +91,9 @@
       <h3>What sets them apart</h3><div class="cols" data-draw="pf-apart" data-source="leads groups"></div><details class="fold"><summary>What they share with everyone</summary><div class="cols" data-draw="pf-same" data-source="leads"></div></details></section>
     <section id="near"><h2 data-draw="near-say" data-source="groups">—</h2><ul class="grps" data-draw="near-list" data-source="groups"></ul></section>
     <section id="fam-ideas"><h2>How to win more of them</h2><ul class="acts" data-draw="n-fam" data-source="cro"></ul></section>
-    <section id="told-us"><h2>What families told us</h2><p class="mut">The most picked answers in the quiz. Many questions let people pick more than one, so they can add up to more than 100%.</p><div class="row left" data-draw="who-switch" data-source="leads"></div><div class="seg wide" role="group" aria-label="Topic" data-draw="topic-switch" data-source="leads"></div><div data-draw="answers" data-source="leads"></div></section>
-    <section id="where"><h2>Where they live, and our seven possible sites</h2><p class="mut">The darker the blue, the more families live there. Each number is a site, and the black one is our first choice. Pick a site to see an hour and two hours around it.</p><div class="map"><div><div class="mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="key" data-draw="map-key"></p></div>
-      <div><div class="scroll"><table class="sites" data-source="leads sites"><thead><tr><th>Site</th><th class="num">Live within an hour</th><th class="num">Live within two hours</th><th class="num">Would move that far</th></tr></thead><tbody data-draw="site-rows"></tbody></table></div><p class="mut" data-draw="map-note" data-source="leads"></p><p><a href="village.html">Open the village map</a>, one house per family.</p></div></div>
+    <section id="told-us"><h2>What families told us</h2><p class="mut">The most picked answers in the quiz. Many questions let people pick more than one, so they can add up to more than 100%.</p><details class="fold ph" open><summary>See their answers</summary><div class="row left" data-draw="who-switch" data-source="leads"></div><div class="seg wide" role="group" aria-label="Topic" data-draw="topic-switch" data-source="leads"></div><div data-draw="answers" data-source="leads"></div></details></section>
+    <section id="where"><h2>Where they live, and our seven possible sites</h2><p class="mut">The darker the blue, the more families live there. Each number is a site, and the black one is our first choice. Pick a site to see an hour and two hours around it.</p><details class="fold ph" open><summary>See the map and sites</summary><div class="map"><div><div class="mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="key" data-draw="map-key"></p></div>
+      <div><div class="scroll"><table class="sites" data-source="leads sites"><thead><tr><th>Site</th><th class="num">Live within an hour</th><th class="num">Live within two hours</th><th class="num">Would move that far</th></tr></thead><tbody data-draw="site-rows"></tbody></table></div><p class="mut" data-draw="map-note" data-source="leads"></p><p><a href="village.html">Open the village map</a>, one house per family.</p></div></div></details>
       <details class="fold"><summary>Planned estate charge for each home</summary><p class="mut">Early figures from the financial model, to test with families.</p><div class="scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
   </div>
 
@@ -138,9 +138,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228t"></script>
+<script src="dash-shim.js?v=1228u"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228t"></script>
+<script src="page.js?v=1228u"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');

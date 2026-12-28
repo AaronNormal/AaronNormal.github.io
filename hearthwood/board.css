@@ -48,7 +48,7 @@
 .hx .barcell{width:32%}.hx .fold>*+*{margin-top:12px}
 .hx .trait{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:7px}.hx .trait .l{font-weight:500}.hx .half.in h3{margin-bottom:12px}.hx .two{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:14px;line-height:1}.hx .two .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--mut)}.hx .two.pf .n{font-weight:600;color:var(--ink)}.hx .two.ev .fl,.hx .sw.ev{background:#a3a3ab}.hx .sw.pf{background:var(--tint)}
 .hx .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;margin-top:8px}.hx .q{display:flex;flex-direction:column;gap:12px;min-width:0}.hx .a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;font-size:15px;line-height:1.3}.hx .a .n{font-variant-numeric:tabular-nums;font-weight:600}.hx .a .trk{grid-column:1/-1;height:6px}.hx .q details .a{margin-top:12px}.hx .q .mut{font-size:13px}
-.hx summary{cursor:pointer;color:var(--link);font-size:15px;font-weight:500;padding:8px 0}.hx .fold ul{padding-left:18px;display:grid;gap:8px;max-width:80ch;list-style:disc;color:var(--mut);font-size:15px}.hx footer{padding:20px 0 0}
+.hx summary{cursor:pointer;color:var(--link);font-size:15px;font-weight:500;padding:8px 0}.hx .fold:not(.ph) ul{padding-left:18px;display:grid;gap:8px;max-width:80ch;list-style:disc;color:var(--mut);font-size:15px}.hx footer{padding:20px 0 0}
 /* map */
 .hx .map{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px 40px;align-items:start}.hx .map .mut{margin-top:14px;font-size:14px}.hx .mapbox svg{display:block;width:100%;height:auto;max-height:620px}.hx .mapbox+.key{margin-top:12px}
 .hx .mapbox .land{fill:#f0f0f3;stroke:#d6d6dc;stroke-width:.5}.hx .mapbox .city{font-size:8.5px;font-weight:500;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:2.5px}.hx .mapbox .pin{cursor:pointer}.hx .mapbox .pin circle{fill:#fff;stroke:var(--ink);stroke-width:1.4}.hx .mapbox .pin text{font-size:8.5px;font-weight:600;fill:var(--ink)}.hx .mapbox .pin.focus circle{fill:var(--ink)}.hx .mapbox .pin.focus text{fill:#fff}.hx .mapbox .pin.sel circle{stroke-width:2.6}
@@ -108,8 +108,10 @@
 @media (max-width:760px){.hx .cols{grid-template-columns:minmax(0,1fr)}.hx .mini .step{grid-template-columns:minmax(0,1fr) 44px 56px;gap:6px 8px}}
 
 .hx .cnt{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:#d70015;color:#fff;font-size:13px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}.hx .cnt[hidden]{display:none}.hx .mail .mh{font-weight:600}.hx .mail ul{margin:0;padding-left:20px;list-style:disc}.hx .mail li{display:list-item;padding:2px 0;border:0;margin:0}
-@media (max-width:760px){.hx .cnt{margin-left:3px;padding:0 5px}}
 .hx #em-first .acts li:first-child a.go{background:#e8e8ed;color:var(--ink);font-weight:500}.hx #em-first .acts li:first-child a.go:hover{background:#dedee4}
 .hx #em-wait[hidden]~#em-first .acts li:first-child a.go{background:var(--btn);color:#fff;font-weight:600}
 .hx .mail li,.hx .mail li *{color:var(--ink);font-size:16px}.hx .grps .mail li,.hx .grps .mail li:first-child{display:list-item;padding:2px 0;border:0}
-@media (max-width:760px){.hx .cnt{min-width:0;width:8px;height:8px;padding:0;margin:0 0 8px 2px;border-radius:50%;font-size:0;line-height:0;vertical-align:middle}}
+/* phone: tabs swipe in one row above the week, switches are 44px, long detail starts folded */
+.hx .week.off{visibility:hidden}.hx details.ph>summary{display:none}.hx details.ph>*+*{margin-top:16px}.hx details.ph>summary+*{margin-top:0}
+@media (max-width:760px){.hx .topbar{flex-direction:column;gap:2px;padding:6px 0}.hx .tabs{overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:-16px;padding-inline:16px;max-width:none;border-radius:0;background:none;position:relative}.hx .tabs::-webkit-scrollbar{display:none}.hx .tabs button{flex:none;font-size:15px;padding:0 10px;min-height:44px;border-radius:22px}.hx .tabs button[aria-selected=true]{box-shadow:none}.hx .week.off{display:none}.hx .seg button{min-height:44px}}
+@media (max-width:640px){.hx details.ph>summary{display:list-item;min-height:44px;box-sizing:border-box;padding:11px 0}.hx details.ph[open]>summary+*{margin-top:8px}}
