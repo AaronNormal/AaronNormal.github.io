@@ -584,3 +584,10 @@ body.pale.woods:not(.ink) .open.open .strip::before{display:none}}
 /* laptops: the lighter morning sky (28 Dec) needs a little shade behind the menu row only */
 @media(min-width:761px){body.p-index.pale.woods:not(.ink) .open.open picture::after{content:"";position:absolute;z-index:1;inset:0 0 auto;height:150px;pointer-events:none;background:linear-gradient(rgba(44,68,104,.54),rgba(44,68,104,.4) 38%,rgba(44,68,104,.14) 74%,rgba(44,68,104,0)),linear-gradient(90deg,rgba(44,68,104,0) 72%,rgba(44,68,104,.3));-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)}}
 @media(min-width:761px) and (max-width:1199px){body.p-index.pale.woods:not(.ink) .open.open picture::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:min(52%,420px);pointer-events:none;background:radial-gradient(closest-side,rgba(44,68,104,.3),rgba(44,68,104,.24) 50%,rgba(44,68,104,0))}}
+/* no green buttons (28 Dec): near-black on pale, white on photos; same colour on hover, with the same small lift */
+body.pale.woods .btn:not(.white){background:#1d1c18;color:#fff}
+body.pale.woods .btn.white,body.pale.woods .hq-start{background:#fff;color:#1b1d1c}
+@media(hover:hover){body.pale.woods .btn:not(.white):hover{background:#1d1c18;color:#fff;box-shadow:0 10px 28px -10px rgba(12,18,16,.45);translate:0 -1px}
+body.pale.woods .menu .btn.white:hover,body.pale.woods footer .btn.white:hover{background:#fff;color:#1b1d1c;box-shadow:0 10px 28px -8px rgba(12,18,16,.5);translate:0 -1px}}
+body.pale.woods .btn:not(.white):active{background:#1d1c18}body.pale.woods .menu .btn.white:active,body.pale.woods footer .btn.white:active{background:#fff}
+@media(prefers-reduced-motion:reduce){body.pale.woods .btn:hover{translate:none}}
