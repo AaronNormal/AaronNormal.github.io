@@ -814,10 +814,9 @@ body.p-index main .told h3{font-size:26px}body.p-index main .told p{font-size:17
 @media(max-width:760px){body.p-index main .idea.know .idea-h{padding:0 16px}body.p-index main .idea.know .idea-h h2{font-size:clamp(27px,7.9vw,40px)}}
 .knock.wait .knock-in{background:#e9e6de}.knock.wait .leaf,.knock.wait .knock-b{visibility:hidden}.knock.wait .scenes picture{visibility:hidden!important}
 /* roomier intro */
-body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p{font-size:22px!important;line-height:35px!important;color:#5a605c!important;max-width:760px;margin-top:36px!important;text-wrap:pretty}
-body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p+p{margin-top:28px!important}
+body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p{font-size:22px!important;line-height:35px!important;color:#2b2f2c!important;max-width:760px;margin-top:32px!important;text-wrap:pretty}
+body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p+p{margin-top:32px!important}
 body.p-index main section.know.idea{padding-block:clamp(120px,10vw,176px)}
 @media(min-width:761px){.idea-h p span{display:block}}
-body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p+p{color:#1b1d1c!important}body.p-index main .know.idea .idea-h p b{font-weight:600;color:#1b1d1c!important}
 @media(max-width:760px){body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p{font-size:19px!important;line-height:30px!important;margin-top:24px!important}
-body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p+p{margin-top:20px!important}body.p-index main section.know.idea{padding-block:80px}}
+body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p+p{margin-top:24px!important}body.p-index main section.know.idea{padding-block:80px}}
