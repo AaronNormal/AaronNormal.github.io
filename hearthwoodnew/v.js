@@ -9,40 +9,58 @@
   matchMedia('(min-width:1101px)').addEventListener('change',function(m){if(m.matches&&!menu.hidden)setMenu(false)});
   /* phone button: away while another brochure button is on screen */
   var pin=$('.pin'),seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});pin.classList.toggle('on',!seen.size)});
-  $$('main .btn,.tabs,.vmap,.walk').forEach(function(e){io.observe(e)});
+  $$('main .btn,.tabs,.vmap,.walk,.knock').forEach(function(e){io.observe(e)});
   /* laptop bar: arrives once the opening picture has gone, away over the evening and the map tour */
   var bar=$('.bar');var past=false,end=false,small=matchMedia('(max-width:760px)'),up=false,last=0,setBar=function(){bar.classList.toggle('on',past&&!end&&(!small.matches||up))};
   /* phones: the logo and menu come back as soon as you scroll up */
   addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<8)return;var u=y<last;last=y;if(u!==up){up=u;setBar()}},{passive:true});new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;setBar()},{rootMargin:'-90px 0px 0px'}).observe($('.open'));
   /* the closing picture has its own button, and the bar would sit on its headline */
   new IntersectionObserver(function(es){end=es[0].isIntersecting;setBar()},{rootMargin:'-90px 0px -80% 0px'}).observe($('.eve'));
-  /* story cards: plays while you hover, one gentle round by itself, stops for good once someone takes over */
+  /* the knock: scroll or knock, the door swings, you go through it, then five places fill the screen */
   (function(){
-    var cards=$$('.idea-3 .card');if(!cards.length)return;
-    var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,vis=new Map(),taken=false,turn=0,left=0,hov=0;
-    var S=cards.map(function(c){
-      var t=$('.gal-t',c),n=t.children.length,ps=$$('.says p',c),at=0;
-      var o={g:$('.gal',c),next:function(){var i=(Math.round(t.scrollLeft/t.clientWidth)+1)%n;t.scrollTo({left:i*t.clientWidth,behavior:calm?'auto':'smooth'})}};
-      t.addEventListener('scroll',function(){
-        var i=Math.max(0,Math.min(n-1,Math.round(t.scrollLeft/t.clientWidth)));if(i===at)return;
-        ps[at].classList.toggle('on',false);ps[i].classList.toggle('on',true);at=i;$('.gal-c',c).textContent=(i+1)+'/'+n;
-      },{passive:true});
-      function tap(){taken=true;clearInterval(hov);$('.says',c).setAttribute('aria-live','polite');o.next()}
-      $('.gal-n',c).addEventListener('click',tap);t.addEventListener('click',tap);
-      t.addEventListener('touchstart',function(){taken=true},{passive:true});
-      c.addEventListener('focusin',function(){taken=true});
-      c.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||calm)return;taken=true;clearInterval(hov);hov=setInterval(o.next,1900)});
-      c.addEventListener('pointerleave',function(){clearInterval(hov)});
-      left+=n;return o;
-    });
+    var k=$('.knock');if(!k)return;
+    var box=$('.knock-in',k),sc=$('.scenes',k),house=$('.house',k),leaf=$('.leaf',k),swing=$('.leaf div',k),shade=$('.leaf i',k),told=$('.told',k),pics=$$('.scenes picture',k),says=$$('.told-t>div',k),th=$$('.thumbs button',k);
+    var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,at=0,taken=false,p=calm?1:0,g={},wait=0,run=0,phone=false;
+    function show(i){
+      if(i===at)return;k.classList.add('ran');
+      pics.forEach(function(e,n){e.classList.toggle('was',n===at);e.classList.toggle('on',n===i)});
+      says.forEach(function(e,n){e.classList.toggle('on',n===i)});th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});at=i;
+    }
+    th.forEach(function(e,i){e.addEventListener('click',function(){taken=true;show(i)})});
+    /* swipe the picture on a phone */
+    var sx=0,sy=0;sc.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+    sc.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4){taken=true;show((at+(x<0?1:pics.length-1))%pics.length)}},{passive:true});
+    var on=false;new IntersectionObserver(function(es){on=es[0].intersectionRatio>.6},{threshold:[0,.6,.7]}).observe(box);
+    var left=pics.length,since=0;if(!calm)setInterval(function(){var n=performance.now();if(taken||!on||p<.97||d.hidden||left<=0){since=n;return}if(n-since<4200)return;since=n;left--;show((at+1)%pics.length)},300);
     if(calm)return;
-    var v=new IntersectionObserver(function(es){es.forEach(function(e){vis.set(e.target,e.intersectionRatio>.75)})},{threshold:[0,.75,.8]});
-    S.forEach(function(o){v.observe(o.g)});
-    var tick=setInterval(function(){
-      if(taken||left<=0){clearInterval(tick);return}
-      if(d.hidden)return;
-      for(var k=0;k<S.length;k++){var o=S[(turn+k)%S.length];if(vis.get(o.g)){turn=(turn+k+1)%S.length;left--;o.next();return}}
-    },2600);
+    k.classList.add('go');
+    var clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+    function size(){
+      var w=box.clientWidth,h=box.clientHeight,W=Math.max(w,h*16/9)*1.012,H=W*9/16,cx=W*.4997,cy=H*.5773,L=w/2-cx,T=Math.min(0,Math.max(h-H,h/2-cy+(w>760?36:0)));
+      phone=w<761;house.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px';leaf.style.setProperty('--deep',H*.95+'px');
+      var dw=W*.1234,dh=H*.4526,f=Math.max(dw/w,dh/h);g={w:w,h:h,dw:dw,dh:dh,y:T+cy-h/2,far:Math.max(w/dw,h/dh)*1.08,near:Math.max(f*1.16,.4),told:phone?told.offsetHeight:0};draw();
+    }
+    function draw(){
+      wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
+      p=clamp(-r.top/(g.h*1.55));
+      var o=ease(clamp((p-.03)/.5)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
+      swing.style.transform='rotateY('+(o*97)+'deg)';shade.style.opacity=o*.55;
+      house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
+      var gy=g.y*(1-z),hole=Math.max(g.dw*s/g.w,g.dh*s/g.h),fill=Math.min(hole,1+2*Math.abs(gy)/g.h)*1.03; /* the picture always fills the doorway */
+      sc.style.transform=z>=1&&e>=1?'none':'translate3d(0,'+gy+'px,0) scale('+(1+(Math.max(Math.pow(g.near,1-z)*Math.pow(1.1,z),fill)-1)*(1-e))+')';
+      sc.style.bottom=phone?(g.told*e)+'px':'0px';
+      k.classList.toggle('in',p>.9);k.classList.toggle('off',p>.05);
+    }
+    addEventListener('scroll',function(){if(!wait)wait=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',size);size();addEventListener('load',size);
+    /* a knock: two taps on the door, then it opens by itself; any scroll of your own takes over */
+    function stop(){cancelAnimationFrame(run);run=0}
+    ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,stop,{passive:true})});
+    function knock(){
+      if(run)return;leaf.classList.remove('tap');void leaf.offsetWidth;leaf.classList.add('tap');
+      var a=scrollY,b=scrollY+k.getBoundingClientRect().top+g.h*1.56,t0=performance.now()+620,T=2600;
+      run=requestAnimationFrame(function f(t){var x=clamp((t-t0)/T);scrollTo({top:a+(b-a)*(x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2),behavior:'instant'});run=x<1?requestAnimationFrame(f):0});
+    }
+    $('.knock-b',k).addEventListener('click',knock);house.addEventListener('click',knock);
   })();
   /* photos start loading well before they are reached, so quick scrolling never shows a gap */
   addEventListener('load',function(){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}})},{rootMargin:innerWidth<761?'900px 0px':'2600px 0px'});$$('main > section:not(.open) img[loading=lazy]').forEach(function(i){if(!i.closest('.age[hidden],.seven-pic'))near.observe(i)})});
