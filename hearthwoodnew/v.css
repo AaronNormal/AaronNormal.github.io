@@ -790,7 +790,7 @@ body.p-index main .told p{font-size:18px;line-height:28px;color:#2b2f2c;margin:1
 .picks{display:flex;gap:2px;border-radius:32px;padding:6px}
 .picks button{flex:none;height:52px;padding:0 20px;border:0;border-radius:26px;background:none;color:#1b1d1c;font:500 17px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:background-color .25s ease,color .25s ease}
 .picks button[aria-pressed=true]{background:#1b1d1c;color:#fff}
-.picks button:focus-visible{outline:3px solid #1b1d1c;outline-offset:-3px;box-shadow:inset 0 0 0 5px #fff}
+.picks button:focus-visible{outline:2px solid #1b1d1c;outline-offset:-2px}.picks button[aria-pressed=true]:focus-visible{outline-color:#fff;outline-offset:-5px}
 @media(hover:hover){.picks button:not([aria-pressed=true]):hover{background:#efeeea}.scenes img{transition:translate .9s cubic-bezier(.2,.7,.2,1);translate:var(--mx,0) var(--my,0);scale:1.03}}
 /* the wall the door sits in: right side, head and floor, in the same perspective as the door */
 .leaf{background:rgba(9,12,16,var(--shut,1))}

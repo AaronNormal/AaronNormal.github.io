@@ -27,7 +27,7 @@
       says.forEach(function(e,n){e.classList.toggle('on',n===i)});th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});at=i;
     }
     /* breakfast plays back the afternoon they picked */
-    function recap(){var a=did.slice(-3),l=a.pop(),t=a.length?a.join(', ')+' and '+l:l;return t.charAt(0).toUpperCase()+t.slice(1)+' yesterday, and you didn’t drive them to any of it.'}
+    function recap(){var a=did.slice(-3),l=a.pop(),t=a.length?a.join(', ')+' and '+l:l;return t.charAt(0).toUpperCase()+t.slice(1)+'. Here, you wouldn’t have to drive them to any of it.'}
     /* each picture opens as a circle from the spot that was tapped */
     function pick(i,x,y){
       taken=true;var w=th[i].getAttribute('data-did'),b=sc.getBoundingClientRect(),X=x-b.left,Y=y-b.top;if(w&&did.indexOf(w)<0)did.push(w);
