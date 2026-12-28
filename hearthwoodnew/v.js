@@ -19,18 +19,16 @@
   /* the knock: scroll or knock, the door swings, you go through it, then five places fill the screen */
   (function(){
     var k=$('.knock');if(!k)return;
-    var box=$('.knock-in',k),sc=$('.scenes',k),house=$('.house',k),leaf=$('.leaf',k),swing=$('.leaf div',k),shade=$('.leaf i',k),told=$('.told',k),did=[],row=$('.picks',k),end=$('.told-t>div:last-child p',k),pics=$$('.scenes picture',k),says=$$('.told-t>div',k),th=$$('.picks button',k);
+    var box=$('.knock-in',k),sc=$('.scenes',k),house=$('.house',k),leaf=$('.leaf',k),swing=$('.leaf div',k),shade=$('.leaf i',k),told=$('.told',k),row=$('.picks',k),pics=$$('.scenes picture',k),says=$$('.told-t>div',k),th=$$('.picks button',k);
     var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,at=0,taken=false,p=calm?1:0,g={},wait=0,run=0,phone=false;
     function show(i){
-      if(i===at)return;k.classList.add('ran');if(i===pics.length-1&&did.length)end.textContent=recap();row.scrollTo({left:th[i].offsetLeft-(row.clientWidth-th[i].offsetWidth)/2,behavior:calm?'auto':'smooth'});
+      if(i===at)return;k.classList.add('ran');row.scrollTo({left:th[i].offsetLeft-(row.clientWidth-th[i].offsetWidth)/2,behavior:calm?'auto':'smooth'});
       pics.forEach(function(e,n){e.classList.toggle('was',n===at);e.classList.toggle('on',n===i)});
       says.forEach(function(e,n){e.classList.toggle('on',n===i)});th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});at=i;
     }
-    /* breakfast plays back the afternoon they picked */
-    function recap(){var a=did.slice(-3),l=a.pop(),t=a.length?a.join(', ')+' and '+l:l;return t.charAt(0).toUpperCase()+t.slice(1)+'. Here, you wouldn’t have to drive them to any of it.'}
     /* each picture opens as a circle from the spot that was tapped */
     function pick(i,x,y){
-      taken=true;var w=th[i].getAttribute('data-did'),b=sc.getBoundingClientRect(),X=x-b.left,Y=y-b.top;if(w&&did.indexOf(w)<0)did.push(w);
+      taken=true;var b=sc.getBoundingClientRect(),X=x-b.left,Y=y-b.top;
       sc.style.setProperty('--px',X+'px');sc.style.setProperty('--py',Y+'px');sc.style.setProperty('--pr',Math.hypot(Math.max(X,b.width-X),Math.max(Y,b.height-Y))+'px');show(i);
     }
     th.forEach(function(e,i){e.addEventListener('click',function(){var r=e.getBoundingClientRect();pick(i,r.left+r.width/2,r.top+r.height/2)})});
