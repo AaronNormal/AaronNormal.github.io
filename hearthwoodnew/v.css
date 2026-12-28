@@ -556,3 +556,12 @@ body .menu .x{right:auto;left:calc(var(--gx) - 13px)}
 @media(max-width:760px){body.p-index.pale.woods .open.open{--t:284px}}
 @media(max-width:760px) and (max-height:780px){body.p-index.pale.woods .open.open{--t:246px}}
 @media(max-width:760px) and (max-height:600px){body.p-index.pale.woods .open.open{--t:300px}}
+/* the button and the planning line (28 Dec): white line, and a hover you can feel */
+.btn{transition:background-color .28s var(--ease),color .28s var(--ease),scale .16s ease-out}.btn:active{scale:.97}
+@media(hover:hover){body.pale.woods .open.open .btn.white:hover,body.pale.woods .eve .btn.white:hover,body.pale.woods .over .btn.white:hover{background:#1f3a2e;color:#fff}}
+@media(min-width:1001px){body.pale.woods .open.open small,body.p-index.pale.woods .open.open small{color:#fff;position:relative;z-index:0}body.pale.woods .open.open h1,body.pale.woods .open.open p,body.pale.woods .open.open .btn{position:relative;z-index:1}
+body.pale.woods .open.open small::before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:900px;height:210px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(78,100,132,var(--sk,.88)) 22%,rgba(78,100,132,calc(var(--sk,.88)*.55)) 58%,rgba(78,100,132,0));pointer-events:none}
+body.p-index.pale.woods .open.open{--c:438px}}
+@media(min-width:1001px) and (min-height:861px){body.p-village.pale.woods .open.open{--sk:.95}}
+@media(min-width:1001px) and (max-height:760px){body.p-index.pale.woods:not(.ink) .open.open{--c:388px}}
+@media(prefers-reduced-motion:reduce){.btn,.btn::after{transition:none!important}.btn:active{scale:none}}
