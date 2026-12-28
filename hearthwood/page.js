@@ -201,7 +201,7 @@
       return li;
     }));
   });
-  actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-path', 'path'); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
+  actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
 
   // ---------- search and AI ----------
   // always the newest check. ai, kw and tactic notes hold: tone|pill|sentence. find notes hold: visitors|opened|joined, one row a week
