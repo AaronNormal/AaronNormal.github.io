@@ -70,3 +70,11 @@
 @media (max-width:640px){.hx .quiz tr{grid-template-columns:46px minmax(0,1fr) 46px minmax(0,1fr);gap:0 6px}.hx .quiz .pill{font-size:12.5px;padding:3px 6px}.hx .quiz .flat>.pill{padding-inline:0}.hx .quiz .chg{white-space:nowrap}}
 @media (max-width:640px){.hx .scr .step{grid-template-columns:82px minmax(0,1fr) 44px}.hx .scr .step .trk{grid-column:auto;grid-row:auto}.hx .devs th:nth-child(2),.hx .devs td:nth-child(2){display:none}.hx .devs td small{display:block}.hx .devs .pill,.hx .devs td.num{white-space:nowrap}.hx .devs .pill{font-size:13px;padding:3px 6px}}
 @media (max-width:640px){.hx .weeks th.wk,.hx .weeks th .wkb{white-space:normal;text-align:right}.hx .weeks th.wk{max-width:62px}.hx .weeks td.wk.on{font-size:16px}.hx .weeks .chg{white-space:nowrap}.hx .weeks .pill{font-size:12.5px;padding:3px 5px}.hx .weeks .flat>.pill{padding-inline:0}.hx .weeks th,.hx .weeks td{padding-inline:4px}.hx .weeks th:first-child,.hx .weeks td:first-child{padding-left:0}.hx .weeks th:last-child,.hx .weeks td:last-child{padding-right:0}}
+
+/* search */
+.hx .tag .th{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:3px}.hx .tag .tg{flex:none;display:block}.hx .tg .pill{color:var(--ink);white-space:nowrap}.hx .flat.tg .pill{background:var(--fill);padding-inline:8px;color:var(--mut)}
+.hx .two-up{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px;counter-reset:t}.hx .two-up li{counter-increment:t}.hx .two-up b:before{content:counter(t) ". ";color:var(--mut);font-weight:500}
+.hx .goog .step{grid-template-columns:150px minmax(0,1fr) 40px 76px}.hx .goog .fl{background:#c7dffb}.hx .goog .on .fl{background:var(--tint)}.hx .goog .on .l{font-weight:600}
+.hx .kws td:nth-child(2){width:1%}
+@media (max-width:760px){.hx .tabs button{flex:1 1 auto;font-size:13px;padding:0}.hx .two-up{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.hx .goog .step{grid-template-columns:minmax(0,1fr) 40px 76px}}

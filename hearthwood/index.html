@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228i">
+<link rel="stylesheet" href="board.css?v=1228k">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -45,6 +45,7 @@
       <button type="button" role="tab" id="t-ads" data-tab="ads" aria-controls="tab-ads" aria-selected="false">Ads</button>
       <button type="button" role="tab" id="t-website" data-tab="website" aria-controls="tab-website" aria-selected="false">Website</button>
       <button type="button" role="tab" id="t-families" data-tab="families" aria-controls="tab-families" aria-selected="false">Families</button>
+      <button type="button" role="tab" id="t-search" data-tab="search" aria-controls="tab-search" aria-selected="false">Search</button>
       <button type="button" role="tab" id="t-social" data-tab="social" aria-controls="tab-social" aria-selected="false">Social</button>
     </div>
     <div class="week" role="group" aria-label="Week">
@@ -94,6 +95,16 @@
       <details class="fold"><summary>Planned estate charge for each home</summary><p class="mut">Early figures from the financial model, to test with families.</p><div class="scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
   </div>
 
+  <div role="tabpanel" id="tab-search" aria-labelledby="t-search" class="panel" hidden>
+    <section id="found"><h2 data-draw="se-say" data-source="cro">—</h2><p class="mut" data-draw="se-line" data-source="cro">—</p><h3>Visitors from Google each week</h3><div class="steps goog" data-draw="se-weeks" data-source="efficiency cro"></div><p class="mut">Only counts people who accept cookies.</p></section>
+    <section id="ai-says"><h2>What AI says about us</h2><p class="mut">We asked each one about new UK villages with a private school, without naming Hearthwood. Asked once each on 28 Dec, and answers can change from day to day.</p><ul class="list tag" data-draw="se-ai" data-source="cro"></ul></section>
+    <section id="search-ideas"><h2>What to do about it</h2><p class="mut">In order. The first four are quick.</p><ol class="acts" data-draw="n-search" data-source="cro"></ol></section>
+    <div class="half"><section id="se-well"><h2>What’s going well</h2><ul class="list" data-draw="se-good" data-source="cro"></ul></section>
+    <section id="se-needs"><h2>What’s holding us back</h2><ul class="list" data-draw="se-bad" data-source="cro"></ul></section></div>
+    <section id="se-words"><h2>What people search for</h2><p class="mut">UK searches a month, estimated by Ahrefs, and whether a page of ours could reach Google’s first page.</p><table class="kws" data-source="cro"><thead><tr><th>Search</th><th></th><th class="num">A month</th></tr></thead><tbody data-draw="se-kw"></tbody></table></section>
+    <section id="se-tactics"><h2>The 11 AI search tactics, checked</h2><p class="mut">The list from Instagram, in the same order. They are sound, but only two or three matter for us now.</p><ol class="list tag two-up" data-draw="se-tac" data-source="cro"></ol></section>
+  </div>
+
   <div role="tabpanel" id="tab-social" aria-labelledby="t-social" class="panel" hidden>
     <section id="social"><div class="row"><div><h2 data-draw="soc-say" data-source="social">—</h2><p class="mut" data-draw="soc-split" data-source="social">—</p></div><div class="seg" role="group" aria-label="Which account" data-draw="soc-switch" data-source="social"></div></div>
       <div class="scroll"><table class="weeks" data-draw="soc-table" data-source="social"></table></div><p class="mut" data-draw="soc-note" data-source="social">—</p>
@@ -111,9 +122,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228i"></script>
+<script src="dash-shim.js?v=1228k"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228i"></script>
+<script src="page.js?v=1228k"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');

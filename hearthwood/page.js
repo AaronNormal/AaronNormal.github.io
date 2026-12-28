@@ -203,6 +203,19 @@
   });
   actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-path', 'path'); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
 
+  // ---------- search and AI ----------
+  // always the newest check. ai, kw and tactic notes hold: tone|pill|sentence. find notes hold: visitors|opened|joined, one row a week
+  actions('n-search', 'search');
+  const newest = (kind) => { const a = rows('cro').filter((x) => x.kind === kind), last = a.map((x) => x.week_to).sort().pop(); return a.filter((x) => x.week_to === last); };
+  const tag = (x) => { const [tone, pill, ...s] = x.note.split('|'), w = el('span', null, tone + ' tg'); w.append(el('span', pill, 'pill')); return [w, s.join('|')]; };
+  draw('se-say', ['cro'], (e) => { e.textContent = (newest('searchline')[0] || {}).title || ''; });
+  draw('se-line', ['cro'], (e) => { e.textContent = (newest('searchline')[0] || {}).note || ''; });
+  draw('se-weeks', ['efficiency', 'cro'], (box) => { const L = rows('cro').filter((x) => x.kind === 'find').sort((a, b) => (a.week_to < b.week_to ? 1 : -1)).map((x) => { const [v, , j] = x.note.split('|').map(Number); return {sun: x.week_to, v, j}; }), top = Math.max(...L.map((x) => x.v)), on = chosen(weeks()).sun; box.replaceChildren();
+    for (const x of L) { const d = el('div', null, 'step' + (x.sun === on ? ' on' : '')), t = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = rate(x.v, top) + '%'; t.append(f); d.append(el('span', `${nice(shift(x.sun, -6))} to ${nice(x.sun)}`, 'l'), t, el('span', num(x.v), 'n'), el('span', `${x.j} joined`, 'x')); box.append(d); } });
+  for (const [name, kind] of [['se-ai', 'ai'], ['se-tac', 'tactic']]) draw(name, ['cro'], (e) => { e.replaceChildren(...newest(kind).map((x) => { const li = el('li'), h = el('div', null, 'th'), [p, s] = tag(x); h.append(el('b', x.title), p); li.append(h, el('span', s)); return li; })); });
+  for (const [name, kind] of [['se-good', 'sgood'], ['se-bad', 'sbad']]) draw(name, ['cro'], (e) => { e.replaceChildren(...newest(kind).map((x) => { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); return li; })); });
+  draw('se-kw', ['cro'], (tb) => { tb.replaceChildren(); for (const x of newest('kw').sort((a, b) => b.next - a.next)) { const tr = tb.insertRow(), [p, s] = tag(x); tr.insertCell().append(el('span', x.title, 'strong'), el('small', s)); tr.insertCell().append(p); const c = tr.insertCell(); c.className = 'num'; c.textContent = num(+x.next); } });
+
   // ---------- ads ----------
   const IDEA = {1: 'After school', 2: 'Childhood to remember', 3: 'School walk', 9: 'Weekends'}, isQ2 = (c) => /^(launch_q2|bighouses|big_homes)/.test(c), key = (r) => (r.campaign || '') + '|' + (r.ad || '');
   const adName = (r) => {
