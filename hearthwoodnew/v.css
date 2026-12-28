@@ -771,7 +771,7 @@ body.p-index main .know.idea{padding-bottom:clamp(56px,5vw,88px)}
 .knock.go .house{display:block;position:absolute;z-index:3;transform-origin:49.97% 57.73%;will-change:transform;cursor:pointer}
 .house picture,.house picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
 body.p-index .house img,body.p-index .scenes img{background:none}
-.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(1) img{object-position:50% 82%}.scenes picture:nth-child(7) img{object-position:50% 26%}
+.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(1) img{object-position:50% 82%}.scenes picture:nth-child(7) img{object-position:50% 26%}.scenes picture:nth-child(9) img{object-position:50% 100%}
 .leaf{position:absolute;left:43.8%;top:35.1%;width:12.34%;height:45.26%;perspective:var(--deep,900px);overflow:hidden}
 .leaf div{position:absolute;inset:0;transform-origin:0 50%;will-change:transform}
 .leaf img{display:block;width:100%;height:100%;max-width:none}
@@ -795,14 +795,15 @@ body.p-index main .told p.ask{font-size:17px;line-height:24px;color:#5a605c;marg
 /* the wall the door sits in: right side, head and floor, in the same perspective as the door */
 .leaf{background:rgba(9,12,16,var(--shut,1))}
 .leaf b{position:absolute;display:block}
-.leaf .jr{right:0;top:0;width:50%;height:100%;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,#5d6b7a,#39475a 70%,#1f2a37)}
-.leaf .jh{left:0;top:0;width:100%;height:24.2%;transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(0deg,#3d4b5d,#121922)}
+.leaf .jr{right:0;top:0;width:50%;height:100%;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,#66686a,#434547 70%,#262728)}
+.leaf .jh{left:0;top:0;width:100%;height:24.2%;transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(0deg,#47494b,#161718)}
 .leaf .jf{left:0;bottom:0;width:100%;height:24.2%;transform-origin:50% 100%;transform:rotateX(90deg);background:linear-gradient(180deg,#b9b3a8,#7d766b 80%,#4b463f)}
 .leaf .lever{position:absolute;left:82.71%;top:48.01%;width:14.9%;height:auto;transform-origin:85.7% 48%;transform:rotate(var(--turn,0deg));animation:none!important}
 .leaf div::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(214,229,244,.5),rgba(214,229,244,.12) 55%,transparent);opacity:var(--sheen,0)}
 .knock-cg{padding:20px 24px 0}
 /* school lift */@media(min-width:761px) and (max-width:1400px){.scenes picture:nth-child(1) img{position:relative;top:-30%;height:130%;object-position:44% 100%}}
-/* faces lift */@media(min-width:761px) and (max-width:1400px) and (orientation:landscape){.scenes picture:nth-child(2) img,.scenes picture:nth-child(5) img,.scenes picture:nth-child(9) img{position:relative;top:-30%;height:130%}.scenes picture:nth-child(2) img{object-position:30% 100%}.scenes picture:nth-child(5) img{object-position:18% 100%}.scenes picture:nth-child(9) img{object-position:37% 100%}}
+@media(min-width:761px) and (max-width:1400px) and (orientation:portrait){.scenes picture:nth-child(9) img{position:relative;top:-20%;height:120%;object-position:50% 100%}}
+/* faces lift */@media(min-width:761px) and (max-width:1400px) and (orientation:landscape){.scenes picture:nth-child(2) img,.scenes picture:nth-child(5) img,.scenes picture:nth-child(9) img{position:relative;top:-30%;height:130%}.scenes picture:nth-child(2) img{object-position:30% 100%}.scenes picture:nth-child(5) img{object-position:18% 100%}.scenes picture:nth-child(9) img{object-position:23% 100%}}
 @media(max-width:1400px){.told{flex-direction:column;align-items:flex-start;gap:14px}}
 @media(min-width:761px) and (max-width:960px){.picks{max-width:100%;overflow-x:auto;scrollbar-width:none}.picks button{padding:0 9px;font-size:16px}}
 @media(min-width:761px) and (max-width:860px){.picks{gap:0}.picks button{padding:0 6px;font-size:15px}}
