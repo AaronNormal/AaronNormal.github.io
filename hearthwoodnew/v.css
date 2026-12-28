@@ -678,3 +678,12 @@ body.p-index #homes .suite.rooms{gap:32px;height:min(48vw,720px)}
 body.p-index #homes .rooms figcaption{font-size:17px;text-align:left;margin-top:12px}
 @media(max-width:1000px){body.p-index #homes .three{gap:20px}}
 @media(max-width:760px){body.p-index #homes{padding-inline:0}body.p-index #homes .three{gap:48px}body.p-index #homes .three a>:not(img){margin-inline:20px}body.p-index #homes .rooms-h{padding:72px 24px 28px}body.p-index #homes .suite.rooms{height:auto;gap:12px}}
+
+/* 28 Dec: sans serif below the opening headlines. The opening (section.open h1) stays Cormorant. */
+body main section:not(.open) h2,body main section:not(.open) h3,body .walk h3,body .pale .strip b{font-family:"DM Sans",system-ui,sans-serif!important;font-weight:500!important;letter-spacing:-.035em!important}
+body main section:not(.open):not(.know):not(.intro):not(.end) h2{font-size:clamp(31px,3.1vw,46px)!important;line-height:1.12!important}
+body main section.over h2{font-size:clamp(34px,3.6vw,54px)!important}
+body main section.intro h2{font-size:clamp(31px,3.1vw,46px)!important;line-height:1.14!important}
+body main section.end h2{font-size:clamp(30px,2.8vw,40px)!important;line-height:1.14!important}
+body main section:not(.open):not(.know) h3,body .walk h3{font-size:clamp(23px,1.9vw,28px)!important;line-height:1.22!important;letter-spacing:-.025em!important}
+body .pale .strip b{font-size:20px!important;letter-spacing:-.02em!important}
