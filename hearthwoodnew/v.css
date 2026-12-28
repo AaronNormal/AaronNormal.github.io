@@ -877,7 +877,7 @@ body.p-index main .prosp-g figcaption{margin:16px 0 0;padding:0;font-size:17px;l
 .prosp-f dl{margin:0;border-bottom:1px solid var(--rule)}.prosp-f dl>div{display:grid;grid-template-columns:4fr 6fr 2fr;gap:0 clamp(20px,2vw,36px);align-items:baseline;border-top:1px solid var(--rule);padding:26px 0}
 body.p-index main section.prosp.prosp.prosp:not(.open):not(.end) :is(dt,dd){margin:0;padding:0;text-align:left;color:var(--ink)!important;font-family:"DM Sans",system-ui,sans-serif;font-weight:400}
 body.p-index main section.prosp.prosp.prosp dt{font-size:28px;line-height:34px;font-weight:500;letter-spacing:-.025em}
-.prosp-f small{font:400 17px/26px "DM Sans",system-ui,sans-serif;letter-spacing:0;color:var(--soft)}.prosp-f dt small{margin-left:16px}.prosp-f .fee small{margin-left:8px}
+.prosp-f small{font:400 17px/26px "DM Sans",system-ui,sans-serif;letter-spacing:0;color:var(--soft)}.prosp-f dt small{display:block;margin:2px 0 0}.prosp-f .fee small{margin-left:8px}
 body.p-index main section.prosp.prosp.prosp:not(.open):not(.end) dd.say{font-size:17px;line-height:26px;color:var(--soft)!important}
 body.p-index main section.prosp.prosp.prosp dd.fee{font-size:22px;line-height:34px;text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
 .prosp-b{display:flex;align-items:center;gap:20px 32px;margin-top:44px}body.p-index main .prosp.prosp .prosp-b .btn{background:#fff!important;color:#14223a!important;border-color:#fff!important;flex:none}
