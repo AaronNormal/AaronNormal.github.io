@@ -687,3 +687,10 @@ body main section.intro h2{font-size:clamp(31px,3.1vw,46px)!important;line-heigh
 body main section.end h2{font-size:clamp(30px,2.8vw,40px)!important;line-height:1.14!important}
 body main section:not(.open):not(.know) h3,body .walk h3{font-size:clamp(23px,1.9vw,28px)!important;line-height:1.22!important;letter-spacing:-.025em!important}
 body.pale .strip b{font-size:20px!important;letter-spacing:-.02em!important}
+
+/* 28 Dec: the intro photo no longer touches the opening photo. White space above, on the same grid as the cards */
+@media(min-width:761px){.know.idea{padding-top:clamp(72px,8vw,128px)}
+.idea-top{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);max-width:1320px;min-height:0;margin:0 auto;padding:0 40px;align-items:center}
+.idea-t{padding:0}.idea-top picture{min-height:0}.idea-top img{position:static;height:auto;aspect-ratio:1.12;object-position:30% 70%}
+.idea-3{margin-top:clamp(72px,7vw,112px)}}
+@media(min-width:761px) and (max-width:1000px){.idea-top{padding:0 24px;grid-template-columns:1fr 1fr}.idea-top img{aspect-ratio:.8;object-position:12% 60%}}
