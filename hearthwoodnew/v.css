@@ -781,22 +781,33 @@ body.p-index .house img,body.p-index .scenes img{background:none}
 @keyframes knock-tap{0%,22%,44%,66%,100%{transform:none}10%,54%{transform:translateX(.7%) scale(.993)}}
 .knock.go .knock-b{display:inline-flex;position:absolute;z-index:5;left:50%;bottom:clamp(28px,6vh,56px);transform:translateX(-50%);transition:opacity .25s ease,visibility .25s}
 .knock.in .knock-b,.knock.off .knock-b{opacity:0;visibility:hidden}
-.told{position:absolute;z-index:4;left:var(--edge);bottom:clamp(24px,5vh,48px);width:432px;background:#fff;border-radius:18px;padding:30px 32px 32px;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility .35s}
+.told{position:absolute;z-index:4;left:var(--edge);right:var(--edge);bottom:clamp(24px,5vh,48px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.7,.2,1),visibility .35s}
 .knock.go .told{opacity:0;visibility:hidden;transform:translateY(28px)}.knock.go.in .told{opacity:1;visibility:visible;transform:none}
-.told-t{display:grid}.told-t>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s ease}.told-t>div.on{visibility:visible;opacity:1}
-body.p-index main .told h3{font:500 32px/1.15 "DM Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#1b1d1c;margin:0}
-body.p-index main .told p{font-size:18px;line-height:27px;color:#2b2f2c;margin:10px 0 0;text-wrap:pretty}
-body.p-index main .told .next{font-size:16px;line-height:24px;font-weight:500;color:#1b1d1c;margin:22px 0 12px}
-.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.picks button{height:48px;padding:0 6px;border:0;border-radius:24px;background:#f0efeb;color:#1b1d1c;font:500 16px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:background-color .2s ease,color .2s ease,transform .25s cubic-bezier(.2,.7,.2,1)}
-.picks button[aria-pressed=true]{background:#1b1d1c;color:#fff}.picks button:active{transform:scale(.95)}
-.picks button:focus-visible{outline:3px solid #1b1d1c;outline-offset:2px}
-@media(hover:hover){.picks button:not([aria-pressed=true]):hover{background:#dfddd6}.scenes img{transition:translate .9s cubic-bezier(.2,.7,.2,1);translate:var(--mx,0) var(--my,0);scale:1.03}}
+.told>*{pointer-events:auto;background:#fff}
+.told-t{display:grid;width:452px;border-radius:20px;padding:30px 34px 32px}.told-t>div{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s ease}.told-t>div.on{visibility:visible;opacity:1}
+body.p-index main .told h3{font:500 32px/1.16 "DM Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#1b1d1c;margin:0;text-wrap:balance}
+body.p-index main .told p{font-size:18px;line-height:28px;color:#2b2f2c;margin:14px 0 0;text-wrap:pretty}
+.picks{display:flex;gap:2px;border-radius:32px;padding:6px}
+.picks button{flex:none;height:52px;padding:0 20px;border:0;border-radius:26px;background:none;color:#1b1d1c;font:500 17px/1 "DM Sans",system-ui,sans-serif;cursor:pointer;transition:background-color .25s ease,color .25s ease}
+.picks button[aria-pressed=true]{background:#1b1d1c;color:#fff}
+.picks button:focus-visible{outline:3px solid #1b1d1c;outline-offset:-3px;box-shadow:inset 0 0 0 5px #fff}
+@media(hover:hover){.picks button:not([aria-pressed=true]):hover{background:#efeeea}.scenes img{transition:translate .9s cubic-bezier(.2,.7,.2,1);translate:var(--mx,0) var(--my,0);scale:1.03}}
+/* the wall the door sits in: right side, head and floor, in the same perspective as the door */
+.leaf{background:rgba(9,12,16,var(--shut,1))}
+.leaf b{position:absolute;display:block}
+.leaf .jr{right:0;top:0;width:50%;height:100%;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(90deg,#5d6b7a,#39475a 70%,#1f2a37)}
+.leaf .jh{left:0;top:0;width:100%;height:24.2%;transform-origin:50% 0;transform:rotateX(-90deg);background:linear-gradient(0deg,#3d4b5d,#121922)}
+.leaf .jf{left:0;bottom:0;width:100%;height:24.2%;transform-origin:50% 100%;transform:rotateX(90deg);background:linear-gradient(180deg,#b9b3a8,#7d766b 80%,#4b463f)}
+.leaf .lever{position:absolute;left:82.71%;top:48.01%;width:14.9%;height:auto;transform-origin:85.7% 48%;transform:rotate(var(--turn,0deg));animation:none!important}
+.leaf div::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(214,229,244,.5),rgba(214,229,244,.12) 55%,transparent);opacity:var(--sheen,0)}
 .knock-cg{padding:20px 24px 0}
-@media(max-width:1000px){.told{width:400px}}
+@media(max-width:1180px){.told{flex-direction:column;align-items:flex-start;gap:14px}}
 @media(max-width:760px){
-.told{left:0;right:0;bottom:0;width:auto;border-radius:0;padding:22px 20px 24px}
-body.p-index main .told h3{font-size:27px}body.p-index main .told p{font-size:17px;line-height:25px;margin-top:6px}body.p-index main .told .next{margin:14px 0 10px}
+.told{left:0;right:0;bottom:0;display:block;background:#fff;padding:22px 0 22px}
+.told-t{width:auto;border-radius:0;padding:0 20px}
+body.p-index main .told h3{font-size:26px}body.p-index main .told p{font-size:17px;line-height:26px;margin-top:8px}
+.picks{border-radius:0;padding:0 20px;margin-top:16px;gap:8px;overflow-x:auto;scrollbar-width:none}.picks::-webkit-scrollbar{display:none}
+.picks button{height:46px;padding:0 18px;font-size:16px;background:#f0efeb}
 .knock:not(.go) .scenes{bottom:270px}.knock.go .told{transform:translateY(60px)}}
 .idea-h h2 span{display:block}
 @media(max-width:760px){body.p-index main .idea.know .idea-h{padding:0 16px}body.p-index main .idea.know .idea-h h2{font-size:clamp(27px,7.9vw,40px)}}

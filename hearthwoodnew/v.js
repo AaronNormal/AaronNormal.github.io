@@ -19,15 +19,15 @@
   /* the knock: scroll or knock, the door swings, you go through it, then five places fill the screen */
   (function(){
     var k=$('.knock');if(!k)return;
-    var box=$('.knock-in',k),sc=$('.scenes',k),house=$('.house',k),leaf=$('.leaf',k),swing=$('.leaf div',k),shade=$('.leaf i',k),told=$('.told',k),did=[],ask=$('.next',k),end=$('.told-t>div:last-child p',k),pics=$$('.scenes picture',k),says=$$('.told-t>div',k),th=$$('.picks button',k);
+    var box=$('.knock-in',k),sc=$('.scenes',k),house=$('.house',k),leaf=$('.leaf',k),swing=$('.leaf div',k),shade=$('.leaf i',k),told=$('.told',k),did=[],row=$('.picks',k),end=$('.told-t>div:last-child p',k),pics=$$('.scenes picture',k),says=$$('.told-t>div',k),th=$$('.picks button',k);
     var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,at=0,taken=false,p=calm?1:0,g={},wait=0,run=0,phone=false;
     function show(i){
-      if(i===at)return;k.classList.add('ran');ask.textContent=i===pics.length-1?'Same again tomorrow?':'What would they do next?';if(i===pics.length-1&&did.length>1)end.textContent=recap();
+      if(i===at)return;k.classList.add('ran');if(i===pics.length-1&&did.length)end.textContent=recap();row.scrollTo({left:th[i].offsetLeft-(row.clientWidth-th[i].offsetWidth)/2,behavior:calm?'auto':'smooth'});
       pics.forEach(function(e,n){e.classList.toggle('was',n===at);e.classList.toggle('on',n===i)});
       says.forEach(function(e,n){e.classList.toggle('on',n===i)});th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});at=i;
     }
-    /* dinner plays back the afternoon they picked */
-    function recap(){var a=did.slice(-3),l=a.pop(),t=a.join(', ')+' and '+l;return t.charAt(0).toUpperCase()+t.slice(1)+'. Nobody asked for a screen.'}
+    /* breakfast plays back the afternoon they picked */
+    function recap(){var a=did.slice(-3),l=a.pop(),t=a.length?a.join(', ')+' and '+l:l;return t.charAt(0).toUpperCase()+t.slice(1)+' yesterday, and you didn’t drive them to any of it.'}
     /* each picture opens as a circle from the spot that was tapped */
     function pick(i,x,y){
       taken=true;var w=th[i].getAttribute('data-did'),b=sc.getBoundingClientRect(),X=x-b.left,Y=y-b.top;if(w&&did.indexOf(w)<0)did.push(w);
@@ -47,15 +47,16 @@
     var ready=function(){k.classList.remove('wait')};Promise.all($$('.house img',k).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(ready);setTimeout(ready,8000);
     var clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     function size(){
-      var w=box.clientWidth,h=box.clientHeight,W=Math.max(w,h*16/9)*1.012,H=W*9/16,cx=W*.4997,cy=H*.5773,L=w/2-cx,T=Math.min(0,Math.max(h-H,h/2-cy+(w>760?36:0)));
+      var w=box.clientWidth,h=box.clientHeight,W=Math.max(w,h*16/9)*1.05,H=W*9/16,cx=W*.4997,cy=H*.5773,L=w/2-cx,T=Math.min(-H*.03,Math.max(h-H,h/2-cy+(w>760?36:0)));
       phone=w<761;house.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px';leaf.style.setProperty('--deep',H*.95+'px');
-      var dw=W*.1234,dh=H*.4526,f=Math.max(dw/w,dh/h);g={w:w,h:h,dw:dw,dh:dh,y:T+cy-h/2,far:Math.max(w/dw,h/dh)*1.08,near:Math.max(f*1.16,.4),told:phone?told.offsetHeight:0};draw();
+      var dw=W*.1234,dh=H*.4526,f=Math.max(dw/w,dh/h);g={w:w,h:h,dw:dw,dh:dh,y:T+cy-h/2,far:Math.max(w/dw,h/dh)*1.24,near:Math.max(f*1.16,.4),told:phone?told.offsetHeight:0};draw();
     }
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
       p=clamp(-r.top/(g.h*1.55));
-      var o=ease(clamp((p-.03)/.5)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
-      swing.style.transform='rotateY('+(o*97)+'deg)';shade.style.opacity=o*.55;
+      var u=clamp((p-.05)/.48),o=u<.5?4*u*u*u:1-Math.pow(2-2*u,3)/2,turn=clamp(p/.05)*(1-clamp((p-.14)/.08)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
+      /* the handle turns, the latch gives, then the door swings into the light */
+      swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o*.34;leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.5);leaf.style.setProperty('--shut',1-clamp(o*60));
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
       var gy=g.y*(1-z),hole=Math.max(g.dw*s/g.w,g.dh*s/g.h),fill=Math.min(hole,1+2*Math.abs(gy)/g.h)*1.03; /* the picture always fills the doorway */
       sc.style.transform=z>=1&&e>=1?'none':'translate3d(0,'+gy+'px,0) scale('+(1+(Math.max(Math.pow(g.near,1-z)*Math.pow(1.1,z),fill)-1)*(1-e))+')';
