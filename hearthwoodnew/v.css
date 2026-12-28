@@ -772,7 +772,7 @@ body.p-index main .know.idea{padding-bottom:clamp(56px,5vw,88px)}
 .knock.go .house{display:block;position:absolute;z-index:3;transform-origin:49.97% 57.73%;will-change:transform;cursor:pointer}
 .house picture,.house picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
 body.p-index .house img,body.p-index .scenes img{background:none}
-.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(3) img{object-position:50% 26%}.scenes picture:first-child img{object-position:50% 45%}
+.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(3) img{object-position:50% 26%}.scenes picture:nth-child(4) img{object-position:50% 45%}
 .leaf{position:absolute;left:43.8%;top:35.1%;width:12.34%;height:45.26%;perspective:var(--deep,900px);overflow:hidden}
 .leaf div{position:absolute;inset:0;transform-origin:0 50%;will-change:transform}
 .leaf img{display:block;width:100%;height:100%;max-width:none}
@@ -799,3 +799,6 @@ body.p-index main .told a{display:inline-block;margin-top:10px;padding:8px 0;fon
 .told-t{width:auto;padding:0;border-radius:0;margin-top:16px}
 .thumbs{justify-content:space-between;gap:8px}.thumbs button{width:auto;flex:1;height:auto;aspect-ratio:1;border-radius:12px}.thumbs button[aria-pressed=true]{outline-color:#1b1d1c;outline-offset:2px}
 .knock:not(.go) .scenes{bottom:250px}.knock.go .told{transform:translateY(60px)}}
+.idea-h h2 span{display:block}
+@media(max-width:760px){body.p-index main .idea.know .idea-h{padding:0 16px}body.p-index main .idea.know .idea-h h2{font-size:clamp(27px,7.9vw,40px)}}
+.knock.wait .knock-in{background:#e9e6de}.knock.wait .leaf,.knock.wait .knock-b{visibility:hidden}.knock.wait .scenes picture{visibility:hidden!important}

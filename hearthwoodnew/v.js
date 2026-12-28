@@ -33,7 +33,9 @@
     var on=false;new IntersectionObserver(function(es){on=es[0].intersectionRatio>.6},{threshold:[0,.6,.7]}).observe(box);
     var left=pics.length,since=0;if(!calm)setInterval(function(){var n=performance.now();if(taken||!on||p<.97||d.hidden||left<=0){since=n;return}if(n-since<4200)return;since=n;left--;show((at+1)%pics.length)},300);
     if(calm)return;
-    k.classList.add('go');
+    k.classList.add('go','wait');
+    /* nothing behind the door shows until the house and the door are ready */
+    var ready=function(){k.classList.remove('wait')};Promise.all($$('.house img',k).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(ready);setTimeout(ready,8000);
     var clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     function size(){
       var w=box.clientWidth,h=box.clientHeight,W=Math.max(w,h*16/9)*1.012,H=W*9/16,cx=W*.4997,cy=H*.5773,L=w/2-cx,T=Math.min(0,Math.max(h-H,h/2-cy+(w>760?36:0)));
