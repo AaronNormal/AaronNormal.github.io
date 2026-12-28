@@ -552,3 +552,7 @@ body .menu .x{right:auto;left:calc(var(--gx) - 13px)}
 @media(min-width:761px) and (max-width:920px){body .bar.bar .logo{width:168px}body .bar.bar .btn{padding:0 16px;font-size:15px}}
 /* phones: three lines and the logo only (28 Dec, option B) */
 @media(max-width:760px){body{--lw:min(196px,54vw)}body .top.top nav:last-of-type{display:none}body .top.top .burger,body .bar.bar .burger{width:48px;margin-left:-13px;padding-left:13px;justify-content:flex-start}body .menu .x{left:7px;top:6px}body .menu .logo{width:var(--lw);top:22px}body .top.top .burger::after,body .bar.bar .burger::after{content:none}body .bar.bar .logo{width:176px}}
+/* shorter headline on the homepage: the phone photo takes the line it frees */
+@media(max-width:760px){body.p-index.pale.woods .open.open{--t:284px}}
+@media(max-width:760px) and (max-height:780px){body.p-index.pale.woods .open.open{--t:246px}}
+@media(max-width:760px) and (max-height:600px){body.p-index.pale.woods .open.open{--t:300px}}
