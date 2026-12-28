@@ -155,8 +155,8 @@
   const latest = () => { const ws = weeks(), W = chosen(ws); return W === ws.filter((w) => w.days.length === 7).pop(); };
   draw('verdict', BASE, (e) => {
     const W = chosen(weeks()); if (W.mon === FIRST) { e.textContent = 'The first full week'; e.className = 'say'; return; }
-    const a = figures(W.days), b = figures(before(W.days)), tone = (k) => change(a, b, k, ROWS.find((r) => r[0] === k)[3])[1], v = ['families', 'cost', 'perfect', 'pcost'].map(tone), n = v.filter((x) => x === 'good').length - v.filter((x) => x === 'bad').length;
-    e.textContent = n > 0 ? 'Heading the right way' : n < 0 ? 'Heading the wrong way' : 'Holding steady'; e.className = 'say';
+    const a = figures(W.days), b = figures(before(W.days)), tone = (k) => change(a, b, k, ROWS.find((r) => r[0] === k)[3])[1], score = (ks) => ks.map(tone).reduce((t, x) => t + (x === 'good') - (x === 'bad'), 0), n = score(['perfect', 'pcost']) || score(['families', 'cost']);
+    e.textContent = n > 0 ? 'Getting closer to the goal' : n < 0 ? 'Moving away from the goal' : 'Holding steady'; e.className = 'say';
   });
   draw('verdict-why', BASE, (e) => {
     const W = chosen(weeks()); e.replaceChildren(); if (W.mon === FIRST) return;
@@ -165,7 +165,7 @@
   });
   draw('totals', BASE, (box) => {
     const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()), when = latest() ? 'last week' : W.days.length < 7 ? 'this week so far' : 'that week'; box.replaceChildren();
-    for (const k of ['families', 'cost', 'spend', 'perfect', 'pcost', 'hot']) {
+    for (const k of ['perfect', 'pcost', 'hot', 'families', 'cost', 'spend']) {
       const [, name, f, good, note] = ROWS.find((x) => x[0] === k), d = el('div', null, 'tot'), c = el('span'), n = el('p', null, 'now'), big = el('p', f(all[k]), 'big'); showChange(c, change(now, was, k, good)); c.classList.remove('num');
       n.append(el('b', f(now[k])), document.createTextNode(' ' + when)); big.append(el('small', 'since launch')); d.append(el('h3', name), el('p', note, 'mut'), big, n, c); box.append(d);
     }
@@ -178,7 +178,14 @@
     if (!r.length) { e.append(el('li', 'Nothing was written for this week.', 'mut')); return; }
     for (const x of r) { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); e.append(li); }
   });
-  notes('n-good', 'good'); notes('n-work', 'work');
+  notes('n-good', 'good'); notes('n-work', 'work'); notes('n-use', 'use');
+  // device rows: title = where the page was opened, note = visitors|opened a quiz|joined
+  const devs = (sun) => rows('cro').filter((x) => x.kind === 'device' && x.week_to === sun).map((x) => { const [v, o, j] = x.note.split('|').map(Number); return {t: x.title, v, o, j}; });
+  draw('dev-line', ['efficiency', 'cro'], (e) => { const d = devs(chosen(weeks()).sun), all = sum(d, (x) => x.v); e.textContent = all ? `${pc0(rate(sum(d.filter((x) => x.t !== 'Computer' && x.t !== 'Tablet'), (x) => x.v), all))} of visitors are on a phone, so judge the website on a phone first.` : 'Nothing was counted for this week.'; });
+  draw('devices', ['efficiency', 'cro'], (tb) => { const W = chosen(weeks()), was = devs(shift(W.sun, -7)); tb.replaceChildren(); for (const x of devs(W.sun)) {
+    const tr = tb.insertRow(), p = was.find((y) => y.t === x.t), few = x.v < 40, m = (y) => ({open: rate(y.o, y.v), base: {open: [y.o, y.v]}}); tr.insertCell().append(el('span', x.t, 'strong'));
+    for (const c of [num(x.v), few ? 'Too few' : pc0(rate(x.o, x.v)), null, few ? 'Too few' : pc0(rate(x.j, x.v))]) { const td = tr.insertCell(); td.className = 'num'; if (c != null) td.textContent = c; else if (!few && p && p.v >= 40) showChange(td, change(m(x), m(p), 'open', 1)); }
+  } });
   // "next" holds: button label | the job, in words, for Claude. The button opens Claude with it typed in; nothing runs until it is sent.
   // The Claude copy may only open web links, so there the job opens as a chat. On mockups94 it opens in Claude Code.
   const CODE = /(^|\.)mockups94\.xyz$|^127\./.test(location.hostname);
@@ -190,7 +197,7 @@
       return li;
     }));
   });
-  actions('n-do', 'do'); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
+  actions('n-do', 'do'); actions('n-path', 'path'); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
 
   // ---------- ads ----------
   const IDEA = {1: 'After school', 2: 'Childhood to remember', 3: 'School walk', 9: 'Weekends'}, isQ2 = (c) => /^(launch_q2|bighouses|big_homes)/.test(c), key = (r) => (r.campaign || '') + '|' + (r.ad || '');
