@@ -725,3 +725,32 @@ body[class] main #after .cap{padding-bottom:20px}body[class] main #after .ages-i
 body.p-index main section#village.vill{padding:clamp(88px,7.6vw,120px) 0 0!important}body.p-index main section#questions.faq{padding-block:clamp(88px,7.6vw,120px)!important}
 @media(min-width:761px) and (orientation:portrait){.bandw{--h:min(52svh,58vw)}}
 @media(max-width:760px){body.p-index main section#village.vill{padding-top:72px!important}body.p-index main section#questions.faq{padding-block:72px!important}}
+
+/* 28 Dec, tidy: one set of edges (1240), one body size, one heading colour, one small print */
+body.p-index{--edge:max(clamp(40px,4.4vw,80px),calc((100vw - 1520px)/2))}
+body.p-index main section:not(.open):not(.end) :is(h2,h3,dd),body.p-index main .figs dd span,body.p-index main .mo dd,body.p-index main summary{color:#1b1d1c!important}
+body.p-index main section:not(.open):not(.end):not(.walk) :is(.mid p,.idea-h p,.cap p,.side p,.over p),body.p-index main .over>div>p,body.p-index main .eg,body.p-index main .faq details p,body.p-index main .idea-3 p,body.p-index main .figs dt,body.p-index main .mo dt{font-size:18px!important;line-height:29px!important;color:#4a4f4c!important;font-weight:400!important}
+body.p-index main .cg,body.p-index main .over small{font-size:14px!important;line-height:21px!important;color:#626864!important;font-weight:400!important}
+body.p-index main figcaption{font-size:17px!important;color:#1b1d1c!important;text-align:left!important}
+@media(min-width:761px){
+body.p-index main :is(.two.flat,.mos,.trio.rooms){box-sizing:border-box;width:auto;max-width:none;margin-inline:var(--edge)!important;padding-inline:0!important;gap:24px!important}
+body.p-index main .bleed:has(>:is(.two.flat,.mos,.trio.rooms)){padding-inline:0!important}
+body.p-index main .band-in{padding-inline:var(--edge)}
+body.p-index main .side.wide{margin-inline:var(--edge);background:none;gap:64px;padding-top:0}body.p-index main .side.wide>div{padding:0!important;text-align:left}body.p-index main .side.wide p{margin-inline:0}body.p-index main .side.wide .acts{justify-content:flex-start;text-align:left}
+body.p-index main .side.wide img{height:min(40vw,560px)}body.p-index main #club{padding-block:0 clamp(24px,3vw,48px)}body.p-index main #club .trio{margin-top:24px}
+body.p-index main .bandw+#homes{padding-top:24px}}
+@media(max-width:760px){body.p-index main section:not(.open):not(.end):not(.walk) :is(.mid p,.idea-h p,.cap p,.side p,.over p),body.p-index main .over>div>p{font-size:17px!important;line-height:27px!important}body.p-index main .side.wide{background:none}}
+
+/* 28 Dec, open up: wider pictures, bigger gaps, one sentence each */
+@media(min-width:761px){
+body.p-index main .know.idea{padding-top:clamp(96px,8.4vw,152px);padding-bottom:clamp(56px,5vw,88px)}
+body.p-index main .idea-h{max-width:920px}body.p-index main .idea-h p{max-width:760px;margin-top:28px!important}
+body.p-index main .know.idea .idea-3{max-width:none;margin:clamp(64px,6vw,104px) 0 0;padding:0 var(--edge);gap:clamp(24px,3.4vw,56px)}
+body.p-index main .idea-3 img{margin-bottom:32px}
+body.p-index main .know.idea .idea-3 p{max-width:23em;margin-top:12px;text-wrap:balance}
+body.p-index main .idea-3 .go{display:inline-block;margin-top:24px}
+body.p-index main .know.idea .cg{margin-top:clamp(56px,5vw,88px)}
+body.p-index #homes{max-width:none;margin-inline:0;padding-inline:var(--edge)}
+body.p-index #homes .three{max-width:none;gap:clamp(24px,3.4vw,56px)}
+body.p-index #homes .suite.rooms{max-width:none}}
+@media(max-width:760px){body.p-index main .know.idea .idea-3{gap:64px}body.p-index main .idea-3 .go{margin-top:16px}}
