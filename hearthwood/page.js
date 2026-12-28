@@ -68,7 +68,7 @@
   // key, name, number style, good direction (1 up, -1 down, 0 neither), what it means
   const ROWS = [
     ['families', 'Families joined', num, 1, 'Finished either quiz'], ['cost', 'Cost per family', money, -1, 'Ad spend divided by all families'], ['spend', 'Ad spend', money, 0, 'All ads together'],
-    ['perfect', 'Perfect families', num, 1, 'Independent school and £900k or more'], ['pcost', 'Cost per perfect family', money, -1, 'Ad spend divided by perfect families'], ['hot', 'Hot families', num, 1, 'Can afford it and mostly work from home'],
+    ['perfect', 'Perfect families', num, 1, 'Private school and £900k or more'], ['pcost', 'Cost per perfect family', money, -1, 'Ad spend divided by perfect families'], ['hot', 'Hot families', num, 1, 'Can afford it and mostly work from home'],
     ['visitors', 'Website visitors', num, 0, 'Different people each day'], ['open', 'Visitors who open a quiz', pc1, 1, 'Out of all visitors'], ['finish', 'Openers who join', pc1, 1, 'Out of everyone who opens a quiz'], ['confirmed', 'Confirmed their email', pc0, 1, 'Out of families who joined']];
   const SOC = [['follows', 'New followers', num, 1, 'People who followed us'], ['views', 'Views', num, 1, 'Times our posts were seen'], ['visits', 'Profile visits', num, 1, 'People who opened our page'], ['link_clicks', 'Link clicks', num, 1, 'Taps through to the website'], ['per1k', 'Followers per 1,000 views', one, 1, 'How well views turn into followers'], ['clicks1k', 'Clicks per 1,000 views', one, 1, 'How well views turn into website visits']];
   const social = (ds) => {
@@ -179,25 +179,29 @@
     for (const x of r) { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); e.append(li); }
   });
   notes('n-good', 'good'); notes('n-work', 'work'); notes('n-use', 'use');
+  // scroll rows: title = how many screens down, note = people who got there|people measured
+  const scr = () => rows('cro').filter((x) => x.kind === 'scroll' && x.week_to === chosen(weeks()).sun).map((x) => { const [n, of] = x.note.split('|').map(Number); return {s: +x.title, n, of}; });
+  draw('scr-line', ['efficiency', 'cro'], (e) => { const L = scr(), h = L.filter((x) => x.n / x.of >= .5).pop(); e.hidden = !h; if (h) e.textContent = `Half of phone visitors scroll ${h.s} screens or more`; });
+  draw('scr', ['efficiency', 'cro'], (box) => { box.replaceChildren(); for (const x of scr()) { const d = el('div', null, 'step'), t = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = rate(x.n, x.of) + '%'; t.append(f); d.append(el('span', `${x.s} screens`, 'l'), t, el('span', pc0(rate(x.n, x.of)), 'n')); box.append(d); } });
   // device rows: title = where the page was opened, note = visitors|opened a quiz|joined
   const devs = (sun) => rows('cro').filter((x) => x.kind === 'device' && x.week_to === sun).map((x) => { const [v, o, j] = x.note.split('|').map(Number); return {t: x.title, v, o, j}; });
   draw('dev-line', ['efficiency', 'cro'], (e) => { const d = devs(chosen(weeks()).sun), all = sum(d, (x) => x.v); e.textContent = all ? `${pc0(rate(sum(d.filter((x) => x.t !== 'Computer' && x.t !== 'Tablet'), (x) => x.v), all))} of visitors are on a phone, so judge the website on a phone first.` : 'Nothing was counted for this week.'; });
   draw('devices', ['efficiency', 'cro'], (tb) => { const W = chosen(weeks()), was = devs(shift(W.sun, -7)); tb.replaceChildren(); for (const x of devs(W.sun)) {
-    const tr = tb.insertRow(), p = was.find((y) => y.t === x.t), few = x.v < 40, m = (y) => ({open: rate(y.o, y.v), base: {open: [y.o, y.v]}}); tr.insertCell().append(el('span', x.t, 'strong'));
+    const tr = tb.insertRow(), p = was.find((y) => y.t === x.t), few = x.v < 40, m = (y) => ({open: rate(y.o, y.v), base: {open: [y.o, y.v]}}); tr.insertCell().append(el('span', x.t, 'strong'), el('small', num(x.v) + ' visitors'));
     for (const c of [num(x.v), few ? 'Too few' : pc0(rate(x.o, x.v)), null, few ? 'Too few' : pc0(rate(x.j, x.v))]) { const td = tr.insertCell(); td.className = 'num'; if (c != null) td.textContent = c; else if (!few && p && p.v >= 40) showChange(td, change(m(x), m(p), 'open', 1)); }
   } });
   // "next" holds: button label | the job, in words, for Claude. The button opens Claude with it typed in; nothing runs until it is sent.
   // The Claude copy may only open web links, so there the job opens as a chat. On mockups94 it opens in Claude Code.
   const CODE = /(^|\.)mockups94\.xyz$|^127\./.test(location.hostname);
-  const actions = (name, kind) => draw(name, ['cro'], (e) => {
+  const actions = (name, kind, from = 0, to = 99) => draw(name, ['cro'], (e) => {
     const cro = rows('cro'), all = cro.filter((x) => x.kind === kind), last = all.map((x) => x.week_to).sort().pop(), folder = (cro.find((x) => x.kind === 'folder') || {}).title;
-    e.replaceChildren(...all.filter((x) => x.week_to === last).map((x) => {
+    e.replaceChildren(...all.filter((x) => x.week_to === last).slice(from, to).map((x) => {
       const li = el('li'), d = el('div'), [label, job] = String(x.next || '').split(' | '); d.append(el('b', x.title), el('span', x.note)); li.append(d);
       if (job) { const a = el('a', label, 'go'); if (CODE) a.href = 'claude://code/new?q=' + encodeURIComponent(job) + (folder ? '&folder=' + encodeURIComponent(folder) : ''); else { a.href = 'https://claude.ai/new?q=' + encodeURIComponent(job); a.target = '_blank'; a.rel = 'noopener'; } a.setAttribute('aria-label', `${label}: ${x.title}. Opens Claude`); li.append(a); }
       return li;
     }));
   });
-  actions('n-do', 'do'); actions('n-path', 'path'); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
+  actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-path', 'path'); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
 
   // ---------- ads ----------
   const IDEA = {1: 'After school', 2: 'Childhood to remember', 3: 'School walk', 9: 'Weekends'}, isQ2 = (c) => /^(launch_q2|bighouses|big_homes)/.test(c), key = (r) => (r.campaign || '') + '|' + (r.ad || '');
@@ -249,7 +253,7 @@
         base: {f: [w.length], cost: [f], open: p ? [+p.n2, +p.n1] : null, join: p ? [+p.n4, +p.n2] : null, perf: [w.filter(perfect).length, w.length], conf: [w.filter(yes).length, w.length]}};
     };
     const N = ['1', '2'].map((k) => q(k, W.days, W.mon)), P = ['1', '2'].map((k) => (W.mon === FIRST ? {} : q(k, before(W.days), shift(W.mon, -7)))); tb.replaceChildren();
-    for (const [l, k, f, good, note] of [['Families joined', 'f', num, 1, 'Finished this quiz'], ['Cost per family', 'cost', money, -1, 'Families straight from its ads'], ['Visitors who open it', 'open', pc0, 1, 'Out of everyone who saw the page'], ['Openers who join', 'join', pc0, 1, 'Out of everyone who opened it'], ['Share who are perfect', 'perf', pc0, 1, 'Independent school and £900k or more'], ['Confirmed their email', 'conf', pc0, 1, 'Share of the families who joined']]) {
+    for (const [l, k, f, good, note] of [['Families joined', 'f', num, 1, 'Finished this quiz'], ['Cost per family', 'cost', money, -1, 'Families straight from its ads'], ['Visitors who open it', 'open', pc0, 1, 'Out of everyone who saw the page'], ['Openers who join', 'join', pc0, 1, 'Out of everyone who opened it'], ['Share who are perfect', 'perf', pc0, 1, 'Private school and £900k or more'], ['Confirmed their email', 'conf', pc0, 1, 'Share of the families who joined']]) {
       const tr = tb.insertRow(); tr.insertCell().append(el('span', l, 'strong'), el('small', note));
       N.forEach((n, i) => { const d = tr.insertCell(); d.className = 'num strong'; d.textContent = f(n[k]); showChange(tr.insertCell(), change(n, P[i], k, good)); });
     }

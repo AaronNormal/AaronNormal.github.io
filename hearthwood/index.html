@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228h">
+<link rel="stylesheet" href="board.css?v=1228i">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -56,8 +56,8 @@
     <section id="totals" class="open"><h2 class="say" data-draw="verdict" data-source="leads efficiency">—</h2><p class="mut">The goal is the most perfect families, for the least money each.</p><div class="why" data-draw="verdict-why" data-source="leads efficiency visitors"></div></section>
     <section id="numbers"><div class="tots" data-draw="totals" data-source="leads efficiency spend"></div>
       <p class="key"><span><b class="pill good">Better</b></span><span><b class="pill bad">Worse</b></span><span><b class="pill warn">Looks worse</b> but could be chance</span><span>Plain grey is no real change</span></p></section>
-    <section id="next"><h2>What to do next</h2><p class="mut">Each button opens Claude with the job written out. Claude shows you the plan first and waits for your yes.</p><ol class="acts" data-draw="n-do" data-source="cro"></ol></section>
-    <section id="paths"><h2>New ways to find perfect families</h2><ul class="acts" data-draw="n-path" data-source="cro"></ul></section>
+    <section id="next"><h2>What to do next</h2><p class="mut">Each button opens Claude with the job written out. Claude shows you the plan first and waits for your yes.</p><ol class="acts" data-draw="n-do" data-source="cro"></ol>
+      <details class="fold more"><summary>See more jobs</summary><ol class="acts" data-draw="n-do-more" data-source="cro"></ol><h3>New ways to find perfect families</h3><ul class="acts" data-draw="n-path" data-source="cro"></ul></details></section>
     <section id="weeks"><h2>Week by week</h2><p class="mut">Pick a week to open it. Pick a row to see it day by day underneath.</p><div class="scroll"><table class="weeks" data-draw="wk-table" data-source="leads efficiency visitors"></table></div>
       <h3 class="under" id="days" data-draw="day-title" data-source="leads">—</h3><div class="chart" data-draw="day-chart" data-source="leads efficiency visitors"></div></section>
     <div class="half"><section id="well"><h2>What went well</h2><ul class="list" data-draw="n-good" data-source="cro"></ul></section>
@@ -78,13 +78,13 @@
     <section id="funnel"><div class="row"><h2>Where people leave the quiz</h2><div class="seg" role="group" aria-label="Which quiz" data-draw="fun-switch" data-source="conversion"></div></div><p class="mut" data-draw="fun-line" data-source="conversion">—</p><div class="steps" data-draw="funnel" data-source="conversion"></div>
       <details class="fold"><summary>See every question</summary><div class="steps" data-draw="funnel-all" data-source="conversion"></div></details></section>
     <section id="web-ideas"><h2>What to test on the website</h2><ul class="acts" data-draw="n-web" data-source="cro"></ul></section>
-    <section id="use"><h2>How people use the page</h2><p class="mut">From taps and scrolling that week, for visitors who accept cookies.</p><ul class="list" data-draw="n-use" data-source="cro"></ul></section>
-    <section id="devices"><h2>What they open it on</h2><p class="mut" data-draw="dev-line" data-source="cro">—</p><div class="scroll"><table data-source="cro"><thead><tr><th>Opened on</th><th class="num">Visitors</th><th class="num">Open a quiz</th><th class="num">On the week before</th><th class="num">Join</th></tr></thead><tbody data-draw="devices"></tbody></table></div></section>
+    <section id="use"><h2>How people use the page</h2><p class="mut">From taps and scrolling that week, for visitors who accept cookies.</p><h3 data-draw="scr-line" data-source="cro">—</h3><div class="steps scr" data-draw="scr" data-source="cro"></div><ul class="list" data-draw="n-use" data-source="cro"></ul></section>
+    <section id="devices"><h2>What they open it on</h2><p class="mut" data-draw="dev-line" data-source="cro">—</p><div class="scroll"><table class="devs" data-source="cro"><thead><tr><th>Opened on</th><th class="num">Visitors</th><th class="num">Open a quiz</th><th class="num">On the week before</th><th class="num">Join</th></tr></thead><tbody data-draw="devices"></tbody></table></div></section>
     <section id="sources"><h2>Which visitors are most likely to join</h2><p class="mut">Out of every 100 visitors from each place, how many join. Since launch.</p><div class="scroll"><table data-source="conversion"><thead><tr><th>Where they came from</th><th class="barcell"></th><th class="num">Join</th><th class="num">Open a quiz</th><th class="num">Visitors</th></tr></thead><tbody data-draw="sources"></tbody></table></div></section>
   </div>
 
   <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="panel" hidden>
-    <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p class="mut">A perfect family has a child at an independent school, or a mix, and £900,000 or more to spend. <span data-draw="pf-line" data-source="leads">—</span></p>
+    <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p class="mut">A perfect family has a child at a private school, or a mix of private and state, and £900,000 or more to spend. <span data-draw="pf-line" data-source="leads">—</span></p>
       <p class="key"><span><i class="sw pf"></i>Perfect families</span><span><i class="sw ev"></i>Everyone who joined</span></p>
       <div class="half in"><div><h3>What sets them apart</h3><div data-draw="pf-apart" data-source="leads"></div></div><div><h3>What they share with everyone</h3><div data-draw="pf-same" data-source="leads"></div></div></div></section>
     <section id="fam-ideas"><h2>How to win more of them</h2><ul class="acts" data-draw="n-fam" data-source="cro"></ul></section>
@@ -111,9 +111,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228h"></script>
+<script src="dash-shim.js?v=1228i"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228h"></script>
+<script src="page.js?v=1228i"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
