@@ -545,7 +545,8 @@
     document.querySelectorAll('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== 'tab-' + id; });
     const wk = document.getElementById('week').querySelector('.week'); wk.classList.toggle('off', NOWEEK.has(id));
     const row = document.querySelector('.tabs'), on = document.getElementById('t-' + id); if (row && on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; again();
-    if (moved) window.scrollTo(0, 0); // a new tab always starts at its headline
+    // a new tab always starts at its headline; the Claude copy scrolls a box around the page, not the window
+    if (moved) { window.scrollTo(0, 0); for (let b = document.querySelector('.hx'); b; b = b.parentElement) if (b.scrollTop) b.scrollTop = 0; }
   };
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest('[data-tab]'); if (t) { tab(t.dataset.tab); const g = t.dataset.go && document.getElementById(t.dataset.go); if (g) g.scrollIntoView({block: 'start'}); return; }
