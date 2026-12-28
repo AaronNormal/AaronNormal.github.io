@@ -153,10 +153,15 @@
     document.querySelectorAll('[data-act=older]').forEach((b) => { b.disabled = i === 0; }); document.querySelectorAll('[data-act=newer]').forEach((b) => { b.disabled = i === ws.length - 1; });
   });
   const latest = () => { const ws = weeks(), W = chosen(ws); return W === ws.filter((w) => w.days.length === 7).pop(); };
+  // a record: a full week that beats every other full week, and is clearly better than the week before. needs four full weeks to compare.
+  const record = (W, k) => {
+    const good = ROWS.find((r) => r[0] === k)[3], full = weeks().filter((w) => w.days.length === 7); if (!good || W.days.length < 7 || W.mon === FIRST || full.length < 4) return false;
+    const me = figures(W.days), v = me[k]; return v != null && change(me, figures(before(W.days)), k, good)[1] === 'good' && full.every((w) => { if (w.mon === W.mon) return true; const x = figures(w.days)[k]; return x != null && (v - x) * good > 0; });
+  };
   draw('verdict', BASE, (e) => {
     const W = chosen(weeks()); if (W.mon === FIRST) { e.textContent = 'The first full week'; e.className = 'say'; return; }
     const a = figures(W.days), b = figures(before(W.days)), tone = (k) => change(a, b, k, ROWS.find((r) => r[0] === k)[3])[1], score = (ks) => ks.map(tone).reduce((t, x) => t + (x === 'good') - (x === 'bad'), 0), n = score(['perfect', 'pcost']) || score(['families', 'cost']);
-    e.textContent = n > 0 ? 'Getting closer to the goal' : n < 0 ? 'Moving away from the goal' : 'Holding steady'; e.className = 'say';
+    const best = record(W, 'perfect') && record(W, 'pcost'); e.textContent = best ? 'Best week yet' : n > 0 ? 'Getting closer to the goal' : n < 0 ? 'Moving away from the goal' : 'Holding steady'; e.className = 'say'; if (best) { const p = el('span', '🎉', 'party'); p.setAttribute('aria-hidden', 'true'); e.append(p); }
   });
   draw('verdict-why', BASE, (e) => {
     const W = chosen(weeks()); e.replaceChildren(); if (W.mon === FIRST) return;
@@ -167,7 +172,7 @@
     const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()), when = latest() ? 'last week' : W.days.length < 7 ? 'this week so far' : 'that week'; box.replaceChildren();
     for (const k of ['perfect', 'pcost', 'hot', 'families', 'cost', 'spend']) {
       const [, name, f, good, note] = ROWS.find((x) => x[0] === k), d = el('div', null, 'tot'), c = el('span'), n = el('p', null, 'now'), big = el('p', f(all[k]), 'big'); showChange(c, change(now, was, k, good)); c.classList.remove('num');
-      n.append(el('b', f(now[k])), document.createTextNode(' ' + when)); big.append(el('small', 'since launch')); d.append(el('h3', name), el('p', note, 'mut'), big, n, c); box.append(d);
+      n.append(el('b', f(now[k])), document.createTextNode(' ' + when)); big.append(el('small', 'since launch')); if (/cost/.test(k) && record(W, k)) { d.classList.add('top'); c.querySelector('.pill').textContent = 'Lowest yet'; } d.append(el('h3', name), el('p', note, 'mut'), big, n, c); box.append(d);
     }
   });
 
@@ -201,7 +206,7 @@
       return li;
     }));
   });
-  actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
+  actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social'); actions('n-mail', 'mail');
 
   // ---------- search and AI ----------
   // always the newest check. ai, kw and tactic notes hold: tone|pill|sentence. find notes hold: visitors|opened|joined, one row a week
@@ -217,6 +222,33 @@
   for (const [name, kind] of [['se-good', 'sgood'], ['se-bad', 'sbad']]) draw(name, ['cro'], (e) => { e.replaceChildren(...newest(kind).map((x) => { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); return li; })); });
   draw('se-tacs', ['cro'], (e) => { const c = new Map(); for (const x of newest('tactic')) { const p = x.note.split('|')[1]; c.set(p, (c.get(p) || 0) + 1); } e.textContent = [...c].map(([p, n]) => `${n} ${p.toLowerCase()}`).join(', ') + '.'; });
   draw('se-kw', ['cro'], (tb) => { tb.replaceChildren(); for (const x of newest('kw').sort((a, b) => b.next - a.next)) { const tr = tb.insertRow(), [p, s] = tag(x); tr.insertCell().append(el('span', x.title, 'strong'), el('small', s)); tr.insertCell().append(p); const c = tr.insertCell(); c.className = 'num'; c.textContent = num(+x.next); } });
+
+  // ---------- email ----------
+  // Counts only, worked out once a day by email-groups.sql. A family is in the first group it fits. The drafts use public facts from the Quiz 2 page.
+  const END = ['The Hearthwood team', 'Proposed village, subject to planning. Unsubscribe at any time.'];
+  const MAIL = [
+    ['perfect', 'Perfect families', 'Private school now, or a mix of private and state, and a budget of £900,000 or more.', null],
+    ['school', 'School first', 'A budget of £700,000 or more, and at least one of these: a child at private school now, they picked “Independent school” as a priority, they plan on one, or they said “Yes, we’d love that” to ours.',
+      ['The school we’re planning', 'Hello [first name],', 'Hearthwood School would sit at the heart of the village: an independent school for around 800 pupils, with playing fields and forest school close by.', 'Children would walk or cycle in along car-free lanes, so there’d be no school run. Fees would be £18,000 to £28,800 a year, including VAT.', 'A founding Head would shape the school from its first day, and you’d be able to meet them before you decide.', 'What would you most like to know about it? Just reply. We read every answer.']],
+    ['village', 'Village first', 'A budget of £700,000 or more, and none of the school answers above.',
+      ['A Saturday at Hearthwood', 'Hello [first name],', 'Picture a Saturday. The children are off on their bikes before breakfast, because cars stay at the edge of the village.', 'There’d be swimming at the village pool, kayaks on the lake and high ropes in the woods. You could meet friends at the pub by the lake while the children play on the green.', 'That’s the village we’re planning: 385 homes to buy, with 900 acres of countryside to explore.', 'Which part would your family use most? Just reply and tell us.']],
+    ['small', 'Smaller budget', 'A budget under £700,000. That covers the 2-bed cottage at £522,000 for some, and none of our homes for those under £500,000.',
+      ['Where our plans have got to', 'Hello [first name],', 'A short update on Hearthwood. We’re in talks on several sites, and we’ll name the location once the land is secured. Families on the list will be the first to know.', 'We’re planning 385 homes to buy, from £522,000 to £1.47 million, plus a yearly estate charge for the club, grounds and security.', 'We’ll write again when there’s real news.']],
+    ['unknown', 'Budget not known', 'They chose “Not sure yet” when we asked about budget.',
+      ['Which home would suit your family?', 'Hello [first name],', 'When you joined, you weren’t sure of your budget yet, and that’s fine. Here is what we’re planning, so you can see what might fit.', 'Homes would run from £522,000 to £1.47 million, from 2-bed cottages to 5-bed houses, plus a yearly estate charge.', 'Which is closest for you? Reply with a letter.', 'A. Under £700,000\nB. £700,000 to £900,000\nC. Over £900,000\nD. Still not sure']]];
+  const emSum = (k) => sum(rows('email'), (r) => r[k]);
+  draw('em-say', ['email'], (e) => { e.textContent = `${num(emSum('ready'))} families are ready to email`; });
+  draw('em-line', ['email'], (e) => { e.textContent = `They ticked “Email me Hearthwood news” and confirmed their email address. ${num(emSum('said_yes'))} of ${num(emSum('families'))} ticked the box, and the rest must not get news emails.`; });
+  draw('em-when', ['email'], (e) => { e.textContent = `Everyone who joined up to ${nice(rows('email')[0].to)}, counted once. Each family is in one group only.`; });
+  draw('em-list', ['email'], (e) => {
+    const open = new Set([...e.querySelectorAll('details[open]')].map((d) => d.dataset.g));
+    e.replaceChildren(...MAIL.map(([k, name, why, mail]) => {
+      const r = rows('email').find((x) => x.grp === k) || {}, li = el('li'), h = el('div', null, 'gh'), n = el('p', null, 'gn'); n.append(el('b', num(+r.ready)), document.createTextNode(` of ${num(+r.families)} ready`));
+      h.append(el('h3', name), n); li.append(h, el('p', why, 'mut'));
+      if (!mail) { const b = el('button', 'See the personal note on Families', 'lnk'); b.type = 'button'; b.dataset.tab = 'families'; b.dataset.go = 'fam-ideas'; li.append(b); return li; }
+      const d = el('details', null, 'fold'), m = el('div', null, 'mail'); d.dataset.g = k; d.open = open.has(k); d.append(el('summary', 'Read the draft email')); m.append(el('p', mail[0], 'subj'), ...mail.slice(1).map((t) => el('p', t)), el('p', END[0]), el('p', END[1], 'mut')); d.append(m); li.append(d); return li;
+    }));
+  });
 
   // ---------- ads ----------
   const IDEA = {1: 'After school', 2: 'Childhood to remember', 3: 'School walk', 9: 'Weekends'}, isQ2 = (c) => /^(launch_q2|bighouses|big_homes)/.test(c), key = (r) => (r.campaign || '') + '|' + (r.ad || '');
@@ -384,7 +416,7 @@
     document.querySelectorAll('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== 'tab-' + id; }); again();
   };
   document.addEventListener('click', (ev) => {
-    const t = ev.target.closest('[data-tab]'); if (t) { tab(t.dataset.tab); return; }
+    const t = ev.target.closest('[data-tab]'); if (t) { tab(t.dataset.tab); const g = t.dataset.go && document.getElementById(t.dataset.go); if (g) g.scrollIntoView({block: 'start'}); return; }
     const b = ev.target.closest('[data-act]'); if (!b) return; const a = b.dataset.act, v = b.dataset.val;
     if (a === 'older' || a === 'newer') { const ws = weeks(), n = ws[ws.indexOf(chosen(ws)) + (a === 'older' ? -1 : 1)]; if (n) S.wk = n.mon; }
     else if (a === 'week') S.wk = v; else if (a === 'measure') S.m = v; else if (a === 'smeasure') S.sm = v; else if (a === 'site') S.site = S.site === v ? null : v; else if (a in S) S[a] = v;

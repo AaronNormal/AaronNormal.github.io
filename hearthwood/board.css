@@ -83,3 +83,15 @@
 @media (max-width:640px){.hx .pill,.hx .weeks .pill,.hx .quiz .pill{font-size:13px}.hx .weeks .pill,.hx .quiz .pill{padding-inline:4px}.hx .weeks .flat>.pill,.hx .quiz .flat>.pill{padding-inline:0}.hx .pill i{font-size:.8em;margin-right:3px;vertical-align:.08em}.hx .chart text{font-size:13px}
   .hx .rowb,.hx .siteb{min-height:44px}.hx .weeks td,.hx .sites td{padding-block:4px}.hx .wkb{min-height:44px}.hx summary{min-height:44px;padding:11px 0}.hx .siteb i{font-size:13px;width:24px;height:24px}
   .hx .mapbox .city,.hx .mapbox .pin text,.hx .mapbox .ringt{font-size:12px}.hx .mapbox .pin circle{r:9.5px}}
+/* a record cost: the week’s number grows, nothing is added */
+.hx .tot.top .now b{font-size:26px;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.hx .tot.top .now b{font-size:22px}.hx .tot .now{white-space:nowrap}}
+/* email tab */
+.hx .grps{list-style:none;padding:0;margin:0}.hx .grps li{padding:20px 0;border-top:1px solid var(--line);display:grid;gap:6px;margin:0}.hx .grps li:first-child{border-top:0;padding-top:4px}.hx .grps li:last-child{padding-bottom:0}
+.hx .gh{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.hx .gh h3{margin:0;font-size:19px}.hx .gn{margin:0;white-space:nowrap;color:var(--mut);font-size:15px;font-variant-numeric:tabular-nums}.hx .gn b{color:var(--ink);font-size:26px;font-weight:600;letter-spacing:-.02em}
+.hx .grps .mut{max-width:78ch;margin:0;text-wrap:pretty}.hx .grps .lnk{justify-self:start;border:0;background:none;padding:0;min-height:44px;color:var(--link);font-size:15px;font-weight:500;cursor:pointer;text-align:left}.hx .grps summary{min-height:44px;padding:11px 0;box-sizing:border-box}
+.hx .mail{background:var(--fill);border-radius:14px;padding:20px 22px;max-width:62ch;display:grid;gap:12px;font-size:16px;line-height:1.5}.hx .mail p{margin:0;white-space:pre-line}.hx .mail .subj{font-weight:600;font-size:18px}.hx .mail .mut{font-size:14px}
+/* top of a tab: headline and its line are one group, the better/worse lines are the next */
+.hx section.open{gap:0}.hx section.open>.say+.mut{margin-top:12px}.hx section.open .why{margin-top:24px;gap:10px}.hx section.open .why:empty{display:none}
+.hx .why p{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px;align-items:baseline}.hx .why p>.pill{min-width:58px;box-sizing:border-box;text-align:center}.hx .why p>.pill{justify-self:start}.hx .why:has(.warn) p{grid-template-columns:124px minmax(0,1fr)}
+.hx .say .party{font-size:.72em;margin-left:.3em;letter-spacing:0;line-height:1;vertical-align:.06em}

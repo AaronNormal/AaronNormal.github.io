@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228m">
+<link rel="stylesheet" href="board.css?v=1228q">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -45,6 +45,7 @@
       <button type="button" role="tab" id="t-ads" data-tab="ads" aria-controls="tab-ads" aria-selected="false">Ads</button>
       <button type="button" role="tab" id="t-website" data-tab="website" aria-controls="tab-website" aria-selected="false">Website</button>
       <button type="button" role="tab" id="t-families" data-tab="families" aria-controls="tab-families" aria-selected="false">Families</button>
+      <button type="button" role="tab" id="t-email" data-tab="email" aria-controls="tab-email" aria-selected="false">Email</button>
       <button type="button" role="tab" id="t-search" data-tab="search" aria-controls="tab-search" aria-selected="false">Search</button>
       <button type="button" role="tab" id="t-social" data-tab="social" aria-controls="tab-social" aria-selected="false">Social</button>
     </div>
@@ -95,6 +96,15 @@
       <details class="fold"><summary>Planned estate charge for each home</summary><p class="mut">Early figures from the financial model, to test with families.</p><div class="scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
   </div>
 
+  <div role="tabpanel" id="tab-email" aria-labelledby="t-email" class="panel" hidden>
+    <section id="em-top" class="open"><h2 class="say" data-draw="em-say" data-source="email">—</h2><p class="mut" data-draw="em-line" data-source="email">—</p></section>
+    <section id="em-groups"><div><h2>Who gets which email</h2><p class="mut" data-draw="em-when" data-source="email">—</p></div><ul class="grps" data-draw="em-list" data-source="email"></ul></section>
+    <section id="em-first"><h2>Before the first email goes out</h2><ol class="acts" data-draw="n-mail" data-source="cro"></ol></section>
+    <section id="em-gaps"><h2>What the quizzes don’t tell us</h2><ul class="list">
+      <li><b>When a family could move</b><span>Neither quiz asks, so nobody is marked as ready soon or later.</span></li>
+      <li><b>The deposit, for Quiz 1 families</b><span>Only Quiz 2 asks. Of its perfect families, none said under £100,000.</span></li></ul></section>
+  </div>
+
   <div role="tabpanel" id="tab-search" aria-labelledby="t-search" class="panel" hidden>
     <section id="found"><h2 data-draw="se-say" data-source="cro">—</h2><p class="mut" data-draw="se-line" data-source="cro">—</p><h3>Visitors from Google each week</h3><div class="steps goog" data-draw="se-weeks" data-source="efficiency cro"></div><p class="mut">Only counts people who accept cookies.</p></section>
     <section id="ai-says"><h2>What AI says about us</h2><p class="mut">We asked each one about new UK villages with a private school, without naming Hearthwood. Asked once each on 28 Dec, and answers can change from day to day.</p><ul class="list tag" data-draw="se-ai" data-source="cro"></ul></section>
@@ -124,9 +134,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228m"></script>
+<script src="dash-shim.js?v=1228q"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228m"></script>
+<script src="page.js?v=1228q"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
