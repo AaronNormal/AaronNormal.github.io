@@ -540,11 +540,12 @@
   // long detail starts folded on a phone and stays open on a computer
   const small = window.matchMedia('(max-width:640px)'), folds = () => document.querySelectorAll('details.ph').forEach((d) => { d.open = !small.matches; }); small.addEventListener('change', folds); folds();
   const tab = (id, focus) => {
-    const T = [...document.querySelectorAll('[role=tab]')]; if (!T.some((t) => t.dataset.tab === id)) id = 'overview'; S.tab = id;
+    const T = [...document.querySelectorAll('[role=tab]')]; if (!T.some((t) => t.dataset.tab === id)) id = 'overview'; const moved = S.tab !== id; S.tab = id;
     T.forEach((t) => { const on = t.dataset.tab === id; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
     document.querySelectorAll('[role=tabpanel]').forEach((p) => { p.hidden = p.id !== 'tab-' + id; });
     const wk = document.getElementById('week').querySelector('.week'); wk.classList.toggle('off', NOWEEK.has(id));
     const row = document.querySelector('.tabs'), on = document.getElementById('t-' + id); if (row && on) row.scrollLeft = on.offsetLeft - (row.clientWidth - on.offsetWidth) / 2; again();
+    if (moved) window.scrollTo(0, 0); // a new tab always starts at its headline
   };
   document.addEventListener('click', (ev) => {
     const t = ev.target.closest('[data-tab]'); if (t) { tab(t.dataset.tab); const g = t.dataset.go && document.getElementById(t.dataset.go); if (g) g.scrollIntoView({block: 'start'}); return; }
