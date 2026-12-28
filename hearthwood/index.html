@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228x">
+<link rel="stylesheet" href="board.css?v=1228y">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -87,7 +87,7 @@
 
   <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="panel" hidden>
     <section id="where"><div class="row"><h2 data-draw="map-title" data-source="leads outcodes sites efficiency">—</h2><div class="seg" role="group" aria-label="Families on the map" data-draw="map-switch"></div></div><p class="mut">Worked out from where each family lives and how far they said they would move. Darker areas have more families, and the black number is our first choice.</p><div class="map"><div><div class="mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="key" data-draw="map-key"></p></div>
-      <div><details class="fold ph" open><summary>Compare the seven sites</summary><div class="scroll"><table class="sites" data-source="leads sites"><thead><tr><th>Site</th><th class="num">Live within an hour</th><th class="num">Live within two hours</th><th class="num">Would move that far</th></tr></thead><tbody data-draw="site-rows"></tbody></table></div><p class="mut" data-draw="map-note" data-source="leads"></p></details><p><a href="village.html">Open the village map</a>, one house per family.</p></div></div>
+      <div><details class="fold ph" open><summary>Compare the seven sites</summary><div class="seg" role="group" aria-label="What to compare" data-draw="site-switch"></div><div class="scroll"><table class="sites" data-source="leads sites"><thead data-draw="site-head"></thead><tbody data-draw="site-rows"></tbody></table></div><p class="mut" data-draw="map-note" data-source="leads"></p></details><p><a href="village.html">Open the village map</a>, one house per family.</p></div></div>
       <details class="fold"><summary>Planned estate charge for each home</summary><p class="mut">Early figures from the financial model, to test with families.</p><div class="scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
     <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p class="mut">A perfect family has a child at a private school, or a mix of private and state, and £900,000 or more to spend. <span data-draw="pf-line" data-source="leads">—</span></p>
       <p class="key"><span><i class="sw pf"></i>Perfect families</span><span><i class="sw ev"></i>Everyone who joined</span></p>
@@ -138,9 +138,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228x"></script>
+<script src="dash-shim.js?v=1228y"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228x"></script>
+<script src="page.js?v=1228y"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');

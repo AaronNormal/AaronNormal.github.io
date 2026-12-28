@@ -18,7 +18,7 @@
   });
 
   // ---------- small helpers ----------
-  const S = {tab: 'overview', wk: null, m: 'families', sm: 'follows', pf: 'both', ads: 'week', adAll: '', quiz: '1', who: 'all', q: 'all', site: null, topic: '0', mw: 'perfect', hx: ''};
+  const S = {tab: 'overview', wk: null, m: 'families', sm: 'follows', pf: 'both', ads: 'week', adAll: '', quiz: '1', who: 'all', q: 'all', site: null, topic: '0', mw: 'perfect', hx: '', st: 'fam'};
   const rows = (id) => { const d = dash.data(id); return d.status === 'ok' && Array.isArray(d.data) ? d.data : null; };
   const waiting = (ids) => { for (const id of ids) { const s = dash.data(id).status; if (s !== 'ok') return s === 'error' ? 'This part didn’t load. Refresh the page to try again.' : 'Loading…'; } return ''; };
   const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
@@ -413,6 +413,7 @@
     7: {London: [['Bath', 51.3777, -2.357, 31, 85], 164], Manchester: [['Bristol', 51.4491, -2.5814, 34, 179], 229]},
   };
   const five = (m) => Math.max(5, Math.round(m / 5) * 5), long = (m) => { const v = five(m), h = Math.floor(v / 60), q = v % 60; return [h ? `${h}\u00a0hr` : '', q ? `${q}\u00a0min` : ''].filter(Boolean).join('\u00a0'); };
+  let zoom = {to: VIEW, from: VIEW, at: 0};
   draw('map', MAP, (box) => {
     if (!window.HW_MAP) { box.textContent = 'The map didn’t load.'; return; }
     const NS = 'http://www.w3.org/2000/svg', mk = (n, a, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
@@ -422,32 +423,42 @@
     // picking a site zooms in on the hour around it; z keeps the words, pins and lines the same size on screen
     const V = sel ? (([x, y]) => { const a = 90 * mile; return [x - a * 0.66, y - a * 0.57, a * 1.32, a * 1.12]; })(proj(+sel.s.lat, +sel.s.lng)) : VIEW, z = V[2] / VIEW[2], small = window.matchMedia('(max-width:640px)').matches;
     const svg = mk('svg', {viewBox: V.join(' '), role: 'img', 'aria-label': 'Map of England and Wales. Darker areas have more families. Numbered pins are the seven possible sites.'});
-    svg.append(mk('path', {class: 'land', d: window.HW_MAP.gb}));
+    const all = mk('g', {class: 'all'}); svg.append(all); all.append(mk('path', {class: 'land', d: window.HW_MAP.gb}));
     const hex = Array.from({length: 6}, (_, i) => { const a = Math.PI / 6 + (i * Math.PI) / 3; return [(R - 0.4) * Math.cos(a), (R - 0.4) * Math.sin(a)].map((v) => v.toFixed(2)).join(','); }).join(' ');
-    for (const h of H.values()) { h.k = h.x + ',' + h.y; svg.append(mk('polygon', {points: hex, transform: `translate(${h.x} ${h.y})`, fill: SHADE().filter(([m]) => h.n >= m).pop()[1]})); }
-    const mark = mk('polygon', {class: 'mark', points: hex, visibility: 'hidden'}); svg.append(mark);
-    svg.style.setProperty('--z', z);
-    if (sel) { const [x, y] = proj(+sel.s.lat, +sel.s.lng); for (const [m, t] of [[90, 'Two hours'], [45, 'One hour']]) svg.append(mk('circle', {class: 'ring', cx: x, cy: y, r: m * mile}), mk('text', {class: 'ringt', x, y: y - m * mile - 3 * z, 'text-anchor': 'middle'}, t)); }
-    for (const [n, la, ln, dx, an] of [['London', 51.507, -0.128, 5, 'start'], ['Birmingham', 52.48, -1.9, -5, 'end'], ['Manchester', 53.48, -2.24, -5, 'end'], ['Bristol', 51.455, -2.59, 6, 'start'], ['Newcastle', 54.978, -1.617, 6, 'start']]) { if (sel && Object.values(TRIPS[sel.id]).some(([st]) => st[0] === n)) continue; const [x, y] = proj(la, ln), len = n.length * (small ? 11.4 : 7.6) * z * 0.62; if (sel && (x < V[0] || x > V[0] + V[2])) continue; svg.append(mk('text', {class: 'city', x: !sel ? x + dx * z : an === 'end' ? Math.max(x + dx * z, V[0] + len + 3 * z) : Math.min(x + dx * z, V[0] + V[2] - len - 3 * z), y: y + 3 * z, 'text-anchor': an}, n)); }
+    for (const h of H.values()) { h.k = h.x + ',' + h.y; all.append(mk('polygon', {points: hex, transform: `translate(${h.x} ${h.y})`, fill: SHADE().filter(([m]) => h.n >= m).pop()[1]})); }
+    const mark = mk('polygon', {class: 'mark', points: hex, visibility: 'hidden'}); all.append(mark);
+    svg.style.setProperty('--zf', z); svg.style.aspectRatio = String(V[2] / V[3]);
+    if (zoom.to.join() !== V.join()) zoom = {from: zoom.to, to: V, at: Date.now()};
+    const gone = (Date.now() - zoom.at) / 1000, LAST = 0.45;
+    if (gone < LAST && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      // the new view starts out looking like the old one, then grows or shrinks around one fixed point (or slides, between two sites)
+      const mid = (v) => [v[0] + v[2] / 2, v[1] + v[3] / 2], F = mid(zoom.from), T = mid(V), s = V[2] / zoom.from[2], same = Math.abs(s - 1) < 0.02, c = same ? [0, 0] : [0, 1].map((i) => (T[i] - s * F[i]) / (1 - s));
+      for (const [k, v] of Object.entries({'--s0': same ? 1 : s, '--cx': c[0] + 'px', '--cy': c[1] + 'px', '--dx': (same ? T[0] - F[0] : 0) + 'px', '--dy': (same ? T[1] - F[1] : 0) + 'px', '--a0': String(zoom.from[2] / zoom.from[3])})) svg.style.setProperty(k, v);
+      if (zoom.from[2] / zoom.from[3] > V[2] / V[3]) svg.setAttribute('preserveAspectRatio', 'xMidYMid slice'); svg.style.animationDelay = -gone + 's'; svg.classList.add('zooming');
+    }
+    // everything put in at() is drawn in whole-map sizes and stays the same size on screen as the view moves
+    const at = (x, y, cls, ...kids) => { const g = mk('g', {class: 'at' + (cls ? ' ' + cls : '')}); g.style.transform = `translate(${x}px,${y}px) scale(var(--z,1))`; g.append(...kids); all.append(g); return g; };
+    if (sel) { const [x, y] = proj(+sel.s.lat, +sel.s.lng); for (const [m, t] of [[90, 'Two hours'], [45, 'One hour']]) { all.append(mk('circle', {class: 'ring', cx: x, cy: y, r: m * mile})); at(x, y - m * mile, '', mk('text', {class: 'ringt', y: -3, 'text-anchor': 'middle'}, t)); } }
+    for (const [n, la, ln, dx, an] of [['London', 51.507, -0.128, 5, 'start'], ['Birmingham', 52.48, -1.9, -5, 'end'], ['Manchester', 53.48, -2.24, -5, 'end'], ['Bristol', 51.455, -2.59, 6, 'start'], ['Newcastle', 54.978, -1.617, 6, 'start']]) { if (sel && Object.values(TRIPS[sel.id]).some(([st]) => st[0] === n)) continue; const [x, y] = proj(la, ln), len = n.length * (small ? 11.4 : 7.6) * z * 0.62; if (sel && (x < V[0] || x > V[0] + V[2])) continue; const cx = !sel ? x + dx * z : an === 'end' ? Math.max(x + dx * z, V[0] + len + 3 * z) : Math.min(x + dx * z, V[0] + V[2] - len - 3 * z); at(x, y, '', mk('text', {class: 'city', x: (cx - x) / z, y: 3, 'text-anchor': an}, n)); }
     if (sel) {
       const [sx, sy] = proj(+sel.s.lat, +sel.s.lng), T = TRIPS[sel.id], seen = new Set();
       for (const [st] of Object.values(T)) {
         if (seen.has(st[0])) continue; seen.add(st[0]);
         // a station almost on top of the site is moved just clear of the pin, so both can be seen
         let [x, y] = proj(st[1], st[2]); const d = Math.hypot(x - sx, y - sy), clear = 15 * z; if (d < clear) { const on = d < clear / 3; x = sx + (on ? 1 : (x - sx) / d) * clear; y = sy + (on ? 0 : (y - sy) / d) * clear; }
-        const left = x < sx, a = 3.4 * z, f = (small ? 11.4 : 7.6) * z, wide = st[0].length * f * 0.58;
+        const left = x < sx, f = (small ? 11.4 : 7.6) * z, wide = st[0].length * f * 0.58;
         // the name goes beside the station, or above or below it if another site's pin is in the way
         const spots = [[x + (left ? -6 : 6) * z, y + 2.6 * z, left ? 'end' : 'start'], [x, y - 6 * z, 'middle'], [x, y + 5 * z + f, 'middle'], [x, y + 11 * z + f, 'middle']];
         const free = ([tx, ty, an]) => { const l = an === 'start' ? tx : an === 'end' ? tx - wide : tx - wide / 2; return l > V[0] && l + wide < V[0] + V[2] && L.every((o) => { const [ox, oy] = proj(+o.s.lat, +o.s.lng), g = 9 * z; return ox + g < l || ox - g > l + wide || oy + g < ty - f * 0.8 || oy - g > ty; }); };
         const [tx, ty, an] = spots.find(free) || spots[0];
-        svg.append(mk('line', {class: 'way', x1: sx, y1: sy, x2: x, y2: y}), mk('rect', {class: 'stn', x: x - a, y: y - a, width: a * 2, height: a * 2, rx: a * 0.45}), mk('text', {class: 'city', x: tx, y: ty, 'text-anchor': an}, st[0]));
+        all.append(mk('line', {class: 'way', x1: sx, y1: sy, x2: x, y2: y})); at(x, y, 'fade', mk('rect', {class: 'stn', x: -3.4, y: -3.4, width: 6.8, height: 6.8, rx: 1.5}), mk('text', {class: 'city', x: (tx - x) / z, y: (ty - y) / z, 'text-anchor': an}, st[0]));
       }
     }
-    for (const x of [...L].sort((a, b) => (a.id === FOCUS) - (b.id === FOCUS) || (a === sel) - (b === sel))) { const [px, py] = proj(+x.s.lat, +x.s.lng), g = mk('g', {class: 'pin' + (x.id === FOCUS ? ' focus' : '') + (x === sel ? ' sel' : ''), transform: `translate(${px} ${py})`}); x.px = px; x.py = py; if (sel && (px < V[0] + 12 * z || px > V[0] + V[2] - 12 * z || py < V[1] + 12 * z || py > V[1] + V[3] - 12 * z)) { x.px = x.py = 1e9; continue; } g.append(mk('circle', {r: 6.2 * z}), mk('text', {'text-anchor': 'middle', dy: '.35em'}, x.id)); svg.append(g); }
+    for (const x of [...L].sort((a, b) => (a.id === FOCUS) - (b.id === FOCUS) || (a === sel) - (b === sel))) { const [px, py] = proj(+x.s.lat, +x.s.lng), cls = 'pin' + (x.id === FOCUS ? ' focus' : '') + (x === sel ? ' sel' : ''); x.px = px; x.py = py; if (sel && (px < V[0] + 12 * z || px > V[0] + V[2] - 12 * z || py < V[1] + 12 * z || py > V[1] + V[3] - 12 * z)) { x.px = x.py = 1e9; continue; } at(px, py, cls, mk('circle', {r: 6.2}), mk('text', {'text-anchor': 'middle', dy: '.35em'}, x.id)); }
     // the nearest site wins if the pointer is close to one, so a finger never has to hit a small pin exactly
     const line = el('p', null, 'mut pick'), touch = window.matchMedia('(pointer: coarse)').matches; line.setAttribute('aria-live', 'polite');
     const near = (ev) => {
-      const q = svg.getBoundingClientRect(), k = V[2] / q.width, x = V[0] + (ev.clientX - q.left) * k, y = V[1] + (ev.clientY - q.top) * k;
+      const m = svg.getScreenCTM(), k = 1 / m.a, x = (ev.clientX - m.e) * k, y = (ev.clientY - m.f) * k;
       const to = (l, ax, ay, m) => l.map((o) => [Math.hypot(o[ax] - x, o[ay] - y), o]).sort((a, b) => a[0] - b[0]).filter((o) => o[0] <= m).map((o) => o[1])[0], p = to(L, 'px', 'py', (touch ? 22 : 13) * k);
       return p ? {p} : {h: to([...H.values()], 'x', 'y', R * 1.2)};
     };
@@ -468,19 +479,24 @@
         t.append(el('b', long(all)), document.createTextNode(` by train: ${long(st[3])} drive to ${st[0]}, then ${long(st[4])} direct`)); w.append(el('b', long(car)), document.createTextNode(' driving all the way'));
         dd.append(...(five(car) < all ? [w, t] : [t, w])); dl.append(el('dt', to), dd);
       }
-      box.append(dl, el('p', `Weekday trains in January 2027, without waiting time. Drives are without traffic.${/^Rough/.test(sel.s.precision) ? ' The exact spot isn’t chosen, so this is from the middle of the area.' : ''}`, 'mut src'));
+      box.append(dl); if (S.st !== 'trip') box.append(el('p', `Weekday trains in January 2027, without waiting time. Drives are without traffic.${/^Rough/.test(sel.s.precision) ? ' The exact spot isn’t chosen, so this is from the middle of the area.' : ''}`, 'mut src'));
     }
   });
   draw('map-key', [], (e) => { e.replaceChildren(...SHADE().map(([m, c], i, all) => { const s = el('span'), b = el('i'); b.style.background = c; s.append(b, document.createTextNode(i === 3 ? `${m} or more` : all[i + 1][0] - 1 === m ? String(m) : `${m} to ${all[i + 1][0] - 1}`)); return s; }), el('span', 'families')); });
+  // quickest first: Families by how many would move there, Travel times by the way to London
+  const door = ([st]) => five(st[3]) + five(st[4]), quick = (t) => Math.min(door(t), five(t[1]));
+  draw('site-switch', [], (e) => e.replaceChildren(btn('Families', 'st', 'fam', S.st === 'fam'), btn('Travel times', 'st', 'trip', S.st === 'trip')));
+  draw('site-head', [], (e) => { const tr = el('tr'); tr.append(el('th', 'Site'), ...(S.st === 'trip' ? ['To London', 'To Manchester'] : ['Live within an hour', 'Live within two hours', 'Would move that far']).map((t) => el('th', t, 'num'))); e.replaceChildren(tr); });
   draw('site-rows', MAP, (tb) => {
-    tb.replaceChildren();
-    for (const x of sites()) {
+    tb.replaceChildren(); const trip = S.st === 'trip', L = sites(); if (trip) L.sort((a, b) => quick(TRIPS[a.id].London) - quick(TRIPS[b.id].London));
+    for (const x of L) {
       const tr = tb.insertRow(), on = x.id === S.site, c = tr.insertCell(); if (on) tr.className = 'cur';
       const b = btn(null, 'site', x.id, on, 'siteb' + (x.id === FOCUS ? ' focus' : '')); b.append(el('i', x.id), el('span', x.s.name)); c.append(b, el('small', x.id === FOCUS ? x.s.area + ' · our first choice' : x.s.area));
-      [x.a, x.b, x.c].forEach((v, i) => { const d = tr.insertCell(); d.className = 'num' + (i === 2 ? ' strong' : ''); d.textContent = num(v); });
+      if (trip) for (const t of Object.values(TRIPS[x.id])) { const d = tr.insertCell(), a = door(t), v = five(t[1]); d.className = 'num trip' + (v === a ? ' tie' : ''); for (const [m, how] of v < a ? [[v, 'car'], [a, 'train']] : [[a, 'train'], [v, 'car']]) { const s = el('span'); s.append(el('b', long(m)), document.createTextNode(' by ' + how)); d.append(s); } }
+      else [x.a, x.b, x.c].forEach((v, i) => { const d = tr.insertCell(); d.className = 'num' + (i === 2 ? ' strong' : ''); d.textContent = num(v); });
     }
   });
-  draw('map-note', MAP, (e) => { const P = placed(), up = P.filter((p) => proj(p.lat, p.lng)[1] < VIEW[1]).length; e.textContent = `${num(P.length)} of ${fams(mapFam().length)} gave a postcode we can place.${up ? ` ${num(up)} of them ${up === 1 ? 'lives' : 'live'} further north than this map shows.` : ''} One hour is 45 miles and two hours is 90, in a straight line, so treat it as a rough guide.`; });
+  draw('map-note', MAP, (e) => { if (S.st === 'trip') { e.textContent = 'Quickest to London first. Train times include the drive to the nearest station with regular direct trains, but no waiting. They are weekday trains in January 2027, and drives are without traffic. Numbers 3, 4, 5 and 7 have no exact spot yet, so theirs are from the middle of the area.'; return; } const P = placed(), up = P.filter((p) => proj(p.lat, p.lng)[1] < VIEW[1]).length; e.textContent = `${num(P.length)} of ${fams(mapFam().length)} gave a postcode we can place.${up ? ` ${num(up)} of them ${up === 1 ? 'lives' : 'live'} further north than this map shows.` : ''} One hour is 45 miles and two hours is 90, in a straight line, so treat it as a rough guide.`; });
 
   // ---------- social ----------
   draw('soc-say', ['efficiency', 'social'], (e) => { const r = rows('social'), l = (p) => r.filter((x) => x.platform === p && !blank(x.total)).sort((a, b) => (a.date < b.date ? 1 : -1))[0], i = l('instagram'), f = l('facebook'); e.textContent = `${num(+i.total + +f.total)} followers`; });
