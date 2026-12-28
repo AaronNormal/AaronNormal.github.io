@@ -860,34 +860,20 @@ body.p-index main .tall4 figcaption{font-size:18px;line-height:26px;color:#1b1d1
 .tall4{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 20px;scrollbar-width:none;margin-top:32px}.tall4::-webkit-scrollbar{display:none}.tall4 figure{flex:none;width:66vw;scroll-snap-align:start}body.p-index main .tall4 img{border-radius:16px}}
 
 /* prosp: the school is its own chapter */
-body.p-index main .prosp{--bg:#14223a;--ink:#fff;--soft:#c9d1de;--rule:rgba(255,255,255,.2);background:var(--bg);color:var(--ink);margin-top:0;padding:0;max-width:none}
-body.p-index main .prosp img{display:block;width:100%;max-width:none;object-fit:cover;border-radius:0;margin:0}
-body.p-index main .prosp-hero img{height:min(92svh,58vw);object-position:50% 46%}
 body.p-index .knock-cg{display:none}
-.prosp-h{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,5vw,96px);align-items:end;padding:clamp(72px,7.4vw,136px) var(--edge) clamp(64px,6vw,112px)}
-body.p-index main section.prosp.prosp.prosp:not(.open):not(.end) h2{font-size:clamp(36px,4.3vw,72px)!important;line-height:1.06!important;letter-spacing:-.04em!important;color:var(--ink)!important;margin:0;padding:0;text-align:left;max-width:12em;text-wrap:balance}
-body.p-index main .prosp p{color:var(--soft);margin:0;text-align:left;max-width:none;text-wrap:pretty}
-body.p-index main .prosp p.lead{font-size:20px;line-height:32px;max-width:27em}
-.prosp-g{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(48px,4.6vw,80px) clamp(20px,2vw,36px);padding:clamp(64px,6.4vw,120px) var(--edge) 0}
-.prosp-g figure{margin:0}.prosp-g .wide{grid-column:span 7}.prosp-g .slim{grid-column:span 5}
-body.p-index main .prosp-g img{height:clamp(300px,33vw,620px)}
-body.p-index main .prosp-g figcaption{margin:16px 0 0;padding:0;font-size:17px;line-height:26px;color:var(--soft)!important}
-.prosp-g .wide:first-child img{object-position:50% 40%}.prosp-g .slim img{object-position:48% 50%}.prosp-g .wide:last-child img{object-position:60% 60%}
-.prosp-f{padding:clamp(72px,7vw,128px) var(--edge) clamp(80px,8vw,144px)}
-.prosp-f dl{margin:0;border-bottom:1px solid var(--rule)}.prosp-f dl>div{display:grid;grid-template-columns:4fr 6fr 2fr;gap:0 clamp(20px,2vw,36px);align-items:baseline;border-top:1px solid var(--rule);padding:26px 0}
-body.p-index main section.prosp.prosp.prosp:not(.open):not(.end) :is(dt,dd){margin:0;padding:0;text-align:left;color:var(--ink)!important;font-family:"DM Sans",system-ui,sans-serif;font-weight:400}
-body.p-index main section.prosp.prosp.prosp dt{font-size:28px;line-height:34px;font-weight:500;letter-spacing:-.025em}
-.prosp-f small{font:400 17px/26px "DM Sans",system-ui,sans-serif;letter-spacing:0;color:var(--soft)}.prosp-f dt small{display:block;margin:2px 0 0}.prosp-f .fee small{margin-left:8px}
-body.p-index main section.prosp.prosp.prosp:not(.open):not(.end) dd.say{font-size:17px;line-height:26px;color:var(--soft)!important}
-body.p-index main section.prosp.prosp.prosp dd.fee{font-size:22px;line-height:34px;text-align:right!important;font-variant-numeric:tabular-nums;white-space:nowrap}
-.prosp-b{display:flex;align-items:center;gap:20px 32px;margin-top:44px}body.p-index main .prosp.prosp .prosp-b .btn{background:#fff!important;color:#14223a!important;border-color:#fff!important;flex:none}
-@media(hover:hover){body.p-index main .prosp.prosp .prosp-b .btn:hover{background:#e6eaf0!important;color:#14223a!important}}
-body.p-index main .prosp-b p{font-size:16px;line-height:24px}
+body.p-index main .prosp{padding:0;margin:0;max-width:none}
+.prosp-h{padding:clamp(72px,7.4vw,136px) 24px clamp(44px,4vw,72px);text-align:center}
+body.p-index main .prosp-h h2{margin:0 auto;padding:0;max-width:15em;text-align:center;text-wrap:balance}
+body.p-index main .prosp p.lead{margin:22px auto 0;max-width:34em;font-size:20px;line-height:32px;color:#1b1d1c;text-align:center;text-wrap:balance}
+body.p-index main .prosp-b img{display:block;width:100%;height:auto;aspect-ratio:2.35;object-fit:cover;border-radius:0;margin:0}
+.prosp-f{max-width:720px;margin:0 auto;padding:clamp(48px,4.4vw,80px) 24px clamp(72px,6.6vw,120px);text-align:center}
+body.p-index main .prosp-f p{margin:0 auto;text-align:center;text-wrap:balance}
+.prosp-f dl{margin:0 0 40px;border-bottom:1px solid #dfe2df}.prosp-f dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid #dfe2df;padding:18px 0}
+body.p-index main .prosp.prosp .prosp-f :is(dt,dd){margin:0;padding:0;font:500 20px/28px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em;text-align:left;font-variant-numeric:tabular-nums;white-space:nowrap}
+.prosp-f small{font:400 17px/28px "DM Sans",system-ui,sans-serif;letter-spacing:0;color:#5a605c}.prosp-f dt small{margin-left:14px}.prosp-f dd small{margin-left:7px}
+body.p-index main .prosp-f .nt{margin-top:20px;font-size:16px;line-height:24px;color:#5a605c}
 .rooms4{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}.rooms4 figure{margin:0}body.p-index main .rooms4 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0;border-radius:20px}body.p-index #homes .rooms4 figcaption{margin-top:12px;padding:0}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){body.p-index .bandw{height:calc(var(--h) + 121px + 2250px)}}}
-@media(max-width:900px){.prosp-h{grid-template-columns:1fr;gap:28px;padding-inline:40px}.prosp-g,.prosp-f{padding-inline:40px}.prosp-f dl>div{grid-template-columns:1fr auto}.prosp-f .say{grid-row:2;grid-column:1/-1;margin-top:4px!important}}
-@media(max-width:760px){body.p-index main .prosp-hero img{height:82vw}.prosp-h{padding:52px 20px 48px;gap:20px}body.p-index main .prosp p.lead{font-size:18px;line-height:29px}
-.prosp-g{padding:44px 20px 0;gap:36px 14px}.prosp-g .wide{grid-column:1/-1;margin-inline:-20px}.prosp-g .slim{grid-column:span 6}.prosp-g .wide:last-child{order:3}body.p-index main .prosp-g .wide img{height:68vw}body.p-index main .prosp-g .slim img{height:52vw}
-.prosp-g .wide figcaption{padding-inline:20px!important}body.p-index main .prosp-g figcaption{font-size:16px!important;line-height:23px;margin-top:12px}
-.prosp-f{padding:56px 20px 72px}.prosp-f dl>div{padding:20px 0}body.p-index main section.prosp.prosp.prosp dt{font-size:23px;line-height:30px}.prosp-f dt small{display:block;margin:0;font-size:16px;line-height:24px}body.p-index main section.prosp.prosp.prosp dd.fee{font-size:20px;line-height:30px}.prosp-f .fee small{font-size:16px;margin-left:5px}.prosp-b{flex-direction:column;align-items:flex-start;margin-top:32px}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){body.p-index .prosp .bandw{height:calc(var(--h) + 121px + 1700px)}}}
+@media(max-width:760px){.prosp-f{padding:44px 20px 64px}body.p-index main .prosp p.lead{font-size:18px;line-height:29px;margin-top:16px}.prosp-h{padding:60px 20px 40px}body.p-index main .prosp-b img{aspect-ratio:1.35;object-position:62% 50%}.prosp-f dl{margin:0 0 32px}.prosp-f dt small{display:block;margin:0;font-size:16px;line-height:24px}body.p-index main .prosp.prosp .prosp-f :is(dt,dd){font-size:19px;line-height:26px}
 .rooms4{grid-template-columns:1fr;gap:28px}body.p-index main .rooms4 img{border-radius:0}.rooms4 figcaption{padding-inline:20px!important}}
