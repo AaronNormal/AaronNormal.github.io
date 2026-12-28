@@ -50,7 +50,7 @@
     function go(){wait=0;var vw=box.clientWidth,vh=box.clientHeight,r=walk.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
       var p=Math.max(0,Math.min(1,-r.top/(r.height-vh))),pt=ways[0].getPointAtLength(0),at=0;
       legs.forEach(function(g,i){var q=ease((p-g[0])/(g[1]-g[0]));dots(i,Math.floor(len[i]*q/18));if(p>=g[0])pt=ways[i].getPointAtLength(len[i]*q);if(q>(i<3?.72:.3))at=i+1});
-      var cover=Math.max(vw/2576,vh/1438),near=Math.max(cover*1.05,vw/(vw<761?470:1180)),z=ease(p/.12),s=cover*Math.pow(near/cover,z),cx=1288+(pt.x-1288)*z,cy=719+(pt.y-719)*z;
+      var cover=Math.max(vw/2576,vh/1438),near=Math.max(cover*1.05,vw/(vw<761?470:1180)),z=ease(p/.12),s=cover*Math.pow(near/cover,z),x0=vw<761?700:1288,cx=x0+(pt.x-x0)*z,cy=719+(pt.y-719)*z;
       var x=Math.min(0,Math.max(vw-2576*s,vw/2-cx*s)),y=Math.min(0,Math.max(vh-1438*s,vh*.44-cy*s));
       stage.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
       me.style.transform='translate3d('+(x+pt.x*s).toFixed(1)+'px,'+(y+pt.y*s).toFixed(1)+'px,0)';me.style.opacity=ease((p-.05)/.06);
