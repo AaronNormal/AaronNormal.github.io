@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228r">
+<link rel="stylesheet" href="board.css?v=1228s">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -88,7 +88,8 @@
   <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="panel" hidden>
     <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p class="mut">A perfect family has a child at a private school, or a mix of private and state, and £900,000 or more to spend. <span data-draw="pf-line" data-source="leads">—</span></p>
       <p class="key"><span><i class="sw pf"></i>Perfect families</span><span><i class="sw ev"></i>Everyone who joined</span></p>
-      <div class="half in"><div><h3>What sets them apart</h3><div data-draw="pf-apart" data-source="leads"></div></div><div><h3>What they share with everyone</h3><div data-draw="pf-same" data-source="leads"></div></div></div></section>
+      <h3>What sets them apart</h3><div class="cols" data-draw="pf-apart" data-source="leads groups"></div><details class="fold"><summary>What they share with everyone</summary><div class="cols" data-draw="pf-same" data-source="leads"></div></details></section>
+    <section id="near"><h2 data-draw="near-say" data-source="groups">—</h2><ul class="grps" data-draw="near-list" data-source="groups"></ul></section>
     <section id="fam-ideas"><h2>How to win more of them</h2><ul class="acts" data-draw="n-fam" data-source="cro"></ul></section>
     <section id="told-us"><h2>What families told us</h2><p class="mut">The most picked answers in the quiz. Many questions let people pick more than one, so they can add up to more than 100%.</p><div class="row left" data-draw="who-switch" data-source="leads"></div><div class="seg wide" role="group" aria-label="Topic" data-draw="topic-switch" data-source="leads"></div><div data-draw="answers" data-source="leads"></div></section>
     <section id="where"><h2>Where they live, and our seven possible sites</h2><p class="mut">The darker the blue, the more families live there. Each number is a site, and the black one is our first choice. Pick a site to see an hour and two hours around it.</p><div class="map"><div><div class="mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="key" data-draw="map-key"></p></div>
@@ -98,11 +99,10 @@
 
   <div role="tabpanel" id="tab-email" aria-labelledby="t-email" class="panel" hidden>
     <section id="em-top" class="open"><h2 class="say" data-draw="em-say" data-source="email">—</h2><p class="mut" data-draw="em-line" data-source="email">—</p></section>
+    <section id="em-first"><h2>What to do first</h2><ol class="acts" data-draw="n-mail" data-source="cro"></ol></section>
+    <section id="em-stop"><div><h2 data-draw="em-stop-say" data-source="groups">—</h2><p class="mut" data-draw="em-stop-line" data-source="groups">—</p></div>
+      <div class="half in"><div><h3>When they confirm</h3><div class="steps mini" data-draw="em-speed" data-source="groups"></div></div><div><h3>Who confirms, by email provider</h3><div class="steps mini" data-draw="em-box" data-source="groups"></div></div></div></section>
     <section id="em-groups"><div><h2>Who gets which email</h2><p class="mut" data-draw="em-when" data-source="email">—</p></div><ul class="grps" data-draw="em-list" data-source="email"></ul></section>
-    <section id="em-first"><h2>Before the first email goes out</h2><ol class="acts" data-draw="n-mail" data-source="cro"></ol></section>
-    <section id="em-gaps"><h2>What the quizzes don’t tell us</h2><ul class="list">
-      <li><b>When a family could move</b><span>Neither quiz asks, so nobody is marked as ready soon or later.</span></li>
-      <li><b>The deposit, for Quiz 1 families</b><span>Only Quiz 2 asks. Of its perfect families, none said under £100,000.</span></li></ul></section>
   </div>
 
   <div role="tabpanel" id="tab-search" aria-labelledby="t-search" class="panel" hidden>
@@ -137,9 +137,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228r"></script>
+<script src="dash-shim.js?v=1228s"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228r"></script>
+<script src="page.js?v=1228s"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');

@@ -101,3 +101,8 @@
 @media (max-width:640px){.hx .wp{gap:10px}.hx .pic{width:40px;height:40px}.hx .posts th:nth-child(4),.hx .posts td:nth-child(4){display:table-cell!important}}
 @media (max-width:640px){.hx .won th:nth-child(2),.hx .won td:nth-child(2){display:none}.hx .wp .only{display:block}.hx .posts th,.hx .posts td{padding-inline:4px}.hx .posts th{font-size:13px}.hx .ads th:first-child,.hx .ads td:first-child{padding-left:0}.hx .ads th:nth-child(4),.hx .ads td:nth-child(4){padding-right:0}.hx .wp .pill{white-space:nowrap}.hx .posts .num{width:1%}}
 @media (max-width:640px){.hx .posts .pic{width:32px;height:32px}.hx .posts .wp{gap:8px}}
+
+/* families and email, 28 Dec */
+.hx .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.hx .trait small{display:block;font-weight:400;color:var(--mut);font-size:14px}.hx .trait{align-content:start}
+.hx .mini .step{grid-template-columns:172px minmax(0,1fr) 44px 48px;gap:14px}.hx .mini .x{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}.hx .fl.off{background:#a3a3ab}
+@media (max-width:760px){.hx .cols{grid-template-columns:minmax(0,1fr)}.hx .mini .step{grid-template-columns:minmax(0,1fr) 44px 56px;gap:6px 8px}}
