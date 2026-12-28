@@ -83,6 +83,16 @@
     </nav>
   </header>
 
+  <section class="hw-sec" id="efficiency">
+    <div class="hw-head"><span class="hw-eyebrow">This week</span><h2>Cost per family is <span data-draw="eff-change" data-source="eff" data-field="change" data-row="0">—</span> the week before</h2></div>
+    <div class="hw-tiles">
+      <div class="hw-tile"><span class="hw-lbl">Cost per family</span><span class="hw-big" data-draw="eff-cost" data-source="eff" data-field="cost" data-row="0">—</span><span class="hw-sub">was <span data-draw="eff-cost-before" data-source="eff" data-field="cost_before" data-row="0">—</span></span></div>
+      <div class="hw-tile"><span class="hw-lbl">Families joined</span><span class="hw-big" data-draw="eff-families" data-source="eff" data-field="families" data-row="0">—</span><span class="hw-sub"><span data-draw="eff-families-change" data-source="eff" data-field="families_change" data-row="0">—</span>, was <span data-draw="eff-families-before" data-source="eff" data-field="families_before" data-row="0">—</span></span></div>
+      <div class="hw-tile"><span class="hw-lbl">Meta spend</span><span class="hw-big" data-draw="eff-spend" data-source="eff" data-field="spend" data-row="0">—</span><span class="hw-sub"><span data-draw="eff-spend-change" data-source="eff" data-field="spend_change" data-row="0">—</span>, was <span data-draw="eff-spend-before" data-source="eff" data-field="spend_before" data-row="0">—</span></span></div>
+    </div>
+    <p class="hw-muted"><span data-draw="eff-dates" data-source="eff" data-field="dates" data-row="0">—</span>, against <span data-draw="eff-dates-before" data-source="eff" data-field="dates_before" data-row="0">—</span>. Counts every family from both quizzes, free ones included.</p>
+  </section>
+
   <section class="hw-sec" id="village">
     <div class="hw-vh"><h2>Village map</h2><a href="village.html">Open full page</a></div>
     <iframe id="village-frame" title="Village map: one house per founding family" loading="lazy"></iframe>
@@ -395,6 +405,7 @@
 <script src="dash-shim.js?v=1206i"></script>
 <script src="uk.js"></script>
 <script src="app.js?v=1127a"></script>
+<script src="eff.js?v=1228a"></script>
 <script>
 window.HW_CV = () => {
   const csv = (window.HW_FILES || {}).conversion, sec = document.getElementById('conversion');
