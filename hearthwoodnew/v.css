@@ -565,3 +565,6 @@ body.p-index.pale.woods .open.open{--c:438px}}
 @media(min-width:1001px) and (min-height:861px){body.p-village.pale.woods .open.open{--sk:.95}}
 @media(min-width:1001px) and (max-height:760px){body.p-index.pale.woods:not(.ink) .open.open{--c:388px}}
 @media(prefers-reduced-motion:reduce){.btn,.btn::after{transition:none!important}.btn:active{scale:none}}
+/* the words sit a little lower on laptops (28 Dec, position B); the photo drops with them but never cuts the family's feet */
+@media(min-width:1001px){body.pale.woods .open.open{--sk:.95}body.pale.woods .open.open>div{translate:0 clamp(6px,(100svh - 660px)*.7,28px)}body.p-homes.pale.woods .open.open>div{translate:0 clamp(0px,(100svh - 680px)*.4,10px)}body.p-index.pale.woods .open.open{--c:min(452px,100svh - var(--s) - 16.8vw)}}
+@media(min-width:1001px) and (max-height:760px){body.p-index.pale.woods:not(.ink) .open.open{--c:min(402px,100svh - var(--s) - 16.8vw)}}
