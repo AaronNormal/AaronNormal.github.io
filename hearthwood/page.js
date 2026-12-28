@@ -163,12 +163,6 @@
     const a = figures(W.days), b = figures(before(W.days)), tone = (k) => change(a, b, k, ROWS.find((r) => r[0] === k)[3])[1], score = (ks) => ks.map(tone).reduce((t, x) => t + (x === 'good') - (x === 'bad'), 0), n = score(['perfect', 'pcost']) || score(['families', 'cost']);
     const best = record(W, 'perfect') && record(W, 'pcost'); e.textContent = best ? 'Best week yet' : n > 0 ? 'Getting closer to the goal' : n < 0 ? 'Moving away from the goal' : 'Holding steady'; e.className = 'say'; if (best) { const p = el('span', '🎉', 'party'); p.setAttribute('aria-hidden', 'true'); e.append(p); }
   });
-  // the numbers below already show what got better, so this only names what to watch
-  draw('verdict-why', BASE, (e) => {
-    const W = chosen(weeks()); e.replaceChildren(); if (W.mon === FIRST) return;
-    const a = figures(W.days), b = figures(before(W.days)), of = (t) => ROWS.filter((r) => change(a, b, r[0], r[3])[1] === t).map((r) => r[1].toLowerCase()), bad = of('bad'), x = (bad.length ? bad : of('warn')).slice(0, 3); if (!x.length) return;
-    const p = el('p'); p.append(el('b', 'Watch', 'pill ' + (bad.length ? 'bad' : 'warn')), document.createTextNode(x.join(', '))); e.append(p);
-  });
   draw('totals', BASE, (box) => {
     const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()), when = latest() ? 'last week' : W.days.length < 7 ? 'this week so far' : 'that week'; box.replaceChildren();
     for (const k of ['perfect', 'pcost', 'hot', 'families', 'cost', 'spend']) {
@@ -185,6 +179,31 @@
     for (const x of r) { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); e.append(li); }
   });
   notes('n-good', 'good'); notes('n-work', 'work'); notes('n-use', 'use');
+  // the week's main website problem heads the Website tab, so it is told once
+  const main = () => rows('cro').find((x) => x.kind === 'main' && x.week_to === chosen(weeks()).sun);
+  draw('web-say', ['efficiency', 'cro'], (e) => { e.textContent = (main() || {title: 'How the website did'}).title; });
+  draw('web-line', ['efficiency', 'cro'], (e) => { e.textContent = (main() || {note: ''}).note; });
+  // done rows: note = how|which|changed on|check on or ended|numbers. next = one plain sentence. The result is worked out live, so it can change as families join
+  const verdictOf = (a, b, x, y) => { const p = Math.round((a / b - 1) * 100); return costReal(p, a, b, [x], [y]) ? (p < 0 ? ['Worked', 'good'] : ['Didn’t work', 'bad']) : Math.abs(p) < 10 ? ['No difference', 'flat'] : [p < 0 ? 'Looks better' : 'Looks worse', p < 0 ? 'flat' : 'warn']; };
+  const doneRow = (x) => {
+    const [how, which, on, to, n] = x.note.split('|'), last = lastDay(), end = how === 'ad' && to && to < last ? to : last;
+    if (how === 'wait') return {x, on, wait: to > last, v: to > last ? ['Check on ' + nice(to), 'flat'] : ['Ready to check', 'warn'], s: ''};
+    if (how === 'test') { const [a, b, c, d] = n.split(',').map(Number), p = Math.round((a / b / (c / d) - 1) * 100), sure = real(p, [a, b], [c, d]); return {x, on, v: sure ? (p > 0 ? ['Worked', 'good'] : ['Didn’t work', 'bad']) : ['No difference', 'flat'], s: `${pc0(rate(a, b))} of people shown it joined, against ${pc0(rate(c, d))} of the others.`}; }
+    const pf = (f) => rows('leads').filter((r) => perfect(r) && r.source === 'meta' && f(r)).length;
+    if (how === 'ad') {
+      const id = which.replace('~', '|'), ad = rows('spend').find((r) => key(r) === id), mine = ad ? +ad.spend : 0, inn = (r) => day(r) >= on && day(r) <= end, all = sum(rows('efficiency').filter((r) => r.day >= on && r.day <= end), (r) => r.spend) - mine;
+      const a = pf((r) => key(r) === id && day(r) >= on && day(r) <= last), b = pf((r) => key(r) !== id && inn(r)); if (!a || !b) return {x, on, v: ['Too early', 'flat'], s: ''};
+      return {x, on, v: verdictOf(mine / a, all / b, a, b), s: `${money(mine / a)} for each perfect family. Our other ads took ${money(all / b)} over the same days.`};
+    }
+    const wk = (sun) => { const s = sum(rows('adweeks').filter((r) => r.week_to === sun && r.campaign === which), (r) => r.spend), k = pf((r) => r.campaign === which && day(r) > shift(sun, -7) && day(r) <= sun); return {s, k, c: k ? s / k : null}; }, a = wk(shift(on, 7)), b = wk(on);
+    if (a.c == null || b.c == null) return {x, on, v: ['Too early', 'flat'], s: ''};
+    return {x, on, v: verdictOf(a.c, b.c, a.k, b.k), s: `${money(a.c)} for each perfect family the week after, and ${money(b.c)} the week before. That is ${num(a.k)} families against ${num(b.k)}${Math.min(a.k, b.k) < 10 ? ', so it’s an early sign' : ''}.`};
+  };
+  const doneList = (name, wait) => draw(name, ['leads', 'efficiency', 'spend', 'adweeks', 'cro'], (e) => {
+    const L = rows('cro').filter((x) => x.kind === 'done').map(doneRow).filter((d) => !!d.wait === wait).map((d) => { const li = el('li'), h = el('div', null, 'th'), w = el('span', null, d.v[1] + ' tg'); w.append(el('span', d.v[0], 'pill')); h.append(el('b', d.x.title), w); li.append(h, el('span', [`Changed ${nice(d.on)}.`, d.s, d.x.next].filter(Boolean).join(' '))); return li; });
+    e.replaceChildren(...(L.length ? L : [el('li', wait ? 'Nothing is waiting for a result.' : 'No results yet.', 'mut')]));
+  });
+  doneList('done', false); doneList('done-wait', true);
   // scroll rows: title = how many screens down, note = people who got there|people measured
   const scr = () => rows('cro').filter((x) => x.kind === 'scroll' && x.week_to === chosen(weeks()).sun).map((x) => { const [n, of] = x.note.split('|').map(Number); return {s: +x.title, n, of}; });
   draw('scr-line', ['efficiency', 'cro'], (e) => { const L = scr(), h = L.filter((x) => x.n / x.of >= .5).pop(); e.hidden = !h; if (h) e.textContent = `Half of phone visitors scroll ${h.s} screens or more`; });
@@ -505,8 +524,8 @@
   draw('soc-note', ['efficiency', 'social'], (e) => { const W = chosen(weeks()), ok = wholeDays(), d = W.days.filter((x) => ok.has(x)); e.textContent = (d.length < W.days.length ? (d.length ? `Full figures run to ${nice(d[d.length - 1])}, so the change compares the same days of the week before. ` : 'No full days from Instagram and Facebook yet for this week. ') : '') + 'Views, visits and clicks may include people who saw an ad.'; });
   // Posts are read from Meta Business Suite, Instagram and Facebook added together. Followers are Instagram only, website clicks Facebook only.
   const posts = () => rows('posts').filter((r) => r.kind === 'post'), lastPost = () => rows('posts').reduce((a, r) => (r.posted > a ? r.posted : a), ''), quiet = () => Math.round((new Date(rows('posts')[0].through) - new Date(lastPost())) / 864e5);
-  draw('post-say', ['posts'], (e) => { e.textContent = quiet() > 6 ? `Nothing new posted since ${nice(lastPost())}` : 'Which posts worked'; });
-  draw('post-line', ['posts'], (e) => { const p = posts(), d = new Set(p.map((r) => r.posted)); e.textContent = `${d.size === 1 ? `All ${p.length} posts went up on ${nice(p[0].posted)}. ` : ''}The most shared and saved is first. Instagram and Facebook are added together.`; });
+  draw('post-say', ['posts'], (e) => { e.textContent = quiet() > 6 ? `Nothing new since ${nice(lastPost())}` : 'Which posts worked'; });
+  draw('post-line', ['posts'], (e) => { const p = posts(), d = new Set(p.map((r) => r.posted)); e.textContent = `${d.size === 1 ? `All ${p.length} posts went up on ${nice(p[0].posted)}${lastPost() > p[0].posted ? `, and the last story on ${nice(lastPost())}` : ''}. ` : ''}The most shared and saved is first. Instagram and Facebook are added together.`; });
   draw('post-table', ['posts'], (tb) => {
     tb.replaceChildren(); const l = posts().map((r) => ({...r, k: +r.shares + +r.saves})).sort((a, b) => b.k - a.k || b.views - a.views);
     l.forEach((r, i) => { const tr = tb.insertRow(), c = tr.insertCell(); withPic(c, r.pic, r.name, r.note); if (i === 0 && r.k >= l[1].k * 2) { const p = el('span', null, 'chg good'); p.append(el('span', 'Shared most', 'pill')); c.querySelector('.wp>div').append(p); } for (const v of [r.k, r.follows, r.clicks, r.views]) { const d = tr.insertCell(); d.className = 'num'; d.textContent = blank(v) ? '—' : num(+v); } });

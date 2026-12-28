@@ -131,3 +131,6 @@
 @media (max-width:640px){.hx .sites:has(.trip){display:block;min-width:0}.hx .sites:has(.trip) thead,.hx .sites:has(.trip) tbody{display:block}.hx .sites:has(.trip) tr{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .hx .sites:has(.trip) td,.hx .sites:has(.trip) th{display:block;border:0;padding:0;text-align:left;width:auto}.hx .sites:has(.trip) td:first-child{grid-column:1/-1;margin-bottom:6px}.hx .sites:has(.trip) th:first-child{display:none}.hx .sites:has(.trip) .cur{padding-inline:0}}
 .hx .mapbox .whole:focus-visible{outline-offset:-3px}
+
+.hx .row1{border-top:1px solid var(--line)}.hx .row1:first-of-type{margin-top:8px}.hx .row1+.row1{margin-top:0}.hx .row1>summary{min-height:44px;box-sizing:border-box;padding:12px 0}.hx .row1[open]{padding-bottom:20px}.hx .row1 table{margin-top:0}
+.hx .note:empty{margin:0}.hx .fold ul.list{list-style:none;padding:0;gap:0;max-width:none;color:var(--ink);font-size:16px}
