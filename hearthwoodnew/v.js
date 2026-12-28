@@ -69,6 +69,20 @@
     }
     $('.knock-b',k).addEventListener('click',knock);house.addEventListener('click',knock);
   })();
+
+  /* choose an age or a home: the big photo slides across, the buttons follow a swipe */
+  $$('.rail').forEach(function(r){
+    var row=r.previousElementSibling,bs=$$('button',row),fs=$$('figure',r),at=0,held=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    r.classList.add('live');
+    function mark(i){if(i===at)return;at=i;bs.forEach(function(b,n){b.setAttribute('aria-pressed',n===i)});fs.forEach(function(f,n){f.classList.toggle('on',n===i)});
+      row.scrollTo({left:bs[i].offsetLeft-(row.clientWidth-bs[i].offsetWidth)/2,behavior:calm?'auto':'smooth'})}
+    function spot(i){return Math.min(fs[i].offsetLeft-fs[0].offsetLeft,r.scrollWidth-r.clientWidth)}
+    function go(i){mark(i);held=performance.now()+1100;r.scrollTo({left:spot(i),behavior:calm?'auto':'smooth'})}
+    bs.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});fs.forEach(function(f,i){f.addEventListener('click',function(){if(i!==at)go(i)})});
+    r.addEventListener('scroll',function(){if(performance.now()<held)return;var b=0;fs.forEach(function(f,i){if(Math.abs(spot(i)-r.scrollLeft)<Math.abs(spot(b)-r.scrollLeft))b=i});mark(b)},{passive:true});
+    r.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();go(Math.max(0,Math.min(fs.length-1,at+d)))});
+  });
+
   /* photos start loading well before they are reached, so quick scrolling never shows a gap */
   addEventListener('load',function(){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}})},{rootMargin:innerWidth<761?'900px 0px':'2600px 0px'});$$('main > section:not(.open) img[loading=lazy]').forEach(function(i){if(!i.closest('.age[hidden],.seven-pic'))near.observe(i)})});
   /* two moments that follow the scroll: evening falls over the village, and the drawing becomes the house */
