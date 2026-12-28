@@ -801,8 +801,11 @@ body.p-index main .told p.ask{font-size:17px;line-height:24px;color:#5a605c;marg
 .leaf .lever{position:absolute;left:82.71%;top:48.01%;width:14.9%;height:auto;transform-origin:85.7% 48%;transform:rotate(var(--turn,0deg));animation:none!important}
 .leaf div::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(214,229,244,.5),rgba(214,229,244,.12) 55%,transparent);opacity:var(--sheen,0)}
 .knock-cg{padding:20px 24px 0}
+/* school lift */@media(min-width:761px) and (max-width:1400px){.scenes picture:nth-child(1) img{position:relative;top:-30%;height:130%;object-position:44% 100%}}
+/* faces lift */@media(min-width:761px) and (max-width:1400px) and (orientation:landscape){.scenes picture:nth-child(2) img,.scenes picture:nth-child(5) img,.scenes picture:nth-child(9) img{position:relative;top:-30%;height:130%}.scenes picture:nth-child(2) img{object-position:30% 100%}.scenes picture:nth-child(5) img{object-position:18% 100%}.scenes picture:nth-child(9) img{object-position:37% 100%}}
 @media(max-width:1400px){.told{flex-direction:column;align-items:flex-start;gap:14px}}
 @media(min-width:761px) and (max-width:960px){.picks{max-width:100%;overflow-x:auto;scrollbar-width:none}.picks button{padding:0 9px;font-size:16px}}
+@media(min-width:761px) and (max-width:860px){.picks{gap:0}.picks button{padding:0 6px;font-size:15px}}
 @media(max-width:760px){
 .told{left:0;right:0;bottom:0;display:block;background:#fff;padding:22px 0 22px}
 .told-t{width:auto;border-radius:0;padding:0 20px}
