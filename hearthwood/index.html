@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228s">
+<link rel="stylesheet" href="board.css?v=1228t">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -45,7 +45,7 @@
       <button type="button" role="tab" id="t-ads" data-tab="ads" aria-controls="tab-ads" aria-selected="false">Ads</button>
       <button type="button" role="tab" id="t-website" data-tab="website" aria-controls="tab-website" aria-selected="false">Website</button>
       <button type="button" role="tab" id="t-families" data-tab="families" aria-controls="tab-families" aria-selected="false">Families</button>
-      <button type="button" role="tab" id="t-email" data-tab="email" aria-controls="tab-email" aria-selected="false">Email</button>
+      <button type="button" role="tab" id="t-email" data-tab="email" aria-controls="tab-email" aria-selected="false">Email<span id="t-email-n" class="cnt" role="img" hidden></span></button>
       <button type="button" role="tab" id="t-search" data-tab="search" aria-controls="tab-search" aria-selected="false">Search</button>
       <button type="button" role="tab" id="t-social" data-tab="social" aria-controls="tab-social" aria-selected="false">Social</button>
     </div>
@@ -99,10 +99,11 @@
 
   <div role="tabpanel" id="tab-email" aria-labelledby="t-email" class="panel" hidden>
     <section id="em-top" class="open"><h2 class="say" data-draw="em-say" data-source="email">—</h2><p class="mut" data-draw="em-line" data-source="email">—</p></section>
+    <section id="em-wait" hidden><div><h2 data-draw="em-wait-say" data-source="groups">—</h2><p class="mut" data-draw="em-wait-line" data-source="groups">—</p></div><ul class="acts" data-draw="n-wait" data-source="cro"></ul></section>
     <section id="em-first"><h2>What to do first</h2><ol class="acts" data-draw="n-mail" data-source="cro"></ol></section>
+    <section id="em-groups"><div><h2>Who gets which email</h2><p class="mut" data-draw="em-when" data-source="groups">—</p></div><ul class="grps" data-draw="em-list" data-source="groups"></ul></section>
     <section id="em-stop"><div><h2 data-draw="em-stop-say" data-source="groups">—</h2><p class="mut" data-draw="em-stop-line" data-source="groups">—</p></div>
       <div class="half in"><div><h3>When they confirm</h3><div class="steps mini" data-draw="em-speed" data-source="groups"></div></div><div><h3>Who confirms, by email provider</h3><div class="steps mini" data-draw="em-box" data-source="groups"></div></div></div></section>
-    <section id="em-groups"><div><h2>Who gets which email</h2><p class="mut" data-draw="em-when" data-source="email">—</p></div><ul class="grps" data-draw="em-list" data-source="email"></ul></section>
   </div>
 
   <div role="tabpanel" id="tab-search" aria-labelledby="t-search" class="panel" hidden>
@@ -137,9 +138,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228s"></script>
+<script src="dash-shim.js?v=1228t"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228s"></script>
+<script src="page.js?v=1228t"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');

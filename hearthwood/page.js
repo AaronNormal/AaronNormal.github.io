@@ -206,7 +206,11 @@
       return li;
     }));
   });
-  actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social'); actions('n-mail', 'mail');
+  actions('n-do', 'do', 0, 3); actions('n-do-more', 'do', 3); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social'); actions('n-mail', 'mail'); actions('n-wait', 'wait');
+  // people who wrote to hello@ and have had no reply: a total only, counted from the inbox
+  const unread = () => rows('groups').find((r) => r.kind === 'wait' && r.name === 'people'), wrote = (n) => `${num(n)} ${n === 1 ? 'person is' : 'people are'} waiting for a reply`;
+  draw('em-wait-say', ['groups'], (e) => { const w = unread(), n = w ? +w.n : 0; document.getElementById('em-wait').hidden = !n; e.textContent = wrote(n); const b = document.getElementById('t-email-n'); b.hidden = !n; b.textContent = num(n); b.setAttribute('aria-label', wrote(n)); });
+  draw('em-wait-line', ['groups'], (e) => { const w = unread(), o = rows('groups').find((r) => r.kind === 'wait' && r.name === 'oldest'); if (w && o) e.textContent = `They wrote to hello@ and we found no reply. The oldest is from ${nice(o.to)}. Last checked ${nice(w.to)}.`; });
 
   // ---------- search and AI ----------
   // always the newest check. ai, kw and tactic notes hold: tone|pill|sentence. find notes hold: visitors|opened|joined, one row a week
@@ -224,33 +228,27 @@
   draw('se-kw', ['cro'], (tb) => { tb.replaceChildren(); for (const x of newest('kw').sort((a, b) => b.next - a.next)) { const tr = tb.insertRow(), [p, s] = tag(x); tr.insertCell().append(el('span', x.title, 'strong'), el('small', s)); tr.insertCell().append(p); const c = tr.insertCell(); c.className = 'num'; c.textContent = num(+x.next); } });
 
   // ---------- email ----------
-  // Counts only, worked out once a day by email-groups.sql. A family is in the first group it fits. The drafts use public facts from the Quiz 2 page.
-  const END = ['The Hearthwood team', 'Proposed village, subject to planning. Unsubscribe at any time.'];
+  // Counts only, worked out once a day by email-groups.sql and groups.sql. Each email goes only to families who told us that worry, and nobody gets both.
   const MAIL = [
-    ['perfect', 'Perfect families', 'Private school now, or a mix of private and state, and a budget of £900,000 or more.', null],
-    ['school', 'School first', 'A budget of £700,000 or more, and at least one of these: a child at private school now, they picked “Independent school” as a priority, they plan on one, or they said “Yes, we’d love that” to ours.',
-      ['The school we’re planning', 'Hello [first name],', 'Hearthwood School would sit at the heart of the village: an independent school for around 800 pupils, with playing fields and forest school close by.', 'Children would walk or cycle in along car-free lanes, so there’d be no school run. Fees would be £18,000 to £28,800 a year, including VAT.', 'A founding Head would shape the school from its first day, and you’d be able to meet them before you decide.', 'What would you most like to know about it? Just reply. We read every answer.']],
-    ['village', 'Village first', 'A budget of £700,000 or more, and none of the school answers above.',
-      ['A Saturday at Hearthwood', 'Hello [first name],', 'Picture a Saturday. The children are off on their bikes before breakfast, because cars stay at the edge of the village.', 'There’d be swimming at the village pool, kayaks on the lake and high ropes in the woods. You could meet friends at the pub by the lake while the children play on the green.', 'That’s the village we’re planning: 385 homes to buy, with 900 acres of countryside to explore.', 'Which part would your family use most? Just reply and tell us.']],
-    ['small', 'Smaller budget', 'A budget under £700,000. That covers the 2-bed cottage at £522,000 for some, and none of our homes for those under £500,000.',
-      ['Where our plans have got to', 'Hello [first name],', 'A short update on Hearthwood. We’re in talks on several sites, and we’ll name the location once the land is secured. Families on the list will be the first to know.', 'We’re planning 385 homes to buy, from £522,000 to £1.47 million, plus a yearly estate charge for the club, grounds and security.', 'We’ll write again when there’s real news.']],
-    ['unknown', 'Budget not known', 'They chose “Not sure yet” when we asked about budget.',
-      ['Which home would suit your family?', 'Hello [first name],', 'When you joined, you weren’t sure of your budget yet, and that’s fine. Here is what we’re planning, so you can see what might fit.', 'Homes would run from £522,000 to £1.47 million, from 2-bed cottages to 5-bed houses, plus a yearly estate charge.', 'Which is closest for you? Reply with a letter.', 'A. Under £700,000\nB. £700,000 to £900,000\nC. Over £900,000\nD. Still not sure']]];
+    ["school", "A question about the school", "Perfect families who told us they worry about the school or the move.", "[first name], a question about the school", [["p", "Hi [first name],"], ["p", "When you asked for your Hearthwood brochure, you told us the school was one of your worries. Moving children from a school that works is a big decision, so here’s where the plans are."], ["h", "What’s planned"], ["l", ["One independent school, from pre-school to sixth form, so they’d only move once.", "Around 800 pupils, all from families who live in the village.", "A founding Head, who you can meet before you decide."]], ["h", "What isn’t decided yet"], ["p", "We don’t have a Head or an opening date to share yet, and the village still needs planning permission. Please don’t give up a school place because of us."], ["h", "What we’d like to ask you"], ["p", "What would the school need to have before you’d move your children there? Just reply to this email. It comes to me, and it will help shape what we ask of the Head."], ["p", "Aaron\nHearthwood"]]],
+    ["charge", "What the yearly charge pays for", "Everyone else who told us they worry about cost.", "What Hearthwood’s yearly charge pays for", [["p", "Hi [first name],"], ["p", "You told us that cost was one of your worries about Hearthwood. Your brochure has our estimate for your home. This is what the yearly estate charge is planned to cover, and what it isn’t."], ["h", "It pays for"], ["l", ["Security, day and night", "Looking after the woods, parkland, lake edges, roads and paths", "Play areas, playing fields and family access to the main pool", "The village club: a calm pool, gym, studio and lounge", "Upkeep of the shared heating", "A reserve fund for bigger repairs"]], ["h", "You’d pay separately for"], ["l", ["The energy you use", "Council tax and home insurance", "School fees, if your children go to the school", "Lessons, food and drink"]], ["h", "What isn’t decided yet"], ["p", "The final amount. The figure in your brochure is an estimate and may change. Homes will be leasehold, and the full lease terms will be confirmed with each home."], ["p", "Is there a cost we haven’t mentioned? Reply and ask. We’ll answer, or tell you if we don’t know yet."], ["p", "Aaron\nHearthwood"]]],
+    ["none", "No email yet", "Most worry about the location, which we can’t share yet. Some named the school, but that note is only for perfect families. They’ll hear from us when the location is public.", null, []]];
   const emSum = (k) => sum(rows('email'), (r) => r[k]);
   draw('em-say', ['email'], (e) => { e.textContent = `${num(emSum('ready'))} families are ready to email`; });
   draw('em-line', ['email'], (e) => { e.textContent = `They ticked “Email me Hearthwood news” and confirmed their email address. ${num(emSum('said_yes'))} of ${num(emSum('families'))} ticked the box, and the rest must not get news emails.`; });
-  draw('em-when', ['email'], (e) => { e.textContent = `Everyone who joined up to ${nice(rows('email')[0].to)}, counted once. Each family is in one group only.`; });
-  draw('em-list', ['email'], (e) => {
+  const grpRows = (k) => rows('groups').filter((r) => r.kind === k);
+  draw('em-when', ['groups'], (e) => { const r = grpRows('mail'); if (r.length) e.textContent = `Picked by what each family told us worries them, up to ${nice(r[0].to)}. Nobody gets both, and nothing has been sent.`; });
+  draw('em-list', ['groups'], (e) => {
     const open = new Set([...e.querySelectorAll('details[open]')].map((d) => d.dataset.g));
-    e.replaceChildren(...MAIL.map(([k, name, why, mail]) => {
-      const r = rows('email').find((x) => x.grp === k) || {}, li = el('li'), h = el('div', null, 'gh'), n = el('p', null, 'gn'); n.append(el('b', num(+r.ready)), document.createTextNode(` of ${num(+r.families)} ready`));
-      h.append(el('h3', name), n); li.append(h, el('p', why, 'mut'));
-      if (!mail) { const b = el('button', 'See the personal note on Families', 'lnk'); b.type = 'button'; b.dataset.tab = 'families'; b.dataset.go = 'fam-ideas'; li.append(b); return li; }
-      const d = el('details', null, 'fold'), m = el('div', null, 'mail'); d.dataset.g = k; d.open = open.has(k); d.append(el('summary', 'Read the draft email')); m.append(el('p', mail[0], 'subj'), ...mail.slice(1).map((t) => el('p', t)), el('p', END[0]), el('p', END[1], 'mut')); d.append(m); li.append(d); return li;
+    e.replaceChildren(...MAIL.map(([k, name, who, subj, parts]) => {
+      const r = grpRows('mail').find((x) => x.name === k) || {}, li = el('li'), h = el('div', null, 'gh'), n = el('p', null, 'gn'); n.append(el('b', num(+r.n)), document.createTextNode(' families'));
+      h.append(el('h3', name), n); li.append(h, el('p', who, 'mut')); if (!subj) return li;
+      const d = el('details', null, 'fold'), m = el('div', null, 'mail'); d.dataset.g = k; d.open = open.has(k); d.append(el('summary', 'Read the draft email')); m.append(el('p', subj, 'subj'));
+      for (const [t, x] of parts) { if (t === 'l') { const u = el('ul'); u.append(...x.map((y) => el('li', y))); m.append(u); } else m.append(el('p', x, t === 'h' ? 'mh' : null)); }
+      m.append(el('p', 'Proposed village, subject to planning. Unsubscribe.', 'mut')); d.append(m); li.append(d); return li;
     }));
   });
 
-  const grpRows = (k) => rows('groups').filter((r) => r.kind === k);
   const share = (box, list) => box.replaceChildren(...list.map((r) => { const p = rate(+r.n, +r.families), d = el('div', null, 'step'), t = el('div', null, 'trk'), f = el('div', null, 'fl' + (r.name === 'Not yet' ? ' off' : '')); f.style.width = p + '%'; t.append(f); d.append(el('span', r.name, 'l'), t, el('span', pc0(p), 'n'), el('span', r.kind === 'box' ? `of ${num(+r.families)}` : num(+r.n), 'x')); return d; }));
   draw('em-stop-say', ['groups'], (e) => { e.textContent = `${num(+grpRows('speed').find((r) => r.name === 'Not yet').n)} families haven’t got their brochure yet`; });
   draw('em-stop-line', ['groups'], (e) => { const s = grpRows('second')[0]; e.textContent = `It only goes out once they confirm their email address. ${num(+s.families)} were sent a second email, and ${num(+s.n)} of them then confirmed.`; });
@@ -357,9 +355,9 @@
     box.replaceChildren(...list.map((x) => { const d = el('div', null, 'trait'), bar = (v, k) => { const r = el('div', null, 'two ' + k), t = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = v + '%'; t.append(f); r.append(t, el('span', pc0(v), 'n')); return r; }; const l = el('span', x.l, 'l'); if (x.s) l.append(el('small', x.s)); d.append(l, bar(x.a, 'pf'), bar(x.b, 'ev')); return d; }));
   });
   draw('near-say', ['groups'], (e) => { e.textContent = `${num(sum(G('near'), (r) => r.n))} more are one step from perfect`; });
-  draw('near-list', ['groups'], (e) => e.replaceChildren(...[['school', 'Have the budget, and want a private school', 'They can spend £900,000 or more, but their child isn’t at a private school yet.', 'School first'], ['budget', 'At a private school, with a smaller budget', 'They can spend £700,000 to £900,000.', '']].map(([k, t, why, to]) => {
+  draw('near-list', ['groups'], (e) => e.replaceChildren(...[['school', 'Have the budget, and want a private school', 'They can spend £900,000 or more, but their child isn’t at a private school yet.'], ['budget', 'At a private school, with a smaller budget', 'They can spend £700,000 to £900,000.']].map(([k, t, why]) => {
     const r = G('near', k)[0], li = el('li'), h = el('div', null, 'gh'), n = el('p', null, 'gn'); n.append(el('b', num(+r.n)), document.createTextNode(' families')); h.append(el('h3', t), n); li.append(h, el('p', why, 'mut'));
-    if (to) { const b = el('button', 'See the email written for both groups', 'lnk'); b.type = 'button'; b.dataset.tab = 'email'; b.dataset.go = 'em-groups'; li.append(b); } return li;
+    return li;
   })));
   traits('pf-apart', true); traits('pf-same', false);
   draw('pf-line', FAM, (e) => { const a = top(upTo().filter(perfect), 'area', 4).list.map((x) => x.a); e.textContent = `Most live in ${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}.`; });
