@@ -78,3 +78,8 @@
 .hx .kws td:nth-child(2){width:1%}
 @media (max-width:760px){.hx .tabs button{flex:1 1 auto;font-size:13px;padding:0}.hx .two-up{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.hx .goog .step{grid-template-columns:minmax(0,1fr) 40px 76px}}
+
+/* phone sizes: nothing under 13px, nothing to tap under 44px */
+@media (max-width:640px){.hx .pill,.hx .weeks .pill,.hx .quiz .pill{font-size:13px}.hx .weeks .pill,.hx .quiz .pill{padding-inline:4px}.hx .weeks .flat>.pill,.hx .quiz .flat>.pill{padding-inline:0}.hx .pill i{font-size:.8em;margin-right:3px;vertical-align:.08em}.hx .chart text{font-size:13px}
+  .hx .rowb,.hx .siteb{min-height:44px}.hx .weeks td,.hx .sites td{padding-block:4px}.hx .wkb{min-height:44px}.hx summary{min-height:44px;padding:11px 0}.hx .siteb i{font-size:13px;width:24px;height:24px}
+  .hx .mapbox .city,.hx .mapbox .pin text,.hx .mapbox .ringt{font-size:12px}.hx .mapbox .pin circle{r:9.5px}}

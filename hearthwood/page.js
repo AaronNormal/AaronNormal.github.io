@@ -205,7 +205,8 @@
 
   // ---------- search and AI ----------
   // always the newest check. ai, kw and tactic notes hold: tone|pill|sentence. find notes hold: visitors|opened|joined, one row a week
-  actions('n-search', 'search');
+  actions('n-search', 'search', 0, 3); actions('n-search-more', 'search', 3);
+  for (const n of ['quiz-when', 'use-when']) draw(n, ['efficiency'], (e) => { const m = chosen(weeks()).mon; e.textContent = span(m, shift(m, 6)) + '.'; });
   const newest = (kind) => { const a = rows('cro').filter((x) => x.kind === kind), last = a.map((x) => x.week_to).sort().pop(); return a.filter((x) => x.week_to === last); };
   const tag = (x) => { const [tone, pill, ...s] = x.note.split('|'), w = el('span', null, tone + ' tg'); w.append(el('span', pill, 'pill')); return [w, s.join('|')]; };
   draw('se-say', ['cro'], (e) => { e.textContent = (newest('searchline')[0] || {}).title || ''; });
@@ -214,6 +215,7 @@
     for (const x of L) { const d = el('div', null, 'step' + (x.sun === on ? ' on' : '')), t = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = rate(x.v, top) + '%'; t.append(f); d.append(el('span', `${nice(shift(x.sun, -6))} to ${nice(x.sun)}`, 'l'), t, el('span', num(x.v), 'n'), el('span', `${x.j} joined`, 'x')); box.append(d); } });
   for (const [name, kind] of [['se-ai', 'ai'], ['se-tac', 'tactic']]) draw(name, ['cro'], (e) => { e.replaceChildren(...newest(kind).map((x) => { const li = el('li'), h = el('div', null, 'th'), [p, s] = tag(x); h.append(el('b', x.title), p); li.append(h, el('span', s)); return li; })); });
   for (const [name, kind] of [['se-good', 'sgood'], ['se-bad', 'sbad']]) draw(name, ['cro'], (e) => { e.replaceChildren(...newest(kind).map((x) => { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); return li; })); });
+  draw('se-tacs', ['cro'], (e) => { const c = new Map(); for (const x of newest('tactic')) { const p = x.note.split('|')[1]; c.set(p, (c.get(p) || 0) + 1); } e.textContent = [...c].map(([p, n]) => `${n} ${p.toLowerCase()}`).join(', ') + '.'; });
   draw('se-kw', ['cro'], (tb) => { tb.replaceChildren(); for (const x of newest('kw').sort((a, b) => b.next - a.next)) { const tr = tb.insertRow(), [p, s] = tag(x); tr.insertCell().append(el('span', x.title, 'strong'), el('small', s)); tr.insertCell().append(p); const c = tr.insertCell(); c.className = 'num'; c.textContent = num(+x.next); } });
 
   // ---------- ads ----------
@@ -277,9 +279,9 @@
     const L = [['Opened the quiz', +top.n2], ...steps.map((s) => [s.label, +s.n1]), ['Joined', +top.n4]].map((r, i, a) => ({l: r[0], n: r[1], lost: i ? Math.max(0, a[i - 1][1] - r[1]) : 0, pct: i ? rate(Math.max(0, a[i - 1][1] - r[1]), a[i - 1][1]) : 0, of: a[0][1], from: i ? a[i - 1][0] : ''}));
     return {L, big: L.filter((x) => x.pct >= 10)};
   };
-  const stages = (L) => { const mid = Math.round((L.length - 1) / 2), at = [0, 1, mid, L.length - 2, L.length - 1], nm = ['Opened the quiz', 'Reached the first question', 'Got halfway', 'Reached the last screen', 'Joined']; return at.map((i, j) => { const from = j ? L[at[j - 1]].n : L[0].n, lost = Math.max(0, from - L[i].n); return {l: nm[j], n: L[i].n, of: L[0].n, lost, pct: j ? rate(lost, from) : 0}; }); };
+  const stages = (L) => { const mid = Math.round((L.length - 1) / 2), at = [0, 1, mid, L.length - 2, L.length - 1], nm = ['Opened the quiz', 'Answered the first question', 'Got halfway', 'Reached the last screen', 'Joined']; return at.map((i, j) => { const from = j ? L[at[j - 1]].n : L[0].n, lost = Math.max(0, from - L[i].n); return {l: nm[j], n: L[i].n, of: L[0].n, lost, pct: j ? rate(lost, from) : 0}; }); };
   const steps = (box, list, worst) => { box.replaceChildren(); for (const r of list) { const d = el('div', null, 'step' + (r === worst ? ' big' : '')), t = el('div', null, 'trk'), f = el('div', null, 'fl'); f.style.width = Math.max(1, (100 * r.n) / r.of) + '%'; t.append(f); d.append(el('span', r.l, 'l'), t, el('span', num(r.n), 'n'), el('span', r.pct >= 3 ? `${num(r.lost)} left` : '', 'x')); box.append(d); } };
-  draw('fun-line', ['conversion'], (e) => { const L = funnel().L, g = stages(L), w = [...g].sort((a, b) => b.lost - a.lost)[0]; e.textContent = `${num(rate(g[4].n, g[0].n))} in 100 people who open Quiz ${S.quiz} go on to join. Most are lost before they ${w.l === 'Reached the first question' ? 'reach the first question' : w.l === 'Got halfway' ? 'get halfway' : w.l === 'Joined' ? 'send their details' : 'reach the last screen'}, shown in red.`; });
+  draw('fun-line', ['conversion'], (e) => { const L = funnel().L, g = stages(L), w = [...g].sort((a, b) => b.lost - a.lost)[0]; e.textContent = `${num(rate(g[4].n, g[0].n))} in 100 people who open Quiz ${S.quiz} go on to join. Most are lost ${w.l === 'Answered the first question' ? 'on the first question, “What do you want most for your children?”' : w.l === 'Got halfway' ? 'before they get halfway' : w.l === 'Joined' ? 'on the last screen' : 'before they reach the last screen'}, shown in red. Since launch.`; });
   draw('funnel', ['conversion'], (box) => { const g = stages(funnel().L); steps(box, g, [...g].sort((a, b) => b.lost - a.lost)[0]); });
   draw('funnel-all', ['conversion'], (box) => steps(box, funnel().L, null));
   draw('sources', ['conversion'], (tb) => {

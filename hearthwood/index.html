@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1228l">
+<link rel="stylesheet" href="board.css?v=1228m">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -75,11 +75,11 @@
   </div>
 
   <div role="tabpanel" id="tab-website" aria-labelledby="t-website" class="panel" hidden>
-    <section id="quizzes"><h2>The two quizzes, side by side</h2><p class="mut">Quiz 1 is on the main website. Quiz 2 is the newer version we are testing with its own ads. Opens and joins here only count people who accept cookies, so they won’t match Overview.</p><div class="scroll"><table class="quiz" data-source="leads adweeks conversion"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">On the week before</th><th class="num">Quiz 2</th><th class="num">On the week before</th></tr></thead><tbody data-draw="quizzes"></tbody></table></div></section>
+    <section id="quizzes"><h2>The two quizzes, side by side</h2><p class="mut"><span data-draw="quiz-when" data-source="efficiency"></span> Quiz 1 is on the main website. Quiz 2 is the newer version we are testing with its own ads. Opens and joins here only count people who accept cookies, so they won’t match Overview.</p><div class="scroll"><table class="quiz" data-source="leads adweeks conversion"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">On the week before</th><th class="num">Quiz 2</th><th class="num">On the week before</th></tr></thead><tbody data-draw="quizzes"></tbody></table></div></section>
     <section id="funnel"><div class="row"><h2>Where people leave the quiz</h2><div class="seg" role="group" aria-label="Which quiz" data-draw="fun-switch" data-source="conversion"></div></div><p class="mut" data-draw="fun-line" data-source="conversion">—</p><div class="steps" data-draw="funnel" data-source="conversion"></div>
       <details class="fold"><summary>See every question</summary><div class="steps" data-draw="funnel-all" data-source="conversion"></div></details></section>
     <section id="web-ideas"><h2>What to test on the website</h2><ul class="acts" data-draw="n-web" data-source="cro"></ul></section>
-    <section id="use"><h2>How people use the page</h2><p class="mut">From taps and scrolling that week, for visitors who accept cookies.</p><h3 data-draw="scr-line" data-source="cro">—</h3><div class="steps scr" data-draw="scr" data-source="cro"></div><ul class="list" data-draw="n-use" data-source="cro"></ul></section>
+    <section id="use"><h2>How people use the page</h2><p class="mut"><span data-draw="use-when" data-source="efficiency"></span> Counts taps and scrolling from visitors who accept cookies.</p><h3 data-draw="scr-line" data-source="cro">—</h3><div class="steps scr" data-draw="scr" data-source="cro"></div><ul class="list" data-draw="n-use" data-source="cro"></ul></section>
     <section id="devices"><h2>What they open it on</h2><p class="mut" data-draw="dev-line" data-source="cro">—</p><div class="scroll"><table class="devs" data-source="cro"><thead><tr><th>Opened on</th><th class="num">Visitors</th><th class="num">Open a quiz</th><th class="num">On the week before</th><th class="num">Join</th></tr></thead><tbody data-draw="devices"></tbody></table></div></section>
     <section id="sources"><h2>Which visitors are most likely to join</h2><p class="mut">Out of every 100 visitors from each place, how many join. Since launch.</p><div class="scroll"><table data-source="conversion"><thead><tr><th>Where they came from</th><th class="barcell"></th><th class="num">Join</th><th class="num">Open a quiz</th><th class="num">Visitors</th></tr></thead><tbody data-draw="sources"></tbody></table></div></section>
   </div>
@@ -98,11 +98,13 @@
   <div role="tabpanel" id="tab-search" aria-labelledby="t-search" class="panel" hidden>
     <section id="found"><h2 data-draw="se-say" data-source="cro">—</h2><p class="mut" data-draw="se-line" data-source="cro">—</p><h3>Visitors from Google each week</h3><div class="steps goog" data-draw="se-weeks" data-source="efficiency cro"></div><p class="mut">Only counts people who accept cookies.</p></section>
     <section id="ai-says"><h2>What AI says about us</h2><p class="mut">We asked each one about new UK villages with a private school, without naming Hearthwood. Asked once each on 28 Dec, and answers can change from day to day.</p><ul class="list tag" data-draw="se-ai" data-source="cro"></ul></section>
-    <section id="search-ideas"><h2>What to do about it</h2><p class="mut">In order. The first four are quick.</p><ol class="acts" data-draw="n-search" data-source="cro"></ol></section>
+    <section id="search-ideas"><h2>What to do about it</h2><p class="mut">In order. The first four are quick.</p><ol class="acts" data-draw="n-search" data-source="cro"></ol>
+      <details class="fold more"><summary>See more jobs</summary><ol class="acts" data-draw="n-search-more" data-source="cro"></ol></details></section>
     <div class="half"><section id="se-well"><h2>What’s going well</h2><ul class="list" data-draw="se-good" data-source="cro"></ul></section>
     <section id="se-needs"><h2>What’s holding us back</h2><ul class="list" data-draw="se-bad" data-source="cro"></ul></section></div>
     <section id="se-words"><h2>What people search for</h2><p class="mut">UK searches a month, estimated by Ahrefs, and whether a page of ours could reach Google’s first page.</p><table class="kws" data-source="cro"><thead><tr><th>Search</th><th></th><th class="num">A month</th></tr></thead><tbody data-draw="se-kw"></tbody></table></section>
-    <section id="se-tactics"><h2>The 11 AI search tactics, checked</h2><p class="mut">The list from Instagram, in the same order. Where there is no note, it’s covered above.</p><ol class="list tag two-up" data-draw="se-tac" data-source="cro"></ol></section>
+    <section id="se-tactics"><h2>The 11 AI search tactics, checked</h2><p class="mut">The list from Instagram, in the same order. Where there is no note, it’s covered above.</p><p data-draw="se-tacs" data-source="cro">—</p>
+      <details class="fold"><summary>See all 11</summary><ol class="list tag two-up" data-draw="se-tac" data-source="cro"></ol></details></section>
   </div>
 
   <div role="tabpanel" id="tab-social" aria-labelledby="t-social" class="panel" hidden>
@@ -122,9 +124,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1228l"></script>
+<script src="dash-shim.js?v=1228m"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1228l"></script>
+<script src="page.js?v=1228m"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
