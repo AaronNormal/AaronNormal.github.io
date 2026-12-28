@@ -26,19 +26,16 @@
       pics.forEach(function(e,n){e.classList.toggle('was',n===at);e.classList.toggle('on',n===i)});
       says.forEach(function(e,n){e.classList.toggle('on',n===i)});th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});at=i;
     }
-    /* each picture opens as a circle from the spot that was tapped */
-    function pick(i,x,y){
-      taken=true;var b=sc.getBoundingClientRect(),X=x-b.left,Y=y-b.top;
-      sc.style.setProperty('--px',X+'px');sc.style.setProperty('--py',Y+'px');sc.style.setProperty('--pr',Math.hypot(Math.max(X,b.width-X),Math.max(Y,b.height-Y))+'px');show(i);
-    }
-    th.forEach(function(e,i){e.addEventListener('click',function(){var r=e.getBoundingClientRect();pick(i,r.left+r.width/2,r.top+r.height/2)})});
+    /* pictures fade slowly by themselves, a little quicker when you choose */
+    function pick(i){taken=true;k.classList.add('picked');$('.told-t',k).setAttribute('aria-live','polite');show(i)}
+    th.forEach(function(e,i){e.addEventListener('click',function(){pick(i)})});
     /* the picture leans a little towards the mouse */
     if(!calm)box.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;sc.style.setProperty('--mx',(e.clientX/box.clientWidth-.5)*-18+'px');sc.style.setProperty('--my',(e.clientY/box.clientHeight-.5)*-12+'px')},{passive:true});
     /* swipe the picture on a phone */
     var sx=0,sy=0;sc.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-    sc.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4)pick((at+(x<0?1:pics.length-1))%pics.length,e.changedTouches[0].clientX,e.changedTouches[0].clientY)},{passive:true});
+    sc.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4)pick((at+(x<0?1:pics.length-1))%pics.length)},{passive:true});
     var on=false;new IntersectionObserver(function(es){on=es[0].intersectionRatio>.6},{threshold:[0,.6,.7]}).observe(box);
-    var left=pics.length-1,since=0;if(!calm)setInterval(function(){var n=performance.now();if(taken||!on||p<.97||d.hidden||left<=0){since=n;return}if(n-since<4200)return;since=n;left--;show((at+1)%pics.length)},300);
+    var left=pics.length-1,since=0;if(!calm)setInterval(function(){var n=performance.now();if(taken||!on||p<.97||d.hidden||left<=0){since=n;return}if(n-since<7500)return;since=n;left--;show((at+1)%pics.length)},300);
     if(calm)return;
     k.classList.add('go','wait');
     /* nothing behind the door shows until the house and the door are ready */
