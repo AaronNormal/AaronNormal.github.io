@@ -93,6 +93,23 @@
     <p class="hw-muted"><span data-draw="eff-dates" data-source="eff" data-field="dates" data-row="0">—</span>, against <span data-draw="eff-dates-before" data-source="eff" data-field="dates_before" data-row="0">—</span>. Counts every family from both quizzes, free ones included.</p>
   </section>
 
+  <section class="hw-sec" id="cro">
+    <style>.cro-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}.cro-cols h3{margin:0 0 12px}.cro-cols ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}.cro-cols li b{color:var(--hw-ink)}.cro-cols li p{margin:2px 0 0;font-size:14px}.cro-cols .cro-next{color:var(--hw-muted)}</style>
+    <div class="hw-head"><span class="hw-eyebrow">Conversion</span><h2>How well visitors turn into families</h2></div>
+    <div class="hw-tablewrap">
+      <table data-source="conv" data-row-key="week">
+        <thead><tr><th data-field="week">Week</th><th class="num" data-field="visitors_join">Visitors who join</th><th class="num" data-field="opened">Open the quiz</th><th class="num" data-field="openers_join">Openers who join</th><th class="num" data-field="visitors">Visitors</th><th class="num" data-field="families">Families</th></tr></thead>
+        <tbody data-draw="conv-rows"></tbody>
+      </table>
+    </div>
+    <div class="cro-cols">
+      <div class="hw-card"><h3>Going well</h3><ul data-draw="cro-good" data-source="cro"></ul></div>
+      <div class="hw-card"><h3>Needs work</h3><ul data-draw="cro-work" data-source="cro"></ul></div>
+      <div class="hw-card"><h3>Small tests to try</h3><ul data-draw="cro-test" data-source="cro"></ul></div>
+    </div>
+    <p class="hw-muted">Notes written by Claude as a conversion rate expert, from the week to <span data-draw="cro-week" data-source="cro" data-field="week_to" data-row="0">—</span>. Tests are ideas, not running yet. Figures for a single quiz, page or ad only count visitors who accept cookies.</p>
+  </section>
+
   <section class="hw-sec" id="village">
     <div class="hw-vh"><h2>Village map</h2><a href="village.html">Open full page</a></div>
     <iframe id="village-frame" title="Village map: one house per founding family" loading="lazy"></iframe>
@@ -406,6 +423,8 @@
 <script src="uk.js"></script>
 <script src="app.js?v=1127a"></script>
 <script src="eff.js?v=1228a"></script>
+<script src="conv.js?v=1228a"></script>
+<script src="cro.js?v=1228a"></script>
 <script>
 window.HW_CV = () => {
   const csv = (window.HW_FILES || {}).conversion, sec = document.getElementById('conversion');
