@@ -771,7 +771,7 @@ body.p-index main .know.idea{padding-bottom:clamp(56px,5vw,88px)}
 .knock.go .house{display:block;position:absolute;z-index:3;transform-origin:49.97% 57.73%;will-change:transform;cursor:pointer}
 .house picture,.house picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
 body.p-index .house img,body.p-index .scenes img{background:none}
-.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(1) img{object-position:50% 52%}.scenes picture:nth-child(6) img{object-position:50% 26%}
+.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(1) img{object-position:50% 14%}.scenes picture:nth-child(7) img{object-position:50% 26%}
 .leaf{position:absolute;left:43.8%;top:35.1%;width:12.34%;height:45.26%;perspective:var(--deep,900px);overflow:hidden}
 .leaf div{position:absolute;inset:0;transform-origin:0 50%;will-change:transform}
 .leaf img{display:block;width:100%;height:100%;max-width:none}
@@ -813,6 +813,8 @@ body.p-index main .told h3{font-size:26px}body.p-index main .told p{font-size:17
 .idea-h h2 span{display:block}
 @media(max-width:760px){body.p-index main .idea.know .idea-h{padding:0 16px}body.p-index main .idea.know .idea-h h2{font-size:clamp(27px,7.9vw,40px)}}
 .knock.wait .knock-in{background:#e9e6de}.knock.wait .leaf,.knock.wait .knock-b{visibility:hidden}.knock.wait .scenes picture{visibility:hidden!important}
+/* captions: every sentence stays whole */
+body main p.cg,body main p.note{max-width:none;text-wrap:balance}p.cg span,p.note span{display:inline-block}
 /* roomier intro */
 body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p{font-size:22px!important;line-height:35px!important;color:#2b2f2c!important;max-width:760px;margin-top:32px!important;text-wrap:pretty}
 body.p-index main section.know.idea:not(.open):not(.end):not(.walk) .idea-h p+p{margin-top:32px!important}
