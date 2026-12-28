@@ -595,3 +595,19 @@ body.pale.woods .btn:not(.white):active{background:#1d1c18}body.pale.woods .menu
 @media(min-width:761px){body.p-index.pale.woods:not(.ink) .open.open picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;transform:none}
 body.p-index.pale.woods:not(.ink) .open.open small::before,body.p-index.pale.woods:not(.ink) .open.open picture::before{display:none}
 body.p-index.pale.woods:not(.ink) .open.open picture::after{inset:0;height:auto;background:linear-gradient(rgba(16,32,58,.36),rgba(16,32,58,.38) 48%,rgba(16,32,58,.03) 78%);-webkit-mask:none;mask:none}body.p-index.pale.woods:not(.ink) .open.open :is(h1,p,small){text-shadow:0 0 2px rgba(14,28,50,.3),0 0 20px rgba(14,28,50,.5)}body.p-index.pale.woods:not(.ink) .open.open :is(p,small){font-weight:500}}
+
+/* 28 Dec: homepage opening is only the photo, chevron always there; then live's story, three photos with the facts, then the map */
+@media(min-width:1001px){body.p-index.pale.woods:not(.ink) .open.open{--s:0px;--h:min(max(100svh,600px),1080px);height:var(--h);max-height:none}body.p-index.pale.woods:not(.ink) .open.open picture{height:var(--h)}body.p-index.pale.woods:not(.ink) .open.open .down{display:block;left:50%;margin-left:-28px;bottom:2px;color:#fff}}
+@media(max-width:1000px){body.p-index.pale.woods:not(.ink) .open.open{--s:0px}}
+.know{background:#fff;color:#1b1d1c;padding:96px 0 40px;text-align:center}.know-t{max-width:680px;margin:0 auto 72px;padding:0 24px}
+body .know h2,body.p-index .mid.intro h2{font:500 clamp(36px,3.6vw,54px)/1.08 Cormorant,Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance;color:#1b1d1c;max-width:none}
+.know p{margin:0;font-size:17px;line-height:27px;color:#4a4f4c}.know .know-t p{font-size:19px;line-height:31px;margin-top:20px;text-wrap:balance}
+.know a{display:block;color:inherit;text-decoration:none}.know a:focus-visible{outline:2px solid #1b1d1c;outline-offset:6px}.know img{display:block;width:100%;object-fit:cover}
+.know-w img{height:min(56vw,86svh,900px);min-height:480px;object-position:50% 88%}.know-w>div{padding:28px 24px 0}
+.know h3{font:500 32px/1.15 Cormorant,Georgia,serif;letter-spacing:-.01em;margin:0 0 8px;color:#1b1d1c;text-wrap:balance;font-variant-numeric:lining-nums}.know a p{max-width:29em;margin-inline:auto;text-wrap:balance}.know-w p{max-width:38em!important}
+.know .go{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:17px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media(hover:hover){.know-2 a:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.know-w:hover .go{text-decoration-thickness:2px}}
+.know-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1320px;margin:80px auto 0;padding:0 40px}.know-2 img{height:auto;aspect-ratio:7/8;margin-bottom:24px}
+.know .cg{max-width:none;margin:56px auto 0;padding:0 24px;font-size:14px;line-height:20px;color:#5d635f;text-wrap:balance}
+@media(max-width:1000px){.know-2{gap:20px;padding:0 24px}}
+@media(max-width:760px){.know{padding:72px 0 8px}.know-t{margin-bottom:40px}body .know h2{font-size:38px;line-height:1.06}.know .know-t p{font-size:17px;line-height:27px;margin-top:16px}.know-w img{height:auto;min-height:0;aspect-ratio:5/4;object-position:50% 62%}.know-w>div{padding-top:20px}.know-2{grid-template-columns:1fr;gap:44px;margin-top:40px;padding:0}.know-2 img{aspect-ratio:1;margin-bottom:18px;object-position:50% 60%}.know-2 a+a img{object-position:50% 30%}.know-2 a>:not(img){margin-inline:auto;padding-inline:24px}.know h3{font-size:29px}.know .cg{margin-top:36px}}
