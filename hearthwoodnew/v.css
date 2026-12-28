@@ -703,3 +703,25 @@ body .idea.know .idea-h h2{text-align:center;text-wrap:balance}
 .idea-3,.know.idea .idea-3{margin-top:clamp(40px,4.4vw,64px)}
 @media(max-width:760px){.know.idea{padding-top:64px}.idea-h{padding:0 20px}.know.idea .idea-h p{font-size:18px;line-height:29px;margin-top:16px}}
 
+/* 28 Dec: real skies. Words sit on white above the photo, so the photo keeps its own sky */
+body[class] main .over{display:flex;flex-direction:column;height:auto;min-height:0;max-height:none;background:none;color:#1b1d1c;overflow:visible}
+body[class] main .over>div{order:-1;position:static;max-width:860px;margin:0 auto;padding:clamp(80px,8vw,128px) 24px clamp(40px,4.4vw,64px)}
+body[class] main .over>div::before{display:none}
+body[class] main .over picture{position:static;width:100%;height:auto}
+body[class] main .over img{height:auto;max-height:86vh;object-fit:cover;object-position:50% 70%}
+body[class] main .over h2,body[class] main .over p,body[class] main .over small{color:#1b1d1c;text-shadow:none}
+body main section.over h2{font-size:clamp(31px,3.1vw,46px)!important}
+body[class] main .over p{font-size:19px;line-height:31px;font-weight:400;max-width:680px;margin:20px auto 0}
+body[class] main .over .btn{margin-top:32px}body[class] main .over small{color:#55595a;font-weight:400;font-size:15px;margin-top:20px}
+body .eve{background:#1d3558}
+/* 28 Dec: no empty space beside the first and last sliding pictures, or around them */
+@media(min-width:761px){.band-in{padding:0 40px}}
+body[class] main .after-band{padding-bottom:0}body[class] main #homes{padding-top:0}
+body[class] main #after .cap{padding-bottom:20px}body[class] main #after .ages-in{padding-top:0}
+@media(max-width:760px){body[class] main .over>div{padding:64px 20px 36px}body[class] main .over p{font-size:18px;line-height:29px;margin-top:16px}body[class] main .over img{max-height:none}}
+/* 28 Dec: one even space between sections, not two stacked */
+@media(min-width:761px){body[class] main :is(.sec,.vill,.faq){padding-block:clamp(88px,7.6vw,120px)}body[class] main .intro{padding-top:clamp(64px,6vw,96px)}body[class] main .vill+.faq{padding-top:24px}}
+@media(max-width:760px){body[class] main :is(.sec,.vill,.faq){padding-block:72px}body[class] main .vill+.faq{padding-top:12px}}
+body.p-index main section#village.vill{padding:clamp(88px,7.6vw,120px) 0 0!important}body.p-index main section#questions.faq{padding-block:clamp(88px,7.6vw,120px)!important}
+@media(min-width:761px) and (orientation:portrait){.bandw{--h:min(52svh,58vw)}}
+@media(max-width:760px){body.p-index main section#village.vill{padding-top:72px!important}body.p-index main section#questions.faq{padding-block:72px!important}}
