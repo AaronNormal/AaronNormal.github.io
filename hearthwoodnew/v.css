@@ -754,3 +754,21 @@ body.p-index #homes{max-width:none;margin-inline:0;padding-inline:var(--edge)}
 body.p-index #homes .three{max-width:none;gap:clamp(24px,3.4vw,56px)}
 body.p-index #homes .suite.rooms{max-width:none}}
 @media(max-width:760px){body.p-index main .know.idea .idea-3{gap:64px}body.p-index main .idea-3 .go{margin-top:16px}}
+/* 28 Dec, words: memory, then the village */
+body.p-index main .idea-h p+p{margin-top:18px!important}body.p-index main .idea-h p{text-wrap:balance}
+@media(max-width:760px){body.p-index main .know.idea .idea-3 img{aspect-ratio:4/5}}
+
+/* 28 Dec, story cards: each picture slides through its own story */
+.gal{position:relative;margin-bottom:32px}
+.gal-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;cursor:pointer}
+.gal-t::-webkit-scrollbar{display:none}
+body.p-index main .know.idea .gal-t img{flex:0 0 100%;width:100%;margin:0;aspect-ratio:4/5;object-fit:cover;scroll-snap-align:start;scroll-snap-stop:always}
+.gal-n{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border:0;border-radius:99px;background:#fff;color:#1b1d1c;font:500 15px/1 "DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+.gal-n svg{transition:transform .25s ease}
+.gal-n:focus-visible{outline:2px solid #1b1d1c;outline-offset:3px}
+@media(hover:hover){.card:hover .gal-n svg{transform:translateX(3px)}.card .go:hover{text-decoration-thickness:2px}}
+.says{display:grid}
+.says p{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .3s ease}
+.says p.on{visibility:visible;opacity:1}
+@media(max-width:760px){.gal{margin-bottom:20px}.idea-3 .card>:not(.gal){margin-inline:20px!important}}
+@media(prefers-reduced-motion:reduce){.says p,.gal-n svg{transition:none}}

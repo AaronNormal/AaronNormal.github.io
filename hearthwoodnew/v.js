@@ -16,6 +16,34 @@
   addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<8)return;var u=y<last;last=y;if(u!==up){up=u;setBar()}},{passive:true});new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;setBar()},{rootMargin:'-90px 0px 0px'}).observe($('.open'));
   /* the closing picture has its own button, and the bar would sit on its headline */
   new IntersectionObserver(function(es){end=es[0].isIntersecting;setBar()},{rootMargin:'-90px 0px -80% 0px'}).observe($('.eve'));
+  /* story cards: plays while you hover, one gentle round by itself, stops for good once someone takes over */
+  (function(){
+    var cards=$$('.idea-3 .card');if(!cards.length)return;
+    var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,vis=new Map(),taken=false,turn=0,left=0,hov=0;
+    var S=cards.map(function(c){
+      var t=$('.gal-t',c),n=t.children.length,ps=$$('.says p',c),at=0;
+      var o={g:$('.gal',c),next:function(){var i=(Math.round(t.scrollLeft/t.clientWidth)+1)%n;t.scrollTo({left:i*t.clientWidth,behavior:calm?'auto':'smooth'})}};
+      t.addEventListener('scroll',function(){
+        var i=Math.max(0,Math.min(n-1,Math.round(t.scrollLeft/t.clientWidth)));if(i===at)return;
+        ps[at].classList.toggle('on',false);ps[i].classList.toggle('on',true);at=i;$('.gal-c',c).textContent=(i+1)+'/'+n;
+      },{passive:true});
+      function tap(){taken=true;clearInterval(hov);$('.says',c).setAttribute('aria-live','polite');o.next()}
+      $('.gal-n',c).addEventListener('click',tap);t.addEventListener('click',tap);
+      t.addEventListener('touchstart',function(){taken=true},{passive:true});
+      c.addEventListener('focusin',function(){taken=true});
+      c.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse'||calm)return;taken=true;clearInterval(hov);hov=setInterval(o.next,1900)});
+      c.addEventListener('pointerleave',function(){clearInterval(hov)});
+      left+=n;return o;
+    });
+    if(calm)return;
+    var v=new IntersectionObserver(function(es){es.forEach(function(e){vis.set(e.target,e.intersectionRatio>.75)})},{threshold:[0,.75,.8]});
+    S.forEach(function(o){v.observe(o.g)});
+    var tick=setInterval(function(){
+      if(taken||left<=0){clearInterval(tick);return}
+      if(d.hidden)return;
+      for(var k=0;k<S.length;k++){var o=S[(turn+k)%S.length];if(vis.get(o.g)){turn=(turn+k+1)%S.length;left--;o.next();return}}
+    },2600);
+  })();
   /* photos start loading well before they are reached, so quick scrolling never shows a gap */
   addEventListener('load',function(){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}})},{rootMargin:innerWidth<761?'900px 0px':'2600px 0px'});$$('main > section:not(.open) img[loading=lazy]').forEach(function(i){if(!i.closest('.age[hidden],.seven-pic'))near.observe(i)})});
   /* two moments that follow the scroll: evening falls over the village, and the drawing becomes the house */
