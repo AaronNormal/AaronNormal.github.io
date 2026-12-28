@@ -771,7 +771,7 @@ body.p-index main .know.idea{padding-bottom:clamp(56px,5vw,88px)}
 .knock.go .house{display:block;position:absolute;z-index:3;transform-origin:49.97% 57.73%;will-change:transform;cursor:pointer}
 .house picture,.house picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
 body.p-index .house img,body.p-index .scenes img{background:none}
-.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(1) img{object-position:50% 82%}.scenes picture:nth-child(7) img{object-position:50% 26%}.scenes picture:nth-child(9) img{object-position:50% 100%}
+.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(1) img{object-position:50% 82%}.scenes picture:nth-child(8) img{object-position:50% 26%}.scenes picture:nth-child(6) img,.scenes picture:nth-child(7) img{object-position:50% 100%}.scenes picture:nth-child(10) img{object-position:50% 100%}
 .leaf{position:absolute;left:43.8%;top:35.1%;width:12.34%;height:45.26%;perspective:var(--deep,900px);overflow:hidden}
 .leaf div{position:absolute;inset:0;transform-origin:0 50%;will-change:transform}
 .leaf img{display:block;width:100%;height:100%;max-width:none}
@@ -802,8 +802,8 @@ body.p-index main .told p.ask{font-size:17px;line-height:24px;color:#5a605c;marg
 .leaf div::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(214,229,244,.5),rgba(214,229,244,.12) 55%,transparent);opacity:var(--sheen,0)}
 .knock-cg{padding:20px 24px 0}
 /* school lift */@media(min-width:761px) and (max-width:1400px){.scenes picture:nth-child(1) img{position:relative;top:-30%;height:130%;object-position:44% 100%}}
-@media(min-width:761px) and (max-width:1400px) and (orientation:portrait){.scenes picture:nth-child(9) img{position:relative;top:-20%;height:120%;object-position:50% 100%}}
-/* faces lift */@media(min-width:761px) and (max-width:1400px) and (orientation:landscape){.scenes picture:nth-child(2) img,.scenes picture:nth-child(5) img,.scenes picture:nth-child(9) img{position:relative;top:-30%;height:130%}.scenes picture:nth-child(2) img{object-position:30% 100%}.scenes picture:nth-child(5) img{object-position:18% 100%}.scenes picture:nth-child(9) img{object-position:23% 100%}}
+@media(min-width:761px) and (max-width:1400px) and (orientation:portrait){.scenes picture:nth-child(10) img{position:relative;top:-20%;height:120%;object-position:50% 100%}}
+/* faces lift */@media(min-width:761px) and (max-width:1400px) and (orientation:landscape){.scenes picture:nth-child(2) img,.scenes picture:nth-child(5) img,.scenes picture:nth-child(10) img{position:relative;top:-30%;height:130%}.scenes picture:nth-child(2) img{object-position:30% 100%}.scenes picture:nth-child(5) img{object-position:18% 100%}.scenes picture:nth-child(10) img{object-position:62% 100%}}
 @media(max-width:1400px){.told{flex-direction:column;align-items:flex-start;gap:14px}}
 @media(min-width:761px) and (max-width:960px){.picks{max-width:100%;overflow-x:auto;scrollbar-width:none}.picks button{padding:0 9px;font-size:16px}}
 @media(min-width:761px) and (max-width:860px){.picks{gap:0}.picks button{padding:0 6px;font-size:15px}}
@@ -876,7 +876,7 @@ body.p-index main .prosp.prosp .prosp-f :is(dt,dd){margin:0;padding:0;font:500 2
 .prosp-f small{font:400 17px/28px "DM Sans",system-ui,sans-serif;letter-spacing:0;color:#5a605c}.prosp-f dt small{margin-left:14px}.prosp-f dd small{margin-left:7px}
 body.p-index main .prosp-f .nt{margin-top:20px;font-size:16px;line-height:24px;color:#5a605c}
 .rooms4{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px}.rooms4 figure{margin:0}body.p-index main .rooms4 img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;margin:0;border-radius:20px}body.p-index #homes .rooms4 figcaption{margin-top:12px;padding:0}
-@media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){body.p-index .bandw{height:calc(var(--h) + 121px + 1250px)}}}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){body.p-index .bandw{height:calc(var(--h) + 121px + 750px)}}}
 @media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){body.p-index .prosp .bandw{height:calc(var(--h) + 184px + 1900px)}body.p-index .prosp .band-pin{top:calc(50svh + 36px - (var(--h) + 184px)/2)}body.p-index .prosp .bandw{--h:clamp(280px,min(54svh,40vw),660px)}}}
 @media(max-width:760px){.prosp-f{padding:44px 20px 64px}body.p-index main .prosp p.lead{font-size:18px;line-height:29px;margin-top:16px}body.p-index main .prosp .band figcaption{font-size:17px!important;line-height:25px;margin-top:14px}body.p-index main .prosp .band figcaption b{font-size:21px;line-height:27px}.prosp-h{padding:60px 20px 40px}body.p-index main .prosp-b img{aspect-ratio:1.35;object-position:62% 50%}.prosp-f dl{margin:0 0 32px}.prosp-f dt small{display:block;margin:0;font-size:16px;line-height:24px}body.p-index main .prosp.prosp .prosp-f :is(dt,dd){font-size:19px;line-height:26px}
 .rooms4{grid-template-columns:1fr;gap:28px}body.p-index main .rooms4 img{border-radius:0}.rooms4 figcaption{padding-inline:20px!important}}
