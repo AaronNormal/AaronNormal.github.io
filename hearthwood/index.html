@@ -54,20 +54,20 @@
   </div>
 
   <div role="tabpanel" id="tab-overview" aria-labelledby="t-overview" class="v-panel">
-    <section id="headline"><h2 class="v-say" data-draw="say" data-source="leads efficiency">—</h2><p class="v-more" data-draw="say-more" data-source="leads efficiency visitors">—</p></section>
-    <section id="weeks"><div class="v-scroll"><table class="v-weeks" data-draw="wk-table" data-source="leads efficiency visitors spend"></table></div>
-      <p class="hw-muted"><span class="up">Green</span> is better and <span class="dn">red</span> is worse, shown only when the change is too big to be chance. Amber numbers are the best week. Pick a week to open it, or a row to see it day by day.</p></section>
-    <section id="days"><h2 data-draw="day-title" data-source="leads">—</h2><div class="v-chart" data-draw="day-chart" data-source="leads efficiency visitors"></div></section>
-    <section id="slipping"><h2>What slipped, and how to bring it back</h2><div class="v-notes" data-draw="n-work" data-source="cro"></div></section>
-    <section id="well"><h2>What went well</h2><div class="v-notes" data-draw="n-good" data-source="cro"></div></section>
+    <section id="totals"><h2>Since launch <span class="v-sub">with <span data-draw="tot-week" data-source="efficiency">—</span> underneath</span></h2><div class="v-tots" data-draw="totals" data-source="leads efficiency spend"></div></section>
+    <section id="next"><h2>What to do next</h2><ol class="v-do" data-draw="n-do" data-source="cro"></ol></section>
+    <section id="weeks"><h2>Week by week</h2><div class="v-scroll"><table class="v-weeks" data-draw="wk-table" data-source="leads efficiency visitors"></table></div>
+      <p class="hw-muted"><span class="up">Green</span> is better and <span class="dn">red</span> is worse, shown only when the change is too big to be chance. Amber numbers are the best week.</p></section>
+    <section id="days"><h2 data-draw="day-title" data-source="leads">—</h2><p class="hw-muted">Pick any row above to see it here.</p><div class="v-chart" data-draw="day-chart" data-source="leads efficiency visitors"></div></section>
+    <div class="v-half"><section id="slipping"><h2>What slipped</h2><ul class="v-list" data-draw="n-work" data-source="cro"></ul></section>
+    <section id="well"><h2>What went well</h2><ul class="v-list" data-draw="n-good" data-source="cro"></ul></section></div>
   </div>
 
   <div role="tabpanel" id="tab-ads" aria-labelledby="t-ads" class="v-panel" hidden>
     <section id="ads"><div class="v-row"><h2>Which ads are working</h2><div class="v-seg" role="group" aria-label="Dates" data-draw="ad-switch" data-source="efficiency"></div></div>
       <p data-draw="ad-line" data-source="spend adweeks leads">—</p>
-      <div class="v-scroll"><table class="v-ads" data-source="spend adweeks leads"><thead><tr><th>Ad</th><th>Value</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Spent</th><th class="num">Perfect families</th><th class="num">Cost per perfect family</th></tr></thead><tbody data-draw="ad-table"></tbody></table></div>
-      <p class="hw-muted" data-draw="ad-quiet" data-source="spend"></p></section>
-    <section id="ad-ideas"><h2>What to change in the ads</h2><div class="v-notes" data-draw="n-ads" data-source="cro"></div></section>
+      <div class="v-scroll"><table class="v-ads" data-source="spend adweeks leads"><thead><tr><th>Ad</th><th>Value</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Spent</th><th class="num">Perfect families</th><th class="num">Cost per perfect family</th></tr></thead><tbody data-draw="ad-table"></tbody></table></div></section>
+    <section id="ad-ideas"><h2>What to do with the ads</h2><ul class="v-do" data-draw="n-ads" data-source="cro"></ul></section>
     <section id="ad-when"><h2>When and who, since launch</h2><div class="v-two">
       <div class="v-scroll"><table data-source="hourly leads"><thead><tr><th>Time of day</th><th class="num">Families</th><th class="num">Cost per family</th><th class="num">Perfect</th><th class="num">Share of spend</th></tr></thead><tbody data-draw="hours"></tbody></table></div>
       <div class="v-scroll"><table data-source="demo"><thead><tr><th>Who saw the ads</th><th class="num">Share of spend</th><th class="num">Cost per family</th></tr></thead><tbody data-draw="who-gender"></tbody><tbody data-draw="who-age"></tbody></table></div></div>
@@ -77,7 +77,7 @@
   <div role="tabpanel" id="tab-website" aria-labelledby="t-website" class="v-panel" hidden>
     <section id="quizzes"><h2>The two quizzes, side by side</h2><div class="v-scroll"><table class="v-quiz" data-source="leads adweeks conversion"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">Change</th><th class="num">Quiz 2</th><th class="num">Change</th></tr></thead><tbody data-draw="quizzes"></tbody></table></div></section>
     <section id="funnel"><div class="v-row"><h2>Where people leave, since launch</h2><div class="v-seg" role="group" aria-label="Which quiz" data-draw="fun-switch" data-source="conversion"></div></div><p data-draw="fun-line" data-source="conversion">—</p><div class="v-funnel" data-draw="funnel" data-source="conversion"></div></section>
-    <section id="web-ideas"><h2>What to test on the website</h2><div class="v-notes" data-draw="n-web" data-source="cro"></div></section>
+    <section id="web-ideas"><h2>What to test on the website</h2><ul class="v-do" data-draw="n-web" data-source="cro"></ul></section>
     <section id="sources"><h2>Which visitors join, since launch</h2><div class="v-scroll"><table data-source="conversion"><thead><tr><th>Where they came from</th><th class="num">Visitors</th><th class="num">Open the quiz</th><th class="num">Join</th></tr></thead><tbody data-draw="sources"></tbody></table></div>
       <p class="hw-muted">Opens, joins and steps for each quiz cover visitors who accept cookies.</p></section>
   </div>
@@ -86,7 +86,7 @@
     <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p>Children at an independent school, or a mix, and £900,000 or more to spend on a home.</p><p data-draw="pf-line" data-source="leads spend">—</p>
       <div class="v-scroll"><table class="v-perfect" data-source="leads"><thead><tr><th></th><th></th><th class="barcell"></th><th class="num">Perfect families</th><th class="num">Everyone</th></tr></thead><tbody data-draw="pf-table"></tbody></table></div>
       <p class="hw-muted">Bars show perfect families. The amber line is everyone.</p></section>
-    <section id="fam-ideas"><h2>How to win more of them</h2><div class="v-notes" data-draw="n-fam" data-source="cro"></div></section>
+    <section id="fam-ideas"><h2>How to win more of them</h2><ul class="v-do" data-draw="n-fam" data-source="cro"></ul></section>
     <section id="told-us"><h2>What they told us</h2><div class="v-row v-left" data-draw="who-switch" data-source="leads"></div><div data-draw="answers" data-source="leads" class="v-answers"></div>
       <details class="v-fold"><summary>Planned estate charge for each home</summary><p class="hw-muted">Placeholders from the financial model, to test with families.</p><div class="v-scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
     <section id="where"><h2>Where they live, and the seven possible sites</h2><div class="v-map"><div><div class="v-mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="v-key hw-muted" data-draw="map-key"></p></div>
@@ -97,7 +97,7 @@
     <section id="social"><div class="v-row"><h2 class="v-say" data-draw="soc-say" data-source="social">—</h2><div class="v-seg" role="group" aria-label="Which account" data-draw="soc-switch" data-source="social"></div></div>
       <div class="v-scroll"><table class="v-weeks" data-draw="soc-table" data-source="social"></table></div><p class="hw-muted" data-draw="soc-note" data-source="social">—</p></section>
     <section id="soc-days"><h2 data-draw="soc-day-title" data-source="social">—</h2><div class="v-chart" data-draw="soc-day" data-source="social"></div></section>
-    <section id="soc-ideas"><h2>What to do on social</h2><div class="v-notes" data-draw="n-soc" data-source="cro"></div></section>
+    <section id="soc-ideas"><h2>What to do on social</h2><ul class="v-do" data-draw="n-soc" data-source="cro"></ul></section>
   </div>
 
   <footer><details class="v-fold"><summary>How this is counted</summary><ul>

@@ -116,7 +116,7 @@
     t.replaceChildren(head, body);
   };
   const lastDay = () => { const ws = weeks(), w = ws[ws.length - 1]; return w.days[w.days.length - 1]; };
-  draw('wk-table', BASE, (t) => matrix(t, ROWS, figures, () => true, S.m, 'measure', launch(lastDay())));
+  draw('wk-table', BASE, (t) => matrix(t, ROWS, figures, () => true, S.m, 'measure'));
   draw('soc-table', ['efficiency', 'social'], (t) => { const ok = wholeDays(); matrix(t, SOC, social, (d) => ok.has(d), S.sm, 'smeasure'); });
 
   // ---------- day by day chart ----------
@@ -146,28 +146,29 @@
     const ws = weeks(), W = chosen(ws), i = ws.indexOf(W); e.textContent = W.mon === FIRST ? 'The first full week' : 'compared with ' + ends(before(W.days));
     document.querySelectorAll('[data-act=older]').forEach((b) => { b.disabled = i === 0; }); document.querySelectorAll('[data-act=newer]').forEach((b) => { b.disabled = i === ws.length - 1; });
   });
-  draw('say', BASE, (e) => { const n = figures(chosen(weeks()).days); e.textContent = `${num(n.families)} families joined, at ${money(n.cost)} each.`; });
-  draw('say-more', BASE, (e) => {
-    const ws = weeks(), W = chosen(ws), n = figures(W.days), b = W.mon === FIRST ? null : figures(before(W.days)), full = ws.filter((w) => w.days.length === 7), out = [];
-    if (W.days.length === 7) {
-      const top = full.every((w) => w === W || figures(w.days).families < n.families), low = full.every((w) => w === W || figures(w.days).cost > n.cost);
-      if (top && low) out.push('More families and a lower cost than any other week.'); else if (top) out.push('More families than any other week.'); else if (low) out.push('The lowest cost of any week.');
+  draw('totals', BASE, (box) => {
+    const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()); box.replaceChildren();
+    for (const k of ['families', 'cost', 'spend', 'perfect', 'pcost', 'hot']) {
+      const [, name, f, good] = ROWS.find((x) => x[0] === k), d = el('div', null, 'v-tot' + (k === 'families' || k === 'cost' ? ' lead' : '')), n = el('p', null, 'now'), c = el('span'); showChange(c, change(now, was, k, good)); c.classList.remove('num');
+      n.append(el('b', f(now[k])), c); d.append(el('h3', name), el('p', f(all[k]), 'big'), n); box.append(d);
     }
-    if (b) {
-      if (!out.length) out.push(`The week before it was ${num(b.families)} at ${money(b.cost)}.`);
-      const bad = ROWS.filter((r) => change(n, b, r[0], r[3])[1] === 'bad').map((r) => r[1].toLowerCase());
-      out.push(bad.length ? `Going the wrong way: ${bad.join(', ')}.` : 'Nothing got worse.');
-    }
-    e.textContent = out.join(' ');
   });
 
+  draw('tot-week', ['efficiency'], (e) => { e.textContent = ends(chosen(weeks()).days); });
+
   // ---------- written notes ----------
-  const notes = (name, kind, empty) => draw(name, ['efficiency', 'cro'], (e) => {
+  // what happened belongs to the chosen week; what to do next is always the newest advice
+  const notes = (name, kind) => draw(name, ['efficiency', 'cro'], (e) => {
     const W = chosen(weeks()), r = rows('cro').filter((x) => x.kind === kind && x.week_to === W.sun); e.replaceChildren();
-    if (!r.length) { e.append(el('p', empty || 'No notes were written for this week. Choose 21 to 27 Dec to see the latest.', 'hw-muted')); return; }
-    for (const x of r) { const d = el('div', null, 'v-note'); d.append(el('h3', x.title), el('p', x.note)); if (x.next) { const p = el('p', null, 'do'); p.append(el('b', 'Next: '), document.createTextNode(x.next)); d.append(p); } e.append(d); }
+    if (!r.length) { e.append(el('li', 'Nothing was written for this week.', 'hw-muted')); return; }
+    for (const x of r) { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); e.append(li); }
   });
-  notes('n-good', 'good'); notes('n-work', 'work'); notes('n-ads', 'ads'); notes('n-web', 'website'); notes('n-fam', 'families'); notes('n-soc', 'social');
+  notes('n-good', 'good'); notes('n-work', 'work');
+  const actions = (name, kind) => draw(name, ['cro'], (e) => {
+    const all = rows('cro').filter((x) => x.kind === kind), last = all.map((x) => x.week_to).sort().pop();
+    e.replaceChildren(...all.filter((x) => x.week_to === last).map((x) => { const li = el('li'); li.append(el('b', x.title), el('span', x.note)); return li; }));
+  });
+  actions('n-do', 'do'); actions('n-ads', 'ads'); actions('n-web', 'website'); actions('n-fam', 'families'); actions('n-soc', 'social');
 
   // ---------- ads ----------
   const IDEA = {1: 'After school', 2: 'Childhood to remember', 3: 'School walk', 9: 'Weekends'}, isQ2 = (c) => /^(launch_q2|bighouses|big_homes)/.test(c), key = (r) => (r.campaign || '') + '|' + (r.ad || '');
@@ -195,7 +196,6 @@
       [[num(a.f)], [money(a.c), 'strong'], ['£' + num(a.s)], [num(a.p)], [money(a.pc), 'strong']].forEach(([t, k]) => { const d = tr.insertCell(); d.className = 'num' + (k ? ' ' + k : ''); d.textContent = t; });
     }
   });
-  draw('ad-quiet', ADS, (e) => { const q = S.ads === 'week' && S.wk == null ? adList().list.filter((a) => a.on && a.s < 5) : []; e.textContent = q.length ? `Switched on, but Meta barely showed them: ${q.map((a) => adName(a.r)[0] + ' (' + adName(a.r)[1] + ')').join(', ')}.` : ''; });
   const tableRows = (tb, list) => { tb.replaceChildren(); for (const r of list) { const tr = tb.insertRow(); r.forEach((v, i) => { const d = tr.insertCell(); d.textContent = v; d.className = i ? 'num' : 'strong'; }); } };
   draw('hours', ['hourly', 'leads'], (tb) => {
     const h = rows('hourly'), from = h[0].from, to = h[0].to, fam = rows('leads').filter((r) => r.source === 'meta' && day(r) >= from && day(r) <= to), all = sum(h, (r) => r.spend);
@@ -261,11 +261,7 @@
       [pc0(a), pc0(b)].forEach((v, j) => { const d = tr.insertCell(); d.className = 'num' + (j ? '' : ' strong'); d.textContent = v; });
     });
   });
-  draw('pf-line', [...FAM, 'spend'], (e) => {
-    const p = upTo().filter(perfect), areas = top(p, 'area', 4).list.map((x) => x.a), sp = new Map(rows('spend').map((r) => [key(r), r])), g = new Map(); p.forEach((r) => { if (sp.has(key(r))) g.set(key(r), (g.get(key(r)) || 0) + 1); });
-    const best = [...g].filter(([, n]) => n >= 5).map(([k, n]) => [sp.get(k), n, +sp.get(k).spend / n]).sort((a, b) => a[2] - b[2])[0];
-    e.textContent = `Most live in ${areas.slice(0, -1).join(', ')} and ${areas[areas.length - 1]}. ${best ? `The ad that finds them for least is ${adName(best[0])[0]}, on Quiz ${isQ2(best[0].campaign) ? 2 : 1}: ${best[1]} of them, at ${money(best[2])} each.` : ''}`;
-  });
+  draw('pf-line', FAM, (e) => { const a = top(upTo().filter(perfect), 'area', 4).list.map((x) => x.a); e.textContent = `Most live in ${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}.`; });
   draw('who-switch', FAM, (e) => { const g = (l, list) => { const d = el('div', null, 'v-seg'); d.setAttribute('role', 'group'); d.setAttribute('aria-label', l); d.append(...list); return d; };
     e.replaceChildren(g('Which families', [btn('Everyone', 'who', 'all', S.who === 'all'), btn(ends(chosen(weeks()).days), 'who', 'week', S.who === 'week'), btn('Perfect families', 'who', 'perfect', S.who === 'perfect')]), g('Which quiz', [btn('Both quizzes', 'q', 'all', S.q === 'all'), btn('Quiz 1', 'q', '1', S.q === '1'), btn('Quiz 2', 'q', '2', S.q === '2')]), el('span', num(people().length) + ' families', 'hw-muted')); });
   const Q = [
