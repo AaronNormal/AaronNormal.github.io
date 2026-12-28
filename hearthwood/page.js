@@ -149,7 +149,7 @@
   draw('totals', BASE, (box) => {
     const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()); box.replaceChildren();
     for (const k of ['families', 'cost', 'spend', 'perfect', 'pcost', 'hot']) {
-      const [, name, f, good] = ROWS.find((x) => x[0] === k), d = el('div', null, 'v-tot' + (k === 'families' || k === 'cost' ? ' lead' : '')), n = el('p', null, 'now'), c = el('span'); showChange(c, change(now, was, k, good)); c.classList.remove('num');
+      const [, name, f, good] = ROWS.find((x) => x[0] === k), d = el('div', null, 'v-tot'), n = el('p', null, 'now'), c = el('span'); showChange(c, change(now, was, k, good)); c.classList.remove('num');
       n.append(el('b', f(now[k])), c); d.append(el('h3', name), el('p', f(all[k]), 'big'), n); box.append(d);
     }
   });
