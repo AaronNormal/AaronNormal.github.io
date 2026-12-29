@@ -1216,7 +1216,7 @@ footer.hwf button:focus-visible{outline:2px solid #fff;outline-offset:4px;border
 
 /* room under the opened share choices, and no touching the page links on a tablet */
 @media(min-width:1001px){body footer.hwf .hwf-small{margin-top:60px}}
-@media(min-width:761px) and (max-width:1160px){body footer.hwf .hwf-talk>div{margin-top:20px}body footer.hwf .hwf-share{flex-basis:100%}body footer.hwf .hwf-ways{position:static;flex-basis:100%;width:auto}}
+@media(min-width:761px) and (max-width:1160px){body footer.hwf .hwf-talk>div{grid-area:2/1!important;margin-top:20px}body footer.hwf .hwf-share{flex-basis:100%}body footer.hwf .hwf-ways{position:static;flex-basis:100%;width:auto}}
 
 @media(max-width:760px){footer.hwf .logo{width:260px}}
 /* faq7: eight questions, all answered in full, one left edge, 29 Dec */
