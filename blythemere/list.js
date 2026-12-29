@@ -31,11 +31,12 @@
       msg.hidden = true; em.removeAttribute('aria-invalid');
       var v = em.value.trim(); if (!OK.test(v)) return say('Enter an email like name@example.com', true);
       btn.disabled = true; btn.textContent = 'Sending…';
-      window.bmSave({ email: v, source: 'christmas', form: f.dataset.list, website: f.elements.website.value }).then(function(ok){
+      window.bmSave({ email: v, source: f.dataset.source || 'christmas', form: f.dataset.list, website: f.elements.website.value }).then(function(ok){
         btn.disabled = false; btn.textContent = label;
         if (!ok) return say(window.bmListReady ? 'That didn’t go through. Please press the button again.' : 'Sorry, the list isn’t switched on yet. Please try again soon.');
-        [].forEach.call(document.querySelectorAll('form[data-list]'), function(x){ var d = document.createElement('div'); d.className = 'f done'; d.innerHTML = '<b>Thank you.</b>You’re on the list. We’ll write when there’s real news.'; if (x === f) { d.tabIndex = -1; d.setAttribute('role', 'status'); } x.replaceWith(d); if (x === f) d.focus({ preventScroll: true }); });
+        [].forEach.call(document.querySelectorAll('form[data-list]'), function(x){ var d = document.createElement('div'); d.className = 'f done'; if (f.dataset.done) d.textContent = f.dataset.done; else d.innerHTML = '<b>Thank you.</b>You’re on the list. We’ll write when there’s real news.'; if (x === f) { d.tabIndex = -1; d.setAttribute('role', 'status'); } x.replaceWith(d); if (x === f) d.focus({ preventScroll: true }); });
         var bar = document.querySelector('.bar'); if (bar) bar.remove();
+        document.dispatchEvent(new CustomEvent('bm:saved', { detail: { email: v } }));
       });
     });
   });
