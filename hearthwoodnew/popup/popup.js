@@ -77,7 +77,7 @@
       !!d.querySelector('dialog[open]') || !!f && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName);
   }
   function busy() {  // never in the middle of the door or map scenes, a photo row being used, or with a brochure button already in view
-    return Date.now() - used < 6000 || some('.knock,.walk', inView) ||
+    return Date.now() - used < 6000 || some('.knock,.walk,.dm', inView) ||
       some('main a[href="#quiz"],.quiz-section', inView);
   }
   function past() {  // the opening story is behind them

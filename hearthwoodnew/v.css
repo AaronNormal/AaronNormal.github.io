@@ -1026,4 +1026,46 @@ body.p-index main #account#account p.cg{margin:clamp(36px,3.2vw,56px) 0 0;paddin
 body.p-index main section#account#account{--gap:64px}
 body.p-index main #account#account .ac-t{padding:var(--gap) 20px}body.p-index main #account#account .ac-l{font-size:18px;line-height:27px}
 body.p-index main #account#account ul{gap:20px}body.p-index main #account#account li b{font-size:17px;line-height:24px}body.p-index main #account#account li span{margin-top:2px}}
+/* map7: one map, 29 Dec */
+body.p-index main section#village#village{--gap:clamp(72px,6.6vw,120px);display:block;padding:var(--gap) 0!important;margin:0;max-width:none;background:#fff}
+body.p-index main #village#village .dm-h{padding:0 24px;text-align:center}body.p-index main #village#village h2{margin:0 auto;max-width:15em;text-wrap:balance}
+body.p-index main #village#village .dm-h p{margin:18px auto 0;max-width:34em;font-size:20px;line-height:30px;color:#4b514d;text-wrap:balance}
+body.p-index main #village#village .dm-run{margin-top:clamp(48px,4.6vw,80px)}body.p-index main #village#village .dm-in,body.p-index main #village#village .dm-view{position:relative}
+body.p-index main #village#village .dm-stage{position:relative;aspect-ratio:16/9;width:100%}
+body.p-index main #village#village .dm-stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;border-radius:0;background:none;-webkit-user-drag:none;user-select:none}
+body.p-index main #village#village .dm-stage .dm-night{opacity:0}body.p-index main #village#village .dm-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body.p-index main #village#village .way{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 19}
+body.p-index main #village#village .dm-me{display:none}
+body.p-index main #village#village .dm-pin{position:absolute;transform:translate(-50%,-50%);height:32px;padding:0 13px;border-radius:16px;background:#fff;color:#1b1d1c;font-size:14px;line-height:32px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;box-shadow:0 1px 6px rgba(20,30,24,.22);transition:background-color .3s,color .3s}
+body.p-index main #village#village .dm-pin::after{content:"";position:absolute;inset:-6px}
+body.p-index main #village#village .dm-pin.on{background:#142434;color:#fff;z-index:2}body.p-index main #village#village .dm-pin:focus-visible{outline:3px solid #142434;outline-offset:3px}
+body.p-index main #village#village .dm-card ol{list-style:none;margin:0;padding:40px 24px 0;display:grid;gap:28px;text-align:center}
+body.p-index main #village#village .dm-card h3{margin:0;font-size:24px!important;line-height:30px!important;color:#1b1d1c}body.p-index main #village#village .dm-card p{margin:8px 0 0;font-size:17px;line-height:26px;color:#4b514d;text-wrap:pretty}
+body.p-index main #village#village .dm-card .btn{margin-top:18px}body.p-index main #village#village .dm-place{position:relative;padding:24px}body.p-index main #village#village .dm-place[hidden],body.p-index main #village#village ol[hidden]{display:none}
+body.p-index main #village#village .dm-x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}body.p-index main #village#village .dm-x svg{width:16px;height:16px;fill:none;stroke:#1b1d1c;stroke-width:1.6;stroke-linecap:round}
+body.p-index main #village#village .dm-card :is(h3,p){text-align:center}body.p-index main #village#village .dm-place h3{padding:0 36px}body.p-index main #village#village p.cg{margin:28px auto 0;padding:0 24px;text-align:center}
+/* moving version: the whole map fills the screen and stays put */
+body.p-index main .dm.go#village#village .dm-run{height:360svh}
+body.p-index main .dm.go#village#village .dm-in{--h:min(100svh - 72px,56.25vw);position:sticky;top:calc(72px + (100svh - 72px - var(--h))/2);height:var(--h);overflow:hidden}
+body.p-index main .dm.go#village#village .dm-view{height:100%;overflow:hidden}
+body.p-index main .dm.go#village#village .dm-stage{width:max(100vw,calc(var(--h)*1.7778));top:calc((var(--h) - 56.25vw)*.6);will-change:transform}
+body.p-index main .dm.go#village#village .dm-me{display:block;position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#142434;border:5px solid #fff;box-sizing:border-box;box-shadow:0 2px 10px rgba(20,30,24,.4);z-index:1}
+body.p-index main .dm.go#village#village .dm-card{position:absolute;left:clamp(24px,2.4vw,44px);bottom:clamp(24px,2.4vw,44px);width:352px;height:214px;background:#fff;border-radius:6px;box-shadow:0 10px 36px rgba(20,30,24,.22)}
+body.p-index main .dm.go#village#village ol{display:block;padding:0}body.p-index main .dm.go#village#village ol[hidden]{display:none}
+body.p-index main .dm.go#village#village li,body.p-index main .dm.go#village#village .dm-place:not([hidden]){position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+body.p-index main .dm.go#village#village .dm-card :is(h3,p){text-align:left}body.p-index main .dm.go#village#village .dm-place h3{padding:0 36px 0 0}
+body.p-index main .dm.go#village#village li{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}body.p-index main .dm.go#village#village li.on{opacity:1;visibility:visible;transition:opacity .4s .2s,visibility 0s .2s}
+@media(max-width:1200px){body.p-index main .dm.go#village#village .dm-card{width:320px}}
+@media(max-width:1000px){
+body.p-index main .dm.go#village#village .dm-run{height:340svh}
+body.p-index main .dm.go#village#village .dm-in{--h:100svh;--m:calc(100svh - 208px);top:0;background:#fff}
+body.p-index main .dm.go#village#village .dm-view{height:var(--m);touch-action:pan-y}
+body.p-index main .dm.go#village#village .dm-stage{top:0;width:max(100vw,calc(var(--m)*1.7778))}
+body.p-index main .dm.go#village#village .dm-card{left:0;right:0;bottom:0;width:auto;height:208px;border-radius:0;box-shadow:none}
+body.p-index main .dm.go#village#village li,body.p-index main .dm.go#village#village .dm-place:not([hidden]){padding:16px 24px;align-items:center}
+body.p-index main .dm.go#village#village .dm-card :is(h3,p){text-align:center}body.p-index main .dm.go#village#village .dm-place h3{padding:0}body.p-index main .dm.go#village#village .dm-card p{max-width:24em;text-wrap:balance}}
+@media(max-width:760px){
+body.p-index main section#village#village{--gap:64px}
+body.p-index main #village#village .dm-h p{font-size:18px;line-height:27px}body.p-index main #village#village .dm-card h3{font-size:23px!important;line-height:28px!important}
+body.p-index main .dm:not(.go)#village#village .dm-pin{display:none}}
 

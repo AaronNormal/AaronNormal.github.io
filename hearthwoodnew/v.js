@@ -9,7 +9,7 @@
   matchMedia('(min-width:1101px)').addEventListener('change',function(m){if(m.matches&&!menu.hidden)setMenu(false)});
   /* phone button: away while another brochure button is on screen */
   var pin=$('.pin'),seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});pin.classList.toggle('on',!seen.size)});
-  $$('main .btn,.tabs,.vmap,.walk,.knock').forEach(function(e){io.observe(e)});
+  $$('main .btn,.tabs,.vmap,.dm,.knock').forEach(function(e){io.observe(e)});
   /* laptop bar: arrives once the opening picture has gone, away over the evening and the map tour */
   var bar=$('.bar');var past=false,end=false,small=matchMedia('(max-width:760px)'),up=false,last=0,setBar=function(){bar.classList.toggle('on',past&&!end&&(!small.matches||up))};
   /* phones: the logo and menu come back as soon as you scroll up */
@@ -109,27 +109,38 @@
   var tabs=$$('[role=tab]');
   function tab(i,focus,keep){tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});if(focus)tabs[i].focus();if(keep)try{history.replaceState(history.state,'','#'+tabs[i].dataset.age)}catch(e){}}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){tab(i,false,true)});t.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tabs.length)%tabs.length,true,true)}});if(location.hash==='#'+t.dataset.age){tab(i);$('#life').scrollIntoView()}});
-  /* a school day: the map follows a child from the front door to school, the pool, the lake and home again */
-  var walk=$('.walk');
-  if(walk&&!still){(function(){
-    var stage=$('.walk-map',walk),box=$('.walk-in',walk),me=$('.walk-me',walk),night=$('.walk-night',walk),li=$$('li',walk),ways=$$('.way',walk),drawn=[],legs=[[.13,.33],[.39,.58],[.64,.76],[.81,.94]],wait=0,shown=-1,mist=d.createElement('i');mist.className='walk-mist';mist.setAttribute('aria-hidden','true');box.insertBefore(mist,me);
-    var len=ways.map(function(p){return p.getTotalLength()});
-    /* one dash per dot walked so far, then nothing: only repaints when a new dot appears */
-    function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 17 ')+'1 9999':''}
-    walk.classList.add('go');
-    function go(){wait=0;var vw=box.clientWidth,vh=box.clientHeight,r=walk.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
-      var p=Math.max(0,Math.min(1,-r.top/(r.height-vh))),pt=ways[0].getPointAtLength(0),at=0;
-      legs.forEach(function(g,i){var q=ease((p-g[0])/(g[1]-g[0]));dots(i,Math.floor(len[i]*q/18));if(p>=g[0])pt=ways[i].getPointAtLength(len[i]*q);if(q>(i<3?.72:.3))at=i+1});
-      var cover=Math.max(vw/2576,vh/1438),near=Math.max(cover*1.05,vw/(vw<761?470:1180)),z=ease(p/.12),s=cover*Math.pow(near/cover,z),x0=vw<761?700:1288,cx=x0+(pt.x-x0)*z,cy=719+(pt.y-719)*z;
-      var x=Math.min(0,Math.max(vw-2576*s,vw/2-cx*s)),y=Math.min(0,Math.max(vh-1438*s,vh*.44-cy*s));
-      stage.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) scale('+s.toFixed(4)+')';
-      me.style.transform='translate3d('+(x+pt.x*s).toFixed(1)+'px,'+(y+pt.y*s).toFixed(1)+'px,0)';me.style.opacity=ease((p-.05)/.06);
-      night.style.opacity=ease((p-.72)/.2);
-      mist.style.transform='translate3d('+(x+pt.x*s).toFixed(1)+'px,'+(y+pt.y*s).toFixed(1)+'px,0)';mist.style.opacity=z*(1-ease((p-.72)/.14));
-      if(at!==shown){shown=at;li.forEach(function(l,i){l.classList.toggle('on',i===at)})}}
+/*DM*/
+  /* one map: a child's day drawn along the lanes as you scroll, and any place can be picked on the way */
+  var dm=$('.dm');
+  if(dm)(function(){
+    var run=$('.dm-run',dm),view=$('.dm-view',dm),stage=$('.dm-stage',dm),me=$('.dm-me',dm),night=$('.dm-night',dm),li=$$('li',dm),pins=$$('.dm-pin',dm),place=$('.dm-place',dm),list=$('ol',dm),ways=$$('.way',dm);
+    var legs=[[.05,.24],[.31,.49],[.56,.67],[.75,.9]],len=ways.map(function(p){return p.getTotalLength()}),drawn=[],shown=-1,picked=null,wait=0,pan=0,x=0,min=0;
+    function mark(){var at=picked?picked.dataset.p:still?'':li[Math.max(0,shown)].dataset.at;pins.forEach(function(b){b.classList.toggle('on',b.dataset.p===at);b.setAttribute('aria-pressed',b===picked)})}
+    function pick(b){picked=b;list.hidden=!!b&&!still;place.hidden=!b;if(b){$('h3',place).textContent=b.dataset.p;$('p',place).textContent=b.dataset.t}mark()}
+    pins.forEach(function(b){b.addEventListener('click',function(){if(drag.moved)return;pick(picked===b?null:b);if(picked&&window.hwTrack)hwTrack('map_pin_opened',{place:b.dataset.p})})});
+    place.setAttribute('role','status');
+    $('.dm-x',dm).addEventListener('click',function(){var b=picked;pick(null);if(b)b.focus({preventScroll:true})});
+    d.addEventListener('keydown',function(e){if(e.key==='Escape'&&picked)pick(null)});
+    var drag={on:false,moved:false};
+    if(still){mark();return}
+    dm.classList.add('go');
+    function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 19 ')+'1 9999':''}
+    function put(){x=Math.min(0,Math.max(min,x));stage.style.transform='translate3d('+x.toFixed(1)+'px,0,0)'}
+    function go(){wait=0;var r=run.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
+      var p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),pt=ways[0].getPointAtLength(0),at=0,w=stage.offsetWidth,vw=view.clientWidth;
+      legs.forEach(function(g,i){var q=ease(Math.max(0,Math.min(1,(p-g[0])/(g[1]-g[0]))));dots(i,Math.floor(len[i]*q/20));if(p>=g[0])pt=ways[i].getPointAtLength(len[i]*q);if(q>(i<3?.6:.35))at=i+1});
+      me.style.left=pt.x/2576*100+'%';me.style.top=pt.y/1438*100+'%';
+      night.style.opacity=ease(Math.max(0,Math.min(1,(p-.73)/.17)));
+      min=vw-w;if(vw<=1000){x=vw/2-pt.x/2576*w+pan}else x=min/2;put();
+      if(at!==shown){shown=at;li.forEach(function(l,i){l.classList.toggle('on',i===at)});if(picked)pick(null);else mark()}}
     function ask(){if(!wait)wait=requestAnimationFrame(go)}
-    addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);go();
-  })()}
+    addEventListener('scroll',function(){if(pan){pan*=.86;if(Math.abs(pan)<1)pan=0}ask()},{passive:true});addEventListener('resize',ask);go();
+    /* phones: the map is wider than the screen, so a sideways swipe looks around */
+    view.addEventListener('pointerdown',function(e){if(view.clientWidth>1000)return;drag={on:true,moved:false,x:e.clientX,from:x}});
+    view.addEventListener('pointermove',function(e){if(!drag.on)return;var k=e.clientX-drag.x;if(!drag.moved&&Math.abs(k)<8)return;drag.moved=true;var was=x;x=drag.from+k;put();pan+=x-was});
+    ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){drag.on=false;setTimeout(function(){drag.moved=false},0)})});
+  })();
+/*/DM*/
   /* brochure questions open over the page, as on the live site */
   var modal=$('#qmodal'),inner=$('.qmodal-body'),card=$('.quiz-section'),home=card.parentNode,open=false,y0=0,from=null;
   function show(where){if(open)return;open=true;y0=scrollY;from=d.activeElement;inner.appendChild(card);modal.hidden=false;b.classList.add('qopen');lock(true,modal);modal.scrollTop=0;$('.qmodal-close').focus({preventScroll:true,focusVisible:false});try{history.pushState({hwq:1},'')}catch(e){}if(window.hwTrack)hwTrack('quiz_opened',{where:where});if(window.hwQuizOpened)hwQuizOpened()}
