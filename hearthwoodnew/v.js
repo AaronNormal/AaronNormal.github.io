@@ -9,7 +9,7 @@
   matchMedia('(min-width:1101px)').addEventListener('change',function(m){if(m.matches&&!menu.hidden)setMenu(false)});
   /* phone button: away while another brochure button is on screen */
   var pin=$('.pin'),seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});pin.classList.toggle('on',!seen.size)});
-  $$('main .btn,.tabs,.vmap,.dm,.knock').forEach(function(e){io.observe(e)});
+  $$('main .btn[href="#quiz"],.tabs,.vmap,.dm').forEach(function(e){io.observe(e)});
   /* laptop bar: arrives once the opening picture has gone, away over the evening and the map tour */
   var bar=$('.bar');var past=false,end=false,small=matchMedia('(max-width:760px)'),up=false,last=0,setBar=function(){bar.classList.toggle('on',past&&!end&&(!small.matches||up))};
   /* phones: the logo and menu come back as soon as you scroll up */
@@ -174,7 +174,7 @@
   /* end cost sums */
   /* brochure questions open over the page, as on the live site */
   var modal=$('#qmodal'),inner=$('.qmodal-body'),card=$('.quiz-section'),home=card.parentNode,open=false,y0=0,from=null;
-  function show(where){if(open)return;open=true;y0=scrollY;from=d.activeElement;inner.appendChild(card);modal.hidden=false;b.classList.add('qopen');lock(true,modal);modal.scrollTop=0;$('.qmodal-close').focus({preventScroll:true,focusVisible:false});try{history.pushState({hwq:1},'')}catch(e){}if(window.hwTrack)hwTrack('quiz_opened',{where:where});if(window.hwQuizOpened)hwQuizOpened()}
+  function show(where){if(open)return;open=true;y0=scrollY;from=d.activeElement;inner.appendChild(card);modal.hidden=false;b.classList.add('qopen');lock(true,modal);modal.scrollTop=0;$('.qmodal-close').focus({preventScroll:true,focusVisible:false});try{history.pushState({hwq:1},'')}catch(e){}if(window.hwTrack)hwTrack('quiz_opened',{where:where,first:window.hwQ1});if(window.hwQuizOpened)hwQuizOpened()}
   function hide(back){if(!open)return;open=false;home.appendChild(card);modal.hidden=true;b.classList.remove('qopen');lock(false);scrollTo({top:y0,behavior:'instant'});if(from&&d.contains(from))from.focus({preventScroll:true});if(!back)try{history.back()}catch(e){}}
   d.addEventListener('click',function(e){var a=e.target.closest('a[href="#quiz"]');if(!a)return;e.preventDefault();show(a.dataset.cta||'other')});
   $('.qmodal-close').addEventListener('click',function(){hide(false)});

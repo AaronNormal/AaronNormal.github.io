@@ -12,6 +12,8 @@ const STEPS_ON = () => kidCount() > 1;
 const PAYS_FEES = ['Independent school', 'A mix of both'];
 const KID_SKIP = ['Padel, tennis and gym', 'The pub and dining', 'Clay and driving range', 'Somewhere calm to work'];
 
+window.hwQ1 = (location.search.match(/[?&]q1=(top|today)/) || [])[1] || (/(^|\.)hearthwoodvillage\.co\.uk$/.test(location.hostname) ? (Math.random() < .5 ? 'top' : 'today') : 'top');
+const Q1TOP = window.hwQ1 === 'top';
 const QS = [
   { id: 'childhood', type: 'multi', q: 'What do you want most for your children?', hint: 'Pick any that matter to you.', opts: O.childhood,
     labels: { 'Friends next door': 'Friends living next door', 'A great education, a walk away': 'A great education close by', 'More time together as a family': 'More family time together' },
@@ -170,7 +172,7 @@ function render() {
   stepNow = () => { stepNow = null; track('quiz_step_viewed', { quiz: 'v5', step: q.id, number: n, of: total }); };
   if (SEC.closest('.qmodal')) stepNow();
   // 14 Nov: a start is logged on leaving the first question; most paths skip number 2, so 'n === 2' missed about 6 in 7 starts
-  if (i > 0 && !render.started) { render.started = true; track('quiz_started', { quiz: 'v5', childhood: A.childhood || null }); }
+  if (i > 0 && !render.started) { render.started = true; track('quiz_started', { quiz: 'v5', first: window.hwQ1, childhood: A.childhood || null }); }
   { const qm = document.getElementById('qmodal'); if (qm && !qm.hidden) qm.scrollTop = 0; }
   chrome(true);
   SEC.classList.toggle('hq-first', i === 0);
@@ -254,13 +256,13 @@ function options(q) {
   const tick = q.type === 'multi';
   const isOn = o => q.type === 'single' ? cur === o : cur.includes(o);
   const full = q.max && q.type !== 'single' && cur.length >= q.max;
-  S.innerHTML = `<h3 class="hq-q">${qText(q)}</h3>${q.hint ? `<p class="hq-hint">${typeof q.hint === 'function' ? q.hint() : q.hint}</p>` : ''}
+  S.innerHTML = `${q.under && Q1TOP ? `<p class="hq-under hq-over">${q.under}</p>` : ''}<h3 class="hq-q">${qText(q)}</h3>${q.hint ? `<p class="hq-hint">${typeof q.hint === 'function' ? q.hint() : q.hint}</p>` : ''}
     <div class="hq-opts${tick ? ' hq-multi' : ''}${q.age != null ? ' hq-agegrid' : ''}${q.id === 'loves' ? ' hq-grid2' : ''}" role="${q.type === 'single' ? 'radiogroup' : 'group'}" aria-label="${esc(qText(q))}">${opts.map(o => {
       const rank = q.type === 'rank' && cur.includes(o) ? cur.indexOf(o) + 1 : '';
       const dim = full && !isOn(o) ? ' dim' : '';
       return `<button type="button" class="hq-opt${isOn(o) ? ' on' : ''}${dim}" role="${q.type === 'single' ? 'radio' : 'checkbox'}" aria-checked="${isOn(o)}" data-v="${esc(o)}">
         ${q.type === 'rank' && !tick ? `<span class="hq-n" aria-hidden="true">${rank}</span>` : ''}${tick ? '<span class="hq-cb" aria-hidden="true"></span>' : ''}<span>${(q.labels && q.labels[o]) || o}${q.age != null && AGE_SUB[o] ? `<small>${AGE_SUB[o]}</small>` : ''}</span></button>`;
-    }).join('')}</div>${q.under ? `<p class="hq-under">${q.under}</p>` : ''}`;
+    }).join('')}</div>${q.under && !Q1TOP ? `<p class="hq-under">${q.under}</p>` : ''}`;
   S.querySelectorAll('.hq-opt').forEach(b => b.addEventListener('click', () => {
     if (Date.now() < lockUntil) return;
     const o = b.dataset.v;
