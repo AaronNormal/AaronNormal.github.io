@@ -31,7 +31,7 @@
     if (/^(not )?shown$/.test(was[0]) && fresh(was[1])) { half = was[0]; since0 = +was[1]; if (was[2]) counted.request = 1; } else drop1(HALF);
   }
   function keep() { if (yes()) try { localStorage.setItem(HALF, half + '|' + (since0 = since0 || Date.now()) + (counted.request ? '|1' : '')); } catch (e) {} }
-  function count(what) {  // each person counts once for each: test, quiz opened, request
+  function count(what) {  // once a visit. A request is counted once a person if cookies are accepted
     if (!real || !half || counted[what]) return;
     counted[what] = 1; keep();
     try { window.plausible('New pop-up ' + what + ': ' + half); } catch (e) {}
