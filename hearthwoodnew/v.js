@@ -155,8 +155,8 @@
   /* one map: a child's day drawn along the lanes as you scroll, and any place can be picked on the way */
   var dm=$('.dm');
   if(dm)(function(){
-    var run=$('.dm-run',dm),view=$('.dm-view',dm),stage=$('.dm-stage',dm),me=$('.dm-me',dm),night=$('.dm-night',dm),li=$$('li',dm),pins=$$('.dm-pin',dm),place=$('.dm-place',dm),list=$('ol',dm),ways=$$('.way',dm);
-    var legs=[[.05,.24],[.31,.49],[.56,.67],[.75,.9]],len=ways.map(function(p){return p.getTotalLength()}),drawn=[],shown=-1,picked=null,wait=0,pan=0,x=0,min=0;
+    var run=$('.dm-run',dm),view=$('.dm-view',dm),stage=$('.dm-stage',dm),me=$('.dm-me',dm),night=$('.dm-night',dm),li=$$('li',dm),pins=$$('.dm-pin',dm),place=$('.dm-place',dm),list=$('ol',dm),ways=$$('.way',dm),runs=$$('.run',dm),kid=$('.dm-kid',dm),clock=$('.dm-time',dm);
+    var legs=[[.04,.14],[.19,.3],[.38,.48],[.53,.62],[.66,.75],[.85,.93]],long=runs.map(function(p){return p.getTotalLength()}),TIME=[[0,505],[.04,505],[.14,525],[.19,525],[.3,555],[.38,930],[.48,945],[.53,1000],[.62,1010],[.66,1040],[.75,1050],[.82,1050],[.86,1215],[.93,1230],[1,1230]],len=ways.map(function(p){return p.getTotalLength()}),drawn=[],shown=-1,picked=null,wait=0,pan=0,x=0,min=0;
     function mark(){var at=picked?picked.dataset.p:still?'':li[Math.max(0,shown)].dataset.at;pins.forEach(function(b){b.classList.toggle('on',b.dataset.p===at);b.setAttribute('aria-pressed',b===picked)})}
     function pick(b){picked=b;list.hidden=!!b&&!still;place.hidden=!b;if(b){$('h3',place).textContent=b.dataset.p;$('p',place).textContent=b.dataset.t}if(b&&!still&&view.clientWidth<=1000){pan+=view.clientWidth/2-b.offsetLeft-x;stage.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)';go();setTimeout(function(){stage.style.transition=''},620)}mark()}
     pins.forEach(function(b){b.addEventListener('click',function(){if(drag.moved)return;pick(picked===b?null:b);if(picked&&window.hwTrack)hwTrack('map_pin_opened',{place:b.dataset.p})})});
@@ -164,9 +164,9 @@
     $('.dm-x',dm).addEventListener('click',function(){var b=picked;pick(null);if(b)b.focus({preventScroll:true})});
     d.addEventListener('keydown',function(e){if(e.key==='Escape'&&picked)pick(null)});
     var drag={on:false,moved:false};
-    var light=$$('.dm-light button',dm),chose=null,lit=-1;
-    function glow(v){night.style.opacity=v;var e=v>.5?1:0;if(e!==lit){lit=e;light.forEach(function(b,i){b.setAttribute('aria-pressed',i===e)})}}
-    light.forEach(function(b,i){b.addEventListener('click',function(){if(drag.moved)return;chose=i;night.style.transition='opacity .9s ease';glow(i);if(window.hwTrack)hwTrack('map_light',{to:i?'evening':'day'})})});
+    function said(p){var i=1;while(i<TIME.length-1&&p>TIME[i][0])i++;var a=TIME[i-1],b=TIME[i],m=Math.round((a[1]+(b[1]-a[1])*Math.min(1,(p-a[0])/(b[0]-a[0])))/5)*5,h=Math.floor(m/60),t=(h>12?h-12:h)+'.'+('0'+m%60).slice(-2)+(h>11?'pm':'am');if(clock.textContent!==t)clock.textContent=t}
+    function ramp(p,a,b){return Math.max(0,Math.min(1,(p-a)/(b-a)))}
+    function spot(el,q){el.style.left=q.x/2576*100+'%';el.style.top=q.y/1438*100+'%'}
     if(still){mark();return}
     dm.classList.add('go');
     function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 19 ')+'1 9999':''}
@@ -180,10 +180,17 @@
     pins.forEach(function(b){b.addEventListener('focus',function(){if(view.clientWidth>1000||!b.matches(':focus-visible'))return;setTimeout(function(){view.scrollLeft=0;pan+=view.clientWidth/2-b.offsetLeft-x;go()},60)})});
     function put(){x=Math.min(0,Math.max(min,x));stage.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';edge()}
     function go(){wait=0;var r=run.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
-      var p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),pt=ways[0].getPointAtLength(0),at=0,w=stage.offsetWidth,vw=view.clientWidth;
-      legs.forEach(function(g,i){var q=ease(Math.max(0,Math.min(1,(p-g[0])/(g[1]-g[0]))));dots(i,Math.floor(len[i]*q/20));if(p>=g[0])pt=ways[i].getPointAtLength(len[i]*q);if(q>(i<3?.6:.35))at=i+1});
-      me.style.left=pt.x/2576*100+'%';me.style.top=pt.y/1438*100+'%';
-      if(chose===null)glow(ease(Math.max(0,Math.min(1,(p-.73)/.17))));
+      var p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),pt=runs[0].getPointAtLength(0),ch=pt,at=0,w=stage.offsetWidth,vw=view.clientWidth;
+      /* they set off together, part at the school gate, meet again at the pool */
+      legs.forEach(function(g,i){var q=ease(ramp(p,g[0],g[1]));
+        if(i<5)dots(i,Math.floor(len[i]*(i===2?ramp(q,.7,1):q)/20));
+        if(p>=g[0]){pt=runs[i].getPointAtLength(long[i]*q);
+          if(i===2)ch=runs[6].getPointAtLength(long[6]*q);
+          else if(i!==1&&i!==5)ch=runs[i].getPointAtLength(Math.min(long[i],long[i]*q+46*Math.sin(Math.PI*q)))}
+        if(i===5?p>.83:q>(i===2?.12:.55))at=i+1});
+      spot(me,pt);spot(kid,ch);said(p);
+      /* daylight goes gently from teatime, and is gone by the pub */
+      night.style.opacity=(.7*ramp(p,.55,.76)+.3*ramp(p,.8,.88)).toFixed(3);
       min=vw-w;if(vw<=1000){x=vw/2-pt.x/2576*w+pan}else x=min/2;put();
       if(at!==shown){shown=at;li.forEach(function(l,i){l.classList.toggle('on',i===at)});if(picked)pick(null);else mark()}}
     function ask(){if(!wait)wait=requestAnimationFrame(go)}
