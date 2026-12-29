@@ -902,3 +902,48 @@ body.p-index main .covers p.own{font-size:20px;line-height:30px;color:#1b1d1c;ma
 @media(max-width:760px){body.p-index main #homes .rail figure:first-child img{object-position:84% 50%}}
 @media(max-width:380px){body.p-index main #homes>.choose{gap:4px}.choose.choose button small{font-size:13px}}
 @media(max-width:760px){body.p-index #homes>.choose{gap:10px;margin-block:24px 20px;justify-content:space-between}.choose button small{font-size:14px}.covers{margin-top:64px;padding:0 20px}body.p-index main .covers h3{margin-bottom:24px}.covers dl>div{display:block;padding:15px 0}body.p-index main .covers.covers dt{font-size:19px;line-height:26px}body.p-index main .covers.covers dd{font-size:17px;line-height:25px;text-align:left}}
+/* homes6: one chapter gap, wide lane photo, one small print block */
+body.p-index main section#homes#homes{--gap:clamp(72px,6.6vw,120px);padding-top:var(--gap)!important;padding-bottom:var(--gap)!important}
+body.p-index main #homes>.choose{margin-block:28px 24px}
+body.p-index main #homes .choose button{font-size:18px}
+body.p-index main #homes .choose button small{color:inherit}
+body.p-index main #homes .choose button:focus-visible{outline-offset:6px}
+body.p-index main #homes .rail figcaption{grid-template-columns:1fr 1fr;padding-top:20px}
+body.p-index main #homes .rail h3{font-size:24px!important;line-height:31px!important;letter-spacing:-.02em!important}
+body.p-index main #homes .rail p{margin-top:4px;text-wrap:balance}
+body.p-index main #homes .rail p.f{margin-top:8px}
+body.p-index main #homes .rail:focus-visible{outline-offset:-2px}
+body.p-index main #homes .lane{margin:var(--gap) calc(var(--edge)*-1) 0;padding:0}
+body.p-index main #homes .lane img{display:block;width:100%;height:auto;aspect-ratio:2.35;max-height:none;object-fit:cover;object-position:50% 40%;border-radius:0;margin:0}
+body.p-index main #homes .lane figcaption{margin:20px auto 0;padding:0 24px;max-width:40em;font-size:20px!important;line-height:30px!important;color:#1b1d1c!important;text-align:center!important;text-wrap:balance}
+body.p-index main #homes .lane figcaption span{display:block;margin-top:4px;font-size:18px!important;line-height:28px!important;color:#5a605c!important}
+body.p-index main #homes .rooms-h{padding:var(--gap) 24px 40px}
+body.p-index main #homes .rooms4 figcaption{margin-top:16px;font-size:18px!important;line-height:27px!important}
+body.p-index main #homes .covers{max-width:720px;margin-top:var(--gap)}
+body.p-index main #homes .covers h3{margin-bottom:40px}
+body.p-index main #homes .covers dl,body.p-index main #homes .covers dl>div{border-color:#d5dad6}
+body.p-index main #homes#homes .covers.covers dd{color:#4b514d!important}
+body.p-index main #homes .covers p.own{margin-top:40px;text-wrap:balance}
+body.p-index main #homes .acts.last{margin-top:24px;padding:0}
+body.p-index main #homes>.end-cg{margin:24px auto 0;padding:0 24px;max-width:44em;font-size:16px!important;line-height:24px!important;color:#5a605c!important;text-align:center!important;text-wrap:balance}
+@media(min-width:761px){body.p-index main #homes .rail img{height:clamp(340px,min(70svh,41vw),780px);object-position:50% 62%}body.p-index main #homes .rail figure:nth-child(2) img{object-position:50% 40%}}
+@media(min-width:761px) and (max-width:1000px){body.p-index main #homes .covers{max-width:none}body.p-index main #homes .rail{--sw:76vw}body.p-index main #homes .rail img{height:50vw}}
+@media(max-width:760px){
+body.p-index main section#homes#homes{--gap:64px}
+body.p-index main #homes>.choose{margin-block:20px}
+body.p-index main #homes .choose button{font-size:16px}
+body.p-index main #homes .rail img{height:86vw}
+body.p-index main #homes .rail figcaption{grid-template-columns:1fr;gap:4px;padding-top:16px}
+body.p-index main #homes .rail h3{font-size:21px!important;line-height:27px!important}
+body.p-index main #homes .rail :is(p,p.f){margin-top:4px;line-height:25px}
+body.p-index main #homes .lane{margin-inline:0}
+body.p-index main #homes .lane img{aspect-ratio:1.25;object-position:67% 50%}
+body.p-index main #homes .lane figcaption{margin-top:16px;padding:0 20px;font-size:18px!important;line-height:27px!important}
+body.p-index main #homes .lane figcaption span{font-size:17px!important;line-height:25px!important}
+body.p-index main #homes .rooms-h{padding-bottom:28px}
+body.p-index main #homes .rooms4{gap:40px}
+body.p-index main #homes .rooms4 figcaption{margin-top:14px;font-size:17px!important;line-height:25px!important}
+body.p-index main #homes .covers h3{margin-bottom:28px}
+body.p-index main #homes .covers p.own{margin-top:32px;font-size:18px;line-height:27px}
+body.p-index main #homes>.end-cg{padding:0 20px}}
+
