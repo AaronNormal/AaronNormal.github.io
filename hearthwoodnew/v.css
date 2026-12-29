@@ -1505,6 +1505,15 @@ body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .wk.g{display:blo
 body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .wk.g .wk-a{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:var(--in) calc(var(--in)*.7)}
 @media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g{width:auto;margin-top:24px}body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g button{flex:1 1 auto;padding:0 10px}}
 
+/* tidy-ups, 29 Dec evening */
+body.p-index:not(#x):not(#y):not(#z) main #village#village .dm-pin{transform:translate(calc(-50% + var(--s,0px)),-50%);transition:background-color .3s,color .06s linear .12s,opacity .25s}
+body.p-index:not(#x):not(#y):not(#z) main #village#village .dm-pin.out:not(:focus-visible){opacity:0;pointer-events:none}
+body.p-index:not(#x):not(#y):not(#z) :is(#school p.nt,#homes p.cg,#brochure .bk-n){font-size:16px!important;line-height:24px!important}
+@media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) :is(#account .ac-t h2,#cost .ch h2,#cost .ch p,#questions h2){text-align:center!important;margin-inline:auto!important;text-wrap:balance}
+body.p-index:not(#x):not(#y):not(#z) #account .ac-o{display:grid;grid-template-columns:max-content max-content;justify-content:center;column-gap:clamp(16px,7vw,36px);width:100%;margin-inline:auto;text-align:center}body.p-index:not(#x):not(#y):not(#z) .cbar b,body.p-index:not(#x):not(#y):not(#z) .cbar{white-space:nowrap}
+body.p-index:not(#x):not(#y):not(#z) #things .acts{width:100%}body.p-index:not(#x):not(#y):not(#z) #things .btn{width:100%;max-width:none;box-sizing:border-box}}
+@media(max-width:360px){body.p-index:not(#x):not(#y):not(#z) main #village#village .dm-pin[data-p=Parking]{margin-top:8px}}
+
 /*footer A 29dec*/
 footer.hwx{--t:#fff;--m:#dbe5dd;--l:rgba(255,255,255,.2);position:relative;border:0;padding:0;margin:0;text-align:left;color:var(--t);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
 .hwx *{box-sizing:border-box}
