@@ -109,10 +109,20 @@
   $$('.qm-b').forEach(function(b){b.addEventListener('click',function(){var m=d.getElementById(b.getAttribute('aria-controls'));m.hidden=false;b.hidden=true;$('summary',m).focus({preventScroll:true});if(window.hwTrack)hwTrack('more_questions',{})})});
 /*/AD*/
 /*BK*/
-  /* the example brochure: home, school, week */
-  $$('.bk-t').forEach(function(q){var b=$$('button',q);
-    function pick(i,f){b.forEach(function(e,j){var on=i===j;e.setAttribute('aria-selected',on);e.tabIndex=on?0:-1;d.getElementById(e.getAttribute('aria-controls')).classList.toggle('bk-off',!on)});if(f)b[i].focus();if(window.hwTrack)hwTrack('brochure_example',{tab:b[i].textContent})}
-    b.forEach(function(e,i){e.addEventListener('click',function(){pick(i)});e.addEventListener('keydown',function(k){var n=k.key==='ArrowRight'?i+1:k.key==='ArrowLeft'?i-1:-9;if(n>-9){k.preventDefault();k.stopImmediatePropagation();pick((n+b.length)%b.length,1)}})})});
+  /* the brochure on the table: pages turn on a laptop and swipe on a phone */
+  $$('.bk-w').forEach(function(q){var bk=$('.bk-b',q),vw=$('.bk-v',q),lv=$$('.lv',q),ar=$$('.bk-a',q),pg=$$('.bkp',q),at=0,max=lv.length,opened=false,told=false,big=matchMedia('(min-width:761px)'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function tell(){if(!told){told=true;if(window.hwTrack)hwTrack('brochure_pages',{})}}
+    function rest(){lv.forEach(function(l,i){l.style.zIndex=i<at?i+1:max-i+1;l.classList.toggle('s',i<at)})}
+    function lift(){var f=lv.filter(function(l){return l.classList.contains('s')});f.forEach(function(l){l.style.transition='none';l.classList.remove('s')});void bk.offsetWidth;f.forEach(function(l){l.style.transition=''})}
+    function show(){lv.forEach(function(l,i){l.classList.toggle('t',i<at)});bk.classList.toggle('shut',!at);ar[0].disabled=!at;ar[1].disabled=at===max}
+    function turn(n){n=Math.max(0,Math.min(max,n));if(n===at)return;lift();var m=lv[n>at?at:n];at=n;m.style.zIndex=20;show();clearTimeout(bk.t);bk.t=setTimeout(rest,calm?0:1200)}
+    rest();show();
+    ar.forEach(function(a,i){a.addEventListener('click',function(){opened=true;tell();turn(at+(i?1:-1))})});
+    bk.addEventListener('click',function(e){if(!big.matches)return;var b=bk.getBoundingClientRect();opened=true;tell();turn(at+(!at||e.clientX>b.left+b.width/2?1:-1))});
+    vw.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k&&big.matches){e.preventDefault();opened=true;tell();turn(at+k)}});
+    vw.addEventListener('scroll',function(){if(vw.scrollLeft>60)tell()},{passive:true});
+    new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();$$('img',q).forEach(function(m){m.loading='eager'})},{rootMargin:'700px'}).observe(q);
+    new IntersectionObserver(function(e,o){if(!e[0].isIntersecting)return;o.disconnect();setTimeout(function(){if(!opened&&big.matches)turn(1)},900)},{threshold:.7}).observe(vw)});
 /*/BK*/
   /* seven designs */
   /* the row of village pictures: two arrows on a laptop, a swipe on a phone */
@@ -124,7 +134,7 @@
     n.addEventListener('click',go)});
   if(names.length){var pre=new IntersectionObserver(function(es){if(es[0].isIntersecting){pre.disconnect();pics.forEach(function(p){p.loading='eager'})}},{rootMargin:'500px'});pre.observe($('.seven'))}
   /* ages: the choice is kept in the address, so a link opens on the right one */
-  var tabs=$$('[role=tab]:not(.bk-t button)');
+  var tabs=$$('[role=tab]');
   function tab(i,focus,keep){tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});if(focus)tabs[i].focus();if(keep)try{history.replaceState(history.state,'','#'+tabs[i].dataset.age)}catch(e){}}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){tab(i,false,true)});t.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tabs.length)%tabs.length,true,true)}});if(location.hash==='#'+t.dataset.age){tab(i);$('#life').scrollIntoView()}});
 /*DM*/
