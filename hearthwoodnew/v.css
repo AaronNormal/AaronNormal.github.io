@@ -888,7 +888,7 @@ body.p-index #homes>.choose{justify-content:center;gap:36px;margin-block:clamp(2
 .choose button[aria-pressed=true]{color:#1b1d1c;box-shadow:inset 0 -2px 0 #1b1d1c}
 @media(hover:hover){.choose button:not([aria-pressed=true]):hover{background:none;color:#1b1d1c}}
 body.p-index main .rail img,body.p-index main .rooms4 img{border-radius:0}
-body.p-index main #homes>.split p{text-wrap:balance}@media(min-width:761px){body.p-index main #homes .rail figure:first-child img{object-position:50% 14%}}
+body.p-index main #homes>.split p{text-wrap:balance}body.p-index #homes .rooms4 figcaption{text-wrap:balance}@media(min-width:761px){body.p-index main #homes .rail figure:first-child img{object-position:50% 14%}}
 body.p-index main #homes .rooms-h p{margin:14px auto 0;max-width:34em;text-align:center;text-wrap:balance}
 .covers{max-width:860px;margin:clamp(72px,6.6vw,120px) auto 0;text-align:center}
 body.p-index main .covers h3{font:500 clamp(26px,2.3vw,36px)/1.2 "DM Sans",system-ui,sans-serif;letter-spacing:-.025em;color:#1b1d1c;margin:0 0 32px;padding:0;text-align:center;text-wrap:balance}
