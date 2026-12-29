@@ -1071,29 +1071,30 @@ body.p-index main .dm:not(.go)#village#village .dm-pin{display:none}}
 /* foot7: location picture with the passing train, 29 Dec. --u is one pixel of the 2700px photo, so train and trees stay locked to it */
 body[class] main .over.loc .loc-view{position:relative;margin:0;width:100%;overflow:hidden;container-type:inline-size;aspect-ratio:2700/1063}
 body[class] main .over.loc .loc-view picture,body[class] main .over.loc .loc-view picture img{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 50%}
-.loc-lane{--u:calc(100cqw/2700);--ox:0;--oy:0;--from:-880;--to:2720;--at:800;--t:24s;position:absolute;z-index:1;overflow:hidden;left:calc(-1*var(--ox)*var(--u));top:calc((612 + var(--oy))*var(--u));width:calc(2700*var(--u));height:calc(84*var(--u));pointer-events:none}
+body[class] main .over.loc .loc-view{aspect-ratio:2700/910!important}
+.loc-lane{--u:calc(100cqw/2700);--ox:0;--oy:-330;--from:-880;--to:2720;--at:800;--t:24s;position:absolute;z-index:1;overflow:hidden;left:calc(-1*var(--ox)*var(--u));top:calc((612 + var(--oy))*var(--u));width:calc(2700*var(--u));height:calc(84*var(--u));pointer-events:none}
 body[class] main .over.loc .loc-lane img{position:absolute;display:block;max-width:none;max-height:none;object-fit:fill;background:none}
 body[class] main .over.loc .loc-front{inset:0;width:100%;height:100%}
 body[class] main .over.loc .loc-train{left:0;top:calc(19.5*var(--u));width:calc(862.5*var(--u));height:calc(36*var(--u));transform-origin:0 0;transform:translate(calc(var(--at)*var(--u)),calc((var(--at) - 560)*.00853*var(--u))) rotate(.487deg);animation:loc-pass var(--t) linear -2.5s infinite;will-change:transform}
 .loc-off .loc-train{animation-play-state:paused!important}
 @keyframes loc-pass{0%{transform:translate(calc(var(--from)*var(--u)),calc((var(--from) - 560)*.00853*var(--u))) rotate(.487deg)}75%,100%{transform:translate(calc(var(--to)*var(--u)),calc((var(--to) - 560)*.00853*var(--u))) rotate(.487deg)}}
 @media (max-width:760px),(max-width:1000px) and (orientation:portrait){
-body[class] main .over.loc .loc-view{aspect-ratio:1188/1200}
-body[class] main .over.loc .loc-view picture img{object-fit:cover!important;object-position:50% 100%!important}
-.loc-lane{--u:calc(100cqw/1188);--ox:756;--oy:137;--from:-124;--to:1964;--at:918;--t:15s}}
+body[class] main .over.loc .loc-view{aspect-ratio:1188/790!important}
+body[class] main .over.loc .loc-view picture img{object-fit:cover!important;object-position:50% 0!important}
+.loc-lane{--u:calc(100cqw/1188);--ox:756;--oy:-400;--from:-124;--to:1964;--at:918;--t:15s}}
 @media (max-width:760px){
-body[class] main .over.loc-d .loc-view{aspect-ratio:950/1523}
-body[class] main .over.loc-d .loc-view picture img{object-position:58.82% 100%!important}
-.loc-d .loc-lane{--u:calc(100cqw/950);--ox:896;--oy:460;--from:16;--to:1866;--at:940;--t:14s}}
-/* the words sit in the photo's own sky */
-body[class].p-index main section#where.loc{display:grid!important;grid-template-columns:minmax(0,1fr);padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;background:#fff}
+body[class] main .over.loc-d .loc-view{aspect-ratio:950/1100!important}
+body[class] main .over.loc-d .loc-view picture img{object-position:58.82% 0!important}
+.loc-d .loc-lane{--u:calc(100cqw/950);--ox:896;--oy:-400;--from:16;--to:1866;--at:940;--t:14s}}
+/* white words on the photo's own shaded field */
+body[class].p-index main section#where.loc{display:grid!important;grid-template-columns:minmax(0,1fr);padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;background:#39471c}
 body[class].p-index main section#where.loc .loc-view{grid-area:1/1;margin:0!important;width:100%}
-body[class].p-index main section#where.loc>div{grid-area:1/1;align-self:start;position:relative;inset:auto;z-index:2;max-width:none;margin:0;padding:clamp(28px,4.4vw,84px) 24px 0!important;text-align:center}
-body[class].p-index main section#where.loc h2{max-width:none;margin:0;text-align:center;text-wrap:balance}
-body[class].p-index main section#where.loc>div p{max-width:none!important;margin:clamp(10px,1vw,16px) auto 0!important;color:#1b1d1c!important;text-wrap:balance}
-body[class].p-index main section#where.loc p a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
-body[class].p-index main section#where.loc>small{grid-area:2/1;margin:0!important;padding:16px 24px 0;max-width:none;text-align:center;text-wrap:balance}
-@media (max-width:760px){body[class].p-index main section#where.loc>div{padding:52px 20px 0!important}body[class].p-index main section#where.loc>div p{margin-top:14px!important}body[class].p-index main section#where.loc>small{padding:14px 20px 0}}
+body[class].p-index main section#where.loc>div{grid-area:1/1;align-self:end;position:relative;inset:auto;z-index:2;max-width:none;margin:0;padding:0 24px clamp(28px,3.4vw,64px)!important;color:#fff;text-align:center}
+body[class].p-index main section#where.loc h2{max-width:none;margin:0;color:#fff!important;text-align:center;text-wrap:balance}
+body[class].p-index main section#where.loc>div p{max-width:none!important;margin:clamp(10px,1vw,16px) auto 0!important;color:#fff!important;text-wrap:balance}
+body[class].p-index main section#where.loc p a{color:#fff!important;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;white-space:nowrap}
+body[class].p-index main section#where.loc>small{grid-area:2/1;background:#fff;margin:0!important;padding:16px 24px 0;max-width:none;text-align:center;text-wrap:balance}
+@media (max-width:760px){body[class].p-index main section#where.loc>div{padding:0 20px 28px!important}body[class].p-index main section#where.loc>div p{margin-top:14px!important}body[class].p-index main section#where.loc>small{padding:14px 20px 0}}
 @media (prefers-reduced-motion:reduce){.loc-train{animation:none!important}}
 /* Footer B in Hearthwood green: the Hearthwood version. One centred column, no second button. */
 /* Loads after v.css. Everything is scoped to footer.hwf, so nothing else on the page changes. */
@@ -1187,6 +1188,24 @@ footer.hwf .hwf-small{margin-top:24px;padding-top:24px}
 footer.hwf .hwf-legal{align-items:flex-start;gap:4px}
 footer.hwf .hwf-legal ul{justify-content:flex-start;gap:0 24px}
 }
+
+/* Footer D: "Share with a friend" beside the social icons. Goes straight after footer-c.css. */
+footer.hwf .hwf-talk>div{display:flex;flex-wrap:wrap;align-items:center;column-gap:20px}
+footer.hwf .hwf-share,footer.hwf .hwf-ways a,footer.hwf .hwf-ways button{display:inline-flex;align-items:center;min-height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font:400 16px/1.5 "DM Sans",system-ui,sans-serif;letter-spacing:0;text-decoration:none;white-space:nowrap;cursor:pointer}
+footer.hwf .hwf-share{gap:10px}
+footer.hwf .hwf-share span,footer.hwf .hwf-ways a,footer.hwf .hwf-ways button{text-decoration:underline;text-decoration-color:rgba(255,255,255,.45);text-decoration-thickness:1px;text-underline-offset:.3em}
+footer.hwf .hwf-ways{flex-basis:100%;display:flex;flex-wrap:wrap;gap:0 24px}
+footer.hwf .hwf-ways[hidden],footer.hwf .hwf-ways [hidden]{display:none}
+footer.hwf .hwf-ways [aria-live]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer.hwf button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px}
+@media(hover:hover){footer.hwf .hwf-share:hover span,footer.hwf .hwf-ways a:hover,footer.hwf .hwf-ways button:hover{text-decoration-color:#fff}}
+/* wider than a phone: the choices open in the gap above the line, so nothing moves */
+@media(min-width:761px){footer.hwf .hwf-talk>div{position:relative}footer.hwf .hwf-ways{position:absolute;top:100%;left:0;flex-wrap:nowrap;width:max-content}}
+@media(max-width:380px){footer.hwf .hwf-ways{gap:0 14px}}
+
+/* room under the opened share choices, and no touching the page links on a tablet */
+@media(min-width:1001px){body footer.hwf .hwf-small{margin-top:60px}}
+@media(min-width:761px) and (max-width:1160px){body footer.hwf .hwf-talk>div{margin-top:20px}body footer.hwf .hwf-share{flex-basis:100%}body footer.hwf .hwf-ways{position:static;flex-basis:100%;width:auto}}
 
 @media(max-width:760px){footer.hwf .logo{width:260px}}
 /* faq7: eight questions, all answered in full, one left edge, 29 Dec */
