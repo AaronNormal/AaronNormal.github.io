@@ -34,8 +34,6 @@
     function pick(i){taken=true;k.classList.add('picked');$('.told-t',k).setAttribute('aria-live','polite');th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});bring(i)}
     told.addEventListener('touchstart',function(){taken=true},{passive:true});
     th.forEach(function(e,i){e.addEventListener('click',function(){pick(i)})});
-    /* the picture leans a little towards the mouse */
-    if(!calm)box.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;sc.style.setProperty('--mx',(e.clientX/box.clientWidth-.5)*-18+'px');sc.style.setProperty('--my',(e.clientY/box.clientHeight-.5)*-12+'px')},{passive:true});
     /* swipe the picture on a phone */
     var sx=0,sy=0;sc.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
     sc.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4)pick((at+(x<0?1:pics.length-1))%pics.length)},{passive:true});
