@@ -70,6 +70,9 @@
     $('.knock-b',k).addEventListener('click',knock);house.addEventListener('click',knock);
   })();
 
+  /* life7: every age is loaded before anyone presses its button */
+  (function(){var s=$('#things');if(!s)return;var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();$$('.lf-g img',s).forEach(function(i){i.decoding='sync';i.loading='eager'})},{rootMargin:'300px'});o.observe($('.lf-h',s))})();
+
   /* choose an age or a home: the big photo slides across, the buttons follow a swipe */
   $$('.rail').forEach(function(r){
     var row=r.previousElementSibling,bs=$$('button',row),fs=$$('figure',r),at=0,held=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
