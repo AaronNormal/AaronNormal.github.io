@@ -146,10 +146,12 @@
   if(loc&&'IntersectionObserver'in window){loc.classList.add('loc-off');new IntersectionObserver(function(e){loc.classList.toggle('loc-off',!e[e.length-1].isIntersecting)},{threshold:.25}).observe($('.loc-view',loc))}
   /* cost sums */
   var cost=$('#cost .cc');
-  if(cost){var gbp=function(n){return'£'+Math.round(n).toLocaleString('en-GB')};
+  if(cost){var dep=$('#c-dep'),mine=0,gbp=function(n){return'£'+Math.round(n).toLocaleString('en-GB')};
     var sums=function(){var h=$('input:checked',cost),fees=0;cost.querySelectorAll('.kid').forEach(function(k){var n=+$('output',k).textContent;fees+=n*k.dataset.fee;$('[data-d="-1"]',k).disabled=n<1;$('[data-d="1"]',k).disabled=n>5});
-      var f=Math.round(fees/12),c=Math.round(h.dataset.charge/12);$('#c-total').textContent=gbp(f+c);$('#c-fees').textContent=gbp(f);$('#c-charge').textContent=gbp(c);$('#c-price').textContent='about '+h.dataset.price};
-    cost.addEventListener('change',sums);
+      var price=+h.dataset.cost,D=mine?Math.min(mine,price):price*.25,dl=$('.ctot dl',cost),i=dl.dataset.rate/1200,m=D>=price?0:Math.round((price-D)*i/(1-Math.pow(1+i,-12*dl.dataset.years)));
+      dep.max=Math.ceil(price/5000)*5000;dep.value=D;dep.style.setProperty('--at',(dep.value-dep.min)/(dep.max-dep.min));dep.setAttribute('aria-valuetext',gbp(D));$('#c-depv').textContent=gbp(D);$('#c-mort').textContent=gbp(m);
+      var f=Math.round(fees/12),c=Math.round(h.dataset.charge/12);$('#c-total').textContent=gbp(m+f+c);$('#c-fees').textContent=gbp(f);$('#c-charge').textContent=gbp(c);$('#c-price').textContent='about '+h.dataset.price};
+    dep.addEventListener('input',function(){mine=+dep.value;sums()});cost.addEventListener('change',sums);
     cost.addEventListener('click',function(e){var s=e.target.closest('[data-d]');if(!s)return;var o=$('output',s.parentNode);o.textContent=Math.max(0,Math.min(6,+o.textContent+ +s.dataset.d));sums();if(s.disabled)$('[data-d]:not(:disabled)',s.parentNode).focus()});sums()}
   /* end cost sums */
   /* brochure questions open over the page, as on the live site */
