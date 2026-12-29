@@ -1493,6 +1493,17 @@ body.p-index:not(#x):not(#y):not(#z) .prosp .bandw{--h:clamp(300px,min(60svh,42v
 body.p-index:not(#x):not(#y):not(#z) .prosp .band-pin{top:calc(50svh + 36px - var(--b)/2)}}}
 body.p-index:not(#x):not(#y):not(#z) .prosp .prosp-b{margin-bottom:64px}
 @media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) .prosp .prosp-b{margin-bottom:28px}body.p-index:not(#x):not(#y):not(#z) .prosp .bandw{padding-top:0}}
+/* the example brochure, by age */
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g{display:flex;justify-content:center;gap:4px;width:max-content;max-width:100%;margin:28px auto 0;padding:5px;border-radius:99px;background:#fff}
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g button{appearance:none;border:0;margin:0;height:48px;padding:0 26px;border-radius:99px;background:none;color:#1d1c18;font:500 16px/1 "DM Sans",system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap;cursor:pointer;transition:background-color .35s ease,color .06s linear .14s}
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g button[aria-pressed=true]{background:#1d1c18;color:#fff}
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g button:not([aria-pressed=true]):hover{background:#f1efea}
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g button:focus-visible{outline:2px solid #1d1c18;outline-offset:3px}
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .wk-a[hidden]{display:none!important}
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .wk:not(.g) .wk-a{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .wk.g{display:block}
+body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .wk.g .wk-a{height:100%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:var(--in) calc(var(--in)*.7)}
+@media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g{width:auto;margin-top:24px}body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g button{flex:1 1 auto;padding:0 10px}}
 
 /*footer A 29dec*/
 footer.hwx{--t:#fff;--m:#dbe5dd;--l:rgba(255,255,255,.2);position:relative;border:0;padding:0;margin:0;text-align:left;color:var(--t);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
