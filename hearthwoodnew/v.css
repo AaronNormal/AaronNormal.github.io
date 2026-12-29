@@ -1539,12 +1539,17 @@ body.p-index:not(#x) .knock.go:not(.wait) .knock-in::before{content:"";position:
 /* 29 Dec evening: the map is one day, from morning to the pub */
 body:is(.p-index,.p-village) main #village#village .run{fill:none;stroke:none}
 body:is(.p-index,.p-village) main #village#village :is(.dm-kid,.dm-time){display:none}
-body:is(.p-index,.p-village) main .dm.go#village#village .dm-kid{display:block;position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#1d1c18;border:5px solid #fff;box-sizing:border-box;box-shadow:0 2px 10px rgba(20,30,24,.4);z-index:3;opacity:0;transition:opacity .3s}
-body:is(.p-index,.p-village) main .dm.go.apart#village#village .dm-kid{opacity:1}
-body:is(.p-index,.p-village) main .dm.go#village#village .dm-kid.flip b{right:auto;left:26px}body:is(.p-index,.p-village) main .dm.go#village#village .dm-kid.gone{opacity:0}
-/* one dot while they are together; two, with names, once they part */
-body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me) b{position:absolute;right:26px;top:50%;height:26px;margin-top:-13px;padding:0 9px;border-radius:13px;background:#1d1c18;color:#fff;font:500 13px/26px var(--sans);white-space:nowrap;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(20,30,24,.4);opacity:0;transition:opacity .3s}
-body:is(.p-index,.p-village) main .dm.go.apart#village#village :is(.dm-kid,.dm-me) b{opacity:1}
+body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me){display:block;position:absolute;width:38px;height:38px;margin:-19px 0 0 -19px;border:0;border-radius:0;background:none;box-shadow:none;z-index:3}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-me{z-index:4}
+/* parent and children: side by side while together, each with a name once they part */
+body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me) b{position:absolute;top:0;right:0;display:flex;align-items:center;height:38px;box-sizing:border-box;padding:0 4px;border:3px solid #fff;border-radius:19px;background:#1d1c18;color:#fff;font:500 14px/32px var(--sans);white-space:nowrap;box-shadow:0 2px 10px rgba(20,30,24,.4)}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-kid b{background:#b8402c}
+body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me) svg{position:static;display:block;flex:none;width:24px;height:24px;fill:#fff}
+body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me) span{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s,opacity .25s,padding .3s}
+body:is(.p-index,.p-village) main .dm.go.apart#village#village :is(.dm-kid,.dm-me) span{max-width:44px;padding:0 2px 0 8px;opacity:1}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-kid.flip b{right:auto;left:0;flex-direction:row-reverse}body:is(.p-index,.p-village) main .dm.go.apart#village#village .dm-kid.flip span{padding:0 8px 0 2px}
+@media(max-width:1000px){body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me){margin-top:-12px}}
+@media(max-width:360px){body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me){margin-top:-9px}body:is(.p-index,.p-village) main .dm.go#village#village .dm-me{margin-left:-29px}body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me) b{top:3px;height:32px;font-size:13px;line-height:26px}body:is(.p-index,.p-village) main .dm.go#village#village :is(.dm-kid,.dm-me) svg{width:20px;height:20px}}
 body:is(.p-index,.p-village) main .dm.go#village#village .dm-time{display:block;position:absolute;top:24px;right:24px;z-index:3;width:92px;height:40px;border-radius:20px;background:#fff;color:#1d1c18;font-size:17px;line-height:40px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 1px 6px rgba(20,30,24,.22)}
 body:is(.p-index,.p-village) main .dm.go#village#village .dm-run{height:470svh}
 @media(max-width:1000px){body:is(.p-index,.p-village) main .dm.go#village#village .dm-time{top:auto;right:auto;left:50%;bottom:14px;margin-left:-46px}}

@@ -167,7 +167,7 @@
     function said(p){var i=1;while(i<TIME.length-1&&p>TIME[i][0])i++;var a=TIME[i-1],b=TIME[i],m=Math.round((a[1]+(b[1]-a[1])*Math.min(1,(p-a[0])/(b[0]-a[0])))/5)*5,h=Math.floor(m/60),t=(h>12?h-12:h)+'.'+('0'+m%60).slice(-2)+(h>11?'pm':'am');if(clock.textContent!==t)clock.textContent=t}
     function ramp(p,a,b){return Math.max(0,Math.min(1,(p-a)/(b-a)))}
     function spot(el,q){el.style.left=q.x/2576*100+'%';el.style.top=q.y/1438*100+'%'}
-    function side(){var l=kid.offsetLeft+x+13;kid.classList.toggle('flip',l<74);dm.classList.toggle('apart',Math.hypot(me.offsetLeft-kid.offsetLeft,(me.offsetTop-kid.offsetTop)*2.4)>(l<74?126:84));kid.classList.toggle('gone',l<15)}
+    function side(){var l=kid.offsetLeft+x+19,a=me.offsetLeft-kid.offsetLeft,b=me.offsetTop-kid.offsetTop,s=15*(1-Math.min(1,Math.hypot(a,b)/84));me.style.transform='translateX('+s.toFixed(1)+'px)';kid.style.transform='translateX('+(-s).toFixed(1)+'px)';dm.classList.toggle('apart',Math.hypot(a,b*2)>(l<88?116:96));kid.classList.toggle('flip',l<88)}
     if(still){mark();return}
     dm.classList.add('go');
     function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 19 ')+'1 9999':''}
@@ -187,12 +187,12 @@
         if(i<5)dots(i,Math.floor(len[i]*(i===2?ramp(q,.7,1):q)/20));
         if(p>=g[0]){pt=runs[i].getPointAtLength(long[i]*q);
           if(i===2)ch=runs[6].getPointAtLength(long[6]*q);
-          else if(i!==1&&i!==5)ch=runs[i].getPointAtLength(Math.min(long[i],long[i]*q+46*Math.sin(Math.PI*q)))}
+          else if(i!==1&&i!==5)ch=pt}
         if(i===5?p>.83:q>(i===2?.12:.55))at=i+1});
       spot(me,pt);spot(kid,ch);said(p);
       /* daylight goes gently from teatime, and is gone by the pub */
       night.style.opacity=(.7*ramp(p,.55,.76)+.3*ramp(p,.8,.88)).toFixed(3);
-      min=vw-w;if(vw<=1000){x=vw/2-pt.x/2576*w+pan}else x=min/2;put();
+      min=vw-w;if(vw<=1000){x=vw/2-pt.x/2576*w;if(p>.83)x=Math.max(x,26-ch.x/2576*w);x+=pan}else x=min/2;put();
       if(at!==shown){shown=at;li.forEach(function(l,i){l.classList.toggle('on',i===at)});if(picked)pick(null);else mark()}}
     function ask(){if(!wait)wait=requestAnimationFrame(go)}
     addEventListener('scroll',function(){if(pan){pan*=.86;if(Math.abs(pan)<1)pan=0}ask()},{passive:true});addEventListener('resize',ask);go();
