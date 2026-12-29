@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,400&family=La+Belle+Aurore&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@400;500&family=Newsreader:opsz,wght@6..72,400&family=EB+Garamond:wght@400;500&family=Nunito+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
   --ink:#2C351C;      
@@ -412,9 +412,39 @@ main a:focus-visible,main button:focus-visible{outline-color:#923C2B}
 .menu .mcard .mr span{font:400 15px/1.45 var(--sans);color:#4C5140}
 @media(max-width:560px){.menu .mcard .mmast h3{font-size:26px}.menu .mcard .mmast span{display:block;font-size:13px;letter-spacing:.06em!important}}
 </style>
+<style>
+/* 29 Dec: same look as the home page */
+:root{--ink:#1B1A17;--muted:#3a3935;--page:#fff;--oat:#F4F1EA;--red:#1B1A17;--av:"Avenir Next","Nunito Sans",Avenir,"Segoe UI",sans-serif;--sans:var(--av);--head:var(--av);--serif:"EB Garamond",Georgia,serif;--news:"EB Garamond",Georgia,serif;--hand:"EB Garamond",Georgia,serif}
+body{background:#fff;color:#1B1A17;font-family:var(--av)}
+.hero h1,.say h2,.menu .mhead h2,.chap h2,.estate-in h2,.faq h2,.reg h2,.ask h2,.basket h2,main h2{letter-spacing:-.006em!important}
+.btn,.hero .btn,.reg .btn{border-radius:0;font:600 13.5px/1 var(--av);letter-spacing:.09em;text-transform:uppercase}
+.btn{background:#1B1A17;color:#fff}.btn:hover{background:#000}
+.hero .btn,.reg .btn{background:#fff;color:#1D3028}
+.cta{font:500 17px/1.4 var(--av);border:0;padding:8px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}.cta:hover{text-decoration-thickness:2px}
+.hand{font:400 clamp(17px,1.3vw,22px)/1.4 var(--av);margin:0 0 8px}
+.hero .in{left:24px;right:24px;max-width:none;bottom:7svh;text-align:center}.hero h1{max-width:none;margin-inline:auto!important}.hero .acts{justify-content:center}
+.hero::after,.hero.hero::after{background:linear-gradient(rgba(12,11,8,.6),rgba(12,11,8,0) 26%,rgba(12,11,8,0) 34%,rgba(12,11,8,.62) 66%,rgba(12,11,8,.88))}
+.top a.lgo{display:block;line-height:0}
+.ai{background:none;font:400 13px/1 var(--av);letter-spacing:0;text-transform:none;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.intro-ink,.intro-ink.intro-words{background:#fff}
+.chap.chap,.band+.wrap .chap,figure.band+div .chap,#garden.chap.flip{background:#F4F1EA}
+.chap.chap .ph{background:#F4F1EA}
+#menu,#basket{background:#F4F1EA}
+.menu .mcard .mmast small,.menu .mcard .mmast span,.menu .mcard h4{font-family:var(--av);letter-spacing:0!important;text-transform:none!important;font-size:16px}
+.menu .mcard .mmast small{margin-left:0}.menu .mcard .mmast b{font:400 32px/1.1 var(--serif);letter-spacing:0}
+.menu .mcard .mmast h3,.menu .mcard .mr b,.menu .mcard .mr i{font-family:var(--serif)}.menu .mcard .mr b{font-size:20px}.menu .mcard .mr i{font-size:19px;font-style:normal}
+.menu .mcard h4{font:600 16px/1.2 var(--av);color:#1B1A17}
+.estate-in h3{font:400 clamp(27px,2.1vw,38px)/1.2 var(--serif);letter-spacing:0;text-wrap:balance}
+.foot .nm,.drawer .nm{font:400 30px/1.15 var(--serif)}
+.faq dt{font:400 clamp(21px,1.5vw,26px)/1.3 var(--serif)}
+:is(a,button,input):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.reg .form .msg{flex-basis:100%;margin:10px 0 0;color:#fff}.reg .done{color:#fff;font-size:18px}
+@media(max-width:560px){.say .grid,.intro-ink .lead,.estate-in .grid,.next .grid,.gift .grid{text-align:center}.by-est{margin-inline:auto}.hero .in{bottom:26px}.hero .acts{flex-direction:column}
+.hero::after,.hero.hero::after{background:linear-gradient(rgba(12,11,8,.72),rgba(12,11,8,0) 24%,rgba(12,11,8,0) 36%,rgba(12,11,8,.8) 66%,rgba(12,11,8,.94))}}
+</style>
 </head><body>
 
-<header class="top"><nav aria-label="Main"><button class="burger" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></nav><img class="by-top" src="../img/w34-logo-cream.svg" width="1427" height="457" alt="Blythemere"><a class="reglink" href="#register">Hear when we open</a></header>
+<header class="top"><nav aria-label="Main"><button class="burger" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></nav><a class="lgo" href="../final-v3.html" aria-label="Blythemere home page"><img class="by-top" src="../img/w34-logo-cream.svg" width="1427" height="457" alt="Blythemere"></a><a class="reglink" href="#register">Hear when we open</a></header>
 <div class="scrim" hidden></div>
 <nav class="drawer" id="drawer" aria-label="Site" hidden>
   <div class="dtop"><button class="dclose" type="button" aria-label="Close menu"><span></span><span></span></button><div class="nm">The Lucky Pheasant</div></div>
@@ -425,9 +455,9 @@ main a:focus-visible,main button:focus-visible{outline-color:#923C2B}
     </ul>
     <p class="dlab">Also on the estate</p>
     <ul class="dl soon">
-      <li><a href="#estate">The estate</a></li><li><span>The gardens</span><em>Soon</em></li><li><span>Things to do</span><em>Soon</em></li><li><a href="../farm-shop/">The farm shop</a><em>Next door</em></li><li><span>Your place on the estate</span><em>Soon</em></li>
+      <li><a href="../final-v3.html">The estate</a></li><li><a href="../farm-shop/">The farm shop</a><em>Next door</em></li><li><a href="../final-v3.html#membership">Membership</a></li>
     </ul>
-    <p class="dfoot"><a href="../../lucky-pheasant/privacy/">Privacy</a></p>
+    <p class="dfoot"><a href="../privacy.html">Privacy</a></p>
   </div>
 </nav>
 
@@ -511,11 +541,11 @@ main a:focus-visible,main button:focus-visible{outline-color:#923C2B}
 
 <section class="estate" id="estate">
   <figure class="band" style="margin:0"><div class="ph"><picture><source media="(max-width:560px)" srcset="img/estate-autumn-phone.jpg"><img src="img/estate-autumn.jpg" loading="lazy" alt="A family of four walking down a grassy hill towards an old stone manor among autumn trees, with mist on the woods behind"></picture><span class="ai">AI picture</span></div></figure>
-  <div class="estate-in wrap"><div class="grid"><img class="by-est" src="../img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"><h2>Go out after lunch</h2><div><p class="big">The pub is open to everyone. Behind it is Blythemere, a private English estate: old woods, gardens, parkland and a working farm, kept whole and looked after as it deserves.</p><p class="big">Families who hold a Hide can come as often as they like. The children go off on their bikes, with no cars and no queues, and nobody has to be home by three.</p>
-    <h3>A Hide is your family’s place here</h3>
-    <p class="pl">It covers two adults and all their children and grandchildren under 18, and you can hand it on. £1,320 once, or six payments of £220. After that there’s a yearly fee, planned at £180.</p>
-    <p class="pl">It’s the right to use the estate, not a share of the land. We plan to open enrolment in October 2027, and the estate in 2029.</p>
-    <div class="do"><a class="btn" href="#register">Register your family</a><span>Founding places are limited. Nothing to pay yet.</span></div>
+  <div class="estate-in wrap"><div class="grid"><img class="by-est" src="../img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"><h2>Go out after lunch</h2><div><p class="big">The pub is open to everyone. Behind it is Blythemere, a private English estate: old woods, gardens, parkland and a working farm, kept whole and looked after as it deserves.</p><p class="big">Members can come as often as they like. The children go off on their bikes, with no cars and no queues, and nobody has to be home by three.</p>
+    <h3>One membership. The whole family.</h3>
+    <p class="pl">It’ll cover two adults and all their children and grandchildren under 18. We’re planning £1,320 to join, paid once or as six payments of £220, then £180 a year once we’re open.</p>
+    <p class="pl">It’s the right to use the estate, not a share of the land. We plan to open joining in October 2027, and the estate in 2029.</p>
+    <div class="do"><a class="btn" href="../final-v3.html#membership">See membership</a><span>Nothing to pay yet.</span></div>
   </div></div></div>
 </section>
 
@@ -525,7 +555,7 @@ main a:focus-visible,main button:focus-visible{outline-color:#923C2B}
       <h2>Good to know</h2>
     </div>
     <dl>
-      <div class="qa"><dt>Do I need to book?</dt><dd>Not for a drink, or for something to eat at the bar. For a table at the weekend, yes.</dd></div><div class="qa"><dt>Can I bring the dog?</dt><dd>Yes, in the bar and the courtyard, and in some of the rooms. There’ll be water down.</dd></div><div class="qa"><dt>And the children?</dt><dd>Yes, all day. There’s a children’s menu, half portions, high chairs, and outside to run about in.</dd></div><div class="qa"><dt>Is there much for vegetarians?</dt><dd>Something on every menu, Sundays included. If you eat vegan or have an allergy, tell us and the kitchen will sort it out.</dd></div><div class="qa"><dt>Do I have to be a member?</dt><dd>No. The pub is open to everyone. The estate behind it is for families who hold a Hide.</dd></div><div class="qa"><dt>Can I go for a walk first?</dt><dd>If you hold a Hide, yes, the woods and paths are yours to use. Muddy boots are fine in the bar.</dd></div>
+      <div class="qa"><dt>Do I need to book?</dt><dd>Not for a drink, or for something to eat at the bar. For a table at the weekend, yes.</dd></div><div class="qa"><dt>Can I bring the dog?</dt><dd>Yes, in the bar and the courtyard, and in some of the rooms. There’ll be water down.</dd></div><div class="qa"><dt>And the children?</dt><dd>Yes, all day. There’s a children’s menu, half portions, high chairs, and outside to run about in.</dd></div><div class="qa"><dt>Is there much for vegetarians?</dt><dd>Something on every menu, Sundays included. If you eat vegan or have an allergy, tell us and the kitchen will sort it out.</dd></div><div class="qa"><dt>Do I have to be a member?</dt><dd>No. The pub is open to everyone. The estate behind it is for members and their guests.</dd></div><div class="qa"><dt>Can I go for a walk first?</dt><dd>If you’re a member, yes, the woods and paths are yours to use. Muddy boots are fine in the bar.</dd></div>
     </dl>
   </div>
 </section>
@@ -536,14 +566,14 @@ main a:focus-visible,main button:focus-visible{outline-color:#923C2B}
   <div class="wrap">
     <h2>Hear when we open</h2>
     <p>The Lucky Pheasant is planned for 2029. Leave your email and we’ll write with news of the pub, the farm shop and the rest of the Blythemere estate, including how families can join. You can unsubscribe whenever you like.</p>
-    <form class="form" novalidate aria-label="Hear when we open">
+    <form class="form" data-list="lucky-pheasant" data-source="lucky-pheasant" data-done="You’re on the list. We’ll write when there’s news." novalidate aria-label="Hear when we open">
       <label for="em">Email address</label>
-      <input id="em" type="email" autocomplete="email" placeholder="name@example.com" required>
+      <input id="em" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" required aria-describedby="msg">
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="btn" type="submit">Hear when we open</button>
+      <p class="msg" id="msg" role="alert" hidden></p>
     </form>
-    <p class="fine" id="regmsg" role="status" hidden></p>
-    <p class="fine">Your email will go on the main Blythemere list. <a href="../../lucky-pheasant/privacy/">Privacy</a></p>
+    <p class="fine">Your email will go on the main Blythemere list. Leave any time. <a href="../privacy.html">Privacy</a></p>
   </div>
 </section>
 
@@ -555,18 +585,12 @@ main a:focus-visible,main button:focus-visible{outline-color:#923C2B}
       <div><h4 class="caps">Opening</h4><p>Planned for 2029</p></div>
       <div><h4 class="caps">Visit</h4><p><a href="#menu">Sample menu</a></p><p><a href="#sunday">Sunday lunch</a></p><p><a href="#rooms">Rooms</a></p></div>
     </div>
-    <p class="small">The Lucky Pheasant is planned and not built yet. Everything here is what we plan to offer, and dates, menus and prices may change. The pictures are AI pictures of how it could look, not photographs. <a href="../../lucky-pheasant/privacy/">Privacy</a></p>
+    <p class="small">The Lucky Pheasant is planned and not built yet. Everything here is what we plan to offer, and dates, menus and prices may change. The pictures are AI pictures of how it could look, not photographs. <a href="../privacy.html">Privacy</a></p>
   </div>
 </footer>
 
 
-<script>
-document.querySelectorAll('form.form').forEach(f=>f.addEventListener('submit',async e=>{e.preventDefault();
-const inp=f.querySelector('#em'),btn=f.querySelector('button'),msg=document.getElementById('regmsg');
-const em=inp.value.trim(); if(!em||!inp.checkValidity()){msg.hidden=false;msg.textContent='Please check your email address.';inp.focus();return;}
-msg.hidden=false;msg.textContent='Sign-up isn\u2019t switched on yet, so we haven\u2019t saved your address.';
-}));
-</script>
+<script src="../list.js"></script>
 <script>
 (function(){
   const b=document.querySelector('.burger'),d=document.getElementById('drawer'),s=document.querySelector('.scrim'),x=d.querySelector('.dclose');
