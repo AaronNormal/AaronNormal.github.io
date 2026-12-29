@@ -96,6 +96,18 @@
     if(plan&&!held){r=plan.getBoundingClientRect();if(r.top<h&&r.bottom>0)cut(Math.round((92-84*ease((h*.62-r.top)/(h*.55)))*10)/10)}}
   if(plan)$('input',plan).addEventListener('input',function(){held=true;plan.style.setProperty('--p',this.value+'%')});
   if(!still){d.documentElement.classList.add('js');addEventListener('scroll',function(){if(!due)due=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);paint()}
+/*AD*/
+  /* the rooms: arrows and a swipe, with a count of where you are */
+  $$('.rr').forEach(function(q){var r=$('.rr-row',q),fs=$$('figure',r),b=$$('.rr-n button',q),n=$('.rr-n span',q),seen=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function step(){return fs[1].offsetLeft-fs[0].offsetLeft}
+    function mark(){var s=step(),m=r.scrollWidth-r.clientWidth,w=Math.max(1,Math.round((r.clientWidth-parseFloat(getComputedStyle(r).paddingLeft)*2)/s)),a=r.scrollLeft>=m-4?fs.length-w:Math.round(r.scrollLeft/s),x=(a+1)+(w>1?'\u2013'+(a+w):'')+' of '+fs.length;
+      if(n.textContent!==x)n.textContent=x;b[0].disabled=r.scrollLeft<4;b[1].disabled=r.scrollLeft>=m-4;if(!seen&&r.scrollLeft>40){seen=true;if(window.hwTrack)hwTrack('home_photos',{})}}
+    b.forEach(function(e,i){e.addEventListener('click',function(){r.scrollBy({left:(i?1:-1)*step(),behavior:calm?'auto':'smooth'})})});
+    r.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
+    var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();$$('img',r).forEach(function(m){m.loading='eager'})},{rootMargin:'700px'});o.observe(r)});
+  /* more questions */
+  $$('.qm-b').forEach(function(b){b.addEventListener('click',function(){var m=d.getElementById(b.getAttribute('aria-controls'));m.hidden=false;b.hidden=true;$('summary',m).focus({preventScroll:true});if(window.hwTrack)hwTrack('more_questions',{})})});
+/*/AD*/
   /* seven designs */
   /* the row of village pictures: two arrows on a laptop, a swipe on a phone */
   var row=$('.band'),bp=$('.bn.prev'),bn=$('.bn.next');
@@ -122,6 +134,9 @@
     $('.dm-x',dm).addEventListener('click',function(){var b=picked;pick(null);if(b)b.focus({preventScroll:true})});
     d.addEventListener('keydown',function(e){if(e.key==='Escape'&&picked)pick(null)});
     var drag={on:false,moved:false};
+    var light=$$('.dm-light button',dm),chose=null,lit=-1;
+    function glow(v){night.style.opacity=v;var e=v>.5?1:0;if(e!==lit){lit=e;light.forEach(function(b,i){b.setAttribute('aria-pressed',i===e)})}}
+    light.forEach(function(b,i){b.addEventListener('click',function(){if(drag.moved)return;chose=i;night.style.transition='opacity .9s ease';glow(i);if(window.hwTrack)hwTrack('map_light',{to:i?'evening':'day'})})});
     if(still){mark();return}
     dm.classList.add('go');
     function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 19 ')+'1 9999':''}
@@ -130,7 +145,7 @@
       var p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),pt=ways[0].getPointAtLength(0),at=0,w=stage.offsetWidth,vw=view.clientWidth;
       legs.forEach(function(g,i){var q=ease(Math.max(0,Math.min(1,(p-g[0])/(g[1]-g[0]))));dots(i,Math.floor(len[i]*q/20));if(p>=g[0])pt=ways[i].getPointAtLength(len[i]*q);if(q>(i<3?.6:.35))at=i+1});
       me.style.left=pt.x/2576*100+'%';me.style.top=pt.y/1438*100+'%';
-      night.style.opacity=ease(Math.max(0,Math.min(1,(p-.73)/.17)));
+      if(chose===null)glow(ease(Math.max(0,Math.min(1,(p-.73)/.17))));
       min=vw-w;if(vw<=1000){x=vw/2-pt.x/2576*w+pan}else x=min/2;put();
       if(at!==shown){shown=at;li.forEach(function(l,i){l.classList.toggle('on',i===at)});if(picked)pick(null);else mark()}}
     function ask(){if(!wait)wait=requestAnimationFrame(go)}
