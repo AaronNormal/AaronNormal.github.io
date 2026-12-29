@@ -441,25 +441,32 @@ body{background:#fff;color:#1B1A17;font-family:var(--av)}
 .reg .form .msg{flex-basis:100%;margin:10px 0 0;color:#fff}.reg .done{color:#fff;font-size:18px}
 @media(max-width:560px){.say .grid,.intro-ink .lead,.estate-in .grid,.next .grid,.gift .grid{text-align:center}.by-est{margin-inline:auto}.hero .in{bottom:26px}.hero .acts{flex-direction:column}
 .hero::after,.hero.hero::after{background:linear-gradient(rgba(12,11,8,.72),rgba(12,11,8,0) 24%,rgba(12,11,8,0) 36%,rgba(12,11,8,.8) 66%,rgba(12,11,8,.94))}}
+
+/* 29 Dec: phone menu, same as Hearthwood's */
+.mn{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:min(118px,14svh) 24px 48px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;color:#fff;background:#1D3028 url(../img/w113-gates-phone.webp) 50% 100%/cover no-repeat;isolation:isolate}
+.mn[open]{display:flex;flex-direction:column;align-items:center;gap:4px;animation:mnin .25s ease both}
+.mn::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,40,31,.84),rgba(20,40,31,.76) 58%,rgba(18,34,27,.38))}
+.mn::backdrop{background:#1D3028}
+@keyframes mnin{from{opacity:0}}
+body .mn a.mn-a{font:400 32px/1.25 "EB Garamond",Georgia,serif!important;letter-spacing:-.004em!important;text-transform:none!important;color:#fff!important;text-decoration:none!important;padding:8px 16px;margin:0}
+body .mn a.mn-a:hover{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:7px}
+body .mn a.mn-j{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(342px,100%);min-height:54px;margin:26px 0 0;padding:0 24px;border-radius:0;background:#fff;color:#1D3028!important;font:600 13.5px/1 "Avenir Next","Nunito Sans",Avenir,"Segoe UI",sans-serif!important;letter-spacing:.09em!important;text-transform:uppercase;text-decoration:none!important}
+.mn .mn-l{position:absolute;top:16px;left:50%;translate:-50% 0;line-height:0}body .mn .mn-l img{display:block;width:164px;height:auto;margin:0;filter:brightness(0) invert(1)!important;mix-blend-mode:normal}
+.mn .mn-x,.mb1{position:absolute;left:7px;width:48px;height:48px;padding:0;margin:0;border:0;background:none;color:#fff;cursor:pointer}
+.mn .mn-x{top:16px}
+.mn-x::before,.mn-x::after{content:"";position:absolute;left:13px;top:23px;width:22px;height:1.5px;background:currentColor;transform:rotate(45deg)}.mn-x::after{transform:rotate(-45deg)}
+.mb1::before{content:"";position:absolute;left:13px;top:17px;width:22px;height:13.5px;background:linear-gradient(currentColor,currentColor) 0 0/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 6px/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 12px/100% 1.5px no-repeat}
+.mn :is(a,button):focus-visible,.mb1:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+html.mno{overflow:hidden}
+@media(max-height:560px){.mn[open]{gap:0;padding-top:92px}body .mn a.mn-a{font-size:26px!important;padding:6px 16px}}
+@media(prefers-reduced-motion:reduce){.mn[open]{animation:none}}
+.top nav .mb1{position:relative;left:auto;margin-left:-13px;color:inherit}
+@media(min-width:1000px){.mn .mn-x{left:43px;top:26px}.mn .mn-l{top:26px}body .mn .mn-l img{width:209px}.mn{padding-top:min(150px,17svh)}}
 </style>
 </head><body>
 
-<header class="top"><nav aria-label="Main"><button class="burger" type="button" aria-controls="drawer" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></nav><a class="lgo" href="../final-v3.html" aria-label="Blythemere home page"><img class="by-top" src="../img/w34-logo-cream.svg" width="1427" height="457" alt="Blythemere"></a><a class="reglink" href="#register">Hear when we open</a></header>
-<div class="scrim" hidden></div>
-<nav class="drawer" id="drawer" aria-label="Site" hidden>
-  <div class="dtop"><button class="dclose" type="button" aria-label="Close menu"><span></span><span></span></button><div class="nm">The Lucky Pheasant</div></div>
-  <div class="dbody">
-    <p class="dlab">The Lucky Pheasant</p>
-    <ul class="dl">
-      <li><a href="#menu">Sample menu</a></li><li><a href="#sunday">Sunday lunch</a></li><li><a href="#drink">The bar</a></li><li><a href="#rooms">Rooms</a></li><li><a href="#faq">Good to know</a></li><li><a href="#register">Hear when we open</a></li>
-    </ul>
-    <p class="dlab">Also on the estate</p>
-    <ul class="dl soon">
-      <li><a href="../final-v3.html">The estate</a></li><li><a href="../farm-shop/">The farm shop</a><em>Next door</em></li><li><a href="../final-v3.html#membership">Membership</a></li>
-    </ul>
-    <p class="dfoot"><a href="../privacy.html">Privacy</a></p>
-  </div>
-</nav>
+<header class="top"><nav aria-label="Main"><button type="button" class="mb1" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu"></button></nav><a class="lgo" href="../final-v3.html" aria-label="Blythemere home page"><img class="by-top" src="../img/w34-logo-cream.svg" width="1427" height="457" alt="Blythemere"></a><a class="reglink" href="#register">Hear when we open</a></header>
+<dialog class="mn" id="menu-all" aria-label="Menu"><button type="button" class="mn-x" aria-label="Close menu"></button><a class="mn-l" href="../final-v3.html" aria-label="Blythemere home page"><img src="../img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><a class="mn-a" href="../final-v3.html#what">The estate</a><a class="mn-a" href="../final-v3.html#map">The map</a><a class="mn-a" href="../final-v3.html#membership">Membership</a><a class="mn-a" href="../final-v3.html#questions">Questions</a><a class="mn-a" href="../lucky-pheasant/">The Lucky Pheasant</a><a class="mn-a" href="../farm-shop/">The farm shop</a><a class="mn-j" href="#register">Hear when we open</a></dialog>
 
 
 <main>
@@ -591,14 +598,11 @@ body{background:#fff;color:#1B1A17;font-family:var(--av)}
 
 
 <script src="../list.js"></script>
-<script>
-(function(){
-  const b=document.querySelector('.burger'),d=document.getElementById('drawer'),s=document.querySelector('.scrim'),x=d.querySelector('.dclose');
-  function open(){d.hidden=false;s.hidden=false;requestAnimationFrame(()=>d.classList.add('on'));b.setAttribute('aria-expanded','true');document.body.classList.add('dopen');x.focus();}
-  function close(back){d.classList.remove('on');b.setAttribute('aria-expanded','false');document.body.classList.remove('dopen');s.hidden=true;setTimeout(()=>{if(!d.classList.contains('on'))d.hidden=true;},340);if(back)b.focus();}
-  b.addEventListener('click',open);x.addEventListener('click',()=>close(true));s.addEventListener('click',()=>close(true));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!d.hidden)close(true);});
-  d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>close(false)));
-})();
-</script>
+<script>/* the menu: full screen, closes on the cross, Escape or any link */
+(function(){var m=document.querySelector('.mn'),b=document.querySelector('.mb1'),r=document.documentElement;if(!m.showModal)return;
+function at(a,c){var p=a.getBoundingClientRect(),s=c.style;s.left=p.left+'px';s.top=Math.max(p.top,0)+'px';s.translate='none';return p}
+b.addEventListener('click',function(){var g=document.querySelector('header img');at(b,m.querySelector('.mn-x'));m.querySelector('.mn-l img').style.width=at(g,m.querySelector('.mn-l')).width+'px';m.showModal();r.classList.add('mno');b.setAttribute('aria-expanded','true')});
+m.addEventListener('close',function(){r.classList.remove('mno');b.setAttribute('aria-expanded','false')});
+m.addEventListener('click',function(e){if(e.target.closest('a,button'))m.close()},true);
+var q=matchMedia('(min-width:1000px)');if(m.dataset.phone)q.addEventListener('change',function(x){if(x.matches&&m.open)m.close()})})()</script>
 </body></html>

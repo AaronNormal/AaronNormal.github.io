@@ -858,8 +858,28 @@ html body.wp .ww img{object-position:50% 100%}.ww .wide-t{top:8%}
 html body.wp .wd ul{grid-template-columns:minmax(0,1fr);gap:44px}html body.wp .wd li img{height:auto;aspect-ratio:5/6}html body.wp .wd li:nth-child(2) img{aspect-ratio:6/5}
 html body.wp :is(.dt,.qa) .nb{display:none}}
 @media(prefers-reduced-motion:reduce){html body.wp .yr li img{transition:none}html body.wp .yr li:hover img{transform:none}}
+
+/* 29 Dec: phone menu, same as Hearthwood's */
+.mn{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:min(118px,14svh) 24px 48px;box-sizing:border-box;overflow:auto;overscroll-behavior:contain;color:#fff;background:#1D3028 url(img/w113-gates-phone.webp) 50% 100%/cover no-repeat;isolation:isolate}
+.mn[open]{display:flex;flex-direction:column;align-items:center;gap:4px;animation:mnin .25s ease both}
+.mn::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,40,31,.84),rgba(20,40,31,.76) 58%,rgba(18,34,27,.38))}
+.mn::backdrop{background:#1D3028}
+@keyframes mnin{from{opacity:0}}
+body .mn a.mn-a{font:400 32px/1.25 "EB Garamond",Georgia,serif!important;letter-spacing:-.004em!important;text-transform:none!important;color:#fff!important;text-decoration:none!important;padding:8px 16px;margin:0}
+body .mn a.mn-a:hover{text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:7px}
+body .mn a.mn-j{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:min(342px,100%);min-height:54px;margin:26px 0 0;padding:0 24px;border-radius:0;background:#fff;color:#1D3028!important;font:600 13.5px/1 "Avenir Next","Nunito Sans",Avenir,"Segoe UI",sans-serif!important;letter-spacing:.09em!important;text-transform:uppercase;text-decoration:none!important}
+.mn .mn-l{position:absolute;top:16px;left:50%;translate:-50% 0;line-height:0}body .mn .mn-l img{display:block;width:164px;height:auto;margin:0;filter:brightness(0) invert(1)!important;mix-blend-mode:normal}
+.mn .mn-x,.mb1{position:absolute;left:7px;width:48px;height:48px;padding:0;margin:0;border:0;background:none;color:#fff;cursor:pointer}
+.mn .mn-x{top:18px}
+.mn-x::before,.mn-x::after{content:"";position:absolute;left:13px;top:23px;width:22px;height:1.5px;background:currentColor;transform:rotate(45deg)}.mn-x::after{transform:rotate(-45deg)}
+.mb1::before{content:"";position:absolute;left:13px;top:17px;width:22px;height:13.5px;background:linear-gradient(currentColor,currentColor) 0 0/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 6px/100% 1.5px no-repeat,linear-gradient(currentColor,currentColor) 0 12px/100% 1.5px no-repeat}
+.mn :is(a,button):focus-visible,.mb1:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+html.mno{overflow:hidden}
+@media(max-height:560px){.mn[open]{gap:0;padding-top:92px}body .mn a.mn-a{font-size:26px!important;padding:6px 16px}}
+@media(prefers-reduced-motion:reduce){.mn[open]{animation:none}}
+.mb1{top:18px}@media(min-width:1000px){.mb1{display:none}}
 </style></head><body class="wp">
-<header class="nh"><a class="nh-b nh-m" href="#map">Walk it on the map</a><a class="nh-l" href="#top" aria-label="Blythemere, back to the top"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><a class="nh-b" href="#join">Be the first to hear</a></header>
+<header class="nh"><button type="button" class="mb1" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu"></button><a class="nh-b nh-m" href="#map">Walk it on the map</a><a class="nh-l" href="#top" aria-label="Blythemere, back to the top"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><a class="nh-b" href="#join">Be the first to hear</a></header>
 <main class="mv" id="top"><i class="mv0" aria-hidden="true"></i>
 <section class="no" aria-labelledby="h"><div class="no-p">
 <picture class="on"><source media="(max-width:699px) and (orientation:portrait)" srcset="img/w102-honey-tall.webp"><source media="(max-width:999px) and (orientation:portrait)" srcset="img/w100-honey-pad.webp"><img src="img/w112-honey-1600.webp" srcset="img/w112-honey-1600.webp 1600w, img/w112-honey-2640.webp 2640w, img/w112-honey-3840.webp 3840w" sizes="(min-width:1000px) 112vw, 100vw" width="2640" height="1485" fetchpriority="high" alt="A family walking hand in hand down the hill towards the old manor house in autumn"></picture></div>
@@ -898,6 +918,14 @@ html body.wp :is(.dt,.qa) .nb{display:none}}
   <div class="ask3" hidden></div>
 </dialog>
 
+<dialog data-phone="1" class="mn" id="menu-all" aria-label="Menu"><button type="button" class="mn-x" aria-label="Close menu"></button><a class="mn-l" href="#top" aria-label="Blythemere home page"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><a class="mn-a" href="#what">The estate</a><a class="mn-a" href="#map">The map</a><a class="mn-a" href="#membership">Membership</a><a class="mn-a" href="#questions">Questions</a><a class="mn-a" href="lucky-pheasant/">The Lucky Pheasant</a><a class="mn-a" href="farm-shop/">The farm shop</a><a class="mn-j" href="#join">Be the first to hear</a></dialog>
+<script>/* the menu: full screen, closes on the cross, Escape or any link */
+(function(){var m=document.querySelector('.mn'),b=document.querySelector('.mb1'),r=document.documentElement;if(!m.showModal)return;
+function at(a,c){var p=a.getBoundingClientRect(),s=c.style;s.left=p.left+'px';s.top=Math.max(p.top,0)+'px';s.translate='none';return p}
+b.addEventListener('click',function(){var g=document.querySelector('header img');at(b,m.querySelector('.mn-x'));m.querySelector('.mn-l img').style.width=at(g,m.querySelector('.mn-l')).width+'px';m.showModal();r.classList.add('mno');b.setAttribute('aria-expanded','true')});
+m.addEventListener('close',function(){r.classList.remove('mno');b.setAttribute('aria-expanded','false')});
+m.addEventListener('click',function(e){if(e.target.closest('a,button'))m.close()},true);
+var q=matchMedia('(min-width:1000px)');if(m.dataset.phone)q.addEventListener('change',function(x){if(x.matches&&m.open)m.close()})})()</script>
 <script src="list.js"></script>
 <script>
 /* every register button opens the panel; without it, the link goes to the form at the end */
