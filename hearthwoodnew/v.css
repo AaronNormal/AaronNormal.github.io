@@ -1482,6 +1482,18 @@ body.p-index main #bills#bills .ec-f li{display:block;padding:0;border:0}body.p-
 body.p-index main #bills#bills p.cg{text-align:left!important;margin:32px var(--edge) 0!important;padding:0!important}
 @media(max-width:760px){.hv-b{right:12px;bottom:12px;font-size:15px;padding:0 18px}body.p-index main #bills#bills p.cg{margin:24px 20px 0!important}}
 
+/* 29 Dec: one school heading, larger small print, a quicker door */
+body.p-index:not(#x):not(#y):not(#z) :is(.open small,.eco .cg,.lf-e .cg,.ac-t .cg,.dm>.cg,.dm>.cg span,.cost .cn,.loc small,footer small,footer .small p,footer .small a){font-size:16px!important}
+body.p-index:not(#x):not(#y):not(#z) :is(.eco .cg,.lf-e .cg,.ac-t .cg,.dm>.cg,.cost .cn,.loc small){line-height:24px!important}
+body.p-index:not(#x):not(#y):not(#z) .cost .cn{max-width:42em}
+body.p-index:not(#x):not(#y):not(#z) .knock.go{height:290vh;height:290svh}
+@media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) .knock.go{height:265vh;height:265svh}}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+body.p-index:not(#x):not(#y):not(#z) .prosp .bandw{--h:clamp(300px,min(60svh,42vw),700px);--b:calc(var(--h) + 104px);margin-top:0;height:calc(var(--b) + 1800px)}
+body.p-index:not(#x):not(#y):not(#z) .prosp .band-pin{top:calc(50svh + 36px - var(--b)/2)}}}
+body.p-index:not(#x):not(#y):not(#z) .prosp .prosp-b{margin-bottom:64px}
+@media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) .prosp .prosp-b{margin-bottom:28px}body.p-index:not(#x):not(#y):not(#z) .prosp .bandw{padding-top:0}}
+
 /*footer A 29dec*/
 footer.hwx{--t:#fff;--m:#dbe5dd;--l:rgba(255,255,255,.2);position:relative;border:0;padding:0;margin:0;text-align:left;color:var(--t);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
 .hwx *{box-sizing:border-box}
@@ -1567,5 +1579,5 @@ footer.xa2{background:linear-gradient(#1f3d64,#26466f 420px)!important}
 @media(max-width:760px){.hwx.xa5 .bk{display:none}}
 @media(min-width:1161px){.xa5 .bk{margin-right:0}.hwx.xa5 .ask>div:first-child>p{margin-top:24px!important}}
 footer.xa5{margin-bottom:-1px}
-@media(max-width:760px){html:has(body.p-index.at-end),body.p-index.p-index.at-end{background:#181a0c}html:has(body.p-homes.at-end),body.p-homes.p-homes.at-end{background:#323618}html:has(body.p-school.at-end),body.p-school.p-school.at-end{background:#32351d}html:has(body.p-village.at-end),body.p-village.p-village.at-end{background:#2b302a}}
+@media(max-width:760px){html:has(body.p-index.at-end),body.p-index.p-index.at-end{background:#292c17}html:has(body.p-homes.at-end),body.p-homes.p-homes.at-end{background:#323618}html:has(body.p-school.at-end),body.p-school.p-school.at-end{background:#32351d}html:has(body.p-village.at-end),body.p-village.p-village.at-end{background:#2b302a}}
 /*end footer A*/
