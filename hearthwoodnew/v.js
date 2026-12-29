@@ -141,6 +141,9 @@
     ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){drag.on=false;setTimeout(function(){drag.moved=false},0)})});
   })();
 /*/DM*/
+  /* the train by the location picture only runs while it is on screen */
+  var loc=$('.loc');
+  if(loc&&'IntersectionObserver'in window){loc.classList.add('loc-off');new IntersectionObserver(function(e){loc.classList.toggle('loc-off',!e[e.length-1].isIntersecting)},{threshold:.25}).observe($('.loc-view',loc))}
   /* brochure questions open over the page, as on the live site */
   var modal=$('#qmodal'),inner=$('.qmodal-body'),card=$('.quiz-section'),home=card.parentNode,open=false,y0=0,from=null;
   function show(where){if(open)return;open=true;y0=scrollY;from=d.activeElement;inner.appendChild(card);modal.hidden=false;b.classList.add('qopen');lock(true,modal);modal.scrollTop=0;$('.qmodal-close').focus({preventScroll:true,focusVisible:false});try{history.pushState({hwq:1},'')}catch(e){}if(window.hwTrack)hwTrack('quiz_opened',{where:where});if(window.hwQuizOpened)hwQuizOpened()}
