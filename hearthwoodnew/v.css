@@ -53,7 +53,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;font-var
 footer{border-top:1px solid var(--line);padding:64px 0 64px;text-align:center}footer .logo{width:120px;margin:0 auto 32px;color:var(--ink)}footer ul{display:flex;flex-wrap:wrap;justify-content:center;gap:0 32px;margin-bottom:8px}footer li a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}footer li a:hover{text-decoration:underline;text-underline-offset:6px}footer p{font-size:15px;max-width:78ch;margin:16px auto 0;text-wrap:balance}
 .pin{display:none}
 /* the working map */
-section#village.vill{padding:96px 0 96px!important}#village .vmap{margin-top:56px}#village .vkey-wrap{margin:26px auto 0;padding-inline:40px;max-width:1280px}#village .vkey-wrap>summary{font:400 17px/1.4 var(--sans);color:var(--ink);border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}#village .vkey b{color:var(--ink)}#village .vkey span{font-size:15px;line-height:1.5;color:var(--soft)}
+section#village.vill{padding:96px 0 96px!important}#village .vmap{margin-top:56px}:is(#village,.places) .vkey-wrap{margin:26px auto 0;padding-inline:40px;max-width:1280px}:is(#village,.places) .vkey-wrap>summary{font:400 17px/1.4 var(--sans);color:var(--ink);border-bottom:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}:is(#village,.places) .vkey b{color:var(--ink)}:is(#village,.places) .vkey span{font-size:15px;line-height:1.5;color:var(--soft)}
 @media(max-width:1000px){.three,.pair,.two{gap:16px}.two img{height:480px}.big img,.age>img{height:500px}.pair img,.home img{height:400px}h2{font-size:44px}.home h2{font-size:32px}.home div{padding:20px}.seven{gap:32px}.items,.age .items{gap:32px 24px}.pays{gap:16px}.pays>div{padding:32px 16px}.top nav{gap:22px}}
 @media(max-width:760px){:root{--edge:20px}.w{padding:0 20px}h2,.home h2{font-size:38px}h3{font-size:32px}.sec{padding:64px 0}.mid p{font-size:18px}
 .top{height:88px;display:flex;justify-content:center}.top nav{display:none}.top .logo{width:100px;margin-top:20px}.burger{display:flex;align-items:center;justify-content:center;position:absolute;right:10px;top:22px;min-width:64px;min-height:48px}
@@ -65,12 +65,12 @@ section#village.vill{padding:96px 0 96px!important}#village .vmap{margin-top:56p
 .items,.age .items{grid-template-columns:1fr;gap:32px;margin-top:48px}.pays{grid-template-columns:1fr;margin-top:32px}.rows{margin-top:32px}.rows div{padding:16px 0}.rows dd{font-size:18px}.fees{margin-top:32px}.fees tbody th{font-size:24px}.fees td{font-size:18px}
 .tabs{gap:0 24px;margin-top:32px}.tabs button{font-size:18px}.age{margin-top:32px}.age>img{height:auto;aspect-ratio:4/3;margin:0 -20px;width:calc(100% + 40px);max-width:none}.age>p{font-size:18px;margin-top:24px}
 .faq{padding:64px 20px}.end{padding-bottom:96px}footer ul{gap:0 24px;max-width:300px;margin-inline:auto}footer ul+ul li:first-child{width:100%}footer{padding-bottom:96px}
-section#village.vill{padding:64px 0 64px!important}#village .vmap{margin-top:36px}#village .vkey-wrap{padding-inline:20px}
+section#village.vill{padding:64px 0 64px!important}#village .vmap{margin-top:36px}:is(#village,.places) .vkey-wrap{padding-inline:20px}
 .pin{display:flex;position:fixed;z-index:8;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:54px;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 6px 22px rgba(20,38,56,.28);transform:translateY(90px);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}.pin.on{transform:none;visibility:visible}}
 @media(min-width:761px) and (max-width:1000px) and (orientation:portrait){.open{height:100svh;max-height:1100px}.open>div{height:55%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 .under{margin-top:48px;font-size:18px}.under+.acts{margin-top:16px}.acts.last{padding-bottom:96px}.cap .ln{margin-top:24px;color:var(--ink)}
-#village .vkey-wrap{border-bottom:0}.rows dd{white-space:nowrap}
+:is(#village,.places) .vkey-wrap{border-bottom:0}.rows dd{white-space:nowrap}
 @media(max-width:760px){.acts.last{padding-bottom:64px}.under{padding:0 4px;margin-top:32px}}
 @media(max-width:760px){:root{--sc:1fr}#village .vmap{margin-bottom:84px}#village .vtour{bottom:-66px}}
 @media(max-width:350px){.rows div{gap:12px}.rows dt,.rows dd{font-size:15px}}
@@ -1039,53 +1039,53 @@ body.p-index main #account#account dl>div{padding:16px 0;column-gap:16px}body.p-
 @media(max-width:340px){body.p-index main #account#account .ac-s{padding-inline:14px}body.p-index main #account#account dt,body.p-index main #account#account .ac-v{font-size:15.5px;white-space:nowrap}body.p-index main #account#account dl>div{column-gap:6px}}
 /* map7: one map, 29 Dec */
 body.p-index main section#village#village{--gap:clamp(72px,6.6vw,120px);display:block;padding:var(--gap) 0!important;margin:0;max-width:none;background:#fff}
-body.p-index main #village#village .dm-h{padding:0 24px;text-align:center}body.p-index main #village#village h2{margin:0 auto;max-width:15em;text-wrap:balance}
-body.p-index main #village#village .dm-h p{margin:18px auto 0;max-width:34em;font-size:20px;line-height:30px;color:#4b514d;text-wrap:balance}
-body.p-index main #village#village .dm-run{margin-top:clamp(48px,4.6vw,80px)}body.p-index main #village#village .dm-in,body.p-index main #village#village .dm-view{position:relative}
-body.p-index main #village#village .dm-stage{position:relative;aspect-ratio:16/9;width:100%}
-body.p-index main #village#village .dm-stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;border-radius:0;background:none;-webkit-user-drag:none;user-select:none}
-body.p-index main #village#village .dm-stage .dm-night{opacity:0}body.p-index main #village#village .dm-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-body.p-index main #village#village .way{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 19}
-body.p-index main #village#village .dm-me{display:none}
-body.p-index main #village#village .dm-pin{position:absolute;transform:translate(-50%,-50%);height:32px;padding:0 13px;border-radius:16px;background:#fff;color:#1d1c18;font-size:14px;line-height:32px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;box-shadow:0 1px 6px rgba(20,30,24,.22);transition:background-color .3s,color .3s}
-body.p-index main #village#village .dm-pin::after{content:"";position:absolute;inset:-6px}
-body.p-index main #village#village .dm-pin.on{background:#1d1c18;color:#fff;z-index:2}body.p-index main #village#village .dm-pin:focus-visible{outline:3px solid #1d1c18;outline-offset:3px}
-body.p-index main #village#village .dm-light{position:absolute;top:24px;right:24px;z-index:3;display:flex;gap:2px;padding:4px;border-radius:24px;background:#fff;box-shadow:0 1px 6px rgba(20,30,24,.22)}
-body.p-index main #village#village .dm-light button{position:relative;height:36px;padding:0 16px;border:0;border-radius:18px;background:none;color:#1d1c18;font-size:15px;line-height:36px;font-weight:500;transition:background-color .3s,color .3s}body.p-index main #village#village .dm-light button::after{content:"";position:absolute;inset:-4px 0}
-body.p-index main #village#village .dm-light button[aria-pressed=true]{background:#1d1c18;color:#fff}body.p-index main #village#village .dm-light button:focus-visible{outline:3px solid #1d1c18;outline-offset:2px}
-body.p-index main #village#village .dm-card ol{list-style:none;margin:0;padding:40px 24px 0;display:grid;gap:28px;text-align:center}
-body.p-index main #village#village .dm-card h3{margin:0;font-size:24px!important;line-height:30px!important;color:#1d1c18}body.p-index main #village#village .dm-card p{margin:8px 0 0;font-size:17px;line-height:26px;color:#4b514d;text-wrap:pretty}
-body.p-index main #village#village .dm-card .btn{margin-top:18px}body.p-index main #village#village .dm-place{position:relative;padding:24px}body.p-index main #village#village .dm-place[hidden],body.p-index main #village#village ol[hidden]{display:none}
-body.p-index main #village#village .dm-x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}body.p-index main #village#village .dm-x svg{width:16px;height:16px;fill:none;stroke:#1d1c18;stroke-width:1.6;stroke-linecap:round}
-body.p-index main #village#village .dm-card :is(h3,p){text-align:center}body.p-index main #village#village .dm-place h3{padding:0 36px}body.p-index main #village#village p.cg{margin:28px auto 0;padding:0 24px;text-align:center}
+body:is(.p-index,.p-village) main #village#village .dm-h{padding:0 24px;text-align:center}body:is(.p-index,.p-village) main #village#village h2{margin:0 auto;max-width:15em;text-wrap:balance}
+body:is(.p-index,.p-village) main #village#village .dm-h p{margin:18px auto 0;max-width:34em;font-size:20px;line-height:30px;color:#4b514d;text-wrap:balance}
+body:is(.p-index,.p-village) main #village#village .dm-run{margin-top:clamp(48px,4.6vw,80px)}body:is(.p-index,.p-village) main #village#village .dm-in,body:is(.p-index,.p-village) main #village#village .dm-view{position:relative}
+body:is(.p-index,.p-village) main #village#village .dm-stage{position:relative;aspect-ratio:16/9;width:100%}
+body:is(.p-index,.p-village) main #village#village .dm-stage img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:fill;border-radius:0;background:none;-webkit-user-drag:none;user-select:none}
+body:is(.p-index,.p-village) main #village#village .dm-stage .dm-night{opacity:0}body:is(.p-index,.p-village) main #village#village .dm-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body:is(.p-index,.p-village) main #village#village .way{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:1 19}
+body:is(.p-index,.p-village) main #village#village .dm-me{display:none}
+body:is(.p-index,.p-village) main #village#village .dm-pin{position:absolute;transform:translate(-50%,-50%);height:32px;padding:0 13px;border-radius:16px;background:#fff;color:#1d1c18;font-size:14px;line-height:32px;font-weight:500;letter-spacing:-.005em;white-space:nowrap;box-shadow:0 1px 6px rgba(20,30,24,.22);transition:background-color .3s,color .3s}
+body:is(.p-index,.p-village) main #village#village .dm-pin::after{content:"";position:absolute;inset:-6px}
+body:is(.p-index,.p-village) main #village#village .dm-pin.on{background:#1d1c18;color:#fff;z-index:2}body:is(.p-index,.p-village) main #village#village .dm-pin:focus-visible{outline:3px solid #1d1c18;outline-offset:3px}
+body:is(.p-index,.p-village) main #village#village .dm-light{position:absolute;top:24px;right:24px;z-index:3;display:flex;gap:2px;padding:4px;border-radius:24px;background:#fff;box-shadow:0 1px 6px rgba(20,30,24,.22)}
+body:is(.p-index,.p-village) main #village#village .dm-light button{position:relative;height:36px;padding:0 16px;border:0;border-radius:18px;background:none;color:#1d1c18;font-size:15px;line-height:36px;font-weight:500;transition:background-color .3s,color .3s}body:is(.p-index,.p-village) main #village#village .dm-light button::after{content:"";position:absolute;inset:-4px 0}
+body:is(.p-index,.p-village) main #village#village .dm-light button[aria-pressed=true]{background:#1d1c18;color:#fff}body:is(.p-index,.p-village) main #village#village .dm-light button:focus-visible{outline:3px solid #1d1c18;outline-offset:2px}
+body:is(.p-index,.p-village) main #village#village .dm-card ol{list-style:none;margin:0;padding:40px 24px 0;display:grid;gap:28px;text-align:center}
+body:is(.p-index,.p-village) main #village#village .dm-card h3{margin:0;font-size:24px!important;line-height:30px!important;color:#1d1c18}body:is(.p-index,.p-village) main #village#village .dm-card p{margin:8px 0 0;font-size:17px;line-height:26px;color:#4b514d;text-wrap:pretty}
+body:is(.p-index,.p-village) main #village#village .dm-card .btn{margin-top:18px}body:is(.p-index,.p-village) main #village#village .dm-place{position:relative;padding:24px}body:is(.p-index,.p-village) main #village#village .dm-place[hidden],body:is(.p-index,.p-village) main #village#village ol[hidden]{display:none}
+body:is(.p-index,.p-village) main #village#village .dm-x{position:absolute;top:10px;right:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%}body:is(.p-index,.p-village) main #village#village .dm-x svg{width:16px;height:16px;fill:none;stroke:#1d1c18;stroke-width:1.6;stroke-linecap:round}
+body:is(.p-index,.p-village) main #village#village .dm-card :is(h3,p){text-align:center}body:is(.p-index,.p-village) main #village#village .dm-place h3{padding:0 36px}body:is(.p-index,.p-village) main #village#village p.cg{margin:28px auto 0;padding:0 24px;text-align:center}
 /* moving version: the whole map fills the screen and stays put */
-body.p-index main .dm.go#village#village .dm-run{height:360svh}
-body.p-index main .dm.go#village#village .dm-in{--h:min(100svh - 72px,56.25vw);position:sticky;top:calc(72px + (100svh - 72px - var(--h))/2);height:var(--h);overflow:hidden}
-body.p-index main .dm.go#village#village .dm-view{height:100%;overflow:hidden}
-body.p-index main .dm.go#village#village .dm-stage{width:max(100vw,calc(var(--h)*1.7778));top:calc((var(--h) - 56.25vw)*.6);will-change:transform}
-body.p-index main .dm.go#village#village .dm-me{display:block;position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#1d1c18;border:5px solid #fff;box-sizing:border-box;box-shadow:0 2px 10px rgba(20,30,24,.4);z-index:1}
-body.p-index main .dm.go#village#village .dm-card{position:absolute;left:clamp(24px,2.4vw,44px);bottom:clamp(24px,2.4vw,44px);width:352px;height:214px;background:#fff;border-radius:6px;box-shadow:0 10px 36px rgba(20,30,24,.22)}
-body.p-index main .dm.go#village#village ol{display:block;padding:0}body.p-index main .dm.go#village#village ol[hidden]{display:none}
-body.p-index main .dm.go#village#village li,body.p-index main .dm.go#village#village .dm-place:not([hidden]){position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-body.p-index main .dm.go#village#village .dm-card :is(h3,p){text-align:left}body.p-index main .dm.go#village#village .dm-place h3{padding:0 36px 0 0}
-body.p-index main .dm.go#village#village li{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}body.p-index main .dm.go#village#village li.on{opacity:1;visibility:visible;transition:opacity .4s .2s,visibility 0s .2s}
-@media(max-width:1200px){body.p-index main .dm.go#village#village .dm-card{width:320px}}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-run{height:360svh}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-in{--h:min(100svh - 72px,56.25vw);position:sticky;top:calc(72px + (100svh - 72px - var(--h))/2);height:var(--h);overflow:hidden}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-view{height:100%;overflow:hidden}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-stage{width:max(100vw,calc(var(--h)*1.7778));top:calc((var(--h) - 56.25vw)*.6);will-change:transform}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-me{display:block;position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#1d1c18;border:5px solid #fff;box-sizing:border-box;box-shadow:0 2px 10px rgba(20,30,24,.4);z-index:1}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-card{position:absolute;left:clamp(24px,2.4vw,44px);bottom:clamp(24px,2.4vw,44px);width:352px;height:214px;background:#fff;border-radius:6px;box-shadow:0 10px 36px rgba(20,30,24,.22)}
+body:is(.p-index,.p-village) main .dm.go#village#village ol{display:block;padding:0}body:is(.p-index,.p-village) main .dm.go#village#village ol[hidden]{display:none}
+body:is(.p-index,.p-village) main .dm.go#village#village li,body:is(.p-index,.p-village) main .dm.go#village#village .dm-place:not([hidden]){position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-card :is(h3,p){text-align:left}body:is(.p-index,.p-village) main .dm.go#village#village .dm-place h3{padding:0 36px 0 0}
+body:is(.p-index,.p-village) main .dm.go#village#village li{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}body:is(.p-index,.p-village) main .dm.go#village#village li.on{opacity:1;visibility:visible;transition:opacity .4s .2s,visibility 0s .2s}
+@media(max-width:1200px){body:is(.p-index,.p-village) main .dm.go#village#village .dm-card{width:320px}}
 @media(max-width:1000px){
-body.p-index main #village#village .dm-light{top:auto;right:auto;bottom:14px;left:50%;transform:translateX(-50%)}
+body:is(.p-index,.p-village) main #village#village .dm-light{top:auto;right:auto;bottom:14px;left:50%;transform:translateX(-50%)}
 }
-@media(max-width:1000px) and (max-height:720px){body.p-index main #village#village .dm-light{bottom:5px}body.p-index main #village#village .dm-light button{height:32px;line-height:32px;padding:0 14px}}
+@media(max-width:1000px) and (max-height:720px){body:is(.p-index,.p-village) main #village#village .dm-light{bottom:5px}body:is(.p-index,.p-village) main #village#village .dm-light button{height:32px;line-height:32px;padding:0 14px}}
 @media(max-width:1000px){
-body.p-index main .dm.go#village#village .dm-run{height:340svh}
-body.p-index main .dm.go#village#village .dm-in{--h:100svh;--m:calc(100svh - 208px);top:0;background:#fff}
-body.p-index main .dm.go#village#village .dm-view{height:var(--m);touch-action:pan-y}
-body.p-index main .dm.go#village#village .dm-stage{top:0;width:max(100vw,calc(var(--m)*1.7778))}
-body.p-index main .dm.go#village#village .dm-card{left:0;right:0;bottom:0;width:auto;height:208px;border-radius:0;box-shadow:none}
-body.p-index main .dm.go#village#village li,body.p-index main .dm.go#village#village .dm-place:not([hidden]){padding:16px 24px;align-items:center}
-body.p-index main .dm.go#village#village .dm-card :is(h3,p){text-align:center}body.p-index main .dm.go#village#village .dm-place h3{padding:0}body.p-index main .dm.go#village#village .dm-card p{max-width:24em;text-wrap:balance}}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-run{height:340svh}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-in{--h:100svh;--m:calc(100svh - 208px);top:0;background:#fff}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-view{height:var(--m);touch-action:pan-y}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-stage{top:0;width:max(100vw,calc(var(--m)*1.7778))}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-card{left:0;right:0;bottom:0;width:auto;height:208px;border-radius:0;box-shadow:none}
+body:is(.p-index,.p-village) main .dm.go#village#village li,body:is(.p-index,.p-village) main .dm.go#village#village .dm-place:not([hidden]){padding:16px 24px;align-items:center}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-card :is(h3,p){text-align:center}body:is(.p-index,.p-village) main .dm.go#village#village .dm-place h3{padding:0}body:is(.p-index,.p-village) main .dm.go#village#village .dm-card p{max-width:24em;text-wrap:balance}}
 @media(max-width:760px){
 body.p-index main section#village#village{--gap:64px}
-body.p-index main #village#village .dm-h p{font-size:18px;line-height:28px}body.p-index main #village#village .dm-card h3{font-size:23px!important;line-height:28px!important}
-body.p-index main .dm:not(.go)#village#village .dm-pin{display:none}}
+body:is(.p-index,.p-village) main #village#village .dm-h p{font-size:18px;line-height:28px}body:is(.p-index,.p-village) main #village#village .dm-card h3{font-size:23px!important;line-height:28px!important}
+body:is(.p-index,.p-village) main .dm:not(.go)#village#village .dm-pin{display:none}}
 /* foot7: location picture with the passing train, 29 Dec. --u is one pixel of the 2700px photo, so train and trees stay locked to it */
 body[class] main .over.loc .loc-view{position:relative;margin:0;width:100%;overflow:hidden;container-type:inline-size;aspect-ratio:2700/1063}
 body[class] main .over.loc .loc-view picture,body[class] main .over.loc .loc-view picture img{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;max-height:none;object-fit:cover;object-position:50% 50%}
@@ -1425,12 +1425,12 @@ body.p-index main .prosp .rr-n svg{width:16px;height:16px;fill:none;stroke:#1d1c
 @media(prefers-reduced-motion:no-preference){@keyframes lfin{from{opacity:0}}body.p-index main #things#things .lf-p:not([hidden]){animation:lfin .5s ease both}.menu:not([hidden]){animation:lfin .25s ease both}}
 body.p-index main #things#things .lf-t button{transition:background-color .35s ease,color .06s linear .14s}
 .picks button{transition:background-color .6s ease,color .06s linear .25s}
-body.p-index main #village#village :is(.dm-pin,.dm-light button){transition:background-color .3s,color .06s linear .12s}
+body:is(.p-index,.p-village) main #village#village :is(.dm-pin,.dm-light button){transition:background-color .3s,color .06s linear .12s}
 /* map: the walking marker rides above the labels; on phones the brochure button keeps its own space under the words */
-body.p-index main .dm.go#village#village .dm-me{z-index:3}
-body.p-index main .dm:not(.go)#village#village .dm-or{display:none}
-@media(max-width:760px){body.p-index main .dm.go#village#village .dm-in{--m:calc(100svh - 236px)}body.p-index main .dm.go#village#village .dm-card{height:236px}body.p-index main .dm.go#village#village li,body.p-index main .dm.go#village#village .dm-place:not([hidden]){padding:14px 24px 86px}
-body.p-index main .dm.go#village#village .dm-card .btn{display:none}}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-me{z-index:3}
+body:is(.p-index,.p-village) main .dm:not(.go)#village#village .dm-or{display:none}
+@media(max-width:760px){body:is(.p-index,.p-village) main .dm.go#village#village .dm-in{--m:calc(100svh - 236px)}body:is(.p-index,.p-village) main .dm.go#village#village .dm-card{height:236px}body:is(.p-index,.p-village) main .dm.go#village#village li,body:is(.p-index,.p-village) main .dm.go#village#village .dm-place:not([hidden]){padding:14px 24px 86px}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-card .btn{display:none}}
 /* the running total, phones only */
 .cbar{display:none}
 @media(max-width:760px){body.p-index main .cbar{display:flex;align-items:center;justify-content:space-between;gap:16px;position:fixed;z-index:8;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));min-height:56px;padding:0 22px;border-radius:99px;background:#fff;color:#1d1c18;text-decoration:none;font-size:16px;line-height:24px;box-shadow:0 0 0 1px rgba(29,28,24,.1),0 6px 22px rgba(20,24,20,.24);transform:translateY(90px);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}
@@ -1449,13 +1449,13 @@ body.p-index main .cbar.on{transform:none;visibility:visible}
 /* one table width; activities headline first */
 @media(min-width:800px){body.p-index main .prosp-f dl{width:720px;margin-inline:calc((100% - 720px)/2)}}
 body.p-index main #things#things>img{margin-top:clamp(40px,3.8vw,64px)}
-@media(max-width:1000px){body.p-index main #village#village p.cg{margin-top:8px}}
+@media(max-width:1000px){body:is(.p-index,.p-village) main #village#village p.cg{margin-top:8px}}
 @media(max-width:340px),(max-width:899px) and (max-height:600px){.qmodal .hq-q{font-size:21px}.qmodal .hq-opts{gap:5px;margin-top:10px}.qmodal .hq-opt{min-height:44px;padding-block:9px}.qmodal .hq-under.hq-over{margin-bottom:6px}}
 /* after the fresh score: no blank band after the map walk, more of the next brochure page in view, a quieter door frame */
-@media(max-width:760px){body.p-index main #village#village p.cg{margin-top:-64px;position:relative;z-index:1;padding-inline:28px}}
+@media(max-width:760px){body:is(.p-index,.p-village) main #village#village p.cg{margin-top:-64px;position:relative;z-index:1;padding-inline:28px}}
 @media(max-width:760px){body.p-index main section#brochure.broch{--pw:min(72vw,310px);--ph:calc(var(--pw)*1.28)}}
 .leaf .jr{background:linear-gradient(90deg,#3b3b39,#2d2d2b 70%,#1f1f1e)}.leaf .jh{background:linear-gradient(0deg,#30302e,#161615)}
-@media(max-width:760px){body.p-index main #village#village p.cg span{display:inline;white-space:normal}body.p-index main #village#village p.cg{text-wrap:balance}body.p-index main section.know p{text-wrap:pretty}}
+@media(max-width:760px){body:is(.p-index,.p-village) main #village#village p.cg span{display:inline;white-space:normal}body:is(.p-index,.p-village) main #village#village p.cg{text-wrap:balance}body.p-index main section.know p{text-wrap:pretty}}
 /* what bigger spenders told us: selling later, what the charge gives you, a shorter bills section */
 body.p-index main #homes#homes .covers .own{margin:40px auto 0;text-align:center}
 body.p-index main #homes#homes .covers .own h4{margin:0 0 6px;font:500 20px/28px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em;color:#1d1c18}
@@ -1506,13 +1506,13 @@ body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .wk.g .wk-a{heigh
 @media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g{width:auto;margin-top:24px}body.p-index:not(#x):not(#y):not(#z) section#brochure#brochure .bk-g button{flex:1 1 auto;padding:0 10px}}
 
 /* tidy-ups, 29 Dec evening */
-body.p-index:not(#x):not(#y):not(#z) main #village#village .dm-pin{transform:translate(calc(-50% + var(--s,0px)),-50%);transition:background-color .3s,color .06s linear .12s,opacity .25s}
-body.p-index:not(#x):not(#y):not(#z) main #village#village .dm-pin.out:not(:focus-visible){opacity:0;pointer-events:none}
+body:is(.p-index,.p-village):not(#x):not(#y):not(#z) main #village#village .dm-pin{transform:translate(calc(-50% + var(--s,0px)),-50%);transition:background-color .3s,color .06s linear .12s,opacity .25s}
+body:is(.p-index,.p-village):not(#x):not(#y):not(#z) main #village#village .dm-pin.out:not(:focus-visible){opacity:0;pointer-events:none}
 body.p-index:not(#x):not(#y):not(#z) :is(#school p.nt,#homes p.cg,#brochure .bk-n){font-size:16px!important;line-height:24px!important}
 @media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) :is(#account .ac-t h2,#cost .ch h2,#cost .ch p,#questions h2){text-align:center!important;margin-inline:auto!important;text-wrap:balance}
 body.p-index:not(#x):not(#y):not(#z) #account .ac-o{display:grid;grid-template-columns:max-content max-content;justify-content:center;column-gap:clamp(16px,7vw,36px);width:100%;margin-inline:auto;text-align:center}body.p-index:not(#x):not(#y):not(#z) .cbar b,body.p-index:not(#x):not(#y):not(#z) .cbar{white-space:nowrap}
 body.p-index:not(#x):not(#y):not(#z) #things .acts{width:100%}body.p-index:not(#x):not(#y):not(#z) #things .btn{width:100%;max-width:none;box-sizing:border-box}}
-@media(max-width:360px){body.p-index:not(#x):not(#y):not(#z) main #village#village .dm-pin[data-p=Parking]{margin-top:8px}}
+@media(max-width:360px){body:is(.p-index,.p-village):not(#x):not(#y):not(#z) main #village#village .dm-pin[data-p=Parking]{margin-top:8px}}
 /* one line height and one black, 29 Dec evening */
 body.p-index:not(#x):not(#y):not(#z) #homes :is(.age,.hv,figure,div)>p:not(.cg):not(.nt){line-height:26px}
 body.p-index:not(#x):not(#y):not(#z) main :is(#school dt,.ln,.cbar b){color:#1d1c18}
@@ -1524,21 +1524,26 @@ body.p-index.pale.woods:not(.ink):not(#x) .open.open picture img{position:absolu
 body.p-index.pale.woods:not(.ink):not(#x) .open.open picture::before{background:linear-gradient(rgb(118,146,186),rgb(160,182,212) 9%,#fff 20%,#fff 46%,rgb(160,160,164) 58%,rgb(118,118,123) 72%,rgb(96,96,102));mix-blend-mode:multiply}}
 /* the inner pages: an even sky behind the words, no dark patch behind the planning line */
 @media(min-width:1001px){body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open small::before{display:none}
-body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open picture::after{content:"";display:block;position:absolute;z-index:1;inset:0;height:auto;pointer-events:none;-webkit-mask:none;mask:none;mix-blend-mode:multiply;background:linear-gradient(rgb(204,216,234),rgb(172,190,216) 24%,rgb(160,180,208) 40%,#fff 60%)}
-body.pale.woods:is(.p-school,.p-homes):not(.ink):not(#x) .open.open picture::after{background:linear-gradient(#fff 14%,rgb(206,218,236) 34%,rgb(204,216,234) 42%,#fff 58%)}}
+body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open picture::after{display:none}}
+/* the inner pages open on the same clear morning: the sky is in the photo itself now, nothing painted on top */
+@media(min-width:761px) and (max-width:1000px){body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open :is(picture,small)::after,body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open small::before{display:none}}
+@media(max-width:760px){body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open picture{position:absolute;inset:0;height:100%}
+body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 14%;transform:none}
+body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open picture::before{background:linear-gradient(#fff 34%,rgb(150,150,156) 47%,rgb(104,104,110) 60%,rgb(70,70,76) 78%,rgb(52,52,57));mix-blend-mode:multiply}}
+@media(min-width:600px) and (max-width:760px){body.pale.woods:is(.p-village,.p-school,.p-homes):not(.ink):not(#x) .open.open picture::before{background:linear-gradient(#fff 48%,rgb(150,150,156) 58%,rgb(104,104,110) 68%,rgb(76,76,82) 84%,rgb(56,56,61))}}
 /* Safari colours its clock bar from the background of whatever is pinned at the top, and kept the door's near-black over the white sections: paint it one layer in */
 body.p-index:not(#x) .knock.go:not(.wait) .knock-in{background:none;isolation:isolate}
 body.p-index:not(#x) .knock.go:not(.wait) .knock-in::before{content:"";position:absolute;inset:0;z-index:-1;background:#1d1c18}
 /* phones: a menu link lands exactly on its section */
 @media(max-width:760px){body.p-index main>section[id]:not(#x){scroll-margin-top:0}}
 /* 29 Dec evening: the map is one day, from morning to the pub */
-body.p-index main #village#village .run{fill:none;stroke:none}
-body.p-index main #village#village :is(.dm-kid,.dm-time){display:none}
-body.p-index main .dm.go#village#village .dm-kid{display:block;position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#1d1c18;border:4px solid #fff;box-sizing:border-box;box-shadow:0 2px 8px rgba(20,30,24,.4);z-index:3}
-body.p-index main .dm.go#village#village .dm-time{display:block;position:absolute;top:24px;right:24px;z-index:3;width:92px;height:40px;border-radius:20px;background:#fff;color:#1d1c18;font-size:17px;line-height:40px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 1px 6px rgba(20,30,24,.22)}
-body.p-index main .dm.go#village#village .dm-run{height:470svh}
-@media(max-width:1000px){body.p-index main .dm.go#village#village .dm-time{top:auto;right:auto;left:50%;bottom:14px;margin-left:-46px}}
-@media(max-width:1000px) and (max-height:720px){body.p-index main .dm.go#village#village .dm-time{bottom:6px;height:34px;line-height:34px}}
+body:is(.p-index,.p-village) main #village#village .run{fill:none;stroke:none}
+body:is(.p-index,.p-village) main #village#village :is(.dm-kid,.dm-time){display:none}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-kid{display:block;position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#1d1c18;border:4px solid #fff;box-sizing:border-box;box-shadow:0 2px 8px rgba(20,30,24,.4);z-index:3}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-time{display:block;position:absolute;top:24px;right:24px;z-index:3;width:92px;height:40px;border-radius:20px;background:#fff;color:#1d1c18;font-size:17px;line-height:40px;font-weight:500;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 1px 6px rgba(20,30,24,.22)}
+body:is(.p-index,.p-village) main .dm.go#village#village .dm-run{height:470svh}
+@media(max-width:1000px){body:is(.p-index,.p-village) main .dm.go#village#village .dm-time{top:auto;right:auto;left:50%;bottom:14px;margin-left:-46px}}
+@media(max-width:1000px) and (max-height:720px){body:is(.p-index,.p-village) main .dm.go#village#village .dm-time{bottom:6px;height:34px;line-height:34px}}
 
 /*footer A 29dec*/
 footer.hwx{--t:#fff;--m:#dbe5dd;--l:rgba(255,255,255,.2);position:relative;border:0;padding:0;margin:0;text-align:left;color:var(--t);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
@@ -1655,3 +1660,11 @@ footer.eve.eve .small{padding-bottom:40px}
 @media(max-width:760px){body.p-school footer.eve{--dusk:url(img/b_ev_schoolr_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-school.at-end),body.p-school.p-school.at-end{background:#26466f}}
 @media(max-width:760px){body.p-village footer.eve{--dusk:url(img/b_ev_laker31_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-village.at-end),body.p-village.p-village.at-end{background:#26466f}}
 @media(max-width:760px){body.p-opening footer.eve{--dusk:url(img/b_ev_open31_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-opening.at-end),body.p-opening.p-opening.at-end{background:#26466f}}
+
+/*four 29dec*/
+body.p-index main #things#things .lf-r{margin-top:clamp(64px,5.4vw,96px)}
+body.p-village main .dm#village#village{padding:clamp(88px,7.6vw,120px) 0 0}
+body.p-village:not(#x) main .dm>p.cg,body.p-village:not(#x) main .dm>p.cg span{font-size:16px!important;line-height:24px!important}
+body.p-village main .vill.places.places{padding:40px 0 clamp(88px,7.6vw,120px)!important}
+body.p-village main .places .vkey-wrap{text-align:center}body.p-village main .places .vkey{text-align:left}body.p-village:not(#x) main .places .vkey li span{display:block;font-size:16px!important;line-height:24px!important}
+@media(max-width:760px){body.p-village main .dm#village#village{padding-top:72px}body.p-village main .vill.places.places{padding:28px 0 72px!important}}
