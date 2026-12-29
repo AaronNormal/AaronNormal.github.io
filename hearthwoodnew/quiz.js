@@ -16,8 +16,8 @@ window.hwQ1 = (location.search.match(/[?&]q1=(top|today)/) || [])[1] || (/(^|\.)
 const Q1TOP = window.hwQ1 === 'top';
 const QS = [
   { id: 'childhood', type: 'multi', q: 'What do you want most for your children?', hint: 'Pick any that matter to you.', opts: O.childhood,
-    labels: { 'Friends next door': 'Friends living next door', 'A great education, a walk away': 'A great education close by', 'More time together as a family': 'More family time together' },
-    under: 'We\u2019ll email you a brochure made for your family. Families on the list hear the location first.' },
+    labels: { 'Friends next door': 'Friends living next door', [O.childhood.find(o => /^Safe to roam/.test(o))]: 'Safe to roam, with no cars', 'A great education, a walk away': 'A great education close by', 'More time together as a family': 'More family time together' },
+    under: 'A free brochure, made for your family.' },
   { id: 'childhood_order', type: 'rank', sub: true, when: () => false, q: 'Number them by what\u2019s most important to your family.', hint: () => 'Tap 1 for the most important, up to ' + (A.childhood || []).length + '. Tap again to undo.' },
   { id: 'children', type: 'single', q: 'How many children live with you, or are on the way?', opts: O.children,
     labels: { [NONE_YET]: 'No children' } },

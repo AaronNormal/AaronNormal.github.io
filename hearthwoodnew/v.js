@@ -9,11 +9,11 @@
   matchMedia('(min-width:1101px)').addEventListener('change',function(m){if(m.matches&&!menu.hidden)setMenu(false)});
   /* phone button: away while another brochure button is on screen */
   var pin=$('.pin'),seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});pin.classList.toggle('on',!seen.size)});
-  $$('main .btn[href="#quiz"],.tabs,.vmap,.dm,footer.hwx').forEach(function(e){io.observe(e)});
+  $$('main .btn[href="#quiz"],.lf-t,.vmap,#cost .cc,footer.hwx').forEach(function(e){io.observe(e)});
   /* laptop bar: arrives once the opening picture has gone, away over the evening and the map tour */
-  var bar=$('.bar');var past=false,end=false,small=matchMedia('(max-width:760px)'),up=false,last=0,setBar=function(){bar.classList.toggle('on',past&&!end&&(!small.matches||up))};
+  var bar=$('.bar');var past=false,end=false,small=matchMedia('(max-width:760px)'),up=false,last=0,kdoor=$('.knock'),atDoor=function(){if(!kdoor||!small.matches)return false;var r=kdoor.getBoundingClientRect();return r.top<=64&&r.bottom>innerHeight*.6},setBar=function(){bar.classList.toggle('on',past&&!end&&(!small.matches||up&&!atDoor()))};
   /* phones: the logo and menu come back as soon as you scroll up */
-  addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<8)return;var u=y<last;last=y;if(u!==up){up=u;setBar()}},{passive:true});new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;setBar()},{rootMargin:'-90px 0px 0px'}).observe($('.open'));
+  addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<8)return;var u=y<last;last=y;if(u!==up||small.matches){up=u;setBar()}},{passive:true});new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;setBar()},{rootMargin:'-90px 0px 0px'}).observe($('.open'));
   /* the closing picture has its own button, and the bar would sit on its headline */
   new IntersectionObserver(function(es){end=es[0].isIntersecting;setBar()},{rootMargin:'-90px 0px -80% 0px'}).observe($('.eve'));
   /* the knock: scroll or knock, the door swings, you go through it, then five places fill the screen */
@@ -26,8 +26,13 @@
       pics.forEach(function(e,n){e.classList.toggle('was',n===at);e.classList.toggle('on',n===i)});
       says.forEach(function(e,n){e.classList.toggle('on',n===i)});th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});at=i;
     }
-    /* pictures fade slowly by themselves, a little quicker when you choose */
-    function pick(i){taken=true;k.classList.add('picked');$('.told-t',k).setAttribute('aria-live','polite');show(i)}
+    /* only the first scene comes with the page; the rest arrive just ahead of time */
+    var warmed={};
+    function warm(i){i=(i+pics.length)%pics.length;if(warmed[i])return warmed[i];pics[i].classList.add('ready');var m=$('img',pics[i]);m.loading='eager';return warmed[i]=(m.decode?m.decode().catch(function(){}):Promise.resolve())}
+    var want=0;function bring(i){want=i;var go=function(){if(want===i){show(i);warm(i+1);warm(i+2)}};Promise.race([warm(i),new Promise(function(r){setTimeout(r,2500)})]).then(go)}
+    new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();warm(1);warm(2)},{rootMargin:'0px 0px -40% 0px'}).observe(k);
+    function pick(i){taken=true;k.classList.add('picked');$('.told-t',k).setAttribute('aria-live','polite');th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});bring(i)}
+    told.addEventListener('touchstart',function(){taken=true},{passive:true});
     th.forEach(function(e,i){e.addEventListener('click',function(){pick(i)})});
     /* the picture leans a little towards the mouse */
     if(!calm)box.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;sc.style.setProperty('--mx',(e.clientX/box.clientWidth-.5)*-18+'px');sc.style.setProperty('--my',(e.clientY/box.clientHeight-.5)*-12+'px')},{passive:true});
@@ -35,7 +40,7 @@
     var sx=0,sy=0;sc.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
     sc.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4)pick((at+(x<0?1:pics.length-1))%pics.length)},{passive:true});
     var on=false;new IntersectionObserver(function(es){on=es[0].intersectionRatio>.6},{threshold:[0,.6,.7]}).observe(box);
-    var left=pics.length-1,since=0;if(!calm)setInterval(function(){var n=performance.now();if(taken||!on||p<.97||d.hidden||left<=0){since=n;return}if(n-since<7500)return;since=n;left--;show((at+1)%pics.length)},300);
+    var left=pics.length-1,since=0;if(!calm)setInterval(function(){var n=performance.now();if(taken||!on||p<.97||d.hidden||left<=0||told.matches(':hover,:focus-within')){since=n;return}if(n-since<7500)return;since=n;left--;bring((at+1)%pics.length)},300);
     if(calm)return;
     k.classList.add('go','wait');
     /* nothing behind the door shows until the house and the door are ready */
@@ -49,7 +54,7 @@
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
       p=clamp(-r.top/(g.h*1.55));
-      var u=clamp((p-.05)/.48),o=u<.5?4*u*u*u:1-Math.pow(2-2*u,3)/2,turn=clamp(p/.05)*(1-clamp((p-.14)/.08)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
+      var u=clamp((p-.05)/.48),o=ease(u),turn=clamp(p/.05)*(1-clamp((p-.14)/.08)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
       /* the handle turns, the latch gives, then the door swings into the light */
       swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o*.34;leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.5);leaf.style.setProperty('--shut',1-clamp(o*60));
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
@@ -64,7 +69,7 @@
     ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,stop,{passive:true})});
     function knock(){
       if(run)return;leaf.classList.remove('tap');void leaf.offsetWidth;leaf.classList.add('tap');
-      var a=scrollY,b=scrollY+k.getBoundingClientRect().top+g.h*1.56,t0=performance.now()+620,T=2600;
+      var a=scrollY,b=scrollY+k.getBoundingClientRect().top+g.h*1.56,t0=performance.now()+620,T=4600;
       run=requestAnimationFrame(function f(t){var x=clamp((t-t0)/T);scrollTo({top:a+(b-a)*(x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2),behavior:'instant'});run=x<1?requestAnimationFrame(f):0});
     }
     $('.knock-b',k).addEventListener('click',knock);house.addEventListener('click',knock);
@@ -87,7 +92,7 @@
   });
 
   /* photos start loading well before they are reached, so quick scrolling never shows a gap */
-  addEventListener('load',function(){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}})},{rootMargin:innerWidth<761?'900px 0px':'2600px 0px'});$$('main > section:not(.open) img[loading=lazy]').forEach(function(i){if(!i.closest('.age[hidden],.seven-pic'))near.observe(i)})});
+  addEventListener('load',function(){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}})},{rootMargin:innerWidth<761?'900px 0px':'2600px 0px'});$$('main > section:not(.open) img[loading=lazy]').forEach(function(i){if(!i.closest('.age[hidden],.seven-pic,.scenes picture:not(:first-child)'))near.observe(i)})});
   /* two moments that follow the scroll: evening falls over the village, and the drawing becomes the house */
   var eve=$('.eve'),plan=$('.plan-in'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,due=0;
   function cut(v){plan.style.setProperty('--p',v+'%');$('input',plan).value=v}
@@ -98,10 +103,10 @@
   if(!still){d.documentElement.classList.add('js');addEventListener('scroll',function(){if(!due)due=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);paint()}
 /*AD*/
   /* the rooms: arrows and a swipe, with a count of where you are */
-  $$('.rr').forEach(function(q){var r=$('.rr-row',q),fs=$$('figure',r),b=$$('.rr-n button',q),n=$('.rr-n span',q),seen=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  $$('.rr,.band-pin').forEach(function(q){var r=$('.rr-row,.band',q),fs=$$('figure',r),b=$$('.rr-n button',q),n=$('.rr-n span',q),ev=q.matches('.rr')?'home_photos':'school_photos',seen=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
     function step(){return fs[1].offsetLeft-fs[0].offsetLeft}
     function mark(){var s=step(),m=r.scrollWidth-r.clientWidth,w=Math.max(1,Math.round((r.clientWidth-parseFloat(getComputedStyle(r).paddingLeft)*2)/s)),a=r.scrollLeft>=m-4?fs.length-w:Math.round(r.scrollLeft/s),x=(a+1)+(w>1?'\u2013'+(a+w):'')+' of '+fs.length;
-      if(n.textContent!==x)n.textContent=x;b[0].disabled=r.scrollLeft<4;b[1].disabled=r.scrollLeft>=m-4;if(!seen&&r.scrollLeft>40){seen=true;if(window.hwTrack)hwTrack('home_photos',{})}}
+      if(n.textContent!==x)n.textContent=x;b[0].disabled=r.scrollLeft<4;b[1].disabled=r.scrollLeft>=m-4;if(!seen&&r.scrollLeft>40){seen=true;if(window.hwTrack)hwTrack(ev,{})}}
     b.forEach(function(e,i){e.addEventListener('click',function(){r.scrollBy({left:(i?1:-1)*step(),behavior:calm?'auto':'smooth'})})});
     r.addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);mark();
     var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();$$('img',r).forEach(function(m){m.loading='eager'})},{rootMargin:'700px'});o.observe(r)});
@@ -144,7 +149,7 @@
     var run=$('.dm-run',dm),view=$('.dm-view',dm),stage=$('.dm-stage',dm),me=$('.dm-me',dm),night=$('.dm-night',dm),li=$$('li',dm),pins=$$('.dm-pin',dm),place=$('.dm-place',dm),list=$('ol',dm),ways=$$('.way',dm);
     var legs=[[.05,.24],[.31,.49],[.56,.67],[.75,.9]],len=ways.map(function(p){return p.getTotalLength()}),drawn=[],shown=-1,picked=null,wait=0,pan=0,x=0,min=0;
     function mark(){var at=picked?picked.dataset.p:still?'':li[Math.max(0,shown)].dataset.at;pins.forEach(function(b){b.classList.toggle('on',b.dataset.p===at);b.setAttribute('aria-pressed',b===picked)})}
-    function pick(b){picked=b;list.hidden=!!b&&!still;place.hidden=!b;if(b){$('h3',place).textContent=b.dataset.p;$('p',place).textContent=b.dataset.t}mark()}
+    function pick(b){picked=b;list.hidden=!!b&&!still;place.hidden=!b;if(b){$('h3',place).textContent=b.dataset.p;$('p',place).textContent=b.dataset.t}if(b&&!still&&view.clientWidth<=1000){pan+=view.clientWidth/2-b.offsetLeft-x;stage.style.transition='transform .6s cubic-bezier(.2,.7,.2,1)';go();setTimeout(function(){stage.style.transition=''},620)}mark()}
     pins.forEach(function(b){b.addEventListener('click',function(){if(drag.moved)return;pick(picked===b?null:b);if(picked&&window.hwTrack)hwTrack('map_pin_opened',{place:b.dataset.p})})});
     place.setAttribute('role','status');
     $('.dm-x',dm).addEventListener('click',function(){var b=picked;pick(null);if(b)b.focus({preventScroll:true})});
@@ -184,9 +189,11 @@
     var sums=function(){var h=$('input:checked',cost),fees=0;cost.querySelectorAll('.kid').forEach(function(k){var n=+$('output',k).textContent;fees+=n*k.dataset.fee;$('[data-d="-1"]',k).disabled=n<1;$('[data-d="1"]',k).disabled=n>5});
       var price=+h.dataset.cost,D=mine?Math.min(mine,price):price*.25,dl=$('.ctot dl',cost),i=dl.dataset.rate/1200,m=D>=price?0:Math.round((price-D)*i/(1-Math.pow(1+i,-12*dl.dataset.years)));
       dep.max=Math.ceil(price/5000)*5000;dep.value=D;dep.style.setProperty('--at',(dep.value-dep.min)/(dep.max-dep.min));dep.setAttribute('aria-valuetext',gbp(D));$('#c-depv').textContent=gbp(D);$('#c-mort').textContent=gbp(m);
-      var f=Math.round(fees/12),c=Math.round(h.dataset.charge/12);$('#c-total').textContent=gbp(m+f+c);$('#c-fees').textContent=gbp(f);$('#c-charge').textContent=gbp(c);$('#c-price').textContent='about '+h.dataset.price};
+      var f=Math.round(fees/12),c=Math.round(h.dataset.charge/12);$('#c-total').textContent=$('.cbar b').textContent=gbp(m+f+c);$('#c-fees').textContent=gbp(f);$('#c-charge').textContent=gbp(c);$('#c-price').textContent='about '+h.dataset.price};
     dep.addEventListener('input',function(){mine=+dep.value;sums()});cost.addEventListener('change',sums);
     cost.addEventListener('click',function(e){var s=e.target.closest('[data-d]');if(!s)return;var o=$('output',s.parentNode);o.textContent=Math.max(0,Math.min(6,+o.textContent+ +s.dataset.d));sums();if(s.disabled)$('[data-d]:not(:disabled)',s.parentNode).focus()});sums()}
+  if(cost){var cb=$('.cbar'),vis=new Set(),bo=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vis.add(e.target):vis.delete(e.target)});cb.classList.toggle('on',vis.has($('.pick',cost))&&!vis.has($('.cbig',cost)))},{rootMargin:'0px 0px -84px 0px'});bo.observe($('.pick',cost));bo.observe($('.cbig',cost));
+    cb.addEventListener('click',function(e){e.preventDefault();$('#c-sum').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})})}
   /* end cost sums */
   /* brochure questions open over the page, as on the live site */
   var modal=$('#qmodal'),inner=$('.qmodal-body'),card=$('.quiz-section'),home=card.parentNode,open=false,y0=0,from=null;
