@@ -1895,3 +1895,30 @@ body.p-index.pale.woods:not(#x):not(#y):not(#z) .know.idea.idea{padding-bottom:c
 .knock.go:not(.wait)::before{height:clamp(120px,20vh,220px);mix-blend-mode:color-dodge;background:linear-gradient(#303030,#262626 30%,#161616 62%,#080808 84%,#000)}
 .knock.go:not(.wait)::after{height:clamp(36px,6vh,64px);background:linear-gradient(#fff,rgba(255,255,255,.8) 30%,rgba(255,255,255,.35) 65%,rgba(255,255,255,0))}
 .knock.go.in::before,.knock.go.in::after,.knock.go.off::before,.knock.go.off::after{opacity:0}
+
+/* behind the door: laptops and tablets get one panel for the words and tabs; phones get a "1 of 10" arrow on the picture */
+.pz-next{display:none}
+@media(min-width:761px){
+.knock.knock .told{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px;background:#fff;border-radius:20px;padding:22px 24px 18px;pointer-events:auto}
+.knock.knock .told>.told-t,.knock.knock .told>.picks{background:none;border-radius:0;padding:0;width:auto}
+.knock.knock .told-t{padding:0 10px}
+.knock.knock .picks{margin:0;justify-content:space-between}
+}
+@media(min-width:1200px){
+.knock.knock .told{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0;padding:26px 24px 22px 34px;min-height:0}
+.knock.knock .told>.told-t{grid-area:1/1/2/3;padding:0}
+.knock.knock .told-t>div{display:grid;grid-template-columns:minmax(0,1fr) 731px;grid-template-rows:auto 1fr;column-gap:32px}
+.knock.knock .told-t>div>.ask{grid-area:1/1}
+.knock.knock .told-t>div>h3{grid-area:2/1}
+body.p-index:not(#x):not(#y) main .knock .told-t>div>p:not(.ask){grid-area:1/2/3/3;margin:0;padding:0 14px 66px;min-height:122px;box-sizing:border-box;text-wrap:pretty}
+.knock.knock .told>.picks{grid-area:1/2;align-self:end;width:731px;z-index:1}
+}
+@media(max-width:760px){
+.knock.knock .told{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+.pinfade{height:calc(86px + env(safe-area-inset-bottom))}
+.knock.knock .told>.pz-next{display:inline-flex;align-items:center;gap:10px;position:absolute;right:16px;bottom:calc(100% + 16px);height:46px;padding:0 16px 0 18px;border:0;border-radius:99px;background:#fff;color:#1d1c18;font:500 16px/1 "DM Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+.pz-next svg{width:18px;height:18px}
+.pz-next:focus-visible{outline:2px solid #1d1c18;outline-offset:-4px}
+}
+@media(min-width:761px) and (max-width:960px){.knock.knock .picks button{height:44px;padding:0 9px}}
+@media(min-width:1200px){.knock.knock .told{bottom:24px}}
