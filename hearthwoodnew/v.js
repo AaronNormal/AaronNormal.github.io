@@ -141,6 +141,9 @@
     ['pointerup','pointercancel'].forEach(function(n){addEventListener(n,function(){drag.on=false;setTimeout(function(){drag.moved=false},0)})});
   })();
 /*/DM*/
+  /* the old direct debits are crossed out, once, when they come into view */
+  var ac=$('.acct');
+  if(ac&&'IntersectionObserver'in window){ac.classList.add('ac-wait');var ao=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){ac.classList.remove('ac-wait');ao.disconnect()}},{threshold:1,rootMargin:'0px 0px -12% 0px'});ao.observe($('.ac-o',ac))}
   /* the train by the location picture only runs while it is on screen */
   var loc=$('.loc');
   if(loc&&'IntersectionObserver'in window){loc.classList.add('loc-off');new IntersectionObserver(function(e){loc.classList.toggle('loc-off',!e[e.length-1].isIntersecting)},{threshold:.25}).observe($('.loc-view',loc))}
