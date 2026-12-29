@@ -101,6 +101,10 @@
     if(plan&&!held){r=plan.getBoundingClientRect();if(r.top<h&&r.bottom>0)cut(Math.round((92-84*ease((h*.62-r.top)/(h*.55)))*10)/10)}}
   if(plan)$('input',plan).addEventListener('input',function(){held=true;plan.style.setProperty('--p',this.value+'%')});
   if(!still){d.documentElement.classList.add('js');addEventListener('scroll',function(){if(!due)due=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);paint()}
+  /* homes: each one has a second side */
+  $$('.hv').forEach(function(v){var b=$('.hv-b',v),i=$$('img',v),t=b.textContent,back={'See the front':'See the lake side','See the garden':'See the front'}[t],n=0;
+    if(i[0].src.indexOf('home4')>-1)back='See the terrace';i[1].setAttribute('aria-hidden','true');
+    b.addEventListener('click',function(){n=1-n;i[1].loading='eager';v.classList.toggle('flip',!!n);b.textContent=n?back:t;i[1].setAttribute('aria-hidden',n?'false':'true');i[0].setAttribute('aria-hidden',n?'true':'false');if(window.hwTrack)hwTrack('home_side',{})})});
 /*AD*/
   /* the rooms: arrows and a swipe, with a count of where you are */
   $$('.rr,.band-pin').forEach(function(q){var r=$('.rr-row,.band',q),fs=$$('figure',r),b=$$('.rr-n button',q),n=$('.rr-n span',q),ev=q.matches('.rr')?'home_photos':'school_photos',seen=false,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

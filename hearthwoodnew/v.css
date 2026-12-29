@@ -1349,11 +1349,10 @@ body.p-index main section#brochure.broch .bkp{background:#fff;text-align:left;ov
 body.p-index main section#brochure.broch .bkp img{display:block;width:100%;height:100%;margin:0;border-radius:0;object-fit:cover;object-position:50% 50%}
 body.p-index main section#brochure.broch .bkp h3{margin:0;font:500 calc(var(--pw)*.068)/1.16 "DM Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#1d1c18;text-align:left;text-wrap:balance}
 body.p-index main section#brochure.broch .bkp p{margin:calc(var(--pw)*.024) 0 0;font-size:max(15px,calc(var(--pw)*.034));line-height:1.5;color:#4a4f4c;text-align:left;text-wrap:balance}
-body.p-index main section#brochure.broch .bkp.fc{background:#1f3a2e;padding:var(--in);display:flex;flex-direction:column}
-body.p-index main section#brochure.broch .fc .bkp-v{flex:1 1 0;min-height:0}body.p-index main section#brochure.broch .fc .logo{flex:none;display:block;width:58%;margin:calc(var(--in)*1.15) auto calc(var(--in)*.2);color:#fff}
+body.p-index main section#brochure.broch .bkp.fc{background:#dfe3e8}
+body.p-index main section#brochure.broch .fc .bkp-v{position:absolute;inset:0}body.p-index main section#brochure.broch .fc .logo{position:absolute;z-index:1;left:21%;width:58%;top:11%;margin:0;color:#1d1c18}
 body.p-index main section#brochure.broch .lk img{width:200%;max-width:none}body.p-index main section#brochure.broch .lk.r img{margin-left:-100%}
-body.p-index main section#brochure.broch .bkp-w{position:absolute;left:var(--in);right:var(--in);bottom:var(--in)}body.p-index main section#brochure.broch .bkp-w h3,body.p-index main section#brochure.broch .bkp-w p{color:#fff!important}body.p-index main section#brochure.broch .bkp-w h3{font-size:calc(var(--pw)*.09)!important}
-body.p-index main section#brochure.broch .lk:before{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(12,20,16,.5))}
+body.p-index main section#brochure.broch .bkp-w{position:absolute;left:var(--in);right:var(--in);top:var(--in)}body.p-index main section#brochure.broch .bkp-w p{color:#1d1c18}body.p-index main section#brochure.broch .bkp-w h3{font-size:calc(var(--pw)*.09)!important}
 body.p-index main section#brochure.broch .tx,body.p-index main section#brochure.broch .wk{padding:var(--in);display:flex;flex-direction:column}body.p-index main section#brochure.broch .tx h3,body.p-index main section#brochure.broch .wk h3{font-size:calc(var(--pw)*.078)!important}
 body.p-index main section#brochure.broch .tx .bkp-v{flex:1 1 0;min-height:0;margin-top:calc(var(--in)*1.1)}
 body.p-index main section#brochure.broch .bkp-k{flex:1 1 0;min-height:0;display:flex;flex-direction:column;margin-top:var(--in)}body.p-index main section#brochure.broch .bkp-k img{flex:1 1 0;min-height:0;height:0;object-fit:contain;object-position:0 100%;background:none!important}
@@ -1380,7 +1379,7 @@ body.p-index main section#brochure.broch .bk-v{overflow-x:auto;overscroll-behavi
 body.p-index main section#brochure.broch .bk-b{display:flex;gap:20px;width:max-content;padding:36px calc((100vw - var(--pw))/2) 44px}body.p-index main section#brochure.broch .lv{display:contents}
 body.p-index main section#brochure.broch .bkp{position:relative;flex:none;width:var(--pw);height:var(--ph);scroll-snap-align:center;box-shadow:0 1px 2px rgba(20,28,24,.18),0 16px 26px -12px rgba(20,28,24,.36)}
 body.p-index main section#brochure.broch .bk-b>.bkp{order:9}body.p-index main section#brochure.broch .bk-b>.bkp,body.p-index main section#brochure.broch .lv+.lv .bkp:first-child{margin-left:-20px}
-body.p-index main section#brochure.broch .lk:before{top:46%;background:linear-gradient(transparent,rgba(12,20,16,.66) 60%)}body.p-index main section#brochure.broch .bk-f{padding:0 20px}body.p-index main section#brochure.broch .btn{width:100%}}
+body.p-index main section#brochure.broch .bk-f{padding:0 20px}body.p-index main section#brochure.broch .btn{width:100%}}
 
 /* 29 Dec, committee fixes. Warmer grounds, one black, one caption style */
 body.p-index main section#homes#homes.bleed,body.p-index main section#account#account{background:#f5f4f1}
@@ -1469,6 +1468,20 @@ body.p-index main #bills#bills .ec-g{margin-top:clamp(56px,5vw,88px)}
 body.p-index main #homes#homes .hb{margin-top:clamp(40px,3.4vw,56px)}
 body.p-index main #bills#bills .ec-g figcaption span{text-wrap:balance}
 
+/* 29 Dec, Aaron's list */
+.hv{position:relative}
+body.p-index main #homes#homes .hv img:nth-of-type(2){position:absolute;inset:0;opacity:0;transition:opacity .7s ease;pointer-events:none}
+body.p-index main #homes#homes .hv.flip img:nth-of-type(2){opacity:1}
+.hv-b{position:absolute;z-index:2;right:20px;bottom:20px;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:#fff;color:#1d1c18;font:500 16px/24px "DM Sans",system-ui,sans-serif;cursor:pointer;transition:opacity .4s}
+.rail.live figure:not(.on) .hv-b{opacity:0;pointer-events:none}
+.hv-b:focus-visible{outline:2px solid #1d1c18;outline-offset:3px}
+body.p-index main #homes#homes .rail figure:nth-child(n) .hv img:nth-of-type(2){object-position:50% 62%}
+/* bills: three reasons on the same left edge as the photos below them, small print too */
+@media(min-width:761px){body.p-index main #bills#bills .ec-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,64px);max-width:none;border:0;margin-inline:var(--edge)}
+body.p-index main #bills#bills .ec-f li{display:block;padding:0;border:0}body.p-index main #bills#bills .ec-f b{display:block;font-size:24px;line-height:31px;letter-spacing:-.02em;font-weight:500}body.p-index main #bills#bills .ec-f span{display:block;margin-top:6px}}
+body.p-index main #bills#bills p.cg{text-align:left!important;margin:32px var(--edge) 0!important;padding:0!important}
+@media(max-width:760px){.hv-b{right:12px;bottom:12px;font-size:15px;padding:0 18px}body.p-index main #bills#bills p.cg{margin:24px 20px 0!important}}
+
 /*footer A 29dec*/
 footer.hwx{--t:#fff;--m:#dbe5dd;--l:rgba(255,255,255,.2);position:relative;border:0;padding:0;margin:0;text-align:left;color:var(--t);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
 .hwx *{box-sizing:border-box}
@@ -1554,5 +1567,5 @@ footer.xa2{background:linear-gradient(#1f3d64,#26466f 420px)!important}
 @media(max-width:760px){.hwx.xa5 .bk{display:none}}
 @media(min-width:1161px){.xa5 .bk{margin-right:0}.hwx.xa5 .ask>div:first-child>p{margin-top:24px!important}}
 footer.xa5{margin-bottom:-1px}
-@media(max-width:760px){html:has(body.p-index.at-end),body.p-index.p-index.at-end{background:#272915}html:has(body.p-homes.at-end),body.p-homes.p-homes.at-end{background:#323618}html:has(body.p-school.at-end),body.p-school.p-school.at-end{background:#32351d}html:has(body.p-village.at-end),body.p-village.p-village.at-end{background:#2b302a}}
+@media(max-width:760px){html:has(body.p-index.at-end),body.p-index.p-index.at-end{background:#181a0c}html:has(body.p-homes.at-end),body.p-homes.p-homes.at-end{background:#323618}html:has(body.p-school.at-end),body.p-school.p-school.at-end{background:#32351d}html:has(body.p-village.at-end),body.p-village.p-village.at-end{background:#2b302a}}
 /*end footer A*/
