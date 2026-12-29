@@ -1886,3 +1886,12 @@ body.p-index.pale.woods:not(#x):not(#y):not(#z) .know.idea .idea-h p+p{margin-to
 
 /* intro headline: bigger on laptops, always two lines */
 @media (min-width:1000px){.idea-h.idea-h h2{font-size:clamp(36px,3.7vw,62px)!important;line-height:1.04!important;letter-spacing:-.025em!important}}
+
+/* intro into the front door: the pale boards lift into the white page, dark porch and door untouched.
+   Sits on the section, not the pinned picture, so it scrolls away before the door opens */
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .know.idea.idea{padding-bottom:clamp(40px,5vw,88px)}
+.knock.go:not(.wait){isolation:isolate}
+.knock.go:not(.wait)::before,.knock.go:not(.wait)::after{content:"";position:absolute;inset:0 0 auto;z-index:3;pointer-events:none;transition:opacity .3s ease}
+.knock.go:not(.wait)::before{height:clamp(120px,20vh,220px);mix-blend-mode:color-dodge;background:linear-gradient(#303030,#262626 30%,#161616 62%,#080808 84%,#000)}
+.knock.go:not(.wait)::after{height:clamp(36px,6vh,64px);background:linear-gradient(#fff,rgba(255,255,255,.8) 30%,rgba(255,255,255,.35) 65%,rgba(255,255,255,0))}
+.knock.go.in::before,.knock.go.in::after,.knock.go.off::before,.knock.go.off::after{opacity:0}
