@@ -1883,3 +1883,6 @@ body.p-index.pale.woods:not(#x):not(#y):not(#z) .know.idea .idea-h h2{grid-colum
 body.p-index.pale.woods:not(#x):not(#y):not(#z) .know.idea .idea-h p{grid-column:2;margin:0!important}
 body.p-index.pale.woods:not(#x):not(#y):not(#z) .know.idea .idea-h p+p{margin-top:28px!important}
 }
+
+/* intro headline: bigger on laptops, always two lines */
+@media (min-width:1000px){.idea-h.idea-h h2{font-size:clamp(36px,3.7vw,62px)!important;line-height:1.04!important;letter-spacing:-.025em!important}}
