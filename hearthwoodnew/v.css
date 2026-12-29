@@ -1457,6 +1457,17 @@ body.p-index main #things#things>img{margin-top:clamp(40px,3.8vw,64px)}
 @media(max-width:760px){body.p-index main section#brochure.broch{--pw:min(72vw,310px);--ph:calc(var(--pw)*1.28)}}
 .leaf .jr{background:linear-gradient(90deg,#3b3b39,#2d2d2b 70%,#1f1f1e)}.leaf .jh{background:linear-gradient(0deg,#30302e,#161615)}
 @media(max-width:760px){body.p-index main #village#village p.cg span{display:inline;white-space:normal}body.p-index main #village#village p.cg{text-wrap:balance}body.p-index main section.know p{text-wrap:pretty}}
+/* what bigger spenders told us: selling later, what the charge gives you, a shorter bills section */
+body.p-index main #homes#homes .covers .own{margin:40px auto 0;text-align:center}
+body.p-index main #homes#homes .covers .own h4{margin:0 0 6px;font:500 20px/28px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em;color:#1d1c18}
+body.p-index main #homes#homes .covers .own p{margin:0 auto;max-width:34em;font-size:18px;line-height:27px;color:#4b514d;text-wrap:balance}
+body.p-index main #cost#cost dt small{display:block;font-size:14px;line-height:20px;font-weight:400;color:#5a605c;letter-spacing:0}
+body.p-index main #covers{scroll-margin-top:110px}
+body.p-index main #bills#bills .ec-g{margin-top:clamp(56px,5vw,88px)}
+@media(max-width:760px){body.p-index main #bills#bills .ec-g{grid-template-columns:1fr 1fr;gap:14px;margin:36px 20px 0}body.p-index main #bills#bills .ec-g img{aspect-ratio:.86}body.p-index main #bills#bills .ec-g figcaption{padding-inline:0;margin-top:12px}}
+@media(min-width:761px){body.p-index main #where .loc-w{display:block}}
+body.p-index main #homes#homes .hb{margin-top:clamp(40px,3.4vw,56px)}
+body.p-index main #bills#bills .ec-g figcaption span{text-wrap:balance}
 
 /*footer A 29dec*/
 footer.hwx{--t:#fff;--m:#dbe5dd;--l:rgba(255,255,255,.2);position:relative;border:0;padding:0;margin:0;text-align:left;color:var(--t);font:400 16px/1.5 "DM Sans",system-ui,sans-serif}
