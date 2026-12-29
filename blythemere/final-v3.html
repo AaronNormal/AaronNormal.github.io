@@ -883,6 +883,24 @@ html body.wp .fx .ww .wide-t p{max-width:34em;margin-inline:auto;text-wrap:balan
 @media(max-width:699px){html body.wp .fx .ww .wide-t p{max-width:20em}}
 /* membership: a year line */
 html body.wp .mb .mb-y{margin-top:14px;font-size:15px;line-height:1.6;color:var(--ink-2,inherit);max-width:34em}
+</style><style>/* Hero as a framed picture, computers only */
+@media(min-width:1000px){
+html body.wp .nh,html body.wp .nh:not(.sol),html body.wp .nh.sol{background:#fff!important}
+html body.wp .nh .nh-l img,html body.wp .nh:not(.sol) .nh-l img,html body.wp .nh.sol .nh-l img{filter:none!important}
+html body.wp .nh:not(.sol) :is(.nh-b,.nl,.nh-m),html body.wp .nh:not(.sol) .nh-b:not(.nh-m){color:#1B1A17!important}
+html body.wp .no{background:#fff!important}
+html body.wp .no .no-p{inset:96px var(--mx) 36px var(--mx)!important;height:auto!important;width:auto!important}
+html body.wp .no .no-w{top:calc(96px + (100svh - 132px)*.39)!important;translate:0 -50%!important}
+html body.wp .no .no-d{bottom:46px!important}
+html body.wp #what,html body.wp #what::before,html body.wp #what::after{box-shadow:none!important}
+html body.wp .no::after,html body.wp .no::before{display:none!important}
+}
+@media(min-width:1000px) and (min-aspect-ratio:17/10){html body.wp .no .no-p{inset:96px var(--mx) 20px!important}
+html body.wp .no .no-p picture.on img,html body.wp .no .no-p picture img{object-position:50% 84%!important}
+html body.wp .no .no-w{top:calc(96px + (100svh - 116px)*.3)!important}
+html body.wp .no .no-d{bottom:26px!important}}
+@media(min-width:1000px) and (min-aspect-ratio:2/1){html body.wp .no .no-w{top:calc(96px + (100svh - 116px)*.24)!important}
+html body.wp .no .no-d{display:none!important}}
 </style></head><body class="wp">
 <header class="nh"><button type="button" class="mb1" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu"></button><a class="nh-b nh-m" href="#map">Walk it on the map</a><a class="nh-l" href="#top" aria-label="Blythemere, back to the top"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><a class="nh-b" href="#join">Be the first to hear</a></header>
 <main class="mv" id="top"><i class="mv0" aria-hidden="true"></i>
