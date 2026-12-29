@@ -160,11 +160,13 @@
   };
   draw('verdict', BASE, (e) => {
     const W = chosen(weeks()); if (W.mon === FIRST) { e.textContent = 'The first full week'; e.className = 'say'; return; }
+    // one or two days are too few to judge a week
+    if (W.days.length < 3) { e.textContent = 'The week has just started'; e.className = 'say'; return; }
     const a = figures(W.days), b = figures(before(W.days)), tone = (k) => change(a, b, k, ROWS.find((r) => r[0] === k)[3])[1], score = (ks) => ks.map(tone).reduce((t, x) => t + (x === 'good') - (x === 'bad'), 0), n = score(['perfect', 'pcost']) || score(['families', 'cost']);
     const best = record(W, 'perfect') && record(W, 'pcost'); e.textContent = best ? 'Best week yet' : n > 0 ? 'Getting closer to the goal' : n < 0 ? 'Moving away from the goal' : 'Holding steady'; e.className = 'say'; if (best) { const p = el('span', '🎉', 'party'); p.setAttribute('aria-hidden', 'true'); e.append(p); }
   });
   draw('totals', BASE, (box) => {
-    const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()), when = latest() ? 'last week' : W.days.length < 7 ? 'this week so far' : 'that week'; box.replaceChildren();
+    const W = chosen(weeks()), now = figures(W.days), was = W.mon === FIRST ? {} : figures(before(W.days)), all = launch(lastDay()), when = latest() ? 'last week' : W.days.length < 7 ? 'this week' : 'that week'; box.replaceChildren();
     for (const k of ['perfect', 'pcost', 'hot', 'families', 'cost', 'spend']) {
       const [, name, f, good, note] = ROWS.find((x) => x[0] === k), d = el('div', null, 'tot'), c = el('span'), n = el('p', null, 'now'), big = el('p', f(all[k]), 'big'); showChange(c, change(now, was, k, good)); c.classList.remove('num');
       n.append(el('b', f(now[k])), document.createTextNode(' ' + when)); big.append(el('small', 'since launch')); if (/cost/.test(k) && record(W, k)) { d.classList.add('top'); c.querySelector('.pill').textContent = 'Lowest yet'; } d.append(el('h3', name), el('p', note, 'mut'), big, n, c); box.append(d);
