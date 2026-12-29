@@ -144,6 +144,14 @@
   /* the train by the location picture only runs while it is on screen */
   var loc=$('.loc');
   if(loc&&'IntersectionObserver'in window){loc.classList.add('loc-off');new IntersectionObserver(function(e){loc.classList.toggle('loc-off',!e[e.length-1].isIntersecting)},{threshold:.25}).observe($('.loc-view',loc))}
+  /* cost sums */
+  var cost=$('#cost .cc');
+  if(cost){var gbp=function(n){return'£'+Math.round(n).toLocaleString('en-GB')};
+    var sums=function(){var h=$('input:checked',cost),fees=0;cost.querySelectorAll('.kid').forEach(function(k){var n=+$('output',k).textContent;fees+=n*k.dataset.fee;$('[data-d="-1"]',k).disabled=n<1;$('[data-d="1"]',k).disabled=n>5});
+      var f=Math.round(fees/12),c=Math.round(h.dataset.charge/12);$('#c-total').textContent=gbp(f+c);$('#c-fees').textContent=gbp(f);$('#c-charge').textContent=gbp(c);$('#c-price').textContent='about '+h.dataset.price};
+    cost.addEventListener('change',sums);
+    cost.addEventListener('click',function(e){var s=e.target.closest('[data-d]');if(!s)return;var o=$('output',s.parentNode);o.textContent=Math.max(0,Math.min(6,+o.textContent+ +s.dataset.d));sums();if(s.disabled)$('[data-d]:not(:disabled)',s.parentNode).focus()});sums()}
+  /* end cost sums */
   /* brochure questions open over the page, as on the live site */
   var modal=$('#qmodal'),inner=$('.qmodal-body'),card=$('.quiz-section'),home=card.parentNode,open=false,y0=0,from=null;
   function show(where){if(open)return;open=true;y0=scrollY;from=d.activeElement;inner.appendChild(card);modal.hidden=false;b.classList.add('qopen');lock(true,modal);modal.scrollTop=0;$('.qmodal-close').focus({preventScroll:true,focusVisible:false});try{history.pushState({hwq:1},'')}catch(e){}if(window.hwTrack)hwTrack('quiz_opened',{where:where});if(window.hwQuizOpened)hwQuizOpened()}

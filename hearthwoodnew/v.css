@@ -1179,14 +1179,66 @@ footer.hwf .hwf-legal ul{justify-content:flex-start;gap:0 24px}
 }
 
 @media(max-width:760px){footer.hwf .logo{width:260px}}
-/* faq7: seven questions, all answered in full, one left edge, 29 Dec */
-body.p-index main section#questions.qas{max-width:1168px;text-align:left}
-body.p-index main section#questions.qas h2{text-align:left;margin:0 0 clamp(32px,3.4vw,48px)}
-body.p-index main section#questions.qas .qa{display:grid;grid-template-columns:5fr 7fr;column-gap:64px;padding:32px 0;border-top:1px solid var(--line)}
+/* faq7: eight questions, all answered in full, one left edge, 29 Dec */
+body.p-index main section#questions.qas{max-width:1216px;text-align:left}
+body.p-index main section#questions.qas h2{text-align:left;margin:0 0 clamp(40px,4vw,56px)}
+body.p-index main section#questions.qas .qg{display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(48px,7vw,104px);row-gap:clamp(40px,3.6vw,52px)}
 body.p-index main section#questions.qas .qa h3{margin:0;font-size:22px!important;line-height:30px!important;font-weight:500;letter-spacing:-.01em;text-align:left;text-wrap:balance}
-body.p-index main section#questions.qas .qa p{margin:0;max-width:60ch;font-size:18px;line-height:30px;text-align:left;text-wrap:pretty}
-body.p-index main section#questions.qas .qa p a{white-space:nowrap}
-body.p-index main section#questions.qas .qa-x{padding-bottom:0}
+body.p-index main section#questions.qas .qa p{margin:8px 0 0;font-size:18px;line-height:29px;color:#4a4f4c;text-align:left;text-wrap:pretty}
+body.p-index main section#questions.qas .qa p a{color:#1b1d1c}
+body.p-index main section#questions.qas .qa p a[href^="#"],body.p-index main section#questions.qas .qa-x p a{white-space:nowrap}
+body.p-index main section#questions.qas .qa-x{display:flex;align-items:center;flex-wrap:wrap;gap:20px 32px;margin-top:clamp(48px,4.4vw,64px)}
+body.p-index main section#questions.qas .qa-x p{margin:0;font-size:18px;line-height:29px;color:#4a4f4c;text-align:left}
+body.p-index main section#questions.qas .qa-x p a{color:#1b1d1c}
 @media(min-width:761px){body.p-index main section#questions.qas{padding-inline:24px!important}}
-@media(max-width:1000px){body.p-index main section#questions.qas .qa{column-gap:40px}}
-@media(max-width:760px){body.p-index main section#questions.qas{padding-inline:20px!important}body.p-index main section#questions.qas .qa{display:block;padding:24px 0}body.p-index main section#questions.qas .qa h3{font-size:20px!important;line-height:28px!important}body.p-index main section#questions.qas .qa p{margin-top:8px;line-height:28px}body.p-index main section#questions.qas .qa-x{padding-bottom:0}}
+@media(max-width:760px){body.p-index main section#questions.qas{padding-inline:20px!important}body.p-index main section#questions.qas .qg{grid-template-columns:1fr;row-gap:32px}body.p-index main section#questions.qas .qa h3{font-size:20px!important;line-height:28px!important}body.p-index main section#questions.qas .qa p{margin-top:6px;line-height:28px}body.p-index main section#questions.qas .qa-x{display:block;margin-top:40px}body.p-index main section#questions.qas .qa-x .btn{width:100%}body.p-index main section#questions.qas .qa-x p{margin-top:20px}}
+/* cost7: pick a home, add children, one monthly figure, 29 Dec */
+body.p-index main section#cost.cost{padding:clamp(88px,7.6vw,120px) 0!important;text-align:left}
+body.p-index main section#cost.cost .cw{max-width:1216px;margin:0 auto;padding:0 24px}
+body.p-index main section#cost.cost .ch h2{margin:0;text-align:left;max-width:none}
+body.p-index main section#cost.cost .ch p{margin:16px 0 0;font-size:18px;line-height:29px;color:#4a4f4c;text-align:left}
+body.p-index main section#cost.cost .cc{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:clamp(40px,5.6vw,88px);align-items:start;margin-top:clamp(40px,4vw,56px)}
+body.p-index main section#cost.cost fieldset{border:0;margin:0;padding:0;min-width:0}
+body.p-index main section#cost.cost fieldset+fieldset{margin-top:48px}
+body.p-index main section#cost.cost legend{padding:0;margin:0 0 16px;font-size:22px;line-height:30px;font-weight:500;letter-spacing:-.01em;color:#1b1d1c}
+body.p-index main section#cost.cost .hs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+body.p-index main section#cost.cost .hs label{position:relative;display:block;cursor:pointer}
+body.p-index main section#cost.cost .hs input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+body.p-index main section#cost.cost .hs span{display:block;height:100%;padding:20px;border-radius:4px;background:#fff;box-shadow:inset 0 0 0 1px #d5dad4;transition:box-shadow .2s}
+body.p-index main section#cost.cost .hs b,body.p-index main section#cost.cost .hs em,body.p-index main section#cost.cost .hs small{display:block;font-style:normal}
+body.p-index main section#cost.cost .hs b{font-size:18px;line-height:26px;font-weight:500;color:#1b1d1c}
+body.p-index main section#cost.cost .hs em{margin-top:4px;font-size:16px;line-height:24px;color:#4a4f4c}
+body.p-index main section#cost.cost .hs small{font-size:16px;line-height:24px;color:#626864}
+body.p-index main section#cost.cost .hs input:hover+span{box-shadow:inset 0 0 0 1px #8d958e}
+body.p-index main section#cost.cost .hs input:checked+span{box-shadow:inset 0 0 0 2px #1b1d1c}
+body.p-index main section#cost.cost .hs input:focus-visible+span{outline:3px solid #1b1d1c;outline-offset:3px}
+body.p-index main section#cost.cost .kid{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 0}
+body.p-index main section#cost.cost .kid:last-child{padding-bottom:0}
+body.p-index main section#cost.cost .kid p{margin:0;text-align:left}
+body.p-index main section#cost.cost .kid b{display:block;font-size:18px;line-height:26px;font-weight:500;color:#1b1d1c}
+body.p-index main section#cost.cost .kid p span{display:block;font-size:16px;line-height:24px;color:#4a4f4c}
+body.p-index main section#cost.cost .step{display:flex;align-items:center;flex:none}
+body.p-index main section#cost.cost .step button{width:48px;height:48px;padding:0;border:0;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #aeb5ae;color:#1b1d1c;font:400 24px/48px "DM Sans",system-ui,sans-serif;cursor:pointer;transition:box-shadow .2s;touch-action:manipulation}
+body.p-index main section#cost.cost .step button:hover:not(:disabled){box-shadow:inset 0 0 0 2px #1b1d1c}
+body.p-index main section#cost.cost .step button:disabled{opacity:.35;cursor:default}
+body.p-index main section#cost.cost .step button:focus-visible{outline:3px solid #1b1d1c;outline-offset:3px}
+body.p-index main section#cost.cost .step output{width:52px;text-align:center;font-size:20px;font-weight:500;color:#1b1d1c;font-variant-numeric:tabular-nums}
+body.p-index main section#cost.cost .ctot{background:#fff;border-radius:4px;padding:36px}
+body.p-index main section#cost.cost .ctot p{margin:0;text-align:left}
+body.p-index main section#cost.cost .clab{font-size:18px;line-height:26px;color:#4a4f4c}
+body.p-index main section#cost.cost .cbig{margin-top:4px!important;color:#1b1d1c;white-space:nowrap}
+body.p-index main section#cost.cost .cbig b{color:#1b1d1c!important;font-size:60px;line-height:68px;font-weight:500;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+body.p-index main section#cost.cost .cbig span{font-size:18px;margin-left:4px}
+body.p-index main section#cost.cost .ctot dl{margin:24px 0 28px}
+body.p-index main section#cost.cost .ctot dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:7px 0}
+body.p-index main section#cost.cost .ctot dt{font-size:17px;line-height:26px;color:#4a4f4c}
+body.p-index main section#cost.cost .ctot dt a{display:block;width:max-content;padding:10px 0;margin:-8px 0 -10px;font-size:16px;line-height:24px;color:#1b1d1c;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+body.p-index main section#cost.cost .ctot dd{margin:0;font-size:17px;line-height:26px;font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
+body.p-index main section#cost.cost .ctot .hp{margin-top:12px;padding-top:19px;border-top:1px solid #dfe3de}
+body.p-index main section#cost.cost .ctot .btn{width:100%}
+body.p-index main section#cost.cost .sb{margin-top:16px!important;font-size:16px;line-height:24px;color:#4a4f4c;text-wrap:pretty}
+body.p-index main section#cost.cost .cn{margin:40px 0 0;max-width:82ch;font-size:14px;line-height:21px;color:#626864;text-align:left;text-wrap:pretty}
+@media(max-width:1000px){body.p-index main section#cost.cost .cc{grid-template-columns:minmax(0,1fr);gap:40px}}
+@media(max-width:760px){body.p-index main section#cost.cost{padding:72px 0!important}body.p-index main section#cost.cost .cw{padding:0 20px}body.p-index main section#cost.cost .ch p{line-height:28px}body.p-index main section#cost.cost .cc{margin-top:32px;gap:32px}body.p-index main section#cost.cost fieldset+fieldset{margin-top:36px}body.p-index main section#cost.cost legend{font-size:20px;line-height:28px;margin-bottom:12px}body.p-index main section#cost.cost .hs{grid-template-columns:1fr;gap:8px}body.p-index main section#cost.cost .hs span{display:grid;grid-template-columns:1fr auto;padding:14px 16px}body.p-index main section#cost.cost .hs em{margin:0;line-height:26px;text-align:right;color:#1b1d1c}body.p-index main section#cost.cost .hs small{grid-column:1}body.p-index main section#cost.cost .ctot{padding:28px 20px 24px}body.p-index main section#cost.cost .cbig b{font-size:52px;line-height:60px}body.p-index main section#cost.cost .cn{margin-top:24px}}
+@media(max-width:380px){body.p-index main section#cost.cost legend{letter-spacing:-.025em;font-size:19px}body.p-index main section#cost.cost .kid{gap:8px}body.p-index main section#cost.cost .step output{width:36px}body.p-index main section#cost.cost .ctot .btn{padding-inline:16px}}
+@media(max-width:350px){body.p-index main section#cost.cost .kid b{font-size:17px}body.p-index main section#cost.cost .cbig b{font-size:46px}body.p-index main section#cost.cost legend{font-size:18px}body.p-index main section#cost.cost .hs span{padding-inline:12px}}
