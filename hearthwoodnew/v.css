@@ -1627,3 +1627,31 @@ footer.xa2{background:linear-gradient(#1f3d64,#26466f 420px)!important}
 footer.xa5{margin-bottom:-1px}
 @media(max-width:760px){html:has(body.p-index.at-end),body.p-index.p-index.at-end{background:#292c17}html:has(body.p-homes.at-end),body.p-homes.p-homes.at-end{background:#323618}html:has(body.p-school.at-end),body.p-school.p-school.at-end{background:#32351d}html:has(body.p-village.at-end),body.p-village.p-village.at-end{background:#2b302a}}
 /*end footer A*/
+/*nine 29dec*/
+.pinfade{display:none}
+@media(max-width:760px){
+.pinfade{display:block;position:fixed;z-index:7;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));pointer-events:none;opacity:0;transition:opacity .28s;background:linear-gradient(transparent,var(--f,#fff) 48%)}
+.pin.on+.pinfade.words{opacity:1}
+}
+.acct .ac-one{font-size:18px;line-height:28px;color:#4b514d;margin:14px auto 0;max-width:32em;text-align:center;text-wrap:balance}
+@media(min-width:761px){.acct .ac-one{text-align:left;margin:18px 0 0}}
+.menu.menu{background:#26466f url(img/b_ev_open32_dusk-2600z.webp) 50% 100%/cover no-repeat;isolation:isolate}
+@media(max-width:760px),(max-width:1000px) and (orientation:portrait){.menu.menu{background-image:url(img/b_ev_open31_dusk_tall-980z.webp)}}
+.menu.menu::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(24,46,78,.72),rgba(24,46,78,.62) 68%,rgba(24,46,78,.3))}
+@media(max-width:760px){.menu.menu{justify-content:flex-start;padding-top:min(118px,14svh)}}
+@media(min-width:761px){.menu.menu::before{background:linear-gradient(rgba(22,42,72,.72),rgba(20,38,66,.74) 60%,rgba(20,34,56,.66))}}
+.menu .btn.btn{color:#1d1c18}
+@media(max-width:760px){
+footer.eve.eve .scene{display:none}
+footer.eve.eve{background:var(--ground)}
+footer.eve.eve .sky{padding-top:0}
+footer.eve.eve .ask{margin:0 -20px;padding:96px 20px 0;min-height:780px;justify-content:flex-start;background:linear-gradient(rgba(38,70,111,.28),rgba(38,70,111,.1) 60%,transparent 84%,var(--ground)),var(--dusk) 50% 100%/cover no-repeat}
+footer.eve.eve .cols{margin-top:24px}
+footer.eve.eve .small{padding-bottom:40px}
+}
+@media(min-width:600px) and (max-width:760px){footer.eve.eve .ask{min-height:860px;background-position:0 0,50% 56%}}
+@media(max-width:760px){body.p-index footer.eve{--dusk:url(img/b_ev_open31_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-index.at-end),body.p-index.p-index.at-end{background:#26466f}}
+@media(max-width:760px){body.p-homes footer.eve{--dusk:url(img/b_ev_laner_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-homes.at-end),body.p-homes.p-homes.at-end{background:#26466f}}
+@media(max-width:760px){body.p-school footer.eve{--dusk:url(img/b_ev_schoolr_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-school.at-end),body.p-school.p-school.at-end{background:#26466f}}
+@media(max-width:760px){body.p-village footer.eve{--dusk:url(img/b_ev_laker31_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-village.at-end),body.p-village.p-village.at-end{background:#26466f}}
+@media(max-width:760px){body.p-opening footer.eve{--dusk:url(img/b_ev_open31_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-opening.at-end),body.p-opening.p-opening.at-end{background:#26466f}}

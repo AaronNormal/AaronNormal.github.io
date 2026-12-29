@@ -58,7 +58,7 @@
     '<div class="bp-b"></div><div class="bp-c" tabindex="-1" autofocus>' +
     '<div class="bp-pic"><picture><source media="(max-width:699.9px)"><img alt="Three children walking to the leisure centre together" width="1100" height="1376" draggable="false"></picture></div>' +
     '<div class="bp-w"><h2 id="bp-t">Remember walking everywhere with your friends?</h2>' +
-    '<p>They could too. Answer a few questions and we’ll email you the homes, the school fees and what it all costs.</p>' +
+    '<div class="bp-r"><p>They could too. Answer a few questions and we’ll email you the homes, the school fees and what it all costs.</p><div class="bp-f" aria-hidden="true"><img src="img/pop/page-fees.webp" alt="" loading="lazy"><img src="img/pop/page-home.webp" alt="" loading="lazy"></div></div>' +
     '<a class="bp-go" href="#quiz" data-cta="popup" draggable="false">Get your family brochure<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6h15.500M11.800 1.300 16.500 6l-4.700 4.700"/></svg></a>' +
     '<small>Proposed village, subject to planning</small></div>' +
     '<button type="button" class="bp-x" aria-label="Close"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14"/></svg></button></div>';

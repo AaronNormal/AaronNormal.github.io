@@ -203,7 +203,7 @@
 /*/DM*/
   /* the old direct debits are crossed out, once, when they come into view */
   var ac=$('.acct');
-  if(ac&&'IntersectionObserver'in window){ac.classList.add('ac-wait');var ao=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){ac.classList.remove('ac-wait');ao.disconnect()}},{threshold:1,rootMargin:'0px 0px -12% 0px'});ao.observe($('.ac-o',ac))}
+  if(ac&&$('.ac-o',ac)&&'IntersectionObserver'in window){ac.classList.add('ac-wait');var ao=new IntersectionObserver(function(e){if(e[e.length-1].isIntersecting){ac.classList.remove('ac-wait');ao.disconnect()}},{threshold:1,rootMargin:'0px 0px -12% 0px'});ao.observe($('.ac-o',ac))}
   /* the train by the location picture only runs while it is on screen */
   var loc=$('.loc');
   if(loc&&'IntersectionObserver'in window){loc.classList.add('loc-off');new IntersectionObserver(function(e){loc.classList.toggle('loc-off',!e[e.length-1].isIntersecting)},{threshold:.25}).observe($('.loc-view',loc))}
@@ -228,3 +228,11 @@
   d.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(open)hide(false);else if(!menu.hidden)setMenu(false)});
   addEventListener('popstate',function(){var y=y0,was=open;if(open)hide(true);setTimeout(function(){if(history.state&&history.state.hwq)return;try{history.scrollRestoration='auto'}catch(e){}},0)});
 })();
+/* nine 29dec: the fade behind the floating button takes the colour of the section under it, and stays away over photos */
+(function(){var p=document.querySelector('.pin'),f=document.querySelector('.pinfade'),due=0;if(!p||!f)return;
+  function look(){due=0;if(innerWidth>760||!p.classList.contains('on')){return}
+    var e=document.elementsFromPoint(24,innerHeight-30).filter(function(x){return x!==p&&x!==f})[0],c='';
+    for(;e;e=e.parentElement){if(/^(IMG|PICTURE|VIDEO|CANVAS)$/.test(e.tagName)){c='';break}var s=getComputedStyle(e);if(s.backgroundImage!=='none'){c='';break}if(s.backgroundColor!=='rgba(0, 0, 0, 0)'&&s.backgroundColor!=='transparent'){c=s.backgroundColor;break}if(e===document.documentElement){c='#fff'}}
+    f.classList.toggle('words',!!c);if(c)f.style.setProperty('--f',c)}
+  function ask(){if(!due)due=requestAnimationFrame(look)}
+  addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);new MutationObserver(ask).observe(p,{attributes:true,attributeFilter:['class']});ask()})();
