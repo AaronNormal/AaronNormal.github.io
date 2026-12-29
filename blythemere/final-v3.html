@@ -916,6 +916,13 @@ html body.wp .nb,html body.wp .no .no-w a.nb{transition:background-color .3s eas
 html body.wp .no .no-w a.nb:focus-visible{outline:2px solid #fff!important;outline-offset:4px!important}
 @media(prefers-reduced-motion:reduce){html body.wp .nb,html body.wp .no .no-w a.nb{transition:none!important}}
 @media(hover:hover){html body.wp .no .no-w a.nb:hover{background:rgba(20,16,10,.35)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #fff}}
+</style><style>/* other buttons: soft go-over */
+html body.wp .nb{transition:background-color .3s ease,color .3s ease!important}
+@media(hover:hover){
+html body.wp .nb:not(.no-w .nb):not(.en .nb):hover{background:#1D3028!important;color:#fff!important}
+html body.wp .en .nb:hover{background:#ECE8DF!important;color:#1D3028!important}
+}
+@media(prefers-reduced-motion:reduce){html body.wp .nb{transition:none!important}}
 </style></head><body class="wp">
 <header class="nh"><button type="button" class="mb1" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu"></button><a class="nh-b nh-m" href="#map">Walk it on the map</a><a class="nh-l" href="#top" aria-label="Blythemere, back to the top"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><a class="nh-b" href="#join">Be the first to hear</a></header>
 <main class="mv" id="top"><i class="mv0" aria-hidden="true"></i>
