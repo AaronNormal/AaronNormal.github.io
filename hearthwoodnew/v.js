@@ -43,7 +43,7 @@
     k.classList.add('go','wait');
     /* nothing behind the door shows until the house and the door are ready */
     var ready=function(){k.classList.remove('wait')};Promise.all($$('.house img',k).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(ready);setTimeout(ready,8000);
-    var clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+    var HOLD=.3,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     function size(){
       var w=box.clientWidth,h=box.clientHeight,W=Math.max(w,h*16/9)*1.05,H=W*9/16,cx=W*.4997,cy=H*.5773,L=w/2-cx,T=Math.min(-H*.03,Math.max(h-H,h/2-cy+(w>760?36:0)));
       phone=w<761;house.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px';leaf.style.setProperty('--deep',H*.95+'px');
@@ -51,7 +51,7 @@
     }
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
-      p=clamp(-r.top/(g.h*1.2));
+      p=clamp((-r.top-HOLD*g.h)/(g.h*1.2));
       var u=clamp((p-.05)/.48),o=ease(u),turn=clamp(p/.05)*(1-clamp((p-.14)/.08)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
       /* the handle turns, the latch gives, then the door swings into the light */
       swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o*.34;leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.5);leaf.style.setProperty('--shut',1-clamp(o*60));
@@ -67,8 +67,8 @@
     ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,stop,{passive:true})});
     function knock(){
       if(run)return;leaf.classList.remove('tap');void leaf.offsetWidth;leaf.classList.add('tap');
-      var a=scrollY,b=scrollY+k.getBoundingClientRect().top+g.h*1.21,t0=performance.now()+620,T=4600;
-      run=requestAnimationFrame(function f(t){var x=clamp((t-t0)/T);scrollTo({top:a+(b-a)*(x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2),behavior:'instant'});run=x<1?requestAnimationFrame(f):0});
+      var a0=scrollY,top=a0+k.getBoundingClientRect().top,a=Math.max(a0,top+HOLD*g.h),b=top+g.h*(1.21+HOLD),t0=performance.now()+620,T=4600;
+      run=requestAnimationFrame(function f(t){var x=clamp((t-t0)/T);scrollTo({top:t<t0?a0+(a-a0)*clamp(1-(t0-t)/620):a+(b-a)*(x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2),behavior:'instant'});run=x<1?requestAnimationFrame(f):0});
     }
     $('.knock-b',k).addEventListener('click',knock);house.addEventListener('click',knock);
   })();
@@ -237,7 +237,7 @@
 /* nine 29dec: the fade behind the floating button takes the colour of the section under it, and stays away over photos */
 (function(){var p=document.querySelector('.pin'),f=document.querySelector('.pinfade'),due=0;if(!p||!f)return;
   function look(){due=0;if(innerWidth>760||!p.classList.contains('on')){return}
-    var e=document.elementsFromPoint(24,innerHeight-30).filter(function(x){return x!==p&&x!==f})[0],c='';
+    var e=document.elementsFromPoint(24,innerHeight-30).filter(function(x){return x!==p&&x!==f})[0],c='';if(e&&e.closest('.knock')&&!e.closest('.told'))e=null;
     for(;e;e=e.parentElement){if(/^(IMG|PICTURE|VIDEO|CANVAS)$/.test(e.tagName)){c='';break}var s=getComputedStyle(e);if(s.backgroundImage!=='none'){c='';break}if(s.backgroundColor!=='rgba(0, 0, 0, 0)'&&s.backgroundColor!=='transparent'){c=s.backgroundColor;break}if(e===document.documentElement){c='#fff'}}
     f.classList.toggle('words',!!c);if(c)f.style.setProperty('--f',c)}
   function ask(){if(!due)due=requestAnimationFrame(look)}

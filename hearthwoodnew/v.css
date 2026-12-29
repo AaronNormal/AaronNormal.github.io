@@ -1922,3 +1922,9 @@ body.p-index:not(#x):not(#y) main .knock .told-t>div>p:not(.ask){grid-area:1/2/3
 }
 @media(min-width:761px) and (max-width:960px){.knock.knock .picks button{height:44px;padding:0 9px}}
 @media(min-width:1200px){.knock.knock .told{bottom:24px}}
+
+/* the closed door stays still for about a third of a screen, so its button can be read (see HOLD in apply_hero.py) */
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .knock.go{height:320vh;height:320svh}
+@media(max-width:760px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .knock.go{height:295vh;height:295svh}}
+/* the words are truly off until the door is open, or the pinned button's fade reacts to them */
+.knock.knock.go:not(.in) .told-t>div.on{visibility:hidden}
