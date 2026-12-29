@@ -189,6 +189,7 @@
   const verdictOf = (a, b, x, y) => { const p = Math.round((a / b - 1) * 100); return costReal(p, a, b, [x], [y]) ? (p < 0 ? ['Worked', 'good'] : ['Didn’t work', 'bad']) : Math.abs(p) < 10 ? ['No difference', 'flat'] : [p < 0 ? 'Looks better' : 'Looks worse', p < 0 ? 'flat' : 'warn']; };
   const doneRow = (x) => {
     const [how, which, on, to, n] = x.note.split('|'), last = lastDay(), end = how === 'ad' && to && to < last ? to : last;
+    if (how === 'soon') return {x, wait: true, v: ['Not started', 'flat'], s: ''};
     if (how === 'wait') return {x, on, wait: to > last, v: to > last ? ['Check on ' + nice(to), 'flat'] : ['Ready to check', 'warn'], s: ''};
     if (how === 'test') { const [a, b, c, d] = n.split(',').map(Number), p = Math.round((a / b / (c / d) - 1) * 100), sure = real(p, [a, b], [c, d]); return {x, on, v: sure ? (p > 0 ? ['Worked', 'good'] : ['Didn’t work', 'bad']) : ['No difference', 'flat'], s: `${pc0(rate(a, b))} of people shown it joined, against ${pc0(rate(c, d))} of the others.`}; }
     const pf = (f) => rows('leads').filter((r) => perfect(r) && r.source === 'meta' && f(r)).length;
@@ -202,7 +203,7 @@
     return {x, on, v: verdictOf(a.c, b.c, a.k, b.k), s: `${money(a.c)} for each perfect family the week after, and ${money(b.c)} the week before. That is ${num(a.k)} families against ${num(b.k)}${Math.min(a.k, b.k) < 10 ? ', so it’s an early sign' : ''}.`};
   };
   const doneList = (name, wait) => draw(name, ['leads', 'efficiency', 'spend', 'adweeks', 'cro'], (e) => {
-    const L = rows('cro').filter((x) => x.kind === 'done').map(doneRow).filter((d) => !!d.wait === wait).map((d) => { const li = el('li'), h = el('div', null, 'th'), w = el('span', null, d.v[1] + ' tg'); w.append(el('span', d.v[0], 'pill')); h.append(el('b', d.x.title), w); li.append(h, el('span', [`Changed ${nice(d.on)}.`, d.s, d.x.next].filter(Boolean).join(' '))); return li; });
+    const L = rows('cro').filter((x) => x.kind === 'done').map(doneRow).filter((d) => !!d.wait === wait).map((d) => { const li = el('li'), h = el('div', null, 'th'), w = el('span', null, d.v[1] + ' tg'); w.append(el('span', d.v[0], 'pill')); h.append(el('b', d.x.title), w); li.append(h, el('span', [d.on && `Changed ${nice(d.on)}.`, d.s, d.x.next].filter(Boolean).join(' '))); return li; });
     e.replaceChildren(...(L.length ? L : [el('li', wait ? 'Nothing is waiting for a result.' : 'No results yet.', 'mut')]));
   });
   doneList('done', false); doneList('done-wait', true);
@@ -328,7 +329,7 @@
 
   // ---------- website ----------
   draw('quizzes', ['leads', 'efficiency', 'adweeks', 'conversion'], (tb) => {
-    const W = chosen(weeks()), ph = rows('conversion').filter((r) => r.kind === 'week');
+    const W = chosen(weeks()), ph = rows('conversion').filter((r) => r.kind === 'pweek');
     const q = (k, ds, mon) => {
       const D = new Set(ds), w = rows('leads').filter((r) => String(r.quiz) === k && D.has(day(r))), sp = rows('adweeks').filter((r) => r.week_to === shift(mon, 6) && isQ2(r.campaign) === (k === '2')), mine = new Set(sp.map(key)), s = sum(sp, (r) => r.spend), f = w.filter((r) => mine.has(key(r))).length, p = ph.find((r) => String(r.quiz) === k && r.key === mon);
       return {f: w.length, cost: s && f ? s / f : null, open: p && +p.n1 >= 40 ? rate(+p.n2, +p.n1) : null, join: p && +p.n2 >= 20 ? rate(+p.n4, +p.n2) : null, perf: rate(w.filter(perfect).length, w.length), conf: rate(w.filter(yes).length, w.length),
@@ -352,8 +353,8 @@
   draw('funnel', ['conversion'], (box) => { const g = stages(funnel().L); steps(box, g, [...g].sort((a, b) => b.lost - a.lost)[0]); });
   draw('funnel-all', ['conversion'], (box) => steps(box, funnel().L, null));
   draw('sources', ['conversion'], (tb) => {
-    const g = (k) => (k === 'launch' ? 'Quiz 1 main ads' : /^launch_q2/.test(k) ? 'Quiz 2 main ads' : k === 'christmas' ? 'Christmas ads' : k === 'reel' ? 'Reel ad' : /^areas/.test(k) ? 'Top towns ads' : /^(bighouses|big_homes)/.test(k) ? 'Big homes ads' : /chatgpt|^cmpn_/.test(k) ? 'ChatGPT ads' : /instagram/.test(k) ? 'Instagram profile' : /facebook/.test(k) ? 'Facebook page' : /google|bing|duckduckgo|yahoo/.test(k) ? 'Search' : /mumsnet/.test(k) ? 'Mumsnet' : k === 'ref:direct' ? 'Typed the address' : null);
-    const G = new Map(); for (const r of rows('conversion').filter((x) => x.kind === 'src')) { const n = g(r.key); if (!n) continue; const o = G.get(n) || [0, 0, 0]; o[0] += +r.n1 || 0; o[1] += +r.n2 || 0; o[2] += +r.n4 || 0; G.set(n, o); }
+    const g = (k) => (k === 'launch' ? 'Quiz 1 main ads' : /^launch_q2/.test(k) ? 'Quiz 2 main ads' : k === 'christmas' ? 'Christmas ads' : k === 'reel' ? 'Reel ad' : /^areas/.test(k) ? 'Top towns ads' : /^(bighouses|big_homes)/.test(k) ? 'Big homes ads' : /chatgpt|^cmpn_/.test(k) ? 'ChatGPT ads' : /instagram/.test(k) ? 'Instagram profile' : /facebook/.test(k) ? 'Facebook page' : /google|bing|duckduckgo|yahoo/.test(k) ? 'Search' : /mumsnet/.test(k) ? 'Mumsnet' : k === 'ref:share' ? 'Shared by a family' : k === 'ref:direct' ? 'Typed the address' : null);
+    const G = new Map(); for (const r of rows('conversion').filter((x) => x.kind === 'psrc')) { const n = g(r.key); if (!n) continue; const o = G.get(n) || [0, 0, 0]; o[0] += +r.n1 || 0; o[1] += +r.n2 || 0; o[2] += +r.n4 || 0; G.set(n, o); }
     const L = [...G].filter(([, n]) => n[0] >= 100).map(([n, v]) => ({n, v: v[0], o: rate(v[1], v[0]), j: rate(v[2], v[0])})).sort((a, b) => b.j - a.j), max = L[0].j; tb.replaceChildren();
     for (const x of L) { const tr = tb.insertRow(), c = tr.insertCell(), b = tr.insertCell(), t = el('div', null, 'trk'), f = el('div', null, 'fl'); c.textContent = x.n; c.className = 'strong'; f.style.width = (100 * x.j) / max + '%'; t.append(f); b.append(t); b.className = 'barcell'; [[pc0(x.j), 'num strong'], [pc0(x.o), 'num'], [num(x.v), 'num dim']].forEach(([y, k]) => { const d = tr.insertCell(); d.textContent = y; d.className = k; }); }
   });

@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1229c">
+<link rel="stylesheet" href="board.css?v=1229d">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -78,7 +78,7 @@
   </div>
 
   <div role="tabpanel" id="tab-website" aria-labelledby="t-website" class="panel" hidden>
-    <section id="quizzes"><h2 data-draw="web-say" data-source="efficiency cro">—</h2><p class="mut note" data-draw="web-line" data-source="efficiency cro"></p><h3>The two quizzes, side by side</h3><p class="mut"><span data-draw="quiz-when" data-source="efficiency"></span> Quiz 1 is on the main website. Quiz 2 is the newer version we are testing with its own ads. Opens and joins here only count people who accept cookies, so they won’t match Overview.</p><div class="scroll"><table class="quiz" data-source="leads adweeks conversion"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">On the week before</th><th class="num">Quiz 2</th><th class="num">On the week before</th></tr></thead><tbody data-draw="quizzes"></tbody></table></div></section>
+    <section id="quizzes"><h2 data-draw="web-say" data-source="efficiency cro">—</h2><p class="mut note" data-draw="web-line" data-source="efficiency cro"></p><h3>The two quizzes, side by side</h3><p class="mut"><span data-draw="quiz-when" data-source="efficiency"></span> Quiz 1 is on the main website. Quiz 2 is the newer version we are testing with its own ads. Opens and joins count every visitor, once a day each.</p><div class="scroll"><table class="quiz" data-source="leads adweeks conversion"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">On the week before</th><th class="num">Quiz 2</th><th class="num">On the week before</th></tr></thead><tbody data-draw="quizzes"></tbody></table></div></section>
     <section id="funnel"><div class="row"><h2>Where people leave the quiz</h2><div class="seg" role="group" aria-label="Which quiz" data-draw="fun-switch" data-source="conversion"></div></div><p class="mut" data-draw="fun-line" data-source="conversion">—</p><div class="steps" data-draw="funnel" data-source="conversion"></div>
       <details class="fold"><summary>See every question</summary><div class="steps" data-draw="funnel-all" data-source="conversion"></div></details></section>
     <section id="web-ideas"><h2>What to test on the website</h2><ul class="acts" data-draw="n-web" data-source="cro"></ul></section>
@@ -110,7 +110,7 @@
   </div>
 
   <div role="tabpanel" id="tab-search" aria-labelledby="t-search" class="panel" hidden>
-    <section id="found"><h2 data-draw="se-say" data-source="cro">—</h2><p class="mut" data-draw="se-line" data-source="cro">—</p><details class="fold"><summary>See visitors from Google each week</summary><div class="steps goog" data-draw="se-weeks" data-source="efficiency cro"></div><p class="mut">Only counts people who accept cookies.</p></details></section>
+    <section id="found"><h2 data-draw="se-say" data-source="cro">—</h2><p class="mut" data-draw="se-line" data-source="cro">—</p><details class="fold"><summary>See visitors from Google each week</summary><div class="steps goog" data-draw="se-weeks" data-source="efficiency cro"></div><p class="mut">Counts every visitor.</p></details></section>
     <section id="search-ideas"><h2>What to do about it</h2><p class="mut">The most useful is first.</p><ol class="acts" data-draw="n-search" data-source="cro"></ol>
       <details class="fold more"><summary>See more jobs</summary><ol class="acts" data-draw="n-search-more" data-source="cro"></ol></details></section>
     <section id="ai-says"><h2>What AI says about us</h2><p class="mut">We asked each one about new UK villages with a private school, without naming Hearthwood. Asked once each on 28 Dec, and answers can change from day to day.</p><ul class="list tag" data-draw="se-ai" data-source="cro"></ul></section>
@@ -135,15 +135,15 @@
     <li>Every figure counts both quizzes together, except where it says Quiz 1 or Quiz 2. Our own tests are left out.</li>
     <li>Cost per family includes families who came for free, so it is lower than the cost straight from an ad.</li>
     <li>A change is marked better or worse only when it is at least 10% and too big to be chance, about nine times in ten.</li>
-    <li>Quiz steps and visitor sources only cover people who accept cookies.</li>
+    <li>Quiz steps, scrolling and what people open it on only cover people who accept cookies. All other visitor counts cover everyone, and come from Plausible.</li>
     <li>Ad spend, visitors and social are copied once a day, last up to <span data-draw="foot-date" data-source="efficiency">—</span>. Family totals stop on the same day, so the costs are fair. Claude writes the notes and actions each Monday.</li>
   </ul></details></footer>
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1229c"></script>
+<script src="dash-shim.js?v=1229d"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1229c"></script>
+<script src="page.js?v=1229d"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
