@@ -1137,3 +1137,46 @@ footer.hwf .hwf-small p{text-wrap:pretty}
 footer.hwf .hwf-legal{flex-direction:column;gap:8px}
 footer.hwf .hwf-legal ul{flex-wrap:wrap;justify-content:center;gap:0 24px}
 }
+
+/* Footer C, a trial: same words and links as footer-bgreen, tighter and left aligned, one line instead of two. */
+/* Goes straight after footer-bgreen.css. Styles only: the markup is footer-bgreen's, unchanged. */
+footer.hwf{padding:72px 0 32px;text-align:left}
+footer.hwf .w{display:grid;grid-template-columns:1fr auto auto;grid-template-rows:auto 1fr;column-gap:112px}
+footer.hwf .hwf-brand{grid-area:1/1}
+footer.hwf .logo{width:260px;margin:0 0 0 -3px}
+footer.hwf .hwf-brand p{margin-top:20px;font-size:16px}
+footer.hwf .hwf-pages{grid-area:1/2/3/3;margin:0}
+footer.hwf .hwf-pages ul{display:grid;grid-template-columns:auto auto;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:start;gap:0 56px}
+footer.hwf .hwf-pages .hwf-l{font-size:17px;letter-spacing:0}
+footer.hwf .hwf-talk{display:contents}
+footer.hwf .hwf-talk>p{grid-column:3}
+footer.hwf .hwf-talk>p:nth-child(1){grid-row:1}
+footer.hwf .hwf-talk>p:nth-child(2){grid-row:2;margin-top:12px}
+footer.hwf .hwf-talk>p{padding-top:10px}
+footer.hwf .hwf-talk>div{grid-area:2/1;align-self:end}
+footer.hwf .hwf-talk>div>p{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+footer.hwf .hwf-soc{justify-content:flex-start;gap:4px;margin-left:-11px}
+footer.hwf .hwf-small{grid-column:1/-1;margin-top:48px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
+footer.hwf .hwf-small p{max-width:120ch;margin-inline:0;font-size:14px;text-wrap:pretty}
+footer.hwf .hwf-small p+p{margin-top:8px}
+footer.hwf .hwf-legal{justify-content:space-between;margin-top:16px}
+footer.hwf .hwf-small .hwf-legal li a{font-size:14px}
+@media(max-width:1000px){
+footer.hwf .w{column-gap:56px}
+footer.hwf .hwf-pages ul{grid-template-columns:auto;grid-template-rows:none;grid-auto-flow:row;gap:0}
+footer.hwf .hwf-brand p{max-width:26ch}
+}
+@media(max-width:760px){
+footer.hwf{padding:56px 0 104px}
+footer.hwf .w{display:block}
+footer.hwf .logo{width:240px}
+footer.hwf .hwf-brand p{margin-top:16px;max-width:none}
+footer.hwf .hwf-pages{margin-top:28px}
+footer.hwf .hwf-pages ul{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;justify-content:stretch;gap:0 24px}
+footer.hwf .hwf-talk{display:block;margin-top:20px;padding:0;border:0}
+footer.hwf .hwf-talk>p,footer.hwf .hwf-talk>p:nth-child(2){margin:0;padding-top:8px}
+footer.hwf .hwf-talk>div{margin-top:12px}
+footer.hwf .hwf-small{margin-top:24px;padding-top:24px}
+footer.hwf .hwf-legal{align-items:flex-start;gap:4px}
+footer.hwf .hwf-legal ul{justify-content:flex-start;gap:0 24px}
+}
