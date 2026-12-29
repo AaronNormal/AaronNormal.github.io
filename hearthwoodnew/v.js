@@ -108,6 +108,12 @@
   /* more questions */
   $$('.qm-b').forEach(function(b){b.addEventListener('click',function(){var m=d.getElementById(b.getAttribute('aria-controls'));m.hidden=false;b.hidden=true;$('summary',m).focus({preventScroll:true});if(window.hwTrack)hwTrack('more_questions',{})})});
 /*/AD*/
+/*BK*/
+  /* the example brochure: home, school, week */
+  $$('.bk-t').forEach(function(q){var b=$$('button',q);
+    function pick(i,f){b.forEach(function(e,j){var on=i===j;e.setAttribute('aria-selected',on);e.tabIndex=on?0:-1;d.getElementById(e.getAttribute('aria-controls')).classList.toggle('bk-off',!on)});if(f)b[i].focus();if(window.hwTrack)hwTrack('brochure_example',{tab:b[i].textContent})}
+    b.forEach(function(e,i){e.addEventListener('click',function(){pick(i)});e.addEventListener('keydown',function(k){var n=k.key==='ArrowRight'?i+1:k.key==='ArrowLeft'?i-1:-9;if(n>-9){k.preventDefault();k.stopImmediatePropagation();pick((n+b.length)%b.length,1)}})})});
+/*/BK*/
   /* seven designs */
   /* the row of village pictures: two arrows on a laptop, a swipe on a phone */
   var row=$('.band'),bp=$('.bn.prev'),bn=$('.bn.next');
@@ -118,7 +124,7 @@
     n.addEventListener('click',go)});
   if(names.length){var pre=new IntersectionObserver(function(es){if(es[0].isIntersecting){pre.disconnect();pics.forEach(function(p){p.loading='eager'})}},{rootMargin:'500px'});pre.observe($('.seven'))}
   /* ages: the choice is kept in the address, so a link opens on the right one */
-  var tabs=$$('[role=tab]');
+  var tabs=$$('[role=tab]:not(.bk-t button)');
   function tab(i,focus,keep){tabs.forEach(function(t,j){var on=j===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;$('#'+t.getAttribute('aria-controls')).hidden=!on});if(focus)tabs[i].focus();if(keep)try{history.replaceState(history.state,'','#'+tabs[i].dataset.age)}catch(e){}}
   tabs.forEach(function(t,i){t.addEventListener('click',function(){tab(i,false,true)});t.addEventListener('keydown',function(e){var k={ArrowRight:1,ArrowLeft:-1}[e.key];if(k){e.preventDefault();tab((i+k+tabs.length)%tabs.length,true,true)}});if(location.hash==='#'+t.dataset.age){tab(i);$('#life').scrollIntoView()}});
 /*DM*/
