@@ -169,9 +169,12 @@
     function side(){var l=kid.offsetLeft+x+19,a=me.offsetLeft-kid.offsetLeft,b=me.offsetTop-kid.offsetTop,s=(view.clientWidth<=360?14:17)*(1-Math.min(1,Math.hypot(a,b)/84));me.style.transform='translateX('+s.toFixed(1)+'px)';kid.style.transform='translateX('+(-s).toFixed(1)+'px)';dm.classList.toggle('dm-far',Math.abs(a)+Math.abs(b)>60);dm.classList.toggle('apart',(walking||view.clientWidth>1000)&&Math.hypot(a,b*2)>(l<88?116:96));kid.classList.toggle('flip',l<88)}
     if(still){mark();return}
     dm.classList.add('go');
-    var KEEP=8,GONE=20,crumbs=[],head=0;   /* full strength for eight dots, gone by twenty */
-    ways.forEach(function(w,i){w.style.display='none';if(i===2)head+=GONE;for(var k=0;k<Math.floor(len[i]/20);k++){var q=w.getPointAtLength(k*20),c=d.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','crumb');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',4.5);w.parentNode.insertBefore(c,w);crumbs.push({el:c,at:head+k,o:-1})}w.from=head;head+=Math.floor(len[i]/20)});
-    function trail(h){crumbs.forEach(function(c){var a=h-c.at,o=a<=0?0:a<=KEEP?1:Math.max(0,Math.round(20*(1-(a-KEEP)/(GONE-KEEP)))/20);if(o!==c.o){c.o=o;c.el.style.opacity=o}})}
+    var KEEP=34,GONE=60,crumbs=[],head=0,gone=[];   /* the trail is their own footsteps: strong for the walk just done, fading over the one before */
+    ways.forEach(function(w){w.style.display='none'});
+    for(var n=0;n<6;n++){gone.push(head);for(var k=0;k<Math.floor(long[n]/20);k++){var q=runs[n].getPointAtLength(k*20),c=d.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','crumb');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',4.5);ways[0].parentNode.insertBefore(c,ways[0]);crumbs.push({el:c,x:q.x,y:q.y,at:head+k,o:-1,off:1e9})}head+=Math.floor(long[n]/20)}
+    /* walking back over old ground: the older dot steps aside for the new one */
+    crumbs.forEach(function(c,i){for(var j=i+3;j<crumbs.length;j++)if(Math.hypot(c.x-crumbs[j].x,c.y-crumbs[j].y)<17){c.off=crumbs[j].at;break}});
+    function trail(h){crumbs.forEach(function(c){var a=h-c.at,o=a<=0||h>c.off?0:a<=KEEP?1:Math.max(0,Math.round(20*(1-(a-KEEP)/(GONE-KEEP)))/20);if(o!==c.o){c.o=o;c.el.style.opacity=o}})}
     var box=null,boxW=0,want=[],walking=false,look=false;if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){boxW=0;ask()});
     function edge(){var vw=view.clientWidth,W=stage.offsetWidth,g=8,seen=[];
       if(vw>1000){if(box){pins.forEach(function(b){b.style.removeProperty('--s');b.classList.remove('out')});box=null;boxW=0}return}
@@ -186,7 +189,7 @@
       var p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),pt=runs[0].getPointAtLength(0),ch=pt,at=0,w=stage.offsetWidth,vw=view.clientWidth;
       /* they set off together, part at the school gate, meet again at the pool */
       var far=0;legs.forEach(function(g,i){var q=ease(ramp(p,g[0],g[1]));
-        if(p>=g[0])far=i>4?head+GONE*q:i===2?(q<.7?ways[2].from-GONE*(1-q/.7):ways[2].from+len[2]/20*ramp(q,.7,1)):ways[i].from+Math.floor(len[i]*q/20);
+        if(p>=g[0])far=gone[i]+Math.floor(long[i]*q/20);
         if(p>=g[0]){pt=runs[i].getPointAtLength(long[i]*q);
           if(i===2)ch=runs[6].getPointAtLength(long[6]*q);
           else if(i!==1&&i!==5)ch=pt}

@@ -1928,3 +1928,32 @@ body.p-index.pale.woods:not(#x):not(#y):not(#z) .knock.go{height:320vh;height:32
 @media(max-width:760px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .knock.go{height:295vh;height:295svh}}
 /* the words are truly off until the door is open, or the pinned button's fade reacts to them */
 .knock.knock.go:not(.in) .told-t>div.on{visibility:hidden}
+
+/* the estate charge: one label column, one words column, all from the left; then one button row */
+body.p-index main #homes#homes .covers.covers{max-width:860px;text-align:left}
+body.p-index main #homes#homes .covers.covers h3{text-align:left}
+body.p-index main #homes#homes .cv-n p{margin:0;max-width:none;text-align:left;font-size:16px;line-height:25px;color:#5a605c;text-wrap:pretty}
+body.p-index main #homes#homes .cv-n{padding-top:20px}
+body.p-index main #homes#homes .cv-s{margin-top:clamp(40px,3.8vw,64px)}
+body.p-index main #homes#homes .cv-s h4{margin:0;font:500 20px/28px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em;color:#1d1c18;text-align:left}
+body.p-index main #homes#homes .cv-s p{margin:0;max-width:none;text-align:left;font-size:18px;line-height:28px;color:#4b514d;text-wrap:pretty}
+body.p-index main #homes#homes .cv-e{max-width:860px;margin:clamp(48px,4.6vw,80px) auto 0;text-align:left}
+body.p-index main #homes#homes .cv-e p{margin:0 0 24px;padding:0;text-align:left}
+body.p-index main #homes#homes .cv-e>div{display:flex;flex-wrap:wrap;align-items:center;gap:20px 32px}
+body.p-index main #homes#homes .cv-e .ln{margin:0}
+@media(min-width:761px){
+body.p-index main #homes#homes .covers dl>div,body.p-index main #homes#homes .cv-s,body.p-index main #homes#homes .cv-n{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);column-gap:32px}
+body.p-index main #homes#homes .covers.covers dd{text-align:left}
+body.p-index main #homes#homes .cv-n p{grid-column:2}}
+@media(max-width:760px){
+body.p-index main #homes#homes .cv-s h4{font-size:19px;line-height:26px;margin-bottom:4px}
+body.p-index main #homes#homes .cv-s p{font-size:17px;line-height:26px}
+body.p-index main #homes#homes .cv-e>div{flex-direction:column}}
+/* the map's key: the same two markers that walk it */
+.dm .dm-key{display:none}
+body.p-index main .dm.go#village#village .dm-key{display:flex;justify-content:center;gap:10px;margin-top:24px}
+.dm .dm-key span{display:flex;align-items:center;height:36px;box-sizing:border-box;padding:0 8px 0 14px;border-radius:18px;background:#1d1c18;color:#fff;font:500 15px/36px "DM Sans",system-ui,sans-serif}
+.dm .dm-key .k{background:#b8402c}
+.dm .dm-key svg{position:static;width:26px;height:26px;margin-left:3px;fill:#fff}
+.dm .dm-key svg path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;opacity:1}
+body.p-index main #homes#homes .covers.covers dd{text-wrap:balance}
