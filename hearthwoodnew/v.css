@@ -1841,3 +1841,31 @@ main .pz.pz.pz-map .pz-s{margin-top:20px}
 @media(max-width:1000px) and (min-width:761px){.pz .pz-four{gap:32px}}
 @media(max-width:760px){.pz .pz-four{grid-template-columns:1fr}body.p-homes main section.sec .seven-list :is(button,span,p){text-align:left}}
 main .pz.pz .pz-ap img[src*=calmpool]{object-position:100% 50%}
+
+/*opening 29dec: laptop only, the school walk. Phones keep their own opening*/
+@media(min-width:761px){
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open{--h:max(100svh,600px);height:var(--h)!important;min-height:0;max-height:none;background:#2c3528}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{position:absolute;inset:0;height:100%}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 50%;transform:none}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture::before{content:"";display:block;position:absolute;z-index:1;inset:0 0 auto;width:auto;height:170px;pointer-events:none;mix-blend-mode:normal;-webkit-mask:none;mask:none;background:linear-gradient(rgba(16,24,14,.36),rgba(16,24,14,0))}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture::after{content:"";display:block;position:absolute;z-index:1;inset:0;width:auto;height:auto;pointer-events:none;mix-blend-mode:normal;-webkit-mask:none;mask:none;background:radial-gradient(86% 92% at 6% 108%,rgba(15,22,12,.68),rgba(15,22,12,.44) 52%,rgba(15,22,12,0) 88%)}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{position:absolute;z-index:2;translate:none;inset:auto auto clamp(52px,9svh,96px) clamp(40px,4.4vw,88px);width:auto;height:auto;min-height:0;margin:0;padding:0;display:grid;grid-template-columns:auto 1fr;column-gap:28px;align-items:center;justify-items:start;justify-content:start;text-align:left}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div::before,body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div::after,body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open small::before,body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open small::after{display:none}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open h1{grid-column:1/-1;margin:0;max-width:none;font-size:clamp(50px,4.55vw,88px);line-height:.94;letter-spacing:-.02em;text-align:left;text-shadow:none}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open p{grid-column:1/-1;margin:24px 0 0;max-width:610px;font-size:19px;line-height:30px;font-weight:400;text-align:left;text-shadow:none;text-wrap:balance}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open .btn{width:auto;min-width:0;min-height:60px;margin:36px 0 0;padding:0 32px}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open small{margin:36px 0 0;max-width:none;font-weight:400;text-align:left;text-shadow:none}
+}
+@media(min-width:761px) and (max-width:1250px){
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open h1{font-size:46px}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open p{max-width:470px}
+}
+@media(min-width:761px) and (max-aspect-ratio:1/1){
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open{background:#171b12}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{height:80%;-webkit-mask-image:linear-gradient(#000 62%,rgba(0,0,0,.38) 82%,transparent 97%);mask-image:linear-gradient(#000 62%,rgba(0,0,0,.38) 82%,transparent 97%)}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture img{object-position:64% 50%}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture::after{display:none}
+}
+/*footer: no dividing lines, space does the work*/
+body:not(#x):not(#y) .ask{border-bottom:0!important}
+body:not(#x):not(#y) .small .w::before{border-top:0!important}
