@@ -167,6 +167,7 @@
     function said(p){var i=1;while(i<TIME.length-1&&p>TIME[i][0])i++;var a=TIME[i-1],b=TIME[i],m=Math.round((a[1]+(b[1]-a[1])*Math.min(1,(p-a[0])/(b[0]-a[0])))/5)*5,h=Math.floor(m/60),t=(h>12?h-12:h)+'.'+('0'+m%60).slice(-2)+(h>11?'pm':'am');if(clock.textContent!==t)clock.textContent=t}
     function ramp(p,a,b){return Math.max(0,Math.min(1,(p-a)/(b-a)))}
     function spot(el,q){el.style.left=q.x/2576*100+'%';el.style.top=q.y/1438*100+'%'}
+    function side(){var l=kid.offsetLeft+x+13;kid.classList.toggle('flip',l<74);dm.classList.toggle('apart',Math.hypot(me.offsetLeft-kid.offsetLeft,(me.offsetTop-kid.offsetTop)*2.4)>(l<74?126:84));kid.classList.toggle('gone',l<15)}
     if(still){mark();return}
     dm.classList.add('go');
     function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 19 ')+'1 9999':''}
@@ -178,7 +179,7 @@
       put.slice().sort(function(a,b){return Math.abs(a.s)-Math.abs(b.s)}).forEach(function(q){if(!q.out&&q.s&&seen.some(function(o){return q.l<o.r+4&&q.r>o.l-4&&Math.abs(q.y-o.y)<36}))q.out=true;if(!q.out)seen.push(q)});
       put.forEach(function(q){var b=pins[q.i];b.style.setProperty('--s',(q.out?0:q.s).toFixed(1)+'px');b.classList.toggle('out',q.out)})}
     pins.forEach(function(b){b.addEventListener('focus',function(){if(view.clientWidth>1000||!b.matches(':focus-visible'))return;setTimeout(function(){view.scrollLeft=0;pan+=view.clientWidth/2-b.offsetLeft-x;go()},60)})});
-    function put(){x=Math.min(0,Math.max(min,x));stage.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';edge()}
+    function put(){x=Math.min(0,Math.max(min,x));stage.style.transform='translate3d('+x.toFixed(1)+'px,0,0)';edge();side()}
     function go(){wait=0;var r=run.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
       var p=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))),pt=runs[0].getPointAtLength(0),ch=pt,at=0,w=stage.offsetWidth,vw=view.clientWidth;
       /* they set off together, part at the school gate, meet again at the pool */
