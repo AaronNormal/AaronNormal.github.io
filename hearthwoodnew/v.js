@@ -167,7 +167,8 @@
     function said(p){var i=1;while(i<TIME.length-1&&p>TIME[i][0])i++;var a=TIME[i-1],b=TIME[i],m=Math.round((a[1]+(b[1]-a[1])*Math.min(1,(p-a[0])/(b[0]-a[0])))/5)*5,h=Math.floor(m/60),t=(h>12?h-12:h)+'.'+('0'+m%60).slice(-2)+(h>11?'pm':'am');if(clock.textContent!==t)clock.textContent=t}
     function ramp(p,a,b){return Math.max(0,Math.min(1,(p-a)/(b-a)))}
     function spot(el,q){el.style.left=q.x/2576*100+'%';el.style.top=q.y/1438*100+'%'}
-    function side(){var l=kid.offsetLeft+x+19,a=me.offsetLeft-kid.offsetLeft,b=me.offsetTop-kid.offsetTop,s=15*(1-Math.min(1,Math.hypot(a,b)/84));me.style.transform='translateX('+s.toFixed(1)+'px)';kid.style.transform='translateX('+(-s).toFixed(1)+'px)';dm.classList.toggle('dm-far',Math.abs(a)+Math.abs(b)>60);dm.classList.toggle('apart',(walking||view.clientWidth>1000)&&Math.hypot(a,b*2)>(l<88?116:96));kid.classList.toggle('flip',l<88)}
+    function face(el,n){if(el.was===undefined)el.was=n;if(Math.abs(n-el.was)>24){el.classList.toggle('dm-west',n<el.was);el.was=n}}   /* they look the way they walk */
+    function side(){var l=kid.offsetLeft+x+19,a=me.offsetLeft-kid.offsetLeft,b=me.offsetTop-kid.offsetTop,s=(view.clientWidth<=360?14:17)*(1-Math.min(1,Math.hypot(a,b)/84));me.style.transform='translateX('+s.toFixed(1)+'px)';kid.style.transform='translateX('+(-s).toFixed(1)+'px)';dm.classList.toggle('dm-far',Math.abs(a)+Math.abs(b)>60);dm.classList.toggle('apart',(walking||view.clientWidth>1000)&&Math.hypot(a,b*2)>(l<88?116:96));kid.classList.toggle('flip',l<88)}
     if(still){mark();return}
     dm.classList.add('go');
     function dots(i,n){if(drawn[i]===n)return;drawn[i]=n;ways[i].style.opacity=n?1:0;ways[i].style.strokeDasharray=n?new Array(n).join('1 19 ')+'1 9999':''}
@@ -190,7 +191,7 @@
           if(i===2)ch=runs[6].getPointAtLength(long[6]*q);
           else if(i!==1&&i!==5)ch=pt}
         if(i===5?p>.83:q>(i===2?.12:.55))at=i+1});
-      spot(me,pt);spot(kid,ch);said(p);
+      spot(me,pt);spot(kid,ch);face(me,pt.x);face(kid,ch.x);said(p);
       /* where the words say they are, where they are heading, and where the children are if not with you */
       var c=-1;legs.forEach(function(g,i){if(p>=g[0])c=i});walking=c>=0&&p<legs[c][1]+.015;
       want=[li[at].dataset.at];if(c>=0)want.push(li[c+1].dataset.at);if(c===1)want.push('School');if(c===5)want.push('Homes');
