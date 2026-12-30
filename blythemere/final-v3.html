@@ -1289,6 +1289,21 @@ html body.wp.v4 .no .ms{transform-origin:50% 0;scale:1.1}
 /* the line under the headline, two balanced lines */
 @media(min-width:1000px){html body.wp.v4 .no .no-w .no-k{display:flex!important;flex-wrap:wrap;justify-content:center;column-gap:.28em;max-width:none!important}
 .v4 .no-k .kl{order:1}.v4 .no-k .k4{order:2}.v4 .no-k::before{content:"";flex:0 0 100%;order:3}.v4 .no-k .k2{order:4}}
+/* v8: words dead centre and clear, headline in spaced capitals, black headings */
+html body.wp.v4 :is(.in h2,.hx h2,.hx h3,.hp-t h3,.yr>h2,.yr-t h3,.mpx h2,.mpx h3,.mb h2,.mb h3,.mb-p,.dt h2,.dt h3,.qa h2,.qa summary,.reg-d h2){color:#1B1A17!important}
+@media(min-width:1000px){
+.v4 .nh.sol .nv a{color:#1B1A17}
+html body.wp.v4 .no .no-p picture.on img{transform-origin:50% 0;transform:scale(1.215);filter:contrast(1.05) saturate(1.12) brightness(1.06)}
+html body.wp.v4 .no .ms{scale:none;transform-origin:50% calc((max(100svh - var(--bh),56.25vw) - (100svh - var(--bh)))*.78);transform:scale(1.215)}
+html body.wp.v4 .no .no-p::after{background:linear-gradient(180deg,rgba(0,0,0,.66) 0,rgba(0,0,0,.5) 14%,rgba(0,0,0,.34) 34%,rgba(0,0,0,.28) 58%,rgba(0,0,0,0) 76%),radial-gradient(40% 40% at 50% 47%,rgba(0,0,0,.66),rgba(0,0,0,.5) 45%,rgba(0,0,0,0) 100%),linear-gradient(0deg,rgba(0,0,0,.45),rgba(0,0,0,0) 14%)!important}
+html body.wp.v4 .no .no-w{top:calc((100svh - var(--bh))/2)!important}
+.v4 .crest{width:clamp(320px,min(33.5vw,54vh),680px);margin-bottom:clamp(12px,2vh,24px);filter:brightness(0) invert(1) drop-shadow(0 1px 1px rgba(0,0,0,.35)) drop-shadow(0 6px 30px rgba(0,0,0,.55))}
+html body.wp.v4 .no .no-w :is(h1,.no-k){color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 26px rgba(0,0,0,.55)!important}
+html body.wp.v4 .no .no-w h1{font:500 clamp(15px,min(1.3vw,2.1vh),26px)/1.3 var(--av)!important;letter-spacing:.24em!important;text-transform:uppercase;margin:0 -.24em .75em 0!important}
+html body.wp.v4 .no .no-w .no-k{font-size:clamp(15px,min(1.16vw,1.9vh),23px)!important}
+html body.wp.v4 .no .no-w a.nb{margin-top:clamp(14px,2.2vh,30px)!important}
+}
+@keyframes v4set{from{transform:scale(1.27)}to{transform:scale(1.215)}}
 </style>
 </head><body class="wp v4">
 <a class="bn" href="#join">Joining is planned for October 2027. <span>Families on our list hear first.</span></a><header class="nh"><button type="button" class="mb1" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu"></button><nav class="nv" aria-label="Main"><a href="#what">The estate</a><a href="#map">The map</a><a href="#membership">Membership</a><a class="nv-x" href="lucky-pheasant/">The pub</a><a class="nv-x" href="farm-shop/">The farm shop</a></nav><a class="nh-l" href="#top" aria-label="Blythemere, back to the top"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><nav class="nv nv-r" aria-label="Join"><a class="nv-j" href="#join">Join the list</a></nav></header>
