@@ -771,7 +771,7 @@ body.p-index main .know.idea{padding-bottom:clamp(56px,5vw,88px)}
 .knock.go .house{display:block;position:absolute;z-index:3;transform-origin:49.97% 57.73%;will-change:transform;cursor:pointer}
 .house picture,.house picture img{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}
 body.p-index .house img,body.p-index .scenes img{background:none}
-.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(1) img{object-position:50% 82%}.scenes picture:nth-child(4) img{object-position:50% 26%}.scenes picture:nth-child(3) img,.scenes picture:nth-child(2) img{object-position:50% 100%}.scenes picture:nth-child(10) img{object-position:50% 100%}
+.knock:not(.ran) .scenes picture:first-child{visibility:visible;z-index:2}.scenes picture:nth-child(2) img{object-position:50% 82%}.scenes picture:nth-child(1) img{object-position:50% 26%}.scenes picture:nth-child(4) img,.scenes picture:nth-child(3) img{object-position:50% 100%}.scenes picture:nth-child(10) img{object-position:50% 100%}
 .leaf{position:absolute;left:43.8%;top:35.1%;width:12.34%;height:45.26%;perspective:var(--deep,900px);overflow:hidden}
 .leaf div{position:absolute;inset:0;transform-origin:0 50%;will-change:transform}
 .leaf img{display:block;width:100%;height:100%;max-width:none}
@@ -801,7 +801,7 @@ body.p-index main .told p.ask{font-size:17px;line-height:24px;color:#5a605c;marg
 .leaf .lever{position:absolute;left:82.71%;top:48.01%;width:14.9%;height:auto;transform-origin:85.7% 48%;transform:rotate(var(--turn,0deg));animation:none!important}
 .leaf div::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(214,229,244,.5),rgba(214,229,244,.12) 55%,transparent);opacity:var(--sheen,0)}
 .knock-cg{padding:20px 24px 0}
-/* school lift */@media(min-width:761px) and (max-width:1400px){.scenes picture:nth-child(1) img{position:relative;top:-30%;height:130%;object-position:44% 100%}}
+/* school lift */@media(min-width:761px) and (max-width:1400px){.scenes picture:nth-child(2) img{position:relative;top:-30%;height:130%;object-position:44% 100%}}
 @media(min-width:761px) and (max-width:1400px) and (orientation:portrait){.scenes picture:nth-child(10) img{position:relative;top:-20%;height:120%;object-position:50% 100%}}
 /* faces lift */@media(min-width:761px) and (max-width:1400px) and (orientation:landscape){.scenes picture:nth-child(7) img,.scenes picture:nth-child(6) img,.scenes picture:nth-child(10) img{position:relative;top:-30%;height:130%}.scenes picture:nth-child(7) img{object-position:30% 100%}.scenes picture:nth-child(6) img{object-position:18% 100%}.scenes picture:nth-child(10) img{object-position:62% 100%}}
 @media(max-width:1400px){.told{flex-direction:column;align-items:flex-start;gap:14px}}

@@ -162,7 +162,7 @@
     $('.dm-x',dm).addEventListener('click',function(){var b=picked;pick(null);if(b)b.focus({preventScroll:true})});
     d.addEventListener('keydown',function(e){if(e.key==='Escape'&&picked)pick(null)});
     var drag={on:false,moved:false};
-    function said(p){var i=1;while(i<TIME.length-1&&p>TIME[i][0])i++;var a=TIME[i-1],b=TIME[i],m=Math.round((a[1]+(b[1]-a[1])*Math.min(1,(p-a[0])/(b[0]-a[0])))/5)*5,h=Math.floor(m/60),t=(h>12?h-12:h)+'.'+('0'+m%60).slice(-2)+(h>11?'pm':'am');if(clock.textContent!==t)clock.textContent=t}
+    function said(p){var i=1;while(i<TIME.length-1&&p>TIME[i][0])i++;var a=TIME[i-1],b=TIME[i],m=Math.round((a[1]+(b[1]-a[1])*Math.min(1,(p-a[0])/(b[0]-a[0])))/5)*5,h=Math.floor(m/60),t=('0'+h).slice(-2)+':'+('0'+m%60).slice(-2);if(clock.textContent!==t)clock.textContent=t}
     function ramp(p,a,b){return Math.max(0,Math.min(1,(p-a)/(b-a)))}
     function spot(el,q){el.style.left=q.x/2576*100+'%';el.style.top=q.y/1438*100+'%'}
     function face(el,n){if(el.was===undefined)el.was=n;if(Math.abs(n-el.was)>24){el.classList.toggle('dm-west',n<el.was);el.was=n}}   /* they look the way they walk */
