@@ -1996,3 +1996,12 @@ body.p-index main section#brochure#brochure .bk-s small{order:4;text-align:cente
 
 /* the evening terrace: on a phone the friends at the table fill the frame */
 @media(max-width:760px){body.p-index main #things#things .lf-r{aspect-ratio:1.16!important;height:auto!important;object-fit:cover!important;object-position:70% 100%!important}}
+
+/* front door: the jump, the jetty and the paddlers sit above the panel (this rule is renumbered with the pictures, so 4 here is the lake) */
+@media(min-width:761px){body.p-index.p-index .knock .scenes picture:nth-child(1) img{object-position:50% 60%!important}}
+@media(max-width:760px){
+.pin.on.door{transform:translate(-50%,90px)}.pin.on.door+.pinfade{opacity:0!important}
+.knock.knock.go .knock-b{bottom:calc(36px + env(safe-area-inset-bottom))}
+.knock.knock.knock .told>.pz-next{top:auto;bottom:calc(100svh - 62px)}
+}
+body.p-index .idea.idea .idea-h p{text-wrap:balance}

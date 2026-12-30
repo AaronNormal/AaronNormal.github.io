@@ -262,3 +262,7 @@
   if(r){var run=function(){var t=+r.value,h=Math.round(t*4*175/60),s=t===60?'1 hour':t+' minutes';d.getElementById('run-m').textContent=s;r.setAttribute('aria-valuetext',s);r.style.setProperty('--at',(t-5)/55);d.getElementById('run-h').textContent=h+' hours';d.getElementById('run-d').textContent=Math.round(h/8)+' working days'};
     r.addEventListener('input',run);r.addEventListener('change',function(){if(window.hwTrack)hwTrack('school_run_set',{minutes:+r.value})});run()}
 })();
+
+/* phones: the brochure button waits while the front door is shut, so there is one thing to press */
+(function(){var k=document.querySelector('.knock'),p=document.querySelector('.pin');if(!k||!p)return;function look(){var r=k.getBoundingClientRect();p.classList.toggle('door',k.classList.contains('go')&&!k.classList.contains('in')&&r.top<innerHeight*.3&&r.bottom>innerHeight*.9)}
+addEventListener('scroll',look,{passive:true});addEventListener('resize',look);new MutationObserver(look).observe(k,{attributes:true,attributeFilter:['class']});look()})();
