@@ -92,7 +92,7 @@
   /* photos start loading well before they are reached, so quick scrolling never shows a gap */
   addEventListener('load',function(){var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){near.unobserve(e.target);e.target.loading='eager'}})},{rootMargin:innerWidth<761?'900px 0px':'2600px 0px'});$$('main > section:not(.open) img[loading=lazy]').forEach(function(i){if(!i.closest('.age[hidden],.seven-pic,.scenes picture:not(:first-child)'))near.observe(i)})});
   /* two moments that follow the scroll: evening falls over the village, and the drawing becomes the house */
-  var eve=$('.eve'),plan=$('.plan-in'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,due=0;
+  var eve=$('.eve'),plan=$('.plan-in input')&&$('.plan-in'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,held=false,due=0;
   function cut(v){plan.style.setProperty('--p',v+'%');$('input',plan).value=v}
   function ease(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
   function paint(){due=0;var h=innerHeight,r=eve.getBoundingClientRect();if(r.top<h&&r.bottom>0)eve.style.setProperty('--e',ease(-r.top/(r.height-h)*1.25-.05).toFixed(3));
@@ -100,8 +100,8 @@
   if(plan)$('input',plan).addEventListener('input',function(){held=true;plan.style.setProperty('--p',this.value+'%')});
   if(!still){d.documentElement.classList.add('js');addEventListener('scroll',function(){if(!due)due=requestAnimationFrame(paint)},{passive:true});addEventListener('resize',paint);paint()}
   /* homes: each one has a second side */
-  $$('.hv').forEach(function(v){var b=$('.hv-b',v),i=$$('img',v),t=b.textContent,back={'See the front':'See the lake side','See the garden':'See the front'}[t],n=0;
-    if(i[0].src.indexOf('home4')>-1)back='See the terrace';i[1].setAttribute('aria-hidden','true');
+  $$('.hv').forEach(function(v){var b=$('.hv-b',v),i=$$('img',v),t=b.textContent,back={'See the front':'See the lake side','See the garden':'See the front','See the terrace':'See the lake side'}[t],n=0;
+    if(i[0].src.indexOf('vs_4')>-1)back='See the terrace';i[1].setAttribute('aria-hidden','true');
     b.addEventListener('click',function(){n=1-n;i[1].loading='eager';v.classList.toggle('flip',!!n);b.textContent=n?back:t;i[1].setAttribute('aria-hidden',n?'false':'true');i[0].setAttribute('aria-hidden',n?'true':'false');if(window.hwTrack)hwTrack('home_side',{})})});
 /*AD*/
   /* the rooms: arrows and a swipe, with a count of where you are */

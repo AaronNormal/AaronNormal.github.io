@@ -1690,7 +1690,7 @@ footer.eve.eve .small{padding-bottom:40px}
 }
 @media(min-width:600px) and (max-width:760px){footer.eve.eve .ask{min-height:860px;background-position:0 0,50% 56%}}
 @media(max-width:760px){body.p-index footer.eve{--dusk:url(img/b_ev_open41_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-index.at-end),body.p-index.p-index.at-end{background:#26466f}}
-@media(max-width:760px){body.p-homes footer.eve{--dusk:url(img/b_ev_laner41_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-homes.at-end),body.p-homes.p-homes.at-end{background:#26466f}}
+@media(max-width:760px){body.p-homes footer.eve{--dusk:url(img/b_vs_laneeve_tall-980z.webp);--ground:#26466f}html:has(body.p-homes.at-end),body.p-homes.p-homes.at-end{background:#26466f}}
 @media(max-width:760px){body.p-school footer.eve{--dusk:url(img/b_ev_schoolr41_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-school.at-end),body.p-school.p-school.at-end{background:#26466f}}
 @media(max-width:760px){body.p-village footer.eve{--dusk:url(img/b_ev_laker41_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-village.at-end),body.p-village.p-village.at-end{background:#26466f}}
 @media(max-width:760px){body.p-opening footer.eve{--dusk:url(img/b_ev_open41_dusk_tall-980z.webp);--ground:#26466f}html:has(body.p-opening.at-end),body.p-opening.p-opening.at-end{background:#26466f}}
@@ -2016,3 +2016,6 @@ body.p-index main #homes#homes .hv-b{right:auto;left:20px}
 body.p-index main #homes#homes .rail p.f a.ln{font-size:inherit;line-height:inherit;color:#1d1c18}
 body.p-index main #homes#homes .cv-s+.cv-s{margin-top:clamp(20px,2vw,32px)}
 body.p-index main #homes#homes .cv-n{padding-top:clamp(24px,2.4vw,40px)}
+/*choice 30dec*/
+/* village opening: whole lake picture, words in clear sky */@media(min-width:761px){body.p-village.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture img{height:100%!important;transform:none!important;object-position:50% 24%!important}}
+@media(min-width:761px) and (max-width:1000px) and (min-aspect-ratio:1/1){body.p-village.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open{background:#28548a!important}body.p-village.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture img{transform:translateY(12%)!important}}
