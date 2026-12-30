@@ -39,7 +39,7 @@ const QS = [
     when: () => kidCount() > 0 || PLAN_ANY.includes(A.plan_kids),
     hint: 'We love activities that match family life. All a short walk or bike ride from home. Choose up to three.',
     opts: O.loves, optsFilter: o => !KID_SKIP.includes(o),
-    labels: { 'The playground': 'Swings and soft play', 'The lake': 'Kayaks and paddleboards', 'Climb, high ropes and zip wire': 'Clip and climb, zip wire', 'Mountain bike trails': 'Bikes and quad bikes', 'Go swimming': 'Swimming at the club', 'Play football or team sport': 'Rugby and team sport', 'Build dens in the woods': 'Forest school and dens', 'Indoor sports': 'Gymnastics and dance', 'Padel, bowling and laser tag': 'Padel, bowling, laser tag', 'Kids club and holiday clubs': 'Kids\u2019 and holiday clubs' } },
+    labels: { 'The playground': 'Swings and soft play', 'The lake': 'Kayaks and paddleboards', 'Climb, high ropes and zip wire': 'Clip and climb, zip wire', 'Mountain bike trails': 'Bikes and quad bikes', 'Go swimming': 'Swimming at the club', 'Play football or team sport': 'Rugby and team sport', 'Build dens in the woods': 'Dens and woodland play', 'Indoor sports': 'Gymnastics and dance', 'Padel, bowling and laser tag': 'Padel, bowling, laser tag', 'Kids club and holiday clubs': 'Kids\u2019 and holiday clubs' } },
   { id: 'adults_love', type: 'multi', max: 3, q: 'How would you spend your own time here?',
     hint: () => kidCount() > 0 ? 'With the school a short walk from home, the school run is gone. Choose up to three.' : 'Choose up to three.', opts: O.adults_love,
     optsFilter: o => !['A pub and a coffee with a view', 'Quiet time', 'Run club or cycling'].includes(o),
@@ -186,6 +186,7 @@ function render() {
   NEXT.hidden = q.type === 'single' && !(q.age === 0 && STEPS_ON());
   NEXT.textContent = q.form ? 'Send my brochure' : 'Continue';
   lockUntil = Date.now() + 350;
+  document.querySelectorAll('.hq-after').forEach(e => e.remove());
   S.classList.remove('hq-in', 'hq-back-in'); void S.offsetWidth;
   if (!reduce()) S.classList.add(dir > 0 ? 'hq-in' : 'hq-back-in');
   if (q.form) return form(q);
@@ -287,19 +288,21 @@ function form(q) {
   const d = A.details || {};
   S.innerHTML = `<h3 class="hq-q">${q.q}</h3>
     <p class="hq-hint">We’ll email you a link to confirm, then your brochure.</p>
-    <div class="hq-field"><label for="f-name">First name</label><input id="f-name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(d.name || '')}">
+    <div class="hq-names"><div class="hq-field"><label for="f-name">First name</label><input id="f-name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(d.name || '')}">
       <p class="hq-err" id="e-name" hidden>Please add your first name.</p></div>
     <div class="hq-field"><label for="f-family">Family name</label><input id="f-family" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" value="${esc(A.family_name || '')}">
-      <p class="hq-err" id="e-family" hidden>Please add your family name.</p></div>
+      <p class="hq-err" id="e-family" hidden>Please add your family name.</p></div></div>
     <div class="hq-field"><label for="f-email">Email</label><input id="f-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" value="${esc(d.email || '')}">
       <p class="hq-err" id="e-email" hidden>Please check your email address.</p>
       <p class="hq-junktip" id="junktip" role="status" hidden>Hotmail and Outlook often put new senders in Junk, so look there too.</p></div>
     <label class="hq-tick"><input type="checkbox" id="c-research"${d.consent_research ? ' checked' : ''}><span class="hq-box" aria-hidden="true"></span>
-      <span>Use my answers to help plan Hearthwood. <b>Needed to make your brochure.</b></span></label>
+      <span>Use my answers to make my brochure and help plan Hearthwood. <b>Required.</b></span></label>
     <p class="hq-err" id="e-research" hidden>Please tick this box so we can send your brochure.</p>
     <label class="hq-tick"><input type="checkbox" id="c-marketing"${d.consent_marketing ? ' checked' : ''}><span class="hq-box" aria-hidden="true"></span>
-      <span>Email me Hearthwood news, like where it will be and when homes are released. Unsubscribe any time.</span></label>
-    <p class="hq-note">Read our <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>. We never sell your details.</p>`;
+      <span>Email me Hearthwood news, like where it will be and when homes are released.</span></label>`;
+  const after = document.createElement('p'); after.className = 'hq-note hq-after';
+  after.innerHTML = 'Unsubscribe any time. Read our <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>. We never sell your details.';
+  NEXT.after(after);
   const clear = id => () => { const e = $(id); if (e) e.hidden = true; };
   $('#f-name').addEventListener('input', clear('#e-name'));
   $('#f-family').addEventListener('input', clear('#e-family'));
@@ -348,7 +351,7 @@ function statement(q) {
     <p><b>For the children,</b> clubs, sport, swimming and the lake all year round, a short walk from the front door.</p>
     <p><b>For you,</b> a calm pool, the gym, padel and dinner out, without getting in the car.</p>
     <p><b>Safe and calm,</b> with round-the-clock security and lanes kept free of cars.</p>
-    <p><b>One estate charge</b> covers security, the grounds and play areas, the main pool and activities, the village club and the shared heating. The energy you use, council tax and school fees are separate. Everything else is pay as you go, with 10% off.</p></div>`;
+    <p><b>One estate charge</b> covers security, the grounds and play areas, the main pool and slides, the village club and the shared heating. The energy you use, council tax and school fees are separate. Everything else is pay as you go, with 10% off.</p></div>`;
   check();
 }
 const PC = { code: '', ok: false, typed: '' };

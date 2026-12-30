@@ -76,9 +76,9 @@
     return body.classList.contains('qopen') || shown(d.querySelector('.menu')) || shown(d.getElementById('consent')) ||
       !!d.querySelector('dialog[open]') || !!f && /^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName);
   }
-  function busy() {  // never in the middle of the door or map scenes, a photo row being used, or with a brochure button already in view
+  function busy() {  // never in the middle of the door or map scenes, a photo row being used, or with a brochure button or the footer already in view
     return Date.now() - used < 6000 || some('.knock,.walk,.dm', inView) ||
-      some('main a[href="#quiz"],.quiz-section', inView);
+      some('main a[href="#quiz"],.quiz-section,footer', inView);
   }
   function past() {  // the opening story is behind them
     var k = d.querySelector('.knock');
