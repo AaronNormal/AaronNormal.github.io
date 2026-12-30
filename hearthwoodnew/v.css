@@ -1993,3 +1993,6 @@ body.p-index main section#brochure#brochure .bk-s p{order:1;margin-top:16px;font
 body.p-index main section#brochure#brochure .bk-c{order:2;justify-self:auto;padding:0 6px 0 0;margin:36px 0 44px}
 body.p-index main section#brochure#brochure .bk-s .btn{order:3;margin:0;width:100%}
 body.p-index main section#brochure#brochure .bk-s small{order:4;text-align:center}}
+
+/* the evening terrace: on a phone the friends at the table fill the frame */
+@media(max-width:760px){body.p-index main #things#things .lf-r{aspect-ratio:1.16!important;height:auto!important;object-fit:cover!important;object-position:70% 100%!important}}
