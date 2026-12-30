@@ -2005,3 +2005,8 @@ body.p-index main section#brochure#brochure .bk-s small{order:4;text-align:cente
 .knock.knock.knock .told>.pz-next{top:auto;bottom:calc(100svh - 62px)}
 }
 body.p-index .idea.idea .idea-h p{text-wrap:balance}
+
+/* school (30 Dec): on laptops the building sits lower in its frame, so the heading and photo read as one */
+@media(min-width:1001px){body.p-index main .prosp-b img{aspect-ratio:2.9;object-position:50% 78%}}
+/* small phones: the longest fee label takes two lines, so the price stays inside the margin */
+@media(max-width:389px){body.p-index main #school .prosp-f dl>div{gap:16px}body.p-index main #school .prosp-f dt{white-space:normal;min-width:0;flex:0 1 auto;text-wrap:balance}body.p-index main #school .prosp-f dd{white-space:nowrap;flex:none}}
