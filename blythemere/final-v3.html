@@ -1346,6 +1346,20 @@ html body.wp.v4 .no .no-w p.no-k .q1,html body.wp.v4 .no .no-w p.no-k .q2{flex:0
 
 /* v28: intro, second paragraph */
 @media(min-width:700px){html body.wp .in .in-p .ln2{display:block}html body.wp .in .in-p .ln3{margin-top:.8em}}
+
+/* v34: bigger small text on laptops; wide screens keep their sizes */
+@media(min-width:1000px){
+html body.wp.v4 .no .no-w .no-k{font-size:clamp(17px,min(1.16vw,1.9vh),23px)!important}
+html body.wp.v4 .no .no-w h1{font-size:clamp(15px,min(1.18vw,1.9vh),24px)!important}
+html body.wp.v4 .nv a{font-size:13px!important}
+html body.wp.v4 .fx .tl a,html body.wp.v4 .mpx .tl a{font-size:14px!important}
+html body.wp.v4 :is(.mb,.dt,.qa,.en) .nb{font-size:14.5px!important}
+}
+@media(min-width:1280px){html body.wp.v4 .nv a{font-size:clamp(14px,.86vw,16px)!important}}
+@media(min-width:1000px) and (max-height:820px){
+html body.wp.v4 .nh:not(.sol) .nv{translate:0 calc(-50% - 20px)}
+html body.wp.v4 .no .crest{width:clamp(290px,min(26vw,38vh),560px)}
+}
 </style>
 </head><body class="wp v4">
 <a class="bn" href="#join">Membership opens in October 2027. <span>Families on our list hear first.</span></a><header class="nh"><button type="button" class="mb1" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu"></button><nav class="nv" aria-label="Main"><a href="#what">The estate</a><a href="#map">The map</a><a href="#membership">Membership</a><a class="nv-x" href="lucky-pheasant/">The Lucky Pheasant</a><a class="nv-x" href="farm-shop/">The farm shop</a></nav><a class="nh-l" href="#top" aria-label="Blythemere, back to the top"><img src="img/w34-logo-ink.svg" width="1427" height="457" alt="Blythemere"></a><nav class="nv nv-r" aria-label="Join"><a class="nv-j" href="#join">Join the list</a></nav></header>
