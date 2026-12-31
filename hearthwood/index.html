@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1229d">
+<link rel="stylesheet" href="board.css?v=1231a">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -79,6 +79,7 @@
 
   <div role="tabpanel" id="tab-website" aria-labelledby="t-website" class="panel" hidden>
     <section id="quizzes"><h2 data-draw="web-say" data-source="efficiency cro">—</h2><p class="mut note" data-draw="web-line" data-source="efficiency cro"></p><h3>The two quizzes, side by side</h3><p class="mut"><span data-draw="quiz-when" data-source="efficiency"></span> Quiz 1 is on the main website. Quiz 2 is the newer version we are testing with its own ads. Opens and joins count every visitor, once a day each.</p><div class="scroll"><table class="quiz" data-source="leads adweeks conversion"><thead><tr><th></th><th class="num">Quiz 1</th><th class="num">On the week before</th><th class="num">Quiz 2</th><th class="num">On the week before</th></tr></thead><tbody data-draw="quizzes"></tbody></table></div></section>
+    <section id="form-test" hidden><h2>Meta form against Quiz 2</h2><p class="mut">The same ads, sent two ways. The form doesn’t ask for a budget, so a 4-bed home or bigger counts as £900k or more.</p><div data-draw="form-test" data-source="leads spend"></div></section>
     <section id="funnel"><div class="row"><h2>Where people leave the quiz</h2><div class="seg" role="group" aria-label="Which quiz" data-draw="fun-switch" data-source="conversion"></div></div><p class="mut" data-draw="fun-line" data-source="conversion">—</p><div class="steps" data-draw="funnel" data-source="conversion"></div>
       <details class="fold"><summary>See every question</summary><div class="steps" data-draw="funnel-all" data-source="conversion"></div></details></section>
     <section id="web-ideas"><h2>What to test on the website</h2><ul class="acts" data-draw="n-web" data-source="cro"></ul></section>
@@ -132,7 +133,7 @@
   </div>
 
   <footer><details class="fold"><summary>How this is counted</summary><ul>
-    <li>Every figure counts both quizzes together, except where it says Quiz 1 or Quiz 2. Our own tests are left out.</li>
+    <li>Every figure counts both quizzes and the Meta form together, except where it names one of them. Our own tests are left out.</li>
     <li>Cost per family includes families who came for free, so it is lower than the cost straight from an ad.</li>
     <li>A change is marked better or worse only when it is at least 10% and too big to be chance, about nine times in ten.</li>
     <li>Quiz steps, scrolling and what people open it on only cover people who accept cookies. All other visitor counts cover everyone, and come from Plausible.</li>
@@ -141,9 +142,9 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1229d"></script>
+<script src="dash-shim.js?v=1231a"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1229d"></script>
+<script src="page.js?v=1231a"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');

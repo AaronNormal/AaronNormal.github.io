@@ -34,6 +34,8 @@
   const day = (r) => String(r.joined).slice(0, 10), yes = (r) => r.confirmed === true || r.confirmed === 'true', hot = (r) => r.score === 'hot';
   const RICH = new Set(['£900,000 to £1.2 million', '£1.2 million to £1.5 million', '£1.5 million to £2 million', '£2 million to £3 million', 'Over £3 million']);
   const perfect = (r) => (r.school_now === 'Independent school' || r.school_now === 'A mix of both') && RICH.has(r.budget);
+  // Meta form families are saved with Quiz 2's, under one fixed campaign name
+  const quizOf = (r) => (r.campaign === 'meta_form' ? 'form' : String(r.quiz));
   const names = [];
   const draw = (name, needs, fn) => { names.push(name); dash.draw(name, (e) => {
     const w = waiting(needs);
@@ -284,12 +286,12 @@
   const pic = (k) => { const i = el(PICS[k] ? 'img' : 'span', null, 'pic'); if (PICS[k]) { i.src = PICS[k]; i.alt = ''; i.width = i.height = 48; } return i; };
   const withPic = (c, k, name, small) => { const w = el('div', null, 'wp'), t = el('div'); t.append(el('span', name, 'strong')); if (small) t.append(el('small', small)); w.append(pic(k), t); c.append(w); };
   const adPic = (r) => { const a = r.ad; return /^cost/.test(a) ? 'cost' : a === 'walk_v4' ? 'walk4' : a === 'xmas_ad1' ? 'xmas1' : a === 'xmas_ad2' ? 'xmas2' : a === 'reel_brand' ? 'reel' : /^five/.test(a) ? 'five' : {ad1_v1: 'after', ad1_v2: 'after2', ad3_v1: 'walk', ad3_v2: 'walk2', ad3_v3: 'walk3', ad4_v1: 'screen4', ad5_v1: 'screen5', ad9_v1: 'weekend'}[a] || (/^ad2_v2/.test(a) ? 'child2' : /^ad2_v1/.test(a) ? 'child' : ''); };
-  const IDEA = {1: 'After school', 2: 'Childhood to remember', 3: 'School walk', 9: 'Weekends'}, isQ2 = (c) => /^(launch_q2|bighouses|big_homes)/.test(c), key = (r) => (r.campaign || '') + '|' + (r.ad || '');
+  const IDEA = {1: 'After school', 2: 'Childhood to remember', 3: 'School walk', 9: 'Weekends'}, isQ2 = (c) => /^(launch_q2|bighouses|big_homes|meta_test_q2)/.test(c), isForm = (c) => c === 'meta_form', key = (r) => (r.campaign || '') + '|' + (r.ad || '');
   const adName = (r) => {
     const bare = r.ad_name.replace(/ · (carousel|video)/, '').replace(/ \(.*\)/, '').replace(/^(Quiz 2|Reserve) · /, ''), n = bare.match(/Ad (\d) · v(\d)$/), leics = /^Leics/.test(bare), xmas = /Christmas/.test(bare), idea = n && !xmas && IDEA[n[1]];
     const v = (bare.match(/ · (v\d)$/) || [])[1];
     return [(leics ? 'Leics and Warks: ' : '') + (idea ? (leics ? idea.toLowerCase() : idea) : /^Cost/.test(bare) ? 'The whole cost' : /^Walk/.test(bare) ? 'School walk, new version' : bare.replace(/ · v\d$/, '').replace(/^Christmas Ad \d · /, 'Christmas: ').replace(/^(Reel|Top towns|Big houses|Big homes|Areas) · /, '$1: ')),
-      `Quiz ${isQ2(r.campaign) ? 2 : 1}${n && !xmas ? ` · Ad ${n[1]} v${n[2]}` : v ? ' · ' + v : ''}${r.status === 'On' ? '' : ' · off now'}`];
+      `${isForm(r.campaign) ? 'Meta form' : `Quiz ${isQ2(r.campaign) ? 2 : 1}`}${n && !xmas ? ` · Ad ${n[1]} v${n[2]}` : v ? ' · ' + v : ''}${r.status === 'On' ? '' : ' · off now'}`];
   };
   const adList = () => {
     const W = chosen(weeks()), wk = S.ads === 'week', D = new Set(W.days), sp = new Map(rows('adweeks').filter((r) => r.week_to === W.sun).map((r) => [key(r), +r.spend])), last = lastDay();
@@ -331,7 +333,7 @@
   draw('quizzes', ['leads', 'efficiency', 'adweeks', 'conversion'], (tb) => {
     const W = chosen(weeks()), ph = rows('conversion').filter((r) => r.kind === 'pweek');
     const q = (k, ds, mon) => {
-      const D = new Set(ds), w = rows('leads').filter((r) => String(r.quiz) === k && D.has(day(r))), sp = rows('adweeks').filter((r) => r.week_to === shift(mon, 6) && isQ2(r.campaign) === (k === '2')), mine = new Set(sp.map(key)), s = sum(sp, (r) => r.spend), f = w.filter((r) => mine.has(key(r))).length, p = ph.find((r) => String(r.quiz) === k && r.key === mon);
+      const D = new Set(ds), w = rows('leads').filter((r) => quizOf(r) === k && D.has(day(r))), sp = rows('adweeks').filter((r) => r.week_to === shift(mon, 6) && !isForm(r.campaign) && isQ2(r.campaign) === (k === '2')), mine = new Set(sp.map(key)), s = sum(sp, (r) => r.spend), f = w.filter((r) => mine.has(key(r))).length, p = ph.find((r) => String(r.quiz) === k && r.key === mon);
       return {f: w.length, cost: s && f ? s / f : null, open: p && +p.n1 >= 40 ? rate(+p.n2, +p.n1) : null, join: p && +p.n2 >= 20 ? rate(+p.n4, +p.n2) : null, perf: rate(w.filter(perfect).length, w.length), conf: rate(w.filter(yes).length, w.length),
         base: {f: [w.length], cost: [f], open: p ? [+p.n2, +p.n1] : null, join: p ? [+p.n4, +p.n2] : null, perf: [w.filter(perfect).length, w.length], conf: [w.filter(yes).length, w.length]}};
     };
@@ -340,6 +342,19 @@
       const tr = tb.insertRow(); tr.insertCell().append(el('span', l, 'strong'), el('small', note));
       N.forEach((n, i) => { const d = tr.insertCell(); d.className = 'num strong'; d.textContent = f(n[k]); showChange(tr.insertCell(), change(n, P[i], k, good)); });
     }
+  });
+  // the form test: the same ads, one side opens the Meta form, the other goes to Quiz 2. Hidden until there is something to show
+  const TEST = [['meta_form', 'Meta form'], ['meta_test_q2', 'Quiz 2']];
+  draw('form-test', ['leads', 'spend'], (box) => {
+    const last = rows('spend').filter((r) => TEST.some(([c]) => c === r.campaign)).map((r) => r.through).sort().pop(), sec = box.closest('section');
+    const N = TEST.map(([c]) => { const w = rows('leads').filter((r) => r.campaign === c && (!last || day(r) <= last)), s = sum(rows('spend').filter((r) => r.campaign === c), (r) => r.spend), p = w.filter(perfect), ok = p.filter(yes).length; return {s, f: w.length, conf: rate(w.filter(yes).length, w.length), p: p.length, ok, cp: p.length ? s / p.length : null, cok: ok ? s / ok : null}; });
+    sec.hidden = !N.some((n) => n.s || n.f); if (sec.hidden) return;
+    const say = document.createElement('p'), few = Math.min(N[0].ok, N[1].ok) < 10, tb = el('tbody'); say.className = 'mut';
+    say.textContent = few ? `Too early to call. Wait until both sides have at least 10 perfect families who confirmed their email; so far it is ${num(N[0].ok)} and ${num(N[1].ok)}.` : `${N[0].cok <= N[1].cok ? 'The Meta form' : 'Quiz 2'} is cheaper so far, at ${money(Math.min(N[0].cok, N[1].cok))} against ${money(Math.max(N[0].cok, N[1].cok))} for each perfect family who confirmed.`;
+    for (const [l, k, f, note] of [['Cost per perfect family, confirmed', 'cok', money, 'The number that decides it'], ['Perfect families, confirmed', 'ok', num, 'They clicked the link in our email'], ['Perfect families', 'p', num, 'Private school and £900k or more'], ['Families joined', 'f', num, 'Everyone who finished'], ['Confirmed their email', 'conf', pc0, 'Share of the families who joined'], ['Ad spend', 's', money, 'Up to the last full day']]) {
+      const tr = tb.insertRow(); tr.insertCell().append(el('span', l, 'strong'), el('small', note)); N.forEach((n) => { const d = tr.insertCell(); d.className = 'num strong'; d.textContent = f(n[k]); });
+    }
+    const t = el('table', null, 'ftest'), h = t.createTHead().insertRow(); h.append(el('th', ''), ...TEST.map(([, n]) => el('th', n, 'num'))); t.append(tb); box.replaceChildren(say, t);
   });
   draw('fun-switch', ['conversion'], (e) => e.replaceChildren(btn('Quiz 1', 'quiz', '1', S.quiz === '1'), btn('Quiz 2', 'quiz', '2', S.quiz === '2')));
   const funnel = () => {
@@ -362,7 +377,7 @@
   // ---------- families ----------
   const upTo = () => { const l = lastDay(); return rows('leads').filter((r) => day(r) <= l); };
   const FAM = ['leads', 'efficiency'];
-  const people = () => { const W = chosen(weeks()), D = new Set(W.days); return upTo().filter((r) => (S.q === 'all' || String(r.quiz) === S.q) && (S.who === 'all' || (S.who === 'week' ? D.has(day(r)) : perfect(r)))); };
+  const people = () => { const W = chosen(weeks()), D = new Set(W.days); return upTo().filter((r) => (S.q === 'all' || quizOf(r) === S.q) && (S.who === 'all' || (S.who === 'week' ? D.has(day(r)) : perfect(r)))); };
   const top = (list, k, n) => { const c = new Map(); let base = 0; for (const r of list) { const v = [...new Set(arr(r[k]))]; if (!v.length) continue; base++; v.forEach((x) => c.set(x, (c.get(x) || 0) + 1)); } return {base, list: [...c].sort((a, b) => b[1] - a[1]).slice(0, n || 99).map(([a, m]) => ({a, n: m, p: rate(m, base)}))}; };
   draw('pf-title', FAM, (e) => { const all = upTo(), p = all.filter(perfect); e.textContent = `${num(p.length)} perfect families so far, ${num(rate(p.length, all.length))} in every 100`; });
   // traits are picked by hand; the shares are worked out live, perfect families against everyone
@@ -387,7 +402,7 @@
   traits('pf-apart', true); traits('pf-same', false);
   draw('pf-line', FAM, (e) => { const a = top(upTo().filter(perfect), 'area', 4).list.map((x) => x.a); e.textContent = `Most live in ${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}.`; });
   draw('who-switch', FAM, (e) => { const g = (l, list) => { const d = el('div', null, 'seg'); d.setAttribute('role', 'group'); d.setAttribute('aria-label', l); d.append(...list); return d; };
-    e.replaceChildren(g('Which families', [btn('Everyone', 'who', 'all', S.who === 'all'), btn(ends(chosen(weeks()).days), 'who', 'week', S.who === 'week'), btn('Perfect families', 'who', 'perfect', S.who === 'perfect')]), g('Which quiz', [btn('Both quizzes', 'q', 'all', S.q === 'all'), btn('Quiz 1', 'q', '1', S.q === '1'), btn('Quiz 2', 'q', '2', S.q === '2')]), el('span', num(people().length) + ' families', 'mut')); });
+    e.replaceChildren(g('Which families', [btn('Everyone', 'who', 'all', S.who === 'all'), btn(ends(chosen(weeks()).days), 'who', 'week', S.who === 'week'), btn('Perfect families', 'who', 'perfect', S.who === 'perfect')]), g('Which quiz', [btn('Both quizzes', 'q', 'all', S.q === 'all'), btn('Quiz 1', 'q', '1', S.q === '1'), btn('Quiz 2', 'q', '2', S.q === '2'), ...(rows('leads').some((r) => quizOf(r) === 'form') ? [btn('Meta form', 'q', 'form', S.q === 'form')] : [])]), el('span', num(people().length) + ' families', 'mut')); });
   const Q = [
     ['Home and money', [['budget', 'Budget for a home'], ['own_home', 'Own their home now'], ['estate_charge', 'A fair yearly estate charge'], ['rooms', 'Extra rooms they want']]],
     ['Children and school', [['children', 'How many children'], ['ages', 'Families with a child aged'], ['school_now', 'School now'], ['fees_now', 'School fees they pay now']]],
