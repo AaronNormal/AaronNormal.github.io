@@ -117,6 +117,13 @@ body.p-index main section#questions.qas .qg>details:first-child:not(.u-1) summar
 html:has(#u-view[open]){overflow:hidden}
 #u-view>img{touch-action:pan-y pinch-zoom;user-select:none}
 
+/* audit 31 Dec: one gap above and below every homepage section, and the same dark arrows on every page's questions */
+body.p-index:not(#x):not(#y):not(#z):not(#w):not(#v):not(#t) main section:is(#homes,#village,#bills){padding-block:clamp(88px,7.6vw,120px)!important}
+body.p-index:not(#x):not(#y):not(#z):not(#w):not(#v):not(#t) main section#things{padding-bottom:clamp(88px,7.6vw,120px)!important}
+body:is(.p-homes,.p-school,.p-village) #questions summary::after{border-color:#1d1c18!important}
+@media(max-width:760px){body.p-index:not(#x):not(#y):not(#z):not(#w):not(#v):not(#t) main section:is(#homes,#village,#bills){padding-block:72px!important}
+body.p-index:not(#x):not(#y):not(#z):not(#w):not(#v):not(#t) main section#things{padding-bottom:72px!important}body.p-index main section#school{padding-top:12px!important}}
+
 :is(#u-bar,#u-jump,#u-top,#u-age,.u-cmp,#u-des) :is(a,button):focus-visible,.u-op:focus-visible{outline:2px solid #1d1c18;outline-offset:3px}
 #u-view button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #u-jump a:focus-visible{outline-offset:-4px}
