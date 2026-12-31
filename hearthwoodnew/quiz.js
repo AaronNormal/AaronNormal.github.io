@@ -453,7 +453,7 @@ function check() {
   else if (q.age === 0 && STEPS_ON()) ok = (A.ages || []).filter(Boolean).length === kidCount();
   else if (q.type === 'single') ok = !!getA(q);
   else ok = (A[q.id] || []).length > 0;
-  NEXT.disabled = false; NEXT.classList.toggle('hq-off', !ok); NEXT.setAttribute('aria-disabled', String(!ok));
+  NEXT.disabled = false; NEXT.classList.toggle('hq-off', !ok); NEXT.setAttribute('aria-disabled', String(!ok)); if (!ok) NEXT.pcGo = false; else if (NEXT.pcGo && q.type === 'postcode') { NEXT.pcGo = false; go(); return; }
   const w = SEC.querySelector('.hq-why'); w.textContent = why; w.hidden = !why;
 }
 
@@ -606,6 +606,6 @@ function screenedOut() {
   $('#s-back').addEventListener('click', () => { A.children = undefined; dir = -1; render(); });
 }
 
-NEXT.addEventListener('click', () => { if (NEXT.classList.contains('hq-off')) { const q = QS[i], w = SEC.querySelector('.hq-why'); w.textContent = q.type === 'postcode' ? 'Add your postcode, or tap We live abroad.' : q.age != null ? 'Add an age for each child.' : 'Pick at least one to carry on.'; w.hidden = false; return; } if (SEC.classList.contains('hq-retry')) { NEXT.hidden = true; return send(); } go(); });
+NEXT.addEventListener('click', () => { if (NEXT.classList.contains('hq-off')) { const q = QS[i], pc = $('#f-pc'); if (q.type === 'postcode' && pc && pc.value.trim()) { NEXT.pcGo = true; pc.dispatchEvent(new Event('blur')); return; } const w = SEC.querySelector('.hq-why'); w.textContent = q.type === 'postcode' ? 'Add your postcode, or tap We live abroad.' : q.age != null ? 'Add an age for each child.' : 'Pick at least one to carry on.'; w.hidden = false; return; } if (SEC.classList.contains('hq-retry')) { NEXT.hidden = true; return send(); } go(); });
 BACK.addEventListener('click', back);
 render();
