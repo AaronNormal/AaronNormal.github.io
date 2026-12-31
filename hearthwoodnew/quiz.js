@@ -50,7 +50,7 @@ const QS = [
     labels: { 'Independent school': 'A great education', 'The club, pool and spa': 'The village club and pool' } },
   { id: 'city_days', type: 'single', q: 'How often do you need to commute for work?', opts: O.city_days,
     labels: { 'Every day': 'Five days a week' } },
-  { id: 'live_now', type: 'postcode', q: 'Where do you live now?', hint: 'Add your postcode. We\u2019re in talks on several sites, and this helps us match you with the right one.' },
+  { id: 'live_now', type: 'postcode', q: 'Where do you live now?', hint: 'We\u2019re in talks on several sites. This shows us which would suit you.' },
   { id: 'move_far', type: 'single', q: 'How far would you move to give your children this life?', hint: 'Planned with car-free lanes and an independent school, a walk from home.', opts: O.move_far,
     labels: { 'Up to an hour away': 'Within an hour of home', 'Up to two hours away': 'Within two hours', 'Anywhere in England': 'Anywhere in the UK', 'From abroad': 'We\u2019d come from abroad' } },
   { id: 'fees_now', type: 'single', q: () => kidCount() === 1 ? 'Roughly what do you pay in school fees a year?' : `Roughly what do you pay in school fees a year, for ${kidCount() === 2 ? 'both' : 'all ' + (WORDS[kidCount()] || 'your')} children?`,
@@ -68,15 +68,15 @@ const QS = [
     labels: { 'Yes, with over £500,000 equity': 'Yes, over £500k after mortgage', 'Yes, with under £500,000': 'Yes, under £500k after mortgage',
       'I rent': 'No, we rent now', 'Something else': 'No, something else', 'Prefer not to say': 'I\u2019d rather not say' } },
   { id: 'estate_intro', statement: true },
-  { id: 'estate_charge', type: 'single', q: 'What would all of this be worth to your family each year?',
+  { id: 'estate_charge', type: 'single', when: () => false, q: 'What would all of this be worth to your family each year?',
     hint: 'One yearly charge covers the village club, round-the-clock security and the care of the village. Residents would also have 10% off food, drink and activities. School fees are separate. Homes are leasehold.',
     opts: O.estate_charge },
   { id: 'worry', type: 'multi', max: 3, only: 'Nothing yet', q: 'What would you need to make the move?', hint: 'Choose up to three.', opts: O.worry,
     optsFilter: o => !['Feeling gated or cut off', 'Leaving friends and family', 'Selling our home first', 'Busy, crowded facilities', 'Hidden extra costs'].includes(o),
     labels: { 'Feeling gated or cut off': 'Countryside that feels open', 'Leaving friends and family': 'Room for family and friends to stay',
-      'Schools and the move': 'Clear information on how school places would be allocated', 'The price and the charge': 'Every cost on one page', 'Selling our home first': 'Help selling our current home',
-      'Resale value later': 'Clear resale terms in writing', 'Holiday guests close by': 'Holiday lodges apart from homes', 'Rules about how we live': 'To read the village rules first',
-      'The location': 'The exact location', 'The quality of the school': 'To meet the school\u2019s head first', 'Few shops nearby': 'A food shop we can walk to',
+      'Schools and the move': 'How school places work', 'The price and the charge': 'Every cost on one page', 'Selling our home first': 'Help selling our current home',
+      'Resale value later': 'Resale terms in writing', 'Holiday guests close by': 'Holiday lodges set apart', 'Rules about how we live': 'To read the rules first',
+      'The location': 'The exact location', 'The quality of the school': 'To meet the head first', 'Few shops nearby': 'A food shop nearby',
       'Hidden extra costs': 'No surprise costs', 'Busy, crowded facilities': 'A club that never feels crowded', 'Nothing yet': 'Nothing, we\u2019re ready' } },
   { id: 'details', form: true, q: 'Where should we send your brochure?' }
 ];
@@ -184,7 +184,7 @@ function render() {
   SEC.querySelector('.hq-track i').style.width = pct + '%';
   SEC.querySelector('.hq-track').setAttribute('aria-valuenow', pct);
   BACK.hidden = i === 0;
-  SEC.querySelector('.hq-count').textContent = q.form ? 'Last step, your details' : '';
+  SEC.querySelector('.hq-count').textContent = q.form ? 'Last step' : '';
   NEXT.hidden = q.type === 'single' && !(q.age === 0 && STEPS_ON());
   NEXT.textContent = q.form ? 'Send my brochure' : 'Continue';
   lockUntil = Date.now() + 350;
@@ -217,7 +217,7 @@ function rankChildhood(q) {
 
 function childrenTiles(q) {
   const cur = A.children === NONE_YET ? (PLAN_ANY.includes(A.plan_kids) ? PLANNING : NONE_YET) : A.children;
-  const counts = [NONE_YET, PLANNING].concat(q.opts.filter(o => o !== NONE_YET)), label = { [NONE_YET]: 'No children', [PLANNING]: 'No children yet, we\u2019re planning', '1': '1 child', '2': '2 children', '3': '3 children', '4': '4 children', '4 or more': '4 or more children', '5 or more': '5 or more children' };
+  const counts = q.opts.filter(o => o !== NONE_YET).concat([PLANNING, NONE_YET]), label = { [NONE_YET]: 'No children', [PLANNING]: 'No children yet, we\u2019re planning', '1': '1 child', '2': '2 children', '3': '3 children', '4': '4 children', '4 or more': '4 or more children', '5 or more': '5 or more children' };
   S.innerHTML = `${q.under ? `<p class="hq-under hq-over">${q.under}</p>` : ''}<h3 class="hq-q">${q.q}</h3>
     <p class="hq-hint">Made with families in mind, and open to everyone.</p>
     <div class="hq-opts hq-tiles" role="radiogroup" aria-label="${esc(q.q)}">${counts.map(c =>
@@ -260,7 +260,7 @@ function options(q) {
   const isOn = o => q.type === 'single' ? cur === o : cur.includes(o);
   const full = q.max && q.type !== 'single' && cur.length >= q.max;
   S.innerHTML = `${q.under && Q1TOP ? `<p class="hq-under hq-over">${q.under}</p>` : ''}<h3 class="hq-q">${qText(q)}</h3>${q.hint ? `<p class="hq-hint">${typeof q.hint === 'function' ? q.hint() : q.hint}</p>` : ''}
-    <div class="hq-opts${tick ? ' hq-multi' : ''}${q.age != null ? ' hq-agegrid' : ''}${q.id === 'loves' ? ' hq-grid2' : opts.length > 6 ? ' hq-long' : ''}" role="${q.type === 'single' ? 'radiogroup' : 'group'}" aria-label="${esc(qText(q))}">${opts.map(o => {
+    <div class="hq-opts${tick ? ' hq-multi' : ''}${q.age != null ? ' hq-agegrid' : ''}${['loves', 'adults_love', 'priorities', 'budget', 'worry'].includes(q.id) ? ' hq-grid2' : opts.length > 6 ? ' hq-long' : ''}" role="${q.type === 'single' ? 'radiogroup' : 'group'}" aria-label="${esc(qText(q))}">${opts.map(o => {
       const rank = q.type === 'rank' && cur.includes(o) ? cur.indexOf(o) + 1 : '';
       const dim = full && !isOn(o) ? ' dim' : '';
       return `<button type="button" class="hq-opt${isOn(o) ? ' on' : ''}${dim}" role="${q.type === 'single' ? 'radio' : 'checkbox'}" aria-checked="${isOn(o)}" data-v="${esc(o)}">
@@ -289,7 +289,7 @@ function options(q) {
 function form(q) {
   const d = A.details || {};
   S.innerHTML = `<h3 class="hq-q">${q.q}</h3>
-    <p class="hq-hint">We’ll email you a link to confirm, then your free brochure.</p>
+    <p class="hq-hint">Your home, your school fees and a week here, made for your family. We’ll email you a link to confirm first.</p>
     <div class="hq-names"><div class="hq-field"><label for="f-name">First name</label><input id="f-name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(d.name || '')}">
       <p class="hq-err" id="e-name" hidden>Please add your first name.</p></div>
     <div class="hq-field"><label for="f-family">Family name</label><input id="f-family" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" value="${esc(A.family_name || '')}">
@@ -322,9 +322,9 @@ let emailTold = '';
 function validDetails() {
   const bad = [];
   const n = HW_RULES.checkName($('#f-name').value), m = HW_RULES.checkEmail($('#f-email').value);
-  if (!n.ok) { $('#e-name').textContent = n.message; bad.push('#e-name'); }
+  if (!n.ok) { $('#e-name').textContent = n.message.replace(/^Please add/, 'Add'); bad.push('#e-name'); }
   { const fr = HW_RULES.checkFamily($('#f-family').value);   // 26 Nov: any alphabet, & and initials; say what is wrong
-    if (!fr.ok) { $('#e-family').textContent = fr.message; bad.push('#e-family'); } }
+    if (!fr.ok) { $('#e-family').textContent = fr.message.replace(/^Please add/, 'Add'); bad.push('#e-family'); } }
   if (!m.ok && !(m.suggest && emailTold === $('#f-email').value.trim())) {
     const e = $('#e-email');
     if (m.suggest) {
@@ -336,7 +336,7 @@ function validDetails() {
     bad.push('#e-email');
   }
   if (!$('#c-research').checked) bad.push('#e-research');
-  bad.forEach(id => { $(id).hidden = false; });
+  bad.forEach(id => { $(id).hidden = false; $(id).setAttribute('role', 'alert'); const f = $(id).closest('.hq-field'), b = id === '#e-research' ? $('#c-research') : f && f.querySelector('input'); if (b) { b.setAttribute('aria-invalid', 'true'); b.setAttribute('aria-describedby', id.slice(1)); b.addEventListener(b.type === 'checkbox' ? 'change' : 'input', () => b.removeAttribute('aria-invalid'), { once: true }); } });
   if (bad.length) { const f = $(bad[0]).closest('.hq-field'); (f ? f.querySelector('input') : $('#c-research')).focus({ preventScroll: true }); $(bad[0]).scrollIntoView({ block: 'center', behavior: 'smooth' }); }
   return !bad.length;
 }
@@ -349,11 +349,11 @@ const VALUE_HEAD = { 'Safety and security': 'Safe, calm and looked after.', 'Pri
 function statement(q) {
   const head = VALUE_HEAD[(A.priorities || [])[0]] || 'A village that looks after its own.';
   S.innerHTML = `<div class="hq-stmt"><h3 class="hq-q">Everything they love, on your doorstep.</h3>
-    <p class="hq-stmt-lede">Hearthwood is planned for families who want a calmer, closer way of life, with the school, the woods, the lake and friends a walk from home.</p>
-    <p><b>For the children,</b> clubs, sport, swimming and the lake all year round, a short walk from the front door.</p>
+    <p><b>One estate charge</b> covers security, the grounds and play areas, the main pool and slides, the village club and the shared heating. Your energy, council tax and school fees are separate.</p>
+    <p><b>For the children,</b> clubs, sport, swimming and the lake all year round.</p>
     <p><b>For you,</b> a calm pool, the gym, padel and dinner out, without getting in the car.</p>
     <p><b>Safe and calm,</b> with round-the-clock security and lanes kept free of cars.</p>
-    <p><b>One estate charge</b> covers security, the grounds and play areas, the main pool and slides, the village club and the shared heating. The energy you use, council tax and school fees are separate. Everything else is pay as you go, with 10% off.</p></div>`;
+    <p>Homes are leasehold.</p></div>`;
   check();
 }
 const PC = { code: '', ok: false, typed: '' };
@@ -383,7 +383,7 @@ function postcodeStep(q) {
       <p class="hq-pc-ok" id="pc-ok" hidden>${tick}<span id="pc-place"></span></p>
       <p class="hq-err" id="pc-err" role="alert" hidden></p></div>
     <div class="hq-pc-alt"><button type="button" class="hq-link" id="pc-geo">Use my location</button><button type="button" class="hq-link" id="pc-abroad">We live abroad</button></div>
-    <p class="hq-under">We keep your postcode private and use it with your other answers to make your brochure and help plan Hearthwood.</p>`;
+    <p class="hq-under">Kept private. We use it for your brochure and to help plan Hearthwood.</p>`;
   const inp = $('#f-pc'), okEl = $('#pc-ok'), place = $('#pc-place'), err = $('#pc-err');
   const show = (msg) => { err.textContent = msg || ''; err.hidden = !msg; };
   const found = (label) => { place.textContent = label || 'Postcode added'; okEl.hidden = false; inp.classList.add('hq-pc-good'); show(''); };
@@ -453,7 +453,7 @@ function check() {
   else if (q.age === 0 && STEPS_ON()) ok = (A.ages || []).filter(Boolean).length === kidCount();
   else if (q.type === 'single') ok = !!getA(q);
   else ok = (A[q.id] || []).length > 0;
-  NEXT.disabled = !ok;
+  NEXT.disabled = false; NEXT.classList.toggle('hq-off', !ok); NEXT.setAttribute('aria-disabled', String(!ok));
   const w = SEC.querySelector('.hq-why'); w.textContent = why; w.hidden = !why;
 }
 
@@ -555,7 +555,7 @@ function inbox() {
   S.innerHTML = `<div class="hq-done hq-done-photo"><div class="hq-mp-in">
     <img class="hq-mp-logo" src="img/hearthwood-logo-stacked-cream.svg" alt="Hearthwood">
     <h3 class="hq-q">Check your inbox, ${esc(A.details.name)}.</h3>
-    <p>We’ve sent a link to <b>${esc(A.details.email)}</b>. Tap it and your brochure is on its way.</p>
+    <p>We’ve sent an email to <b>${esc(A.details.email)}</b>. Tap the link inside and your brochure is on its way.</p>
     ${ms ? `<div class="hq-junk"><p><b>Hotmail and Outlook often put new senders in Junk.</b></p><p>If it isn’t in your inbox within a minute, look in Junk and choose Not junk, so the brochure lands in your inbox too.</p></div>
     <a class="hq-btn" href="https://outlook.live.com/mail/0/junkemail" target="_blank" rel="noopener">Open your Junk folder</a>
     <p class="hq-note">Still not there? <button type="button" class="hq-link" id="resend">Send it again</button>.</p>` : `${m ? `<a class="hq-btn" href="${m[2]}" target="_blank" rel="noopener">${m[1]}</a>` : ''}
@@ -606,6 +606,6 @@ function screenedOut() {
   $('#s-back').addEventListener('click', () => { A.children = undefined; dir = -1; render(); });
 }
 
-NEXT.addEventListener('click', () => { if (SEC.classList.contains('hq-retry')) { NEXT.hidden = true; return send(); } go(); });
+NEXT.addEventListener('click', () => { if (NEXT.classList.contains('hq-off')) { const q = QS[i], w = SEC.querySelector('.hq-why'); w.textContent = q.type === 'postcode' ? 'Add your postcode, or tap We live abroad.' : q.age != null ? 'Add an age for each child.' : 'Pick at least one to carry on.'; w.hidden = false; return; } if (SEC.classList.contains('hq-retry')) { NEXT.hidden = true; return send(); } go(); });
 BACK.addEventListener('click', back);
 render();
