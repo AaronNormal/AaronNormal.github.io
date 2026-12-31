@@ -12,7 +12,7 @@ const STEPS_ON = () => kidCount() > 1;
 const PAYS_FEES = ['Independent school', 'A mix of both'];
 const KID_SKIP = ['Padel, tennis and gym', 'The pub and dining', 'Clay and driving range', 'Somewhere calm to work'];
 
-window.hwQ1 = (location.search.match(/[?&]q1=(top|today)/) || [])[1] || (/(^|\.)hearthwoodvillage\.co\.uk$/.test(location.hostname) ? (Math.random() < .5 ? 'top' : 'today') : 'top');
+window.hwQ1 = (location.search.match(/[?&]q1=(top|today|children)/) || [])[1] || (/(^|\.)hearthwoodvillage\.co\.uk$/.test(location.hostname) ? (Math.random() < .5 ? 'top' : 'today') : 'top');
 const Q1TOP = window.hwQ1 === 'top';
 const QS = [
   { id: 'childhood', type: 'multi', q: 'What do you want most for your children?', hint: 'Pick any that matter to you.', opts: O.childhood,
@@ -51,7 +51,7 @@ const QS = [
   { id: 'city_days', type: 'single', q: 'How often do you need to commute for work?', opts: O.city_days,
     labels: { 'Every day': 'Five days a week' } },
   { id: 'live_now', type: 'postcode', q: 'Where do you live now?', hint: 'Add your postcode. We\u2019re in talks on several sites, and this helps us match you with the right one.' },
-  { id: 'move_far', type: 'single', q: 'How far would you move to give your children this life?', hint: 'Safe, car-free lanes, a great school and friends next door.', opts: O.move_far,
+  { id: 'move_far', type: 'single', q: 'How far would you move to give your children this life?', hint: 'Planned with car-free lanes and an independent school, a walk from home.', opts: O.move_far,
     labels: { 'Up to an hour away': 'Within an hour of home', 'Up to two hours away': 'Within two hours', 'Anywhere in England': 'Anywhere in the UK', 'From abroad': 'We\u2019d come from abroad' } },
   { id: 'fees_now', type: 'single', q: () => kidCount() === 1 ? 'Roughly what do you pay in school fees a year?' : `Roughly what do you pay in school fees a year, for ${kidCount() === 2 ? 'both' : 'all ' + (WORDS[kidCount()] || 'your')} children?`,
     hint: 'A rough figure is fine. Your brochure compares it with Hearthwood\u2019s fees.', opts: () => kidCount() === 1 ? ['Under £15,000', '£15,000 to £30,000', 'Over £30,000']
@@ -69,17 +69,19 @@ const QS = [
       'I rent': 'No, we rent now', 'Something else': 'No, something else', 'Prefer not to say': 'I\u2019d rather not say' } },
   { id: 'estate_intro', statement: true },
   { id: 'estate_charge', type: 'single', q: 'What would all of this be worth to your family each year?',
-    hint: 'One yearly charge covers the village club, round-the-clock security and the care of the village. On top, village families get 10% off the restaurants, the bar and every activity, so each dinner out and day on the lake costs your family less. School fees are separate. Homes are leasehold.',
+    hint: 'One yearly charge covers the village club, round-the-clock security and the care of the village. Residents would also have 10% off food, drink and activities. School fees are separate. Homes are leasehold.',
     opts: O.estate_charge },
   { id: 'worry', type: 'multi', max: 3, only: 'Nothing yet', q: 'What would you need to make the move?', hint: 'Choose up to three.', opts: O.worry,
     optsFilter: o => !['Feeling gated or cut off', 'Leaving friends and family', 'Selling our home first', 'Busy, crowded facilities', 'Hidden extra costs'].includes(o),
     labels: { 'Feeling gated or cut off': 'Countryside that feels open', 'Leaving friends and family': 'Room for family and friends to stay',
-      'Schools and the move': 'A school place for every child', 'The price and the charge': 'Every cost on one page', 'Selling our home first': 'Help selling our current home',
+      'Schools and the move': 'Clear information on how school places would be allocated', 'The price and the charge': 'Every cost on one page', 'Selling our home first': 'Help selling our current home',
       'Resale value later': 'Clear resale terms in writing', 'Holiday guests close by': 'Holiday lodges apart from homes', 'Rules about how we live': 'To read the village rules first',
       'The location': 'The exact location', 'The quality of the school': 'To meet the school\u2019s head first', 'Few shops nearby': 'A food shop we can walk to',
       'Hidden extra costs': 'No surprise costs', 'Busy, crowded facilities': 'A club that never feels crowded', 'Nothing yet': 'Nothing, we\u2019re ready' } },
   { id: 'details', form: true, q: 'Where should we send your brochure?' }
 ];
+/* swaps57 */
+if (window.hwQ1 === 'children') { const a = QS.findIndex(x => x.id === 'children'), c = QS.splice(a, 1)[0], h = QS.find(x => x.id === 'childhood'); c.under = h.under; delete h.under; QS.unshift(c); }
 const ORDINAL = ['First', 'Second', 'Third', 'Fourth', 'Fifth'];
 const WORDS = { 2: 'two', 3: 'three', 4: 'four' };
 
@@ -178,7 +180,7 @@ function render() {
   SEC.classList.toggle('hq-first', i === 0);
   SEC.classList.toggle('hq-form', !!q.form);
   const tot = totalSteps();
-  const pct = q.form ? 100 : Math.round(n / (tot + 1) * 100);
+  const pct = q.form ? 100 : Math.round((list.filter(x => !(x.age > 0) && !x.sub).indexOf(q.age > 0 ? QS.find(x => x.age === 0) : q) + 1) / (tot + 2) * 100);
   SEC.querySelector('.hq-track i').style.width = pct + '%';
   SEC.querySelector('.hq-track').setAttribute('aria-valuenow', pct);
   BACK.hidden = i === 0;
@@ -216,7 +218,7 @@ function rankChildhood(q) {
 function childrenTiles(q) {
   const cur = A.children === NONE_YET ? (PLAN_ANY.includes(A.plan_kids) ? PLANNING : NONE_YET) : A.children;
   const counts = [NONE_YET, PLANNING].concat(q.opts.filter(o => o !== NONE_YET)), label = { [NONE_YET]: 'No children', [PLANNING]: 'No children yet, we\u2019re planning', '1': '1 child', '2': '2 children', '3': '3 children', '4': '4 children', '4 or more': '4 or more children', '5 or more': '5 or more children' };
-  S.innerHTML = `<h3 class="hq-q">${q.q}</h3>
+  S.innerHTML = `${q.under ? `<p class="hq-under hq-over">${q.under}</p>` : ''}<h3 class="hq-q">${q.q}</h3>
     <p class="hq-hint">Made with families in mind, and open to everyone.</p>
     <div class="hq-opts hq-tiles" role="radiogroup" aria-label="${esc(q.q)}">${counts.map(c =>
       `<button type="button" class="hq-opt hq-tile${cur === c ? ' on' : ''}" role="radio" aria-checked="${cur === c}" data-v="${esc(c)}"><span>${label[c] || c}</span></button>`).join('')}</div>
@@ -258,11 +260,11 @@ function options(q) {
   const isOn = o => q.type === 'single' ? cur === o : cur.includes(o);
   const full = q.max && q.type !== 'single' && cur.length >= q.max;
   S.innerHTML = `${q.under && Q1TOP ? `<p class="hq-under hq-over">${q.under}</p>` : ''}<h3 class="hq-q">${qText(q)}</h3>${q.hint ? `<p class="hq-hint">${typeof q.hint === 'function' ? q.hint() : q.hint}</p>` : ''}
-    <div class="hq-opts${tick ? ' hq-multi' : ''}${q.age != null ? ' hq-agegrid' : ''}${q.id === 'loves' ? ' hq-grid2' : ''}" role="${q.type === 'single' ? 'radiogroup' : 'group'}" aria-label="${esc(qText(q))}">${opts.map(o => {
+    <div class="hq-opts${tick ? ' hq-multi' : ''}${q.age != null ? ' hq-agegrid' : ''}${q.id === 'loves' ? ' hq-grid2' : opts.length > 6 ? ' hq-long' : ''}" role="${q.type === 'single' ? 'radiogroup' : 'group'}" aria-label="${esc(qText(q))}">${opts.map(o => {
       const rank = q.type === 'rank' && cur.includes(o) ? cur.indexOf(o) + 1 : '';
       const dim = full && !isOn(o) ? ' dim' : '';
       return `<button type="button" class="hq-opt${isOn(o) ? ' on' : ''}${dim}" role="${q.type === 'single' ? 'radio' : 'checkbox'}" aria-checked="${isOn(o)}" data-v="${esc(o)}">
-        ${q.type === 'rank' && !tick ? `<span class="hq-n" aria-hidden="true">${rank}</span>` : ''}${tick ? '<span class="hq-cb" aria-hidden="true"></span>' : ''}<span>${(q.labels && q.labels[o]) || o}${q.age != null && AGE_SUB[o] ? `<small>${AGE_SUB[o]}</small>` : ''}</span></button>`;
+        ${q.type === 'rank' && !tick ? `<span class="hq-n" aria-hidden="true">${rank}</span>` : ''}${tick ? `<span class="hq-cb${q.id === 'priorities' && isOn(o) ? ' hq-num' : ''}" aria-hidden="true">${q.id === 'priorities' && isOn(o) ? cur.indexOf(o) + 1 : ''}</span>` : ''}<span>${(q.labels && q.labels[o]) || o}${q.age != null && AGE_SUB[o] ? `<small>${AGE_SUB[o]}</small>` : ''}</span></button>`;
     }).join('')}</div>${q.under && !Q1TOP ? `<p class="hq-under">${q.under}</p>` : ''}`;
   S.querySelectorAll('.hq-opt').forEach(b => b.addEventListener('click', () => {
     if (Date.now() < lockUntil) return;
@@ -287,7 +289,7 @@ function options(q) {
 function form(q) {
   const d = A.details || {};
   S.innerHTML = `<h3 class="hq-q">${q.q}</h3>
-    <p class="hq-hint">We’ll email you a link to confirm, then your brochure.</p>
+    <p class="hq-hint">We’ll email you a link to confirm, then your free brochure.</p>
     <div class="hq-names"><div class="hq-field"><label for="f-name">First name</label><input id="f-name" autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(d.name || '')}">
       <p class="hq-err" id="e-name" hidden>Please add your first name.</p></div>
     <div class="hq-field"><label for="f-family">Family name</label><input id="f-family" autocomplete="family-name" autocapitalize="words" enterkeyhint="next" value="${esc(A.family_name || '')}">
@@ -301,7 +303,7 @@ function form(q) {
     <label class="hq-tick"><input type="checkbox" id="c-marketing"${d.consent_marketing ? ' checked' : ''}><span class="hq-box" aria-hidden="true"></span>
       <span>Email me Hearthwood news, like where it will be and when homes are released.</span></label>`;
   const after = document.createElement('p'); after.className = 'hq-note hq-after';
-  after.innerHTML = 'Unsubscribe any time. Read our <a href="/privacy" target="_blank" rel="noopener">privacy notice</a>. We never sell your details.';
+  after.innerHTML = 'Unsubscribe any time. Read our <a href="https://hearthwoodvillage.co.uk/privacy" target="_blank" rel="noopener">privacy notice</a>. We never sell your details.';
   NEXT.after(after);
   const clear = id => () => { const e = $(id); if (e) e.hidden = true; };
   $('#f-name').addEventListener('input', clear('#e-name'));
@@ -381,7 +383,7 @@ function postcodeStep(q) {
       <p class="hq-pc-ok" id="pc-ok" hidden>${tick}<span id="pc-place"></span></p>
       <p class="hq-err" id="pc-err" role="alert" hidden></p></div>
     <div class="hq-pc-alt"><button type="button" class="hq-link" id="pc-geo">Use my location</button><button type="button" class="hq-link" id="pc-abroad">We live abroad</button></div>
-    <p class="hq-under">We keep it private and only use it to plan Hearthwood.</p>`;
+    <p class="hq-under">We keep your postcode private and use it with your other answers to make your brochure and help plan Hearthwood.</p>`;
   const inp = $('#f-pc'), okEl = $('#pc-ok'), place = $('#pc-place'), err = $('#pc-err');
   const show = (msg) => { err.textContent = msg || ''; err.hidden = !msg; };
   const found = (label) => { place.textContent = label || 'Postcode added'; okEl.hidden = false; inp.classList.add('hq-pc-good'); show(''); };
