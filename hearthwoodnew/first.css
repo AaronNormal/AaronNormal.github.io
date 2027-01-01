@@ -106,7 +106,7 @@ body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{padding-bottom:0;
 body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{bottom:22px}}
 @media(max-width:760px) and (max-height:600px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{height:54%}}
 /* smallest phones: the brochure button's words stay on one line, inside the button */
-@media (max-width:340px){#u-bar a+a{font-size:14px!important;white-space:nowrap!important}}
+@media (max-width:340px){}
 /* the row of days already says where you are and a swipe moves on, so no counter sits on the photo */
 body .knock.knock.knock .told>.pz-next{display:none}
 /* the day card. One design everywhere: the day and its map pin, the headline, one line, then the whole week along the bottom */

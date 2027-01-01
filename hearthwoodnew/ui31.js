@@ -10,8 +10,8 @@ function pic(i,sizes){var c=i.cloneNode();c.removeAttribute('class');c.removeAtt
 function warm(box){if(!window.IntersectionObserver)return;var o=new IntersectionObserver(function(e){if(!e[0].isIntersecting)return;o.disconnect();$$('img',box).forEach(function(m){m.loading='eager'})},{rootMargin:'500px'});o.observe(box)}
 
 /* phones: a solid bar in place of the floating button. It comes and goes by the same rules as that button. */
-part(function(){var p=$('.btn.pin')||$('.pin');if(!p)return;var home=d.body.classList.contains('p-index'),b=make('nav',{id:'u-bar',innerHTML:'<a href="'+(home?'':'index.html')+'#cost">See prices</a><a href="#quiz" data-cta="sticky">Get your family brochure</a>'});b.setAttribute('aria-label','Quick links');p.after(b);
-var c=$('.cbar');function f(){var k=p.classList;b.classList.toggle('on',k.contains('on')&&!k.contains('door')&&!(c&&c.classList.contains('on')&&!c.classList.contains('hold')))}
+part(function(){var p=$('.btn.pin')||$('.pin');if(!p)return;var home=d.body.classList.contains('p-index'),b=make('nav',{id:'u-bar',innerHTML:'<a href="#quiz" data-cta="sticky">Get your family brochure</a>'});b.setAttribute('aria-label','Quick links');p.after(b);
+var c=$('.cbar');function f(){var k=p.classList;b.classList.toggle('on',k.contains('on')&&!k.contains('door'))}
 var o=new MutationObserver(f);o.observe(p,{attributes:true,attributeFilter:['class']});if(c)o.observe(c,{attributes:true,attributeFilter:['class']});f();d.documentElement.classList.add('u-b')});
 
 /* homepage: a row of links under the menu showing where you are */
