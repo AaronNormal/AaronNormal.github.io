@@ -463,6 +463,18 @@ html.mno{overflow:hidden}
 .top nav .mb1{position:relative;left:auto;margin-left:-13px;color:inherit}
 @media(min-width:1000px){.mn .mn-x{left:43px;top:26px}.mn .mn-l{top:26px}body .mn .mn-l img{width:209px}.mn{padding-top:min(150px,17svh)}}
 </style>
+<style>
+/* 1 Jan: a regular week at the pub */
+@media(min-width:861px){.week.week{grid-template-columns:62fr 38fr;gap:0;align-items:stretch}
+.week.week .ph{grid-column:1;min-height:640px}.week.week .txt{grid-column:2;align-self:center;padding-block:64px}
+.week.week .ph img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:45% 50%}}
+@media(max-width:860px){.week.week .ph img{aspect-ratio:5/4;object-fit:cover;object-position:52% 50%}}
+.week h2{margin-bottom:30px;text-wrap:balance}
+.week dl{margin:0;display:grid;gap:26px}
+.week dt{font:400 clamp(23px,1.75vw,27px)/1.25 var(--serif)}
+.week dd{margin:4px 0 0;text-wrap:balance}.week .d{font-weight:600}
+.week .plan{margin:32px 0 0;max-width:none;text-wrap:balance;color:var(--muted);font-size:16px}
+</style>
 </head><body>
 
 <header class="top"><nav aria-label="Main"><button type="button" class="mb1" aria-haspopup="dialog" aria-expanded="false" aria-label="Open menu"></button></nav><a class="lgo" href="../final-v3.html" aria-label="Blythemere home page"><img class="by-top" src="../img/w34-logo-cream.svg" width="1427" height="457" alt="Blythemere"></a><a class="reglink" href="#register">Hear when we open</a></header>
@@ -522,6 +534,19 @@ html.mno{overflow:hidden}
       <h2>The bar</h2>
       <p>Two bitters and a stout on the pumps, a lager, and a dry cider. A wine list that fits on one page, most of it by the glass.</p>
       <p>Coffee all day, and plenty to choose from if you’re driving.</p>
+    </div>
+  </section>
+  <!-- 1 Jan: a regular week at the pub -->
+  <section class="chap week" id="week">
+    <div class="ph"><img src="../img/s-pub-fixed.webp" width="1600" height="893" loading="lazy" alt="A family of four at an oak table by the fire, with a spaniel asleep on the hearth and the bar lit behind them"><span class="ai">AI picture</span></div>
+    <div class="txt">
+      <h2>Something on every week.</h2>
+      <dl>
+        <div><dt>Folk by the fire</dt><dd class="d">Thursdays</dd><dd>Bring a fiddle, or just a thirst.</dd></div>
+        <div><dt>Fish and chips</dt><dd class="d">Fridays</dd><dd>Eat them here, or take them home while they’re hot.</dd></div>
+        <div><dt>Quiz night</dt><dd class="d">First Tuesday of the month</dd><dd>The dog can be on your team.</dd></div>
+      </dl>
+      <p class="plan">This is what we’re planning for 2029. The nights may change.</p>
     </div>
   </section>
 </div>
