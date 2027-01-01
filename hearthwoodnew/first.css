@@ -5,7 +5,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx{padding:0!important;margin:0}
 .fx-in{position:relative;display:flex;align-items:flex-start;overflow-x:auto;scrollbar-width:none;padding:clamp(40px,8svh,88px) 0}
 .fx-in::-webkit-scrollbar{display:none}
 .fx-track{display:flex;flex:none;gap:var(--gap)}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{box-sizing:border-box;flex:none;display:flex;align-items:center;width:50vw;height:var(--h);margin:0;padding:0 clamp(40px,5vw,96px) 0 var(--in);max-width:none;font-weight:500;font-size:clamp(36px,4.1vw,72px)!important;line-height:1.06!important;letter-spacing:-.03em!important;text-align:left;text-wrap:balance}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{box-sizing:border-box;flex:none;display:flex;align-items:center;width:50vw;height:var(--h);margin:0;padding:0 24px 0 var(--in);max-width:none;font-weight:500;font-size:clamp(36px,4.1vw,72px)!important;line-height:1.06!important;letter-spacing:-.03em!important;text-align:left;text-wrap:balance}
 .fx figure{flex:none;margin:0}
 .fx figure>div{height:var(--h);overflow:hidden;background:#e9e6dd}
 .fx-a{width:calc(var(--h)*.92)}.fx-b{width:calc(var(--h)*1.5)}.fx-c{width:calc(var(--h)*1.6)}
@@ -20,6 +20,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{max-width:9em;m
 .fx.go .fx-in{position:sticky;top:0;box-sizing:border-box;height:100vh;height:100svh;align-items:center;overflow:hidden;padding:72px 0 0;touch-action:pan-y}
 .fx.go .fx-in>h2,.fx.go .fx-track{will-change:transform}
 .fx.go h2{margin-bottom:52px!important}.fx.go .fx-end{margin-bottom:0}
+.fx.go figure img{width:112%;will-change:transform}
 .fx.go figcaption{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .fx.go .on figcaption{opacity:1;transform:none}
 /* every section arrives the same way: it rises over the one before. The opening drifts back a little as the walk comes up, and the front door comes up over the last picture */
@@ -29,7 +30,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{max-width:9em;m
 @media (max-width:760px),(orientation:portrait){
 .fx{--h:min(calc(100svh - 392px),112vw);--gap:12px;--in:24px}
 .fx-in{display:block;overflow:visible;padding:72px 0 64px}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2,body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{display:block;width:auto;max-width:none;height:auto;margin:0 0 24px!important;padding:0 var(--in);font-size:clamp(31px,8.4vw,48px)!important;line-height:1.1!important}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2,body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{display:block;width:auto;max-width:none;height:auto;margin:0 0 24px!important;padding:0 var(--in);font-size:clamp(29px,8.25vw,48px)!important;line-height:1.1!important}
 .fx-track{overflow-x:auto;scrollbar-width:none;padding:0 var(--in)}
 .fx figure{width:min(82vw,calc(var(--h)*.86))}.fx figure>div{width:100%}
 .fx-b img{object-position:50% 50%}.fx .fx-c{width:calc(100vw - 2*var(--in))}.fx-c img{object-position:31% 50%}
