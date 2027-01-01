@@ -12,6 +12,7 @@ s.classList.add('go');
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;was=m;w=innerWidth;K=m?1:.62;B=m?.5:.1;
  var o=m?0:h.offsetWidth;dist=Math.max(0,m?tr.offsetWidth-w:o+tr.offsetWidth+end.offsetWidth-w);span=dist*K;s.style.height='calc(100svh + '+Math.round(span+innerHeight*(A+B))+'px)';
  [h,end].forEach(function(e){e.style.transform=''});go.style.top=m?(figs[0].firstElementChild.getBoundingClientRect().bottom-box.getBoundingClientRect().top+14)+'px':'';
+ var big=q('.fx-big');big.style.top=m?(h.offsetTop+h.offsetHeight-big.offsetHeight)+'px':'';
  pos=figs.map(function(f){return[o+f.offsetLeft-figs[0].offsetLeft+(m?parseFloat(getComputedStyle(tr).paddingLeft):0),f.offsetWidth]});aim();x=to;draw()}
 function aim(){var y=-s.getBoundingClientRect().top-innerHeight*A;to=Math.max(0,Math.min(1,span?y/span:0))*dist;s.classList.toggle('end',small.matches&&y-span>innerHeight*.16)}
 function draw(){var t='translate3d('+(-x)+'px,0,0)';tr.style.transform=t;if(!small.matches)h.style.transform=end.style.transform=t;
