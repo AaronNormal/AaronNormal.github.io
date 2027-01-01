@@ -2026,3 +2026,11 @@ body.p-index main #homes#homes .cv-n{padding-top:clamp(24px,2.4vw,40px)}
 .leaf .lever{left:83.234%;top:48.990%;width:14.837%;transform-origin:81.000% 47.222%}
 .leaf .jr{background:linear-gradient(90deg,#b9bcab,#a3a796 70%,#7f8374)}.leaf .jh{background:linear-gradient(0deg,#8d917f,#5c6053)}
 @media(max-width:500px) and (orientation:portrait){.house picture.wide{left:25%;right:auto;width:50%}}
+/* real open doorway, 1 Jan 2027: a photographed lining and floor behind the door, and glass you can see through once it opens */
+.leaf .way{position:absolute;inset:0;opacity:calc(1 - var(--shut,1))}
+.leaf div{transform-style:preserve-3d}
+.leaf .glass{position:absolute;left:10.386%;top:4.906%;width:79.228%;height:49.711%;opacity:calc(1 - .78*var(--open,0))}
+.leaf div>img:not(.glass):not(.lever){position:relative}
+.leaf i{background:linear-gradient(90deg,rgba(24,26,17,.1),rgba(24,26,17,.42));-webkit-mask:none}
+.leaf div::after{background:linear-gradient(270deg,#fff6e2,rgba(255,246,226,.25) 12%,transparent 40%)}
+.leaf s{position:absolute;left:0;bottom:.5%;width:100%;height:9%;transform-origin:50% 100%;transform:rotateX(-90deg);background:linear-gradient(0deg,rgba(14,14,9,.6),rgba(14,14,9,.22) 35%,transparent);opacity:var(--open,0)}

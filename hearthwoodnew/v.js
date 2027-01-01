@@ -54,7 +54,7 @@
       p=clamp((-r.top-HOLD*g.h)/(g.h*1.2));
       var u=clamp((p-.05)/.48),o=ease(u),turn=Math.max(press,clamp(p/.04))*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
       /* the handle turns, the latch gives, then the door swings into the light */
-      swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o*.34;leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.5);leaf.style.setProperty('--shut',1-clamp(o*60));
+      swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o;leaf.style.setProperty('--open',o);leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.16);leaf.style.setProperty('--shut',1-clamp(o*60));
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
       var gy=g.y*(1-z),hole=Math.max(g.dw*s/g.w,g.dh*s/g.h),fill=Math.min(hole,1+2*Math.abs(gy)/g.h)*1.03; /* the picture always fills the doorway */
       sc.style.transform=z>=1&&e>=1?'none':'translate3d(0,'+gy+'px,0) scale('+(1+(Math.max(Math.pow(g.near,1-z)*Math.pow(1.1,z),fill)-1)*(1-e))+')';
