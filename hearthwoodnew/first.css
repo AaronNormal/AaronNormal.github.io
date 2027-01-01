@@ -5,7 +5,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx{padding:0!important;margin:0}
 .fx-in{position:relative;display:flex;align-items:flex-start;overflow-x:auto;scrollbar-width:none;padding:clamp(40px,8svh,88px) 0}
 .fx-in::-webkit-scrollbar{display:none}
 .fx-track{display:flex;flex:none;gap:var(--gap)}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{box-sizing:border-box;flex:none;display:flex;align-items:center;width:50vw;height:var(--h);margin:0;padding:0 24px 0 var(--in);max-width:none;font-weight:500;font-size:clamp(36px,3.75vw,68px)!important;line-height:1.06!important;letter-spacing:-.03em!important;text-align:left;text-wrap:balance}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{box-sizing:border-box;flex:none;display:flex;align-items:center;width:50vw;height:var(--h);margin:0;padding:0 clamp(40px,5vw,96px) 0 var(--in);max-width:none;font-weight:500;font-size:clamp(36px,4.1vw,72px)!important;line-height:1.06!important;letter-spacing:-.03em!important;text-align:left;text-wrap:balance}
 .fx figure{flex:none;margin:0}
 .fx figure>div{height:var(--h);overflow:hidden;background:#e9e6dd}
 .fx-a{width:calc(var(--h)*.92)}.fx-b{width:calc(var(--h)*1.5)}.fx-c{width:calc(var(--h)*1.6)}
@@ -30,7 +30,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{max-width:9em;m
 @media (max-width:760px),(orientation:portrait){
 .fx{--h:min(calc(100svh - 392px),112vw);--gap:12px;--in:24px}
 .fx-in{display:block;overflow:visible;padding:72px 0 64px}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2,body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{display:block;width:auto;max-width:none;height:auto;margin:0 0 24px!important;padding:0 var(--in);font-size:clamp(26px,7.2vw,48px)!important;line-height:1.1!important}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2,body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{display:block;width:auto;max-width:none;height:auto;margin:0 0 24px!important;padding:0 var(--in);font-size:clamp(29px,8.25vw,48px)!important;line-height:1.1!important}
 .fx-track{overflow-x:auto;scrollbar-width:none;padding:0 var(--in)}
 .fx figure{width:min(82vw,calc(var(--h)*.86))}.fx figure>div{width:100%}
 .fx-b img{object-position:50% 50%}.fx .fx-c{width:calc(100vw - 2*var(--in))}.fx-c img{object-position:31% 50%}
@@ -40,7 +40,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end p:not(.fx-big){padding:
 .fx-end .ln{margin:4px var(--in) 0;font-size:20px}
 /* moving, phones: one whole picture at a time, edge to edge. Each slides over the last and settles; the caption changes in one fixed place.
    At the end the question gives way to its answer, and the front door rises over it all. */
-.fx.go{--h:calc(100svh - 374px)}
+.fx.go{--h:calc(100svh - 410px)}
 .fx.go .fx-in{display:block;padding:72px 0 0}
 .fx.go .fx-track{position:relative;display:block;width:100%;height:var(--h);padding:0;overflow:visible;will-change:auto}
 .fx.go .fx-track figure{position:absolute;inset:0;width:100%}
@@ -82,7 +82,7 @@ body.p-index:not(#x):not(#y) main .knock .picks button{min-width:0;width:100%;mi
 .fx .nw{white-space:nowrap}
 @media (min-width:900px) and (max-width:1240px) and (orientation:landscape){.fx{--h:min(62svh,35vw)}}
 /* short phones: less air above, and the crop follows the people */
-@media (max-width:760px) and (max-height:740px) and (orientation:portrait){.fx.go{--h:calc(100svh - 354px)}.fx.go .fx-in{padding-top:56px}.fx.go .fx-a img{object-position:50% 56%}.fx.go .fx-b img{object-position:50% 90%}body.p-index:not(#x):not(#y):not(#z) main .fx.fx.go h2{margin-bottom:20px!important}}
+@media (max-width:760px) and (max-height:740px) and (orientation:portrait){.fx.go{--h:calc(100svh - 388px)}.fx.go .fx-in{padding-top:56px}.fx.go .fx-a img{object-position:50% 56%}.fx.go .fx-b img{object-position:50% 90%}body.p-index:not(#x):not(#y):not(#z) main .fx.fx.go h2{margin-bottom:20px!important}}
 
 @media (max-width:760px) and (max-height:610px) and (orientation:portrait){.fx.go .fx-a img{object-position:50% 40%}}
 
