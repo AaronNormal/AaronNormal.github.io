@@ -2019,3 +2019,10 @@ body.p-index main #homes#homes .cv-n{padding-top:clamp(24px,2.4vw,40px)}
 /*choice 30dec*/
 /* village opening: whole lake picture, words in clear sky */@media(min-width:761px){body.p-village.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture img{height:100%!important;transform:none!important;object-position:50% 24%!important}}
 @media(min-width:761px) and (max-width:1000px) and (min-aspect-ratio:1/1){body.p-village.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open{background:#28548a!important}body.p-village.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture img{transform:translateY(12%)!important}}
+
+/* sage front door, 1 Jan 2027 */
+.knock.go .house{transform-origin:50.000% 57.712%}
+.leaf{left:43.805%;top:35.065%;width:12.390%;height:45.294%}
+.leaf .lever{left:83.234%;top:48.990%;width:14.837%;transform-origin:81.000% 47.222%}
+.leaf .jr{background:linear-gradient(90deg,#b9bcab,#a3a796 70%,#7f8374)}.leaf .jh{background:linear-gradient(0deg,#8d917f,#5c6053)}
+@media(max-width:500px) and (orientation:portrait){.house picture.wide{left:25%;right:auto;width:50%}}

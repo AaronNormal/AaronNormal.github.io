@@ -45,9 +45,9 @@
     var ready=function(){k.classList.remove('wait')};Promise.all($$('.house img',k).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(ready);setTimeout(ready,8000);
     var HOLD=.3,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     function size(){
-      var w=box.clientWidth,h=box.clientHeight,W=Math.max(w,h*16/9)*1.05,H=W*9/16,cx=W*.4997,cy=H*.5773,L=w/2-cx,T=Math.min(-H*.03,Math.max(h-H,h/2-cy+(w>760?36:0)));
+      var w=box.clientWidth,h=box.clientHeight,W=Math.max(w,h*16/9)*1.05,H=W*9/16,cx=W*0.50000,cy=H*0.57712,L=w/2-cx,T=Math.min(-H*.03,Math.max(h-H,h/2-cy+(w>760?36:0)));
       phone=w<761;house.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px';leaf.style.setProperty('--deep',H*.95+'px');
-      var dw=W*.1234,dh=H*.4526,f=Math.max(dw/w,dh/h);g={w:w,h:h,dw:dw,dh:dh,y:T+cy-h/2,far:Math.max(w/dw,h/dh)*1.24,near:Math.max(f*1.16,.4),told:phone?told.offsetHeight:0};draw();
+      var dw=W*0.12390,dh=H*0.45294,f=Math.max(dw/w,dh/h);g={w:w,h:h,dw:dw,dh:dh,y:T+cy-h/2,far:Math.max(w/dw,h/dh)*1.24,near:Math.max(f*1.16,.4),told:phone?told.offsetHeight:0};draw();
     }
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
