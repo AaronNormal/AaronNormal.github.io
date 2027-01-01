@@ -310,8 +310,9 @@ function typeOf(o){
 const zone={0:[],2:[],3:[],4:[],5:[]};
 fam.forEach((f,k)=>{zone[f.type].push(f);f.after=k>=TOTAL});
 const need={};for(const k of [0,2,3,4,5])need[k]=zone[k].length;
-const days = [...new Set(fam.map(f=>f.day))].sort();
-const dayName = d => new Date(2026, +d.slice(0,2)-1, +d.slice(2)).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
+const days = [...new Set(fam.map(f=>f.day))].sort((a,b)=>((+a>=900?0:1e4)+ +a)-((+b>=900?0:1e4)+ +b));
+const yr = d => +d.slice(0,2)>=9?2026:2027;
+const dayName = d => new Date(yr(d), +d.slice(0,2)-1, +d.slice(2)).toLocaleDateString('en-GB',{day:'numeric',month:'short'});
 
 /* ---------- drawing the village ---------- */
 const svg=document.getElementById('map');const SVGNS='http://www.w3.org/2000/svg';
@@ -507,7 +508,7 @@ for(const t of [2,3,4,0]){const ps=PLOTS[t];if(!ps.length)continue;const cx=ps.r
 {let iN=0;S.forEach((p,i)=>{if(p[1]<S[iN][1])iN=i});const p=at(iN,-52);badge(5,p[0],p[1])}
 /* ---------- state ---------- */
 let hover=null, zoomT=null, found=null, selected=null, mode='type', moved=false, dragging=false;
-const lastDay=days[days.length-1];const dnum=d=>new Date(2026,+d.slice(0,2)-1,+d.slice(2)).getTime();
+const lastDay=days[days.length-1];const dnum=d=>new Date(yr(d),+d.slice(0,2)-1,+d.slice(2)).getTime();
 const NEWCUT=dnum(lastDay)-6*864e5;
 // filters: OR inside a group, AND across groups
 const FILTERS=[

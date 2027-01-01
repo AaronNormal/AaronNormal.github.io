@@ -7,7 +7,7 @@
 <title>Hearthwood founding families</title>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css?v=1119b">
-<link rel="stylesheet" href="board.css?v=1231a">
+<link rel="stylesheet" href="board.css?v=0101a">
 <style>
   [hidden]{display:none !important}
   html,body{margin:0;background:#f4f4f1;color:#2b2f2a}
@@ -90,8 +90,12 @@
   </div>
 
   <div role="tabpanel" id="tab-families" aria-labelledby="t-families" class="panel" hidden>
+    <section id="village" hidden><div class="vhead"><div><h2>Who are our best families?</h2><p class="mut vsay" aria-live="polite"></p></div><div class="vfind"><input class="vq" type="search" placeholder="Find a family or town" aria-label="Find a family or town" autocomplete="off" spellcheck="false"><div class="vres" hidden></div></div></div>
+      <div class="vbar"><div class="vpick" role="group" aria-label="Which families to show"><button type="button" data-pick="all" aria-pressed="true"><i class="w"></i>Everyone <b></b></button><button type="button" data-pick="best" aria-pressed="false"><i class="d"></i>Best <b></b></button><button type="button" data-pick="good" aria-pressed="false"><i class="l"></i>Good <b></b></button></div><div class="vpop"><button type="button" class="vmore" aria-expanded="false"><span>Filters</span></button><div class="vmenu" hidden><p>Lead</p><div><button type="button" data-only="hot" aria-pressed="false">Hot</button><button type="button" data-only="warm" aria-pressed="false">Warm</button><button type="button" data-only="cold" aria-pressed="false">Cold</button></div><p>Money</p><div><button type="button" data-only="afford" aria-pressed="false">Can afford their home</button><button type="button" data-only="equity" aria-pressed="false">£500k+ in their home</button></div><p>Joined</p><div><button type="button" data-only="fresh" aria-pressed="false">This week</button></div><button type="button" class="vclear" hidden>Clear filters</button></div></div></div>
+      <div class="vwrap"><div class="vframe"><svg class="vsvg" viewBox="0 0 1800 1130" tabindex="0" role="img" aria-label="Plan of the village, with one house for each family"><g class="vg"></g><g class="vh"></g></svg><div class="vlabels"></div><div class="vtip" hidden></div><div class="vzoom" role="group" aria-label="Zoom"><button type="button" data-v="in" aria-label="Zoom in">+</button><button type="button" data-v="out" aria-label="Zoom out">−</button><button type="button" class="vfit" data-v="all">Reset</button></div><div class="vhelp" aria-hidden="true">Pinch, or hold ⌘ and scroll, to zoom</div></div><div class="vcard" role="region" aria-label="Who lives here" aria-live="polite" hidden></div></div>
+      <p class="vfoot"><span>Each house is one family, and the best live nearest the water or the green. Pick a house to meet them, or drag to look around.</span><button type="button" data-v="big">Full screen</button></p></section>
     <section id="where"><div class="row"><h2 data-draw="map-title" data-source="leads outcodes sites efficiency">—</h2><div class="seg" role="group" aria-label="Families on the map" data-draw="map-switch"></div></div><p class="mut">Worked out from where each family lives and how far they said they would move. Darker areas have more families, and the black number is our first choice.</p><div class="map"><div><div class="mapbox" data-draw="map" data-source="leads outcodes sites"></div><p class="key" data-draw="map-key"></p></div>
-      <div><details class="fold ph" open><summary>Compare the seven sites</summary><div class="seg" role="group" aria-label="What to compare" data-draw="site-switch"></div><div class="scroll"><table class="sites" data-source="leads sites"><thead data-draw="site-head"></thead><tbody data-draw="site-rows"></tbody></table></div><p class="mut" data-draw="map-note" data-source="leads"></p></details><p><a href="village.html">Open the village map</a>, one house per family.</p></div></div>
+      <div><details class="fold ph" open><summary>Compare the seven sites</summary><div class="seg" role="group" aria-label="What to compare" data-draw="site-switch"></div><div class="scroll"><table class="sites" data-source="leads sites"><thead data-draw="site-head"></thead><tbody data-draw="site-rows"></tbody></table></div><p class="mut" data-draw="map-note" data-source="leads"></p></details><p><a href="village.html#school">See school places by year</a></p></div></div>
       <details class="fold"><summary>Planned estate charge for each home</summary><p class="mut">Early figures from the financial model, to test with families.</p><div class="scroll"><table data-source="estate"><thead><tr><th>Home</th><th class="num">Homes</th><th class="num">Estate fee</th><th class="num">Residents’ club</th><th class="num">Heat network</th><th class="num">Total a year</th><th class="num">A month</th></tr></thead><tbody data-draw="estate-rows"></tbody></table></div></details></section>
     <section id="perfect"><h2 data-draw="pf-title" data-source="leads">—</h2><p class="mut">A perfect family has a child at a private school, or a mix of private and state, and £900,000 or more to spend. <span data-draw="pf-line" data-source="leads">—</span></p>
       <p class="key"><span><i class="sw pf"></i>Perfect families</span><span><i class="sw ev"></i>Everyone who joined</span></p>
@@ -142,9 +146,11 @@
 </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
-<script src="dash-shim.js?v=1231a"></script>
+<script src="dash-shim.js?v=0101a"></script>
 <script src="uk.js"></script>
-<script src="page.js?v=1231a"></script>
+<script src="page.js?v=0101a"></script>
+<script src="rules-q2.js?v=0101a"></script>
+<script src="village.js?v=0101a"></script>
 <script>
 (() => {
   const form = document.getElementById('gate-form'), pw = document.getElementById('pw'), err = document.getElementById('err'), go = document.getElementById('go');
