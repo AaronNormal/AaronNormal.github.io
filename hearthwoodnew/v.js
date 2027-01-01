@@ -31,13 +31,19 @@
     function warm(i){i=(i+pics.length)%pics.length;if(warmed[i])return warmed[i];pics[i].classList.add('ready');var m=$('img',pics[i]);m.loading='eager';return warmed[i]=(m.decode?m.decode().catch(function(){}):Promise.resolve())}
     var want=0;function bring(i){want=i;var go=function(){if(want===i){show(i);warm(i+1);warm(i+2)}};Promise.race([warm(i),new Promise(function(r){setTimeout(r,2500)})]).then(go)}
     new IntersectionObserver(function(es,o){if(!es[0].isIntersecting)return;o.disconnect();warm(1);warm(2)},{rootMargin:'0px 0px -40% 0px'}).observe(k);
-    function pick(i){taken=true;k.classList.add('picked');$('.told-t',k).setAttribute('aria-live','polite');th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});bring(i)}
-    told.addEventListener('touchstart',function(){taken=true},{passive:true});
+    function pick(i){taken=true;play();k.classList.add('picked');$('.told-t',k).setAttribute('aria-live','polite');th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});bring(i)}
+    told.addEventListener('click',function(){taken=true;play()});
     th.forEach(function(e,i){e.addEventListener('click',function(){pick(i)})});
     /* swipe the picture on a phone */
     var sx=0,sy=0;sc.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
     sc.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4)pick((at+(x<0?1:pics.length-1))%pics.length)},{passive:true});
-    var on=false;new IntersectionObserver(function(es){on=es[0].intersectionRatio>.6},{threshold:[0,.6,.7]}).observe(box);
+    var on=false;new IntersectionObserver(function(es){on=es[0].intersectionRatio>.6;if(typeof play==='function')play()},{threshold:[0,.6,.7]}).observe(box);
+    /* the week plays */
+    function play(){k.classList.toggle('auto',!calm&&!taken&&on&&k.classList.contains('in'))}
+    row.addEventListener('animationend',function(e){if(e.animationName!=='day-fill'||taken)return;if(at===pics.length-1)taken=true;bring((at+1)%pics.length);if(taken)play()});
+    told.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){taken=true;play()}});
+    new MutationObserver(play).observe(k,{attributes:true,attributeFilter:['class']});
+    /* end week */
     if(calm)return;
     k.classList.add('go','wait');
     /* nothing behind the door shows until the house and the door are ready */
