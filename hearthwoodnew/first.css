@@ -5,7 +5,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx{padding:0!important;margin:0}
 .fx-in{position:relative;display:flex;align-items:flex-start;overflow-x:auto;scrollbar-width:none;padding:clamp(40px,8svh,88px) 0}
 .fx-in::-webkit-scrollbar{display:none}
 .fx-track{display:flex;flex:none;gap:var(--gap)}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{box-sizing:border-box;flex:none;display:flex;align-items:center;width:50vw;height:var(--h);margin:0;padding:0 24px 0 var(--in);max-width:none;font-weight:500;font-size:clamp(36px,4.1vw,72px)!important;line-height:1.06!important;letter-spacing:-.03em!important;text-align:left;text-wrap:balance}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{box-sizing:border-box;flex:none;display:flex;align-items:center;width:50vw;height:var(--h);margin:0;padding:0 24px 0 var(--in);max-width:none;font-weight:500;font-size:clamp(36px,3.75vw,68px)!important;line-height:1.06!important;letter-spacing:-.03em!important;text-align:left;text-wrap:balance}
 .fx figure{flex:none;margin:0}
 .fx figure>div{height:var(--h);overflow:hidden;background:#e9e6dd}
 .fx-a{width:calc(var(--h)*.92)}.fx-b{width:calc(var(--h)*1.5)}.fx-c{width:calc(var(--h)*1.6)}
