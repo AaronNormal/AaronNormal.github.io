@@ -8,7 +8,7 @@ if(window.hwTrack)hwTrack('map_link',{where:a.dataset.map})});
 /* their way home. Laptops: scrolling down moves the strip sideways. Phones and upright tablets: each stretch of scrolling brings in the next whole picture, so nothing ever rests half way.
    With reduced motion, or no script, it is a plain row you swipe. */
 (function(){var d=document,s=d.querySelector('.fx');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.1,dist=0,span=0,x=0,to=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
+var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.85,A=.08,B=.1,dist=0,span=0,x=0,to=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
 STOPS=[.36,.74,1.1],LAST=1.5,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
 s.classList.add('go');
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
@@ -21,13 +21,12 @@ function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
 /* phones */
 function step1(){var y=-s.getBoundingClientRect().top/vh,n=0;while(n<STOPS.length&&y>=STOPS[n])n++;
  if(n!==at){at=n;var k=Math.min(n,figs.length-1);figs.forEach(function(f,i){f.classList.toggle('is',i===k);f.classList.toggle('was',i<k)});s.classList.toggle('end',n===STOPS.length)}
- s.classList.toggle('by',y>LAST+.52); /* the words bow out just before the door reaches them */
- figs.forEach(function(f,i){var a=i?STOPS[i-1]:-.5,b=i===2?LAST:STOPS[i];f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(y-a)/(b-a)))*10.7).toFixed(2)+'%,0,0)'})}
+ s.classList.toggle('by',y>LAST+.52); /* the words bow out just before the door reaches them */}
 function turn(by){var n=Math.max(0,Math.min(STOPS.length,at+by));scrollTo({top:s.getBoundingClientRect().top+scrollY+vh*(n?STOPS[n-1]+.04:0),behavior:'smooth'})}
 /* laptops */
 function aim(){var y=-s.getBoundingClientRect().top-innerHeight*A;to=Math.max(0,Math.min(1,span?y/span:0))*dist}
 function draw(){var t='translate3d('+(-x)+'px,0,0)';tr.style.transform=h.style.transform=end.style.transform=t;
- figs.forEach(function(f,i){var l=pos[i][0]-x,c=(l+pos[i][1]/2)/w;f.classList.toggle('on',l<w*.72);f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(1.15-c)/1.3))*10.7).toFixed(2)+'%,0,0)'})}
+ figs.forEach(function(f,i){var l=pos[i][0]-x;f.classList.toggle('on',l<w*.72)})}
 function step(){if(small.matches){run=0;return}x+=(to-x)*.16;if(Math.abs(to-x)<.3)x=to;draw();run=x===to?0:requestAnimationFrame(step)}
 addEventListener('scroll',function(){if(small.matches){if(vh)step1();return}aim();if(!run&&x!==to)run=requestAnimationFrame(step)},{passive:true});
 addEventListener('resize',size);addEventListener('load',function(){w=0;size()});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){w=0;size()});size();

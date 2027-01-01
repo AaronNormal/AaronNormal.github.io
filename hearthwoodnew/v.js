@@ -38,7 +38,6 @@
     var sx=0,sy=0;sc.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
     sc.addEventListener('touchend',function(e){var x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;if(Math.abs(x)>40&&Math.abs(x)>Math.abs(y)*1.4)pick((at+(x<0?1:pics.length-1))%pics.length)},{passive:true});
     var on=false;new IntersectionObserver(function(es){on=es[0].intersectionRatio>.6},{threshold:[0,.6,.7]}).observe(box);
-    var left=pics.length-1,since=0;if(!calm)setInterval(function(){var n=performance.now();if(taken||!on||p<.97||d.hidden||left<=0||told.matches(':hover,:focus-within')){since=n;return}if(n-since<7500)return;since=n;left--;bring((at+1)%pics.length)},300);
     if(calm)return;
     k.classList.add('go','wait');
     /* nothing behind the door shows until the house and the door are ready */
