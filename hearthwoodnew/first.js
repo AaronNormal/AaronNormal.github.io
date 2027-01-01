@@ -12,15 +12,16 @@ var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx
 STOPS=[.36,.74,1.1],LAST=1.5,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
 s.classList.add('go');
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
- if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=''});s.classList.remove('end');at=-1}
+ if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=''});s.classList.remove('end','by');at=-1}
  was=m;w=innerWidth;
  if(m){vh=box.offsetHeight;s.style.height=Math.round(vh*(2+LAST))+'px';go.style.top=tr.offsetTop+tr.offsetHeight+16+'px';big.style.top=h.offsetTop+h.offsetHeight-big.offsetHeight+'px';step1();return}
- go.style.top=big.style.top='';var o=h.offsetWidth;dist=Math.max(0,o+tr.offsetWidth+end.offsetWidth-w);span=dist*K;s.style.height='calc(100svh + '+Math.round(span+innerHeight*(A+B))+'px)';
+ go.style.top=big.style.top='';var o=h.offsetWidth;dist=Math.max(0,o+tr.offsetWidth+end.offsetWidth-w);span=dist*K;s.style.height='calc(200svh + '+Math.round(span+innerHeight*(A+B))+'px)';
  [h,end].forEach(function(e){e.style.transform=''});
  pos=figs.map(function(f){return[o+f.offsetLeft-figs[0].offsetLeft,f.offsetWidth]});aim();x=to;draw()}
 /* phones */
 function step1(){var y=-s.getBoundingClientRect().top/vh,n=0;while(n<STOPS.length&&y>=STOPS[n])n++;
  if(n!==at){at=n;var k=Math.min(n,figs.length-1);figs.forEach(function(f,i){f.classList.toggle('is',i===k);f.classList.toggle('was',i<k)});s.classList.toggle('end',n===STOPS.length)}
+ s.classList.toggle('by',y>LAST+.52); /* the words bow out just before the door reaches them */
  figs.forEach(function(f,i){var a=i?STOPS[i-1]:-.5,b=i===2?LAST:STOPS[i];f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(y-a)/(b-a)))*10.7).toFixed(2)+'%,0,0)'})}
 function turn(by){var n=Math.max(0,Math.min(STOPS.length,at+by));scrollTo({top:s.getBoundingClientRect().top+scrollY+vh*(n?STOPS[n-1]+.04:0),behavior:'smooth'})}
 /* laptops */
@@ -35,5 +36,5 @@ var sx=0,sy=0,x0=0,side=0;box.addEventListener('touchstart',function(e){x0=sx=e.
 box.addEventListener('touchmove',function(e){var p=e.touches[0],dx=p.clientX-sx;if(!side)side=Math.abs(dx)>Math.abs(p.clientY-sy)?1:-1;if(side>0&&!small.matches){scrollBy({top:-dx*K,behavior:'instant'});sx=p.clientX}},{passive:true});
 box.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0;if(side>0&&small.matches&&Math.abs(dx)>40)turn(dx<0?1:-1)},{passive:true});
 /* keyboard: tabbing to the link brings you to the end of the walk */
-s.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){box.scrollLeft=0;scrollTo({top:s.getBoundingClientRect().top+scrollY+(small.matches?vh*(STOPS[2]+.1):s.offsetHeight-innerHeight-2),behavior:'instant'})}});
+s.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){box.scrollLeft=0;scrollTo({top:s.getBoundingClientRect().top+scrollY+(small.matches?vh*(STOPS[2]+.1):s.offsetHeight-2*innerHeight-2),behavior:'instant'})}});
 })();
