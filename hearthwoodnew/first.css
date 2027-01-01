@@ -52,3 +52,4 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end p:not(.fx-big){padding:
 @media(min-width:1200px){body.p-index .told .k-map{position:absolute;z-index:2;left:34px;bottom:22px;display:inline-flex;align-items:center;height:44px;color:#1d1c18;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}}
 
 .fx .nw{white-space:nowrap}
+@media (min-width:900px) and (max-width:1240px) and (orientation:landscape){.fx{--h:min(62svh,35vw)}}
