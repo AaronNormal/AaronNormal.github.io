@@ -62,8 +62,10 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx.go:not(.end) .is figcaption{opa
 @media (min-width:761px) and (orientation:portrait){.fx{--h:min(calc(100svh - 470px),100vw);--in:40px;--gap:20px}.fx.go{--h:calc(100svh - 412px)}.fx.go .fx-b img{object-position:50% 92%}.fx.go .fx-in{padding-top:128px}.fx.go .fx-big{top:128px}}
 @media (max-height:500px) and (orientation:landscape){.fx{--h:min(54svh,46vw)}body.p-index:not(#x):not(#y):not(#z) main .fx.fx figcaption{margin-top:10px;font-size:16px!important}.fx.go .fx-in>h2,.fx.go .fx-end{margin-bottom:50px!important}body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end p:not(.fx-big){font-size:16px!important}body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{margin-bottom:10px;font-size:30px!important}.fx-end .ln{margin-top:0}}
 /* each photo keeps the crop it had in the old running order (v.css sets crops by place in the list) */
-body.p-index .knock .scenes picture:nth-child(2) img,body.p-index .knock .scenes picture:nth-child(6) img,body.p-index .knock .scenes picture:nth-child(7) img{position:static;height:100%;object-position:50% 50%}body.p-index .knock .scenes picture:nth-child(4) img{position:static;height:100%;object-position:50% 100%}
-@media(min-width:761px) and (max-width:1400px) and (orientation:landscape){body.p-index .knock .scenes picture:nth-child(2) img{position:relative;top:-30%;height:130%;object-position:18% 100%}}
+body.p-index .knock .scenes picture img{position:static;height:100%;object-position:50% 50%}body.p-index .knock .scenes img[src*="lake44"]{position:static;height:100%;object-position:50% 60%!important}body.p-index .knock .scenes img[src*="padel5"]{object-position:50% 100%!important}
+body.p-index .knock .scenes img[src*="calm42"]{object-position:50% 100%}
+@media(min-width:761px) and (max-width:1300px) and (orientation:landscape){body.p-index:not(#x):not(#y) .knock .scenes img[src*="sch4"]{object-position:0 60%!important}}
+@media(min-width:761px) and (orientation:landscape){body.p-index .knock .scenes img[src*="padel5"]{object-position:0 100%!important}body.p-index .knock .scenes img[src*="pub44"]{object-position:50% 100%!important}}
 /* behind the door: a weekend. Words on the left; on the right the two days, each with its places in order, and one quiet link to the map */
 .k-map{display:none}
 /* phones see the whole week at once */
