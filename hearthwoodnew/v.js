@@ -50,9 +50,9 @@
     var ready=function(){k.classList.remove('wait')};Promise.all($$('.house img',k).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(ready);setTimeout(ready,8000);
     var HOLD=.3,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     function size(){
-      var w=box.clientWidth,h=box.clientHeight,W=Math.max(w,h*16/9)*1.05,H=W*9/16,cx=W*0.50000,cy=H*0.57712,L=w/2-cx,T=Math.min(-H*.03,Math.max(h-H,h/2-cy+(w>760?36:0)));
+      var w=box.clientWidth,h=box.clientHeight,pr=box.appendChild(document.createElement('i'));pr.style.cssText='position:absolute;visibility:hidden;width:0;height:100lvh';var gap=Math.max(0,Math.min(h*.2,pr.offsetHeight-h));pr.remove();box.style.setProperty('--gap',gap+'px');sc.style.transformOrigin='50% '+h/2+'px';var W=Math.max(w,(h+gap)*16/9)*1.05,H=W*9/16,cx=W*0.50000,cy=H*0.57712,L=w/2-cx,T=Math.min(-H*.03,Math.max(h+gap-H,h/2-cy+(w>760?36:0)));
       phone=w<761;house.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px';leaf.style.setProperty('--deep',H*.95+'px');
-      var dw=W*0.12390,dh=H*0.45294,f=Math.max(dw/w,dh/h);g={w:w,h:h,dw:dw,dh:dh,y:T+cy-h/2,far:Math.max(w/dw,h/dh)*1.24,near:Math.max(f*1.16,.4),told:phone?told.offsetHeight:0};draw();
+      var dw=W*0.12390,dh=H*0.45294,f=Math.max(dw/w,dh/h);g={gap:gap,w:w,h:h,dw:dw,dh:dh,y:T+cy-h/2,far:Math.max(w/dw,h/dh)*1.24,near:Math.max(f*1.16,.4),told:phone?told.offsetHeight:0};draw();
     }
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
@@ -63,7 +63,7 @@
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
       var gy=g.y*(1-z),hole=Math.max(g.dw*s/g.w,g.dh*s/g.h),fill=Math.min(hole,1+2*Math.abs(gy)/g.h)*1.03; /* the picture always fills the doorway */
       sc.style.transform=z>=1&&e>=1?'none':'translate3d(0,'+gy+'px,0) scale('+(1+(Math.max(Math.pow(g.near,1-z)*Math.pow(1.1,z),fill)-1)*(1-e))+')';
-      sc.style.bottom=phone?(g.told*e)+'px':'0px';
+      sc.style.bottom=(phone?g.told*e:0)-g.gap*(1-e)+'px';
       k.classList.toggle('in',p>.9);k.classList.toggle('off',p>.05);
     }
     addEventListener('scroll',function(){if(!wait)wait=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',size);size();addEventListener('load',size);
