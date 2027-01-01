@@ -1,20 +1,23 @@
 /* the intro under the opening (homepage only): one promise, one scene, one way on to the village map. Sits quietly between two full-width pictures. */
-.fx{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:clamp(48px,7vw,128px);padding:clamp(72px,11svh,128px) clamp(40px,4.4vw,88px) clamp(72px,11svh,128px) clamp(40px,4.4vw,88px);background:#fff;color:#1d1c18}
-.fx-w{display:flex;flex-direction:column;align-items:flex-start}
+.fx{--in:clamp(40px,4.4vw,88px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:24px;padding:clamp(56px,7.6svh,88px) var(--in);background:#fff;color:#1d1c18}
+/* 10px under the button balances the space above the capital letters, so the words centre on the photo by eye */
+.fx-w{display:flex;flex-direction:column;align-items:flex-start;padding:0 24px 10px 0}
 body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{margin:0;max-width:12em;font-weight:500;font-size:clamp(36px,3.6vw,60px)!important;line-height:1.08!important;letter-spacing:-.03em!important;text-wrap:balance}
 body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-w>p{margin:clamp(20px,3svh,32px) 0 0;max-width:27em;font-size:20px!important;line-height:1.5!important;color:#1d1c18!important;text-wrap:balance}
 body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-w>p+p{margin-top:14px}
 .fx-w>.btn{margin-top:clamp(28px,4.4svh,44px);background:#1d1c18;color:#fff}
 .fx-m{margin:0}
-.fx-m img{display:block;width:min(44vw,72svh);height:auto;aspect-ratio:1/1.04;object-fit:cover;object-position:50% 24%}
-@media(max-width:1100px){.fx-m img{width:42vw;aspect-ratio:4/5}}
+.fx-m img{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:max(520px,calc(100svh - 184px));object-fit:cover;object-position:50% 24%}
+/* tablets: the photo runs the full height of the words */
+@media(min-width:761px) and (max-width:1100px){.fx{align-items:stretch}.fx-w{justify-content:center}.fx-m{position:relative;min-height:min(56vw,540px)}.fx-m img{position:absolute;inset:0;height:100%;max-height:none;aspect-ratio:auto;object-position:42% 50%}}
 @media(max-width:760px){
 .fx{grid-template-columns:minmax(0,1fr);row-gap:40px;padding:72px 20px}
 body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{font-size:clamp(31px,8.4vw,40px)!important;line-height:1.1!important}
 body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-w>p{margin-top:18px;font-size:18px!important}
 body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-w>p+p{margin-top:12px}
 .fx-w>.btn{align-self:stretch;margin-top:28px}
-.fx-m img{width:100%}}
+.fx-w{padding:0}
+.fx-m img{aspect-ratio:4/5;max-height:none}}
 /* behind the door, laptops: one quiet link to the map under the title */
 .k-map{display:none}
 @media(min-width:1200px){body.p-index .told .k-map{position:absolute;z-index:2;left:34px;bottom:22px;display:inline-flex;align-items:center;height:44px;color:#1d1c18;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}}
