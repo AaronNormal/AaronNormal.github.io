@@ -22,7 +22,7 @@
     var box=$('.knock-in',k),sc=$('.scenes',k),house=$('.house',k),leaf=$('.leaf',k),swing=$('.leaf div',k),shade=$('.leaf i',k),told=$('.told',k),row=$('.picks',k),pics=$$('.scenes picture',k),says=$$('.told-t>div',k),th=$$('.picks button',k);
     var calm=matchMedia('(prefers-reduced-motion:reduce)').matches,at=0,taken=false,p=calm?1:0,g={},wait=0,run=0,phone=false;
     function show(i){
-      if(i===at)return;k.classList.add('ran');row.scrollTo({left:th[i].offsetLeft-(row.clientWidth-th[i].offsetWidth)/2,behavior:calm?'auto':'smooth'});
+      if(i===at)return;k.classList.add('ran');k.classList.toggle('back',i===(at+pics.length-1)%pics.length||i<at&&!(at===pics.length-1&&i===0));row.scrollTo({left:th[i].offsetLeft-(row.clientWidth-th[i].offsetWidth)/2,behavior:calm?'auto':'smooth'});
       pics.forEach(function(e,n){e.classList.toggle('was',n===at);e.classList.toggle('on',n===i)});
       says.forEach(function(e,n){e.classList.toggle('on',n===i)});th.forEach(function(e,n){e.setAttribute('aria-pressed',n===i)});at=i;
     }

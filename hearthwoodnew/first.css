@@ -152,3 +152,18 @@ body.p-index:not(#x):not(#y) main .knock.knock .told-t>div>h3{margin-top:18px}
 @media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) main .knock .scenes img[src*="bfast"]{object-position:50% 50%!important}}
 /* the handle sits just in front of the door, so no browser can draw the door over it */
 body.p-index .knock .leaf .lever{transform:translateZ(1px) rotate(var(--turn,0deg))}
+/* changing day: the next photo slides over the last one with a clean edge, so two photos never show through each other */
+@keyframes day-in{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes day-in-back{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes day-drift{from{transform:translate3d(var(--from,14%),0,0)}to{transform:none}}
+@keyframes day-away{from{transform:none}to{transform:translate3d(var(--to,-14%),0,0)}}
+body.p-index .knock.ran .scenes picture.on{animation:day-in .8s cubic-bezier(.65,0,.2,1) both}
+body.p-index .knock.ran.back .scenes picture.on{--from:-14%;animation-name:day-in-back}
+body.p-index .knock.ran.back .scenes picture.was{--to:14%}
+body.p-index .knock.ran .scenes picture.on img{animation:day-drift .8s cubic-bezier(.65,0,.2,1) both}
+body.p-index .knock.ran .scenes picture.was img{animation:day-away .8s cubic-bezier(.65,0,.2,1) both}
+@media(prefers-reduced-motion:reduce){body.p-index .knock.ran .scenes picture.on{animation:knock-fade .25s ease-out}body.p-index .knock.ran .scenes picture img{animation:none!important}}
+body.p-index:not(#x):not(#y):not(#z) main .knock .scenes img[src*="padel6"]{position:static;top:0;height:100%;object-position:50% 60%!important}
+@media (max-width:760px),(max-width:1000px) and (orientation:portrait){body.p-index:not(#x):not(#y):not(#z) main .knock .scenes img[src*="padel6"]{object-position:50% 100%!important}body.p-index:not(#x):not(#y):not(#z) main .knock .scenes img[src*="farm"]{position:static;top:0;height:100%;object-position:50% 85%!important}body.p-index:not(#x):not(#y):not(#z) main .knock .scenes img[src*="pub44"]{position:static;top:0;height:100%;object-position:50% 70%!important}}
+/* flicking fast past the door never leaves the day's photo blank while the door is still loading */
+body.p-index main .knock.wait.in .scenes picture.on,body.p-index main .knock.wait.in .scenes picture.was{visibility:visible!important}
