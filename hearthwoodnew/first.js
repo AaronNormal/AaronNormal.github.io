@@ -8,16 +8,16 @@ if(window.hwTrack)hwTrack('map_link',{where:a.dataset.map})});
 /* their way home. Laptops: scrolling down moves the strip sideways. Phones and upright tablets: each stretch of scrolling brings in the next whole picture, so nothing ever rests half way.
    With reduced motion, or no script, it is a plain row you swipe. */
 (function(){var d=document,s=d.querySelector('.fx');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.5,dist=0,span=0,x=0,to=0,room=0,tail=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
+var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.5,dist=0,span=0,x=0,to=0,room=0,tail=0,edge=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
 STOPS=[.36,.74,1.1],LAST=1.9,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
 s.classList.add('go');
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
- if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=e.style.opacity=''});s.classList.remove('end','by');at=-1}
+ if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=e.style.opacity=''});s.classList.remove('end','by');figs.forEach(function(f){f.querySelector('figcaption').style.opacity=''});at=-1}
  was=m;w=innerWidth;
  if(m){vh=box.offsetHeight;s.style.height=Math.round(vh*(2+LAST))+'px';go.style.top=tr.offsetTop+tr.offsetHeight+16+'px';big.style.top=h.offsetTop+h.offsetHeight-big.offsetHeight+'px';step1();return}
  go.style.top=big.style.top='';var o=h.offsetWidth;dist=Math.max(0,o+tr.offsetWidth+end.offsetWidth-w);span=dist*K;s.style.height='calc(200svh + '+Math.round(span+innerHeight*(A+B))+'px)';
  [h,end].forEach(function(e){e.style.transform=''});
- pos=figs.map(function(f){return[o+f.offsetLeft-figs[0].offsetLeft,f.offsetWidth]});var g=d.createRange();g.selectNodeContents(h);room=Math.max(60,o-(g.getBoundingClientRect().right-h.getBoundingClientRect().left)-16);g.selectNodeContents(big);tail=Math.max(40,end.getBoundingClientRect().right-g.getBoundingClientRect().right);aim();x=to;draw()}
+ pos=figs.map(function(f){return[o+f.offsetLeft-figs[0].offsetLeft,f.offsetWidth]});var g=d.createRange();edge=parseFloat(getComputedStyle(h).paddingLeft);g.selectNodeContents(h);room=Math.max(60,o-(g.getBoundingClientRect().right-h.getBoundingClientRect().left)-16);g.selectNodeContents(big);tail=Math.max(40,end.getBoundingClientRect().right-g.getBoundingClientRect().right);aim();x=to;draw()}
 /* phones */
 function step1(){var y=-s.getBoundingClientRect().top/vh,n=0;while(n<STOPS.length&&y>=STOPS[n])n++;
  if(n!==at){at=n;var k=Math.min(n,figs.length-1);figs.forEach(function(f,i){f.classList.toggle('is',i===k);f.classList.toggle('was',i<k)});s.classList.toggle('end',n===STOPS.length)}
@@ -28,7 +28,7 @@ function turn(by){var n=Math.max(0,Math.min(STOPS.length,at+by));scrollTo({top:s
 function aim(){var y=-s.getBoundingClientRect().top-innerHeight*A;to=Math.max(0,Math.min(1,span?y/span:0))*dist}
 function draw(){var t='translate3d('+(-x)+'px,0,0)';tr.style.transform=end.style.transform=t; /* words never leave cut in half: the headline stands still and fades before the first picture reaches it, the ending fades in once it fits */
  h.style.opacity=Math.max(0,Math.min(1,(room-x)/(room*.75))).toFixed(3);end.style.opacity=Math.max(0,Math.min(1,(x-dist+tail)/(tail*.8))).toFixed(3);
- figs.forEach(function(f,i){var l=pos[i][0]-x,c=(l+pos[i][1]/2)/w;f.classList.toggle('on',l<w*.72);f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(1.15-c)/1.3))*10.7).toFixed(2)+'%,0,0)'})}
+ figs.forEach(function(f,i){var l=pos[i][0]-x,c=(l+pos[i][1]/2)/w;f.classList.toggle('on',l<w*.72);f.querySelector('figcaption').style.opacity=l<edge-6?Math.max(0,(l-4)/(edge-10)).toFixed(3):'';f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(1.15-c)/1.3))*10.7).toFixed(2)+'%,0,0)'})}
 function step(){if(small.matches){run=0;return}x+=(to-x)*.16;if(Math.abs(to-x)<.3)x=to;draw();run=x===to?0:requestAnimationFrame(step)}
 addEventListener('scroll',function(){if(small.matches){if(vh)step1();return}aim();if(!run&&x!==to)run=requestAnimationFrame(step)},{passive:true});
 addEventListener('resize',size);addEventListener('load',function(){w=0;size()});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){w=0;size()});size();

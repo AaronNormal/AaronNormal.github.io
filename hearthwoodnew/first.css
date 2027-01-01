@@ -112,3 +112,5 @@ body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{padding-bottom:0;
 @media(max-width:760px) and (max-height:700px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{height:64%}
 body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{bottom:22px}}
 @media(max-width:760px) and (max-height:600px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{height:54%}}
+/* smallest phones: the brochure button's words stay on one line, inside the button */
+@media (max-width:340px){#u-bar a+a{font-size:14px!important;white-space:nowrap!important}}
