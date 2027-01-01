@@ -150,3 +150,5 @@ body.p-index .knock.auto .picks button[aria-pressed=true]::before{content:"";pos
 body.p-index:not(#x):not(#y) main .knock.knock .told-t>div>h3{margin-top:18px}
 @media(min-width:761px) and (max-height:560px){body.p-index:not(#x):not(#y) main .knock.knock .told-t>div>h3{margin-top:10px}}
 @media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) main .knock .scenes img[src*="bfast"]{object-position:50% 50%!important}}
+/* the handle sits just in front of the door, so no browser can draw the door over it */
+body.p-index .knock .leaf .lever{transform:translateZ(1px) rotate(var(--turn,0deg))}
