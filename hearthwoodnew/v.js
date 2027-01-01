@@ -52,7 +52,7 @@
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
       p=clamp((-r.top-HOLD*g.h)/(g.h*1.2));
-      var u=clamp((p-.05)/.48),o=ease(u),turn=clamp(p/.04)*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
+      var u=clamp((p-.05)/.48),o=ease(u),turn=Math.max(press,clamp(p/.04))*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
       /* the handle turns, the latch gives, then the door swings into the light */
       swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o*.34;leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.5);leaf.style.setProperty('--shut',1-clamp(o*60));
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
@@ -62,13 +62,14 @@
       k.classList.toggle('in',p>.9);k.classList.toggle('off',p>.05);
     }
     addEventListener('scroll',function(){if(!wait)wait=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',size);size();addEventListener('load',size);
-    /* a knock: two taps on the door, then it opens by itself; any scroll of your own takes over */
-    function stop(){cancelAnimationFrame(run);run=0}
+    /* press the button or the door: the handle goes down at once, then the door swings open by itself; any scroll of your own takes over */
+    var press=0;function stop(){cancelAnimationFrame(run);run=0;if(press){press=0;draw()}}
     ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,stop,{passive:true})});
     function knock(){
-      if(run)return;leaf.classList.remove('tap');void leaf.offsetWidth;leaf.classList.add('tap');
-      var a0=scrollY,top=a0+k.getBoundingClientRect().top,a=Math.max(a0,top+HOLD*g.h),b=top+g.h*(1.21+HOLD),t0=performance.now()+380,T=4600;
-      run=requestAnimationFrame(function f(t){var x=clamp((t-t0)/T);scrollTo({top:t<t0?a0+(a-a0)*clamp(1-(t0-t)/380):a+(b-a)*(x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2),behavior:'instant'});run=x<1?requestAnimationFrame(f):0});
+      if(run)return;
+      var a0=scrollY,top=a0+k.getBoundingClientRect().top,a=Math.max(a0,top+g.h*(HOLD+.09)),b=top+g.h*(1.21+HOLD),t0=performance.now(),PRE=280,T=3900;
+      run=requestAnimationFrame(function f(t){var q=clamp((t-t0)/PRE),x=clamp((t-t0-PRE)/T),m=x<.5?Math.pow(2*x,1.45)/2:1-Math.pow(2-2*x,2)/2;
+        press=x<.5?1-Math.pow(1-q,2):0;scrollTo({top:x?a+(b-a)*m:a0+(a-a0)*ease(q),behavior:'instant'});draw();run=x<1?requestAnimationFrame(f):0});
     }
     $('.knock-b',k).addEventListener('click',knock);house.addEventListener('click',knock);
   })();
