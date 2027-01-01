@@ -1,25 +1,24 @@
-/* the intro under the opening (homepage only): one promise, one scene, one way on to the village map. Sits quietly between two full-width pictures. */
+/* the intro under the opening (homepage only): one question, one breath of an answer, one way on to the village map */
 .fx{--in:clamp(40px,4.4vw,88px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;column-gap:24px;padding:clamp(56px,7.6svh,88px) var(--in);background:#fff;color:#1d1c18}
-.fx-w{display:flex;flex-direction:column;align-items:flex-start;padding:0 24px 0 0}
+.fx-w{padding-right:24px}
 body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{margin:0;max-width:12em;font-weight:500;font-size:clamp(36px,3.6vw,60px)!important;line-height:1.08!important;letter-spacing:-.03em!important;text-wrap:balance}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p{margin:clamp(20px,3svh,32px) 0 0;max-width:27em;font-size:20px!important;line-height:1.5!important;color:#1d1c18!important;text-wrap:balance}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p+p{margin-top:14px}
-/* a line link, not a pill: the brochure is the one filled button on screen */
-.fx-b>.ln{margin-top:clamp(18px,3svh,30px);font-size:20px;font-weight:500;text-decoration-color:currentColor}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p{margin:clamp(20px,3svh,32px) 0 0;max-width:23em;font-size:clamp(20px,1.64vw,26px)!important;line-height:1.45!important;color:#1d1c18!important;text-wrap:pretty}
+/* the way on: a line link, so the brochure stays the one filled button; the ring and arrow give it some pull */
+.fx-go{display:inline-flex;align-items:center;gap:16px;min-height:48px;margin-top:clamp(24px,4svh,40px);color:#1d1c18;font-size:clamp(20px,1.5vw,24px);font-weight:500;letter-spacing:-.01em;text-decoration:none}
+.fx-go span{white-space:nowrap;padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat}
+.fx-go svg{flex:none;box-sizing:border-box;width:48px;height:48px;padding:13px;border:1px solid #1d1c18;border-radius:50%;transition:background-color .25s ease,color .25s ease}
+.fx-go:focus-visible{outline:2px solid #1d1c18;outline-offset:6px;border-radius:4px}
+@media(hover:hover){.fx-go:hover svg{background:#1d1c18;color:#fff}.fx-go svg path{transition:transform .25s ease}.fx-go:hover svg path{transform:translateY(2px)}}
 .fx-m{margin:0}
-.fx-m img{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:max(520px,calc(100svh - 216px));object-fit:cover;object-position:50% 70%}
-/* tablets: the photo runs the full height of the words */
-@media(min-width:761px) and (max-width:1100px){.fx{align-items:stretch}.fx-w{justify-content:center}.fx-m{position:relative;min-height:min(56vw,540px)}.fx-m img{position:absolute;inset:0;height:100%;max-height:none;aspect-ratio:auto;object-position:42% 50%}}
+.fx-m img{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:max(520px,calc(100svh - 216px));object-fit:cover;object-position:50% 45%}
+@media(min-width:761px) and (max-width:1100px){.fx{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fx-m img{max-height:none}.fx-w{padding-right:8px}.fx-go{font-size:19px;gap:12px}.fx-go svg{width:44px;height:44px;padding:12px}body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p{text-wrap:balance}}
 @media(max-width:760px){
-.fx{grid-template-columns:minmax(0,1fr);row-gap:40px;padding:72px 20px}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{font-size:clamp(31px,8.4vw,40px)!important;line-height:1.1!important}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p{margin-top:18px;font-size:18px!important}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p+p{margin-top:12px}
-.fx-b>.ln{margin-top:16px;font-size:18px}
+.fx{grid-template-columns:minmax(0,1fr);row-gap:36px;padding:72px 20px}
 .fx-w{padding:0}
-.fx-m img{aspect-ratio:1/1;max-height:none;object-position:50% 78%}}
-/* laptops: the first line leads, the second supports it */
-@media(min-width:1101px){body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p:first-child{max-width:24em;font-size:24px!important;line-height:1.42!important}body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p+p{max-width:29em;margin-top:18px}}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{font-size:clamp(31px,8.4vw,40px)!important;line-height:1.1!important}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-b>p{margin-top:18px;font-size:19px!important}
+.fx-go{margin-top:22px;font-size:19px;gap:14px}
+.fx-m img{aspect-ratio:1/1.04;max-height:none}}
 /* behind the door, laptops: one quiet link to the map under the title */
 .k-map{display:none}
 @media(min-width:1200px){body.p-index .told .k-map{position:absolute;z-index:2;left:34px;bottom:22px;display:inline-flex;align-items:center;height:44px;color:#1d1c18;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}}
