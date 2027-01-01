@@ -100,3 +100,14 @@ body.p-index:not(#x):not(#y):not(#z):not(#w) .prosp .rr-n svg{width:16px;height:
 /* nothing loops for ever: the arrow nods twice, the train goes by once when you reach it */
 body.p-index .open .down::after{animation-iteration-count:2}
 body.p-index:not(#x) main .over.loc .loc-train{animation-iteration-count:1;animation-fill-mode:both}
+/* opening on phones: the village view, one arrow only (on the brochure button), words sitting low */
+@media(max-width:760px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open{background:#1e1813}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open .down{display:none}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{position:absolute;inset:0 0 auto;height:72%;-webkit-mask-image:linear-gradient(#000 62%,rgba(0,0,0,.45) 82%,transparent 98%);mask-image:linear-gradient(#000 62%,rgba(0,0,0,.45) 82%,transparent 98%)}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture img{object-position:47% 50%}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture::before{content:"";position:absolute;z-index:1;inset:0 0 auto;width:auto;height:130px;mix-blend-mode:normal;background:linear-gradient(rgba(44,30,14,.42),rgba(44,30,14,0))}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture::after{display:none}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{padding-bottom:0;bottom:44px}}
+@media(max-width:760px) and (max-height:700px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{height:64%}
+body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{bottom:22px}}
+@media(max-width:760px) and (max-height:600px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{height:54%}}
