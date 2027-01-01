@@ -9,7 +9,7 @@ if(window.hwTrack)hwTrack('map_link',{where:a.dataset.map})});
    With reduced motion, or no script, it is a plain row you swipe. */
 (function(){var d=document,s=d.querySelector('.fx');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.1,dist=0,span=0,x=0,to=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
-STOPS=[.36,.74,1.1],LAST=1.5,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
+STOPS=[.36,.74,1.1],LAST=1.9,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
 s.classList.add('go');
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
  if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=''});s.classList.remove('end','by');at=-1}

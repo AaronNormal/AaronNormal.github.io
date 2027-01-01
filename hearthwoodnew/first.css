@@ -30,7 +30,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{max-width:9em;m
 @media (max-width:760px),(orientation:portrait){
 .fx{--h:min(calc(100svh - 392px),112vw);--gap:12px;--in:24px}
 .fx-in{display:block;overflow:visible;padding:72px 0 64px}
-body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2,body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{display:block;width:auto;max-width:none;height:auto;margin:0 0 24px!important;padding:0 var(--in);font-size:clamp(29px,8.25vw,48px)!important;line-height:1.1!important}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2,body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{display:block;width:auto;max-width:none;height:auto;margin:0 0 24px!important;padding:0 var(--in);font-size:clamp(26px,7.2vw,48px)!important;line-height:1.1!important}
 .fx-track{overflow-x:auto;scrollbar-width:none;padding:0 var(--in)}
 .fx figure{width:min(82vw,calc(var(--h)*.86))}.fx figure>div{width:100%}
 .fx-b img{object-position:50% 50%}.fx .fx-c{width:calc(100vw - 2*var(--in))}.fx-c img{object-position:31% 50%}
