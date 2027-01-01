@@ -116,3 +116,8 @@ body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{bottom:22px}}
 @media (max-width:340px){#u-bar a+a{font-size:14px!important;white-space:nowrap!important}}
 /* the row of days already says where you are and a swipe moves on, so no counter sits on the photo */
 body .knock.knock.knock .told>.pz-next{display:none}
+/* the map link: a pin, then its words. Phones and tablets have it beside the day, laptops under the week */
+body.p-index .told .k-map{gap:8px;text-decoration:none}body.p-index .told .k-map svg{width:20px;height:20px;flex:none}body.p-index .told .k-map span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+body.p-index .told .k-map .k-s{display:none}
+@media(max-width:1199px){body.p-index .knock .told .k-map{display:inline-flex;align-items:center;position:absolute;top:18px;right:30px;height:44px;color:#1d1c18;font-size:16px;font-weight:500}}
+@media(max-width:760px){body.p-index .knock .told .k-map{top:10px;right:20px;gap:6px}body.p-index .told .k-map .k-l{display:none}body.p-index .told .k-map .k-s{display:inline}}
