@@ -52,7 +52,7 @@
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
       p=clamp((-r.top-HOLD*g.h)/(g.h*1.2));
-      var u=clamp((p-.05)/.48),o=ease(u),turn=clamp(p/.05)*(1-clamp((p-.14)/.08)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
+      var u=clamp((p-.05)/.48),o=ease(u),turn=clamp(p/.04)*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
       /* the handle turns, the latch gives, then the door swings into the light */
       swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o*.34;leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.5);leaf.style.setProperty('--shut',1-clamp(o*60));
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
@@ -67,8 +67,8 @@
     ['wheel','touchstart','keydown'].forEach(function(n){addEventListener(n,stop,{passive:true})});
     function knock(){
       if(run)return;leaf.classList.remove('tap');void leaf.offsetWidth;leaf.classList.add('tap');
-      var a0=scrollY,top=a0+k.getBoundingClientRect().top,a=Math.max(a0,top+HOLD*g.h),b=top+g.h*(1.21+HOLD),t0=performance.now()+620,T=4600;
-      run=requestAnimationFrame(function f(t){var x=clamp((t-t0)/T);scrollTo({top:t<t0?a0+(a-a0)*clamp(1-(t0-t)/620):a+(b-a)*(x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2),behavior:'instant'});run=x<1?requestAnimationFrame(f):0});
+      var a0=scrollY,top=a0+k.getBoundingClientRect().top,a=Math.max(a0,top+HOLD*g.h),b=top+g.h*(1.21+HOLD),t0=performance.now()+380,T=4600;
+      run=requestAnimationFrame(function f(t){var x=clamp((t-t0)/T);scrollTo({top:t<t0?a0+(a-a0)*clamp(1-(t0-t)/380):a+(b-a)*(x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2),behavior:'instant'});run=x<1?requestAnimationFrame(f):0});
     }
     $('.knock-b',k).addEventListener('click',knock);house.addEventListener('click',knock);
   })();
