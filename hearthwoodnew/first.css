@@ -1,40 +1,23 @@
-/* the question under the opening (homepage only): one question, four answers, one marker on a quiet map */
-.fx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:#fff;color:#1d1c18}
-.fx-w{display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,7svh,112px) clamp(48px,5.4vw,104px) clamp(40px,7svh,112px) clamp(40px,4.4vw,88px)}
-.fx h2{margin:0;font-weight:500;font-size:clamp(36px,3.7vw,62px);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
-.fx h2 span{display:block}
-.fx-w>p{margin:clamp(16px,2.6svh,28px) 0 0;max-width:24em;font-size:19px;line-height:30px;color:#4b514d;text-wrap:balance}
-.fx-a{margin:clamp(28px,5.4svh,64px) 0 0;border-top:1px solid #dedcd4}
-.fx-a button{display:block;width:100%;padding:0;border:0;border-bottom:1px solid #dedcd4;background:none;color:#6b6a63;text-align:left;font:500 22px/28px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em;cursor:pointer;transition:color .25s}
-.fx-a button>b{display:block;padding:14px 0;font-weight:500}
-.fx-a button>span{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;font-size:17px;line-height:26px;font-weight:400;letter-spacing:0;color:#4b514d;transition:grid-template-rows .45s cubic-bezier(.2,.7,.2,1),opacity .3s,visibility .3s}
-.fx-a button>span>i{overflow:hidden;min-height:0;font-style:normal;margin-top:-8px}
-.fx-a button[aria-pressed=true]{color:#1d1c18}
-.fx-a button[aria-pressed=true]>span{grid-template-rows:1fr;opacity:1;visibility:visible;padding-bottom:16px}
-@media(hover:hover){.fx-a button:hover{color:#1d1c18}}
-.fx-w>.btn{align-self:flex-start;margin-top:clamp(28px,4.6svh,52px);background:#1d1c18;color:#fff}
-.fx-m{position:relative;display:block;overflow:hidden;min-height:max(560px,calc(100svh - 72px));background:#eef0e4}
-.fx-s{position:absolute;left:0;top:0;width:var(--w,1700px);aspect-ratio:16/9;will-change:transform}
-.fx.go .fx-s{transition:transform 1.5s cubic-bezier(.45,.05,.15,1)}
-.fx-s img{display:block;width:100%;height:100%;max-width:none}
-/* everything but the chosen place sits back */
-.fx-m::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,46%),rgba(255,255,255,0) 24%,rgba(255,255,255,.62) 62%)}
-.fx-s b{position:absolute;z-index:1;translate:-50% -50%;width:22px;height:22px;border-radius:50%;background:#1d1c18;border:5px solid #fff;opacity:0;scale:.4;transition:opacity .3s,scale .45s cubic-bezier(.2,.7,.2,1)}
-.fx-s b.on{opacity:1;scale:1;transition-delay:.15s}
-.fx.go .fx-s b.on{transition-delay:.9s}
+/* the intro under the opening (homepage only): one promise, one scene, one way on to the village map */
+.fx{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:stretch;background:#fff;color:#1d1c18}
+.fx-w{display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,9svh,140px) clamp(56px,7vw,136px) clamp(56px,9svh,140px) clamp(40px,4.4vw,88px)}
+.fx h2{margin:0;max-width:11.5em;font-weight:500;font-size:clamp(44px,4.9vw,84px);line-height:1.02;letter-spacing:-.035em;text-wrap:balance}
+.fx-w>p{margin:clamp(24px,4svh,44px) 0 0;max-width:28em;font-size:21px;line-height:33px;text-wrap:pretty}
+.fx-w>p+p{margin-top:16px}
+.fx-w>.btn{align-self:flex-start;margin-top:clamp(32px,5svh,56px);background:#1d1c18;color:#fff}
+.fx-m{position:relative;margin:0;overflow:hidden;min-height:max(560px,calc(100svh - 72px))}
+.fx-m img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 70%}
 @media(max-width:999px){
 .fx{grid-template-columns:minmax(0,1fr)}
-.fx-w{display:contents}
-.fx h2{order:1;padding:clamp(36px,6svh,72px) clamp(20px,5vw,40px) 0;font-size:clamp(30px,8.4vw,48px)}
-.fx-w>p{order:2;margin-top:14px;padding:0 clamp(20px,5vw,40px);font-size:17px;line-height:26px;max-width:34em}
-.fx-m{order:3;min-height:0;height:clamp(190px,28svh,460px);margin-top:22px}
-.fx-a{order:4;margin:8px clamp(20px,5vw,40px) 0;border-top:0}
-.fx-a button{font-size:20px}
-.fx-a button>b{padding:11px 0}
-.fx-a button:last-child{border-bottom:0}
-.fx-w>.btn{order:5;margin:24px clamp(20px,5vw,40px) 72px;justify-self:start}}
-@media(max-width:760px){.fx-w>.btn{justify-self:stretch}}
-@media(prefers-reduced-motion:reduce){.fx *{transition:none!important}}
+.fx-w{padding:clamp(48px,8svh,88px) clamp(20px,5vw,40px) clamp(40px,6svh,64px)}
+.fx h2{font-size:clamp(36px,10vw,64px)}
+.fx-w>p{margin-top:20px;font-size:18px;line-height:28px}
+.fx-w>p+p{margin-top:12px}
+.fx-w>.btn{margin-top:28px}
+.fx-m{min-height:0;height:auto;aspect-ratio:1/1}}
+@media(min-width:600px) and (max-width:999px){.fx-m{aspect-ratio:16/10}}
+@media(max-width:760px){.fx-w>.btn{align-self:stretch}}
 /* behind the door, laptops: one quiet link to the map under the title */
 .k-map{display:none}
 @media(min-width:1200px){body.p-index .told .k-map{position:absolute;z-index:2;left:34px;bottom:22px;display:inline-flex;align-items:center;height:44px;color:#1d1c18;font-size:16px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}}
+@media(min-width:1000px){body.p-index:not(#x):not(#y):not(#z) main .fx.fx h2{font-size:clamp(44px,4.9vw,84px)!important;line-height:1.02!important;letter-spacing:-.035em!important}}
