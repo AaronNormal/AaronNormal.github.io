@@ -34,18 +34,27 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx figcaption{margin-top:14px;font
 .fx-end{display:block;width:auto;height:auto;margin-top:32px;padding:0}
 body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end p:not(.fx-big){padding:0 var(--in);text-wrap:balance;font-size:18px!important}
 .fx-end .ln{margin:4px var(--in) 0;font-size:20px}
-/* moving: at dusk the question gives way to its answer, and the caption to the way on */
+/* moving, phones: one whole picture at a time, edge to edge. Each slides over the last and settles; the caption changes in one fixed place.
+   At the end the question gives way to its answer, and the front door rises over it all. */
+.fx.go{--h:calc(100svh - 408px)}
 .fx.go .fx-in{display:block;padding:72px 0 0}
-.fx.go .fx-track{width:max-content;overflow:visible}
-.fx.go h2,.fx.go .fx-big,.fx.go figcaption{transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
-.fx.go .fx-end{position:absolute;inset:0;margin:0;pointer-events:none;visibility:hidden;transition:visibility 0s .45s}
+.fx.go .fx-track{position:relative;display:block;width:100%;height:var(--h);padding:0;overflow:visible;will-change:auto}
+.fx.go .fx-track figure{position:absolute;inset:0;width:100%}
+.fx.go figure>div{position:absolute;inset:0;height:auto;transform:translateX(101%);transition:transform .75s cubic-bezier(.22,.8,.24,1);will-change:transform}
+.fx.go figure.is>div{transform:none}.fx.go figure.was>div{transform:translateX(-28%)}
+.fx.go figure img{scale:1.1;transition:scale 1.5s cubic-bezier(.22,.8,.24,1)}.fx.go figure.is img,.fx.go figure.was img{scale:1}
+.fx.go h2,.fx.go .fx-big{transition:opacity .4s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx.go figcaption{position:absolute;left:var(--in);right:var(--in);top:100%;margin:16px 0 0;font-size:clamp(18px,4.95vw,24px)!important;opacity:0;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease}
+body.p-index:not(#x):not(#y):not(#z) main .fx.fx.go:not(.end) .is figcaption{opacity:1;transform:none;transition:opacity .45s ease .25s,transform .6s cubic-bezier(.2,.7,.2,1) .25s}
+.fx.go .fx-end{position:absolute;inset:0;margin:0;pointer-events:none;visibility:hidden;transition:visibility 0s .4s}
 .fx.go .fx-big{position:absolute;left:0;right:0;top:72px;opacity:0;transform:translateY(12px)}
-.fx.go .fx-go{position:absolute;left:0;right:0;opacity:0;transition:opacity .45s ease}
+.fx.go .fx-go{position:absolute;left:0;right:0;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .5s cubic-bezier(.2,.7,.2,1)}
 .fx.end .fx-end{visibility:visible;pointer-events:auto;transition-delay:0s}
-.fx.go.end h2{opacity:0}.fx.go.end figcaption{opacity:0}
+.fx.go.end h2{opacity:0;transform:translateY(-10px)}
 .fx.go.end .fx-big{opacity:1;transform:none;transition-delay:.2s}
-.fx.go.end .fx-go{opacity:1;transition-delay:.2s}}
-@media (min-width:761px) and (orientation:portrait){.fx{--h:min(calc(100svh - 470px),100vw);--in:40px;--gap:20px}.fx.go .fx-in{padding-top:128px}.fx.go .fx-big{top:128px}}
+.fx.go.end .fx-go{opacity:1;transform:none;transition-delay:.25s}
+.fx.go+.knock{z-index:1;margin-top:-100vh;margin-top:-100svh}.fx.go+.knock.knock::before,.fx.go+.knock.knock::after{display:none}}
+@media (min-width:761px) and (orientation:portrait){.fx{--h:min(calc(100svh - 470px),100vw);--in:40px;--gap:20px}.fx.go{--h:calc(100svh - 412px)}.fx.go .fx-b img{object-position:50% 92%}.fx.go .fx-in{padding-top:128px}.fx.go .fx-big{top:128px}}
 @media (max-height:500px) and (orientation:landscape){.fx{--h:min(54svh,46vw)}body.p-index:not(#x):not(#y):not(#z) main .fx.fx figcaption{margin-top:10px;font-size:16px!important}.fx.go .fx-in>h2,.fx.go .fx-end{margin-bottom:50px!important}body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end p:not(.fx-big){font-size:16px!important}body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{margin-bottom:10px;font-size:30px!important}.fx-end .ln{margin-top:0}}
 /* behind the door, laptops: one quiet link to the map under the title */
 .k-map{display:none}
@@ -53,3 +62,5 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end p:not(.fx-big){padding:
 
 .fx .nw{white-space:nowrap}
 @media (min-width:900px) and (max-width:1240px) and (orientation:landscape){.fx{--h:min(62svh,35vw)}}
+/* short phones: less air above, and the crop follows the people */
+@media (max-width:760px) and (max-height:740px) and (orientation:portrait){.fx.go{--h:calc(100svh - 388px)}.fx.go .fx-in{padding-top:56px}.fx.go .fx-a img{object-position:50% 72%}.fx.go .fx-b img{object-position:50% 90%}body.p-index:not(#x):not(#y):not(#z) main .fx.fx.go h2{margin-bottom:20px!important}}

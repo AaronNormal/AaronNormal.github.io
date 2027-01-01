@@ -5,23 +5,35 @@ var h=d.documentElement,go=function(){h.style.scrollBehavior='auto';if(location.
 if(d.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)d.startViewTransition(go);else go();
 if(window.hwTrack)hwTrack('map_link',{where:a.dataset.map})});
 })();
-/* their way home: scrolling down moves the strip sideways; a sideways swipe works too. With reduced motion, or no script, it is a plain row you swipe. */
+/* their way home. Laptops: scrolling down moves the strip sideways. Phones and upright tablets: each stretch of scrolling brings in the next whole picture, so nothing ever rests half way.
+   With reduced motion, or no script, it is a plain row you swipe. */
 (function(){var d=document,s=d.querySelector('.fx');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.1,dist=0,span=0,x=0,to=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[];
+var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.1,dist=0,span=0,x=0,to=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
+STOPS=[.36,.74,1.1],LAST=1.5,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
 s.classList.add('go');
-function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;was=m;w=innerWidth;K=m?1:.62;B=m?.5:.1;
- var o=m?0:h.offsetWidth;dist=Math.max(0,m?tr.offsetWidth-w:o+tr.offsetWidth+end.offsetWidth-w);span=dist*K;s.style.height='calc(100svh + '+Math.round(span+innerHeight*(A+B))+'px)';
- [h,end].forEach(function(e){e.style.transform=''});go.style.top=m?(figs[0].firstElementChild.getBoundingClientRect().bottom-box.getBoundingClientRect().top+14)+'px':'';
- var big=q('.fx-big');big.style.top=m?(h.offsetTop+h.offsetHeight-big.offsetHeight)+'px':'';
- pos=figs.map(function(f){return[o+f.offsetLeft-figs[0].offsetLeft+(m?parseFloat(getComputedStyle(tr).paddingLeft):0),f.offsetWidth]});aim();x=to;draw()}
-function aim(){var y=-s.getBoundingClientRect().top-innerHeight*A;to=Math.max(0,Math.min(1,span?y/span:0))*dist;s.classList.toggle('end',small.matches&&y-span>innerHeight*.16)}
-function draw(){var t='translate3d('+(-x)+'px,0,0)';tr.style.transform=t;if(!small.matches)h.style.transform=end.style.transform=t;
+function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
+ if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=''});s.classList.remove('end');at=-1}
+ was=m;w=innerWidth;
+ if(m){vh=box.offsetHeight;s.style.height=Math.round(vh*(2+LAST))+'px';go.style.top=tr.offsetTop+tr.offsetHeight+16+'px';big.style.top=h.offsetTop+h.offsetHeight-big.offsetHeight+'px';step1();return}
+ go.style.top=big.style.top='';var o=h.offsetWidth;dist=Math.max(0,o+tr.offsetWidth+end.offsetWidth-w);span=dist*K;s.style.height='calc(100svh + '+Math.round(span+innerHeight*(A+B))+'px)';
+ [h,end].forEach(function(e){e.style.transform=''});
+ pos=figs.map(function(f){return[o+f.offsetLeft-figs[0].offsetLeft,f.offsetWidth]});aim();x=to;draw()}
+/* phones */
+function step1(){var y=-s.getBoundingClientRect().top/vh,n=0;while(n<STOPS.length&&y>=STOPS[n])n++;
+ if(n!==at){at=n;var k=Math.min(n,figs.length-1);figs.forEach(function(f,i){f.classList.toggle('is',i===k);f.classList.toggle('was',i<k)});s.classList.toggle('end',n===STOPS.length)}
+ figs.forEach(function(f,i){var a=i?STOPS[i-1]:-.5,b=i===2?LAST:STOPS[i];f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(y-a)/(b-a)))*10.7).toFixed(2)+'%,0,0)'})}
+function turn(by){var n=Math.max(0,Math.min(STOPS.length,at+by));scrollTo({top:s.getBoundingClientRect().top+scrollY+vh*(n?STOPS[n-1]+.04:0),behavior:'smooth'})}
+/* laptops */
+function aim(){var y=-s.getBoundingClientRect().top-innerHeight*A;to=Math.max(0,Math.min(1,span?y/span:0))*dist}
+function draw(){var t='translate3d('+(-x)+'px,0,0)';tr.style.transform=h.style.transform=end.style.transform=t;
  figs.forEach(function(f,i){var l=pos[i][0]-x,c=(l+pos[i][1]/2)/w;f.classList.toggle('on',l<w*.72);f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(1.15-c)/1.3))*10.7).toFixed(2)+'%,0,0)'})}
-function step(){x+=(to-x)*.16;if(Math.abs(to-x)<.3)x=to;draw();run=x===to?0:requestAnimationFrame(step)}
-addEventListener('scroll',function(){aim();if(!run&&x!==to)run=requestAnimationFrame(step)},{passive:true});
+function step(){if(small.matches){run=0;return}x+=(to-x)*.16;if(Math.abs(to-x)<.3)x=to;draw();run=x===to?0:requestAnimationFrame(step)}
+addEventListener('scroll',function(){if(small.matches){if(vh)step1();return}aim();if(!run&&x!==to)run=requestAnimationFrame(step)},{passive:true});
 addEventListener('resize',size);addEventListener('load',function(){w=0;size()});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){w=0;size()});size();
-var sx=0,sy=0,side=0;box.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;side=0},{passive:true});
-box.addEventListener('touchmove',function(e){var p=e.touches[0],dx=p.clientX-sx;if(!side)side=Math.abs(dx)>Math.abs(p.clientY-sy)?1:-1;if(side>0){scrollBy({top:-dx*K,behavior:'instant'});sx=p.clientX}},{passive:true});
+/* a sideways swipe: the next picture on phones, the strip itself on a touch laptop */
+var sx=0,sy=0,x0=0,side=0;box.addEventListener('touchstart',function(e){x0=sx=e.touches[0].clientX;sy=e.touches[0].clientY;side=0},{passive:true});
+box.addEventListener('touchmove',function(e){var p=e.touches[0],dx=p.clientX-sx;if(!side)side=Math.abs(dx)>Math.abs(p.clientY-sy)?1:-1;if(side>0&&!small.matches){scrollBy({top:-dx*K,behavior:'instant'});sx=p.clientX}},{passive:true});
+box.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x0;if(side>0&&small.matches&&Math.abs(dx)>40)turn(dx<0?1:-1)},{passive:true});
 /* keyboard: tabbing to the link brings you to the end of the walk */
-s.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){box.scrollLeft=0;scrollTo({top:s.getBoundingClientRect().top+scrollY+s.offsetHeight-innerHeight-2,behavior:'instant'})}});
+s.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){box.scrollLeft=0;scrollTo({top:s.getBoundingClientRect().top+scrollY+(small.matches?vh*(STOPS[2]+.1):s.offsetHeight-innerHeight-2),behavior:'instant'})}});
 })();

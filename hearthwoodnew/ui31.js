@@ -16,7 +16,7 @@ var o=new MutationObserver(f);o.observe(p,{attributes:true,attributeFilter:['cla
 
 /* homepage: a row of links under the menu showing where you are */
 part(function(){var h=$('.bar');if(!h||!d.body.classList.contains('p-index'))return;
-var L=[['school','School'],['homes','Homes'],['cost','Prices'],['where','Location'],['things','Things to do'],['village','The village'],['questions','Questions']].filter(function(l){return d.getElementById(l[0])});
+var L=[['school','School'],['homes','Homes'],['cost','Prices'],['where','Location'],['things','Things to do'],['village','Village map'],['questions','Questions']].filter(function(l){return d.getElementById(l[0])});
 var n=make('nav',{id:'u-jump',innerHTML:'<div>'+L.map(function(l){return'<a href="#'+l[0]+'">'+l[1]+'</a>'}).join('')+'</div>'});n.setAttribute('aria-label','On this page');h.after(n);
 var a=$$('a',n),box=n.firstChild,last=-1,q=0,small=matchMedia('(max-width:760px)'),end=$('.eve');
 function f(){q=0;var on=h.classList.contains('on'),b=on?h.offsetHeight:0,line=b+140,c=-1;L.forEach(function(l,i){if(d.getElementById(l[0]).getBoundingClientRect().top<=line)c=i});
