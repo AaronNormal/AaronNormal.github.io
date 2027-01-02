@@ -12,9 +12,9 @@ body.p-index:not(#x):not(#y) main .ag.hg .ag-f{display:block;margin-top:4px;colo
 .ec summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;cursor:pointer;list-style:none;font:500 20px/28px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em}
 .ec summary::-webkit-details-marker{display:none}.ec summary:focus-visible{outline:2px solid #1d1c18;outline-offset:3px}
 .ec summary svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease-out}.ec[open] summary svg{transform:rotate(180deg)}
-.ec-b{padding:0 0 32px}.ec dl{margin:0}.ec dl>div{display:grid;grid-template-columns:400px minmax(0,1fr);gap:72px;padding:14px 0;border-top:1px solid #dfe2df}
-.ec :is(dt,dd){margin:0;font:500 18px/27px "DM Sans",system-ui,sans-serif;color:#1d1c18}.ec dd{font-weight:400;color:#4b514d}
-body.p-index:not(#x):not(#y) main .ec-b p{max-width:44em;margin:24px 0 0;padding:0;text-align:left;font-size:17px;line-height:27px;color:#4b514d}.ec-b b{font-weight:500;color:#1d1c18}
+.ec-b{padding:0 0 32px}body.p-index:not(#x):not(#y) main .ec ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px;max-width:none;margin:0;padding:0;list-style:none}
+body.p-index:not(#x):not(#y) main .ec li{margin:0;padding:12px 0;border-top:1px solid #dfe2df;font:400 18px/26px "DM Sans",system-ui,sans-serif;color:#1d1c18}body.p-index:not(#x):not(#y) main .ec li::before{content:none}
+body.p-index:not(#x):not(#y) main .ec-b p{max-width:44em;margin:20px 0 0;padding:0;text-align:left;font-size:17px;line-height:26px;color:#4b514d}body.p-index:not(#x):not(#y) main .ec-b p+p{margin-top:8px}.ec-b b{font-weight:500;color:#1d1c18}
 .hm-r{margin-top:96px;padding:104px 0;background:#fff}
 body.p-index:not(#x):not(#y):not(#z) main #homes :is(.hm-r,.hm-c)>h3,body.p-index:not(#x):not(#y):not(#z) main #homes .hg h3{margin:0;padding:0 24px;max-width:none;text-align:center;font:500 36px/44px "DM Sans",system-ui,sans-serif;letter-spacing:-.025em;color:#1d1c18;text-wrap:balance}
 body.p-index:not(#x):not(#y) main .hm-r>p{margin:12px auto 0;padding:0 24px;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18}
@@ -24,14 +24,14 @@ body.p-index:not(#x):not(#y) main .hm-g figcaption{margin:0;padding:24px 24px 0;
 body.p-index:not(#x):not(#y) main .hm-c p{margin:0 0 24px;padding:0;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18;text-wrap:balance}
 body.p-index:not(#x):not(#y) main .hm-c .btn{margin:0}body.p-index:not(#x):not(#y) main .hm-c .ln{margin:24px 0 0}
 body.p-index:not(#x):not(#y) main .hm-c p.hm-n{margin:32px 0 0;max-width:32em;font-size:15px;line-height:23px;color:#5a605c}
-@media(min-width:761px) and (max-width:1168px){.ec{margin-inline:24px}.ec dl>div{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:36px}}
+@media(min-width:761px) and (max-width:1168px){.ec{margin-inline:24px}body.p-index:not(#x):not(#y) main .ec ul{column-gap:36px}}
 @media(max-width:760px){.hm-h{padding:80px 20px 0}
 body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{margin-top:16px;font-size:18px;line-height:27px;text-wrap:balance}
 body.p-index:not(#x):not(#y) main .ag.hg{padding-top:44px}body.p-index:not(#x):not(#y) main .hg .ag-g{margin-top:20px}
 body.p-index:not(#x):not(#y) main .hg .ag-t{grid-template-columns:repeat(3,1fr)}.hg .ag-t u{display:inline}
 body.p-index:not(#x):not(#y) main .hg .ag-i img{object-position:50% 70%}
 body.p-index:not(#x):not(#y) main .ag.hg .ag-f{margin-top:10px}
-.ec{margin:32px 20px 0}.ec summary{min-height:64px;font-size:18px;line-height:26px}.ec dl>div{display:block;padding:12px 0}.ec :is(dt,dd){font-size:17px;line-height:25px}
+.ec{margin:32px 20px 0}.ec summary{min-height:64px;font-size:18px;line-height:26px}body.p-index:not(#x):not(#y) main .ec ul{grid-template-columns:minmax(0,1fr)}body.p-index:not(#x):not(#y) main .ec li{padding:9px 0;font-size:17px;line-height:25px}
 .hm-r{margin-top:64px;padding:72px 0}
 body.p-index:not(#x):not(#y):not(#z) main #homes :is(.hm-r,.hm-c)>h3,body.p-index:not(#x):not(#y):not(#z) main #homes .hg h3{padding:0 20px;font-size:28px;line-height:34px}
 body.p-index:not(#x):not(#y) main .hm-r>p{padding:0 20px;font-size:18px;line-height:27px;text-wrap:balance}
