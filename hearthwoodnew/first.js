@@ -9,7 +9,7 @@ if(window.hwTrack)hwTrack('map_link',{where:a.dataset.map})});
    With reduced motion, or no script, it is a plain row you swipe. */
 (function(){var d=document,s=d.querySelector('.fx');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.5,dist=0,span=0,x=0,to=0,room=0,tail=0,edge=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
-STOPS=[.36,.74,1.1],LAST=1.85,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
+STOPS=[.36,.74,1.1],LAST=1.45,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
 s.classList.add('go');
 /* the next picture is ready before it slides in, never a blank panel */
 [].forEach.call(s.querySelectorAll('figure img'),function(i){i.decoding='sync';if(i.decode)i.decode().catch(function(){})});
@@ -20,14 +20,18 @@ function ss(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
 function paint(){var q=Math.max(0,Math.min(1,(v-.19)/.81)),c=1-(1-q)*(1-q);box.style.opacity=(1-c).toFixed(3);var o=1-ss(v/.18),pic=1-ss((v-.02)/.28);figs.forEach(function(f){f.querySelector('figcaption').style.filter=o<1?'opacity('+o.toFixed(3)+')':''});tr.style.opacity=pic.toFixed(3);end.style.filter=o<1?'opacity('+o.toFixed(3)+')':'';home.style.scale=c>=1?'':(.9434+.0566*c).toFixed(4);s.classList.toggle('gone',v>.3);s.classList.toggle('out',v>=1)}
 function mstep(t){var d=Math.min(34,t-(mt||t-16));mt=t;v+=(aimv-v)*(1-Math.exp(-d/95));if(Math.abs(aimv-v)<.002)v=aimv;paint();mrun=v===aimv?0:requestAnimationFrame(mstep);if(!mrun)mt=0}
 function go2(x){aimv=x;if(!mrun&&v!==aimv)mrun=requestAnimationFrame(mstep)}
-function melt(){var y=-door.getBoundingClientRect().top/innerHeight/NEAR;y=y<0?0:y>1?1:y;go2(hold(vs,y));clearTimeout(rest);if(y>0&&y<1)rest=setTimeout(function(){vs.r=y;vs.s=y>.3?1:0;go2(vs.s)},220)}
+function melt(){var y=-door.getBoundingClientRect().top/innerHeight/(small.matches?.45:NEAR);y=y<0?0:y>1?1:y;go2(hold(vs,y));clearTimeout(rest);if(y>0&&y<1)rest=setTimeout(function(){vs.r=y;vs.s=y>.3?1:0;go2(vs.s)},220)}
 addEventListener('scroll',melt,{passive:true});addEventListener('load',melt);
-/* the link under the last picture walks you up to the closed door */
-q('.fx-go a').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();scrollTo({top:door.getBoundingClientRect().top+scrollY+innerHeight*.7,behavior:'smooth'});if(!e.detail)door.querySelector('.knock-b').focus({preventScroll:true});if(window.hwTrack)hwTrack('door_link',{where:'intro'})});
+/* the link under the last picture walks you up to the door and opens it */
+q('.fx-go a').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();var b=door.querySelector('.knock-b'),t0=performance.now(),off=0;
+ door.classList.add('self');function no(){off=1}['touchstart','wheel'].forEach(function(n){addEventListener(n,no,{passive:true,once:true})});
+ scrollTo({top:door.getBoundingClientRect().top+scrollY+(small.matches?vh*.6:innerHeight*.76),behavior:'smooth'});
+ (function wait(){if(off||performance.now()-t0>12000){door.classList.remove('self');return}if(v>.9&&!door.classList.contains('wait')){b.click();setTimeout(function(){door.classList.remove('self')},1500);return}requestAnimationFrame(wait)})();
+ if(window.hwTrack)hwTrack('door_link',{where:'intro'})});
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
  if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=e.style.opacity=''});s.classList.remove('end','by');figs.forEach(function(f){f.querySelector('figcaption').style.opacity='';f.firstElementChild.style.transform=''});at=-1}
  was=m;w=innerWidth;
- if(m){vh=box.offsetHeight;s.style.height=Math.round(vh*(2+LAST))+'px';go.style.top=tr.offsetTop+tr.offsetHeight+(innerHeight<620?14:22)+'px';big.style.top=h.offsetTop+h.offsetHeight-big.offsetHeight+'px';step1();return}
+ if(m){vh=box.offsetHeight;LAST=ph.matches?2.3:1.85;STOPS=ph.matches?[.38,1.1,1.8]:[.36,.74,1.1];s.style.height=Math.round(vh*(2+LAST))+'px';snaps();go.style.top=tr.offsetTop+tr.offsetHeight+(innerHeight<620?14:28)+'px';big.style.top=h.offsetTop+h.offsetHeight-big.offsetHeight+'px';step1();return}
  go.style.top=big.style.top='';var o=h.offsetWidth;dist=Math.max(0,o+tr.offsetWidth+end.offsetWidth-w);span=dist*K;s.style.height='calc(200svh + '+Math.round(span+innerHeight*(A+B))+'px)';
  [h,end].forEach(function(e){e.style.transform=''});
  pos=figs.map(function(f){return[o+f.offsetLeft-figs[0].offsetLeft,f.offsetWidth]});var g=d.createRange();edge=parseFloat(getComputedStyle(h).paddingLeft);g.selectNodeContents(h);room=Math.max(60,o-(g.getBoundingClientRect().right-h.getBoundingClientRect().left)-16);g.selectNodeContents(big);tail=Math.max(40,end.getBoundingClientRect().right-g.getBoundingClientRect().right);aim();x=to;draw()}
@@ -43,12 +47,23 @@ function step1(){var y=-s.getBoundingClientRect().top/vh;raw=0;[0,1].forEach(fun
  clearTimeout(urest);if(raw%1)urest=setTimeout(function(){us.r=raw;us.s=Math.round(raw);if(!urun)urun=requestAnimationFrame(ustep)},180);
  s.classList.toggle('by',y>LAST+.52); /* the words bow out just before the door reaches them */
 }
-function turn(by){var n=Math.max(0,Math.min(STOPS.length,at+by));scrollTo({top:s.getBoundingClientRect().top+scrollY+vh*(n?STOPS[n-1]+.18:0),behavior:'smooth'})}
+/* phones: one flick, one thing to read. The stops sit further apart than a thumb travels, so none can be swiped past. The page stops at each picture, the answer, the closed door and the kitchen, however hard you flick; after that it scrolls freely */
+var marks=[],still=0,root=d.documentElement,ph=matchMedia('(max-width:760px) and (orientation:portrait)');
+function snaps(){if(!marks.length)marks=[[s,0],[s,.72],[s,1.44],[s,2.16],[door,.6],[door,1.43]].map(function(m){var i=m[0].appendChild(d.createElement('i'));i.className='stop';i.setAttribute('aria-hidden','true');return[i,m[1]]});marks.forEach(function(m){m[0].style.top=Math.round(m[1]*vh)+'px'});settle()}
+var hero=d.querySelector('.open'),loaded=d.readyState==='complete';addEventListener('load',function(){loaded=true;settle()});
+/* menu and page links always go exactly where they say */
+d.addEventListener('click',function(e){if(e.target.closest('a[href*="#"]'))root.classList.remove('stops')},true);
+function spots(){return [hero].concat(marks.map(function(m){return m[0]})).map(function(e){return Math.round(e.getBoundingClientRect().top+scrollY)})}
+/* the stops switch off once you are past the kitchen, and come back when you come to rest above it */
+function settle(){if(!marks.length||!loaded)return;if(!ph.matches){root.classList.remove('stops');return}var y=scrollY,p=spots(),last=p[p.length-1];if(y>last-3){root.classList.remove('stops');return}if(root.classList.contains('stops'))return;
+ var n=p.reduce(function(a,b){return Math.abs(b-y)<Math.abs(a-y)?b:a});if(Math.abs(n-y)>2){scrollTo({top:n,behavior:'smooth'});return}root.classList.add('stops')}
+addEventListener('scroll',function(){if(!marks.length)return;if(root.classList.contains('stops')&&marks[marks.length-1][0].getBoundingClientRect().top<-2)root.classList.remove('stops');clearTimeout(still);still=setTimeout(settle,160)},{passive:true});
+function turn(by){var n=Math.max(0,Math.min(STOPS.length,at+by));scrollTo({top:s.getBoundingClientRect().top+scrollY+vh*(ph.matches?[0,.72,1.44,2.16]:[0,.55,.92,1.3])[n],behavior:'smooth'})}
 /* laptops */
 function aim(){var y=-s.getBoundingClientRect().top-innerHeight*A;to=Math.max(0,Math.min(1,span?y/span:0))*dist}
 function draw(){var t='translate3d('+(-x)+'px,0,0)';tr.style.transform=end.style.transform=t; /* words never leave cut in half: the headline stands still and fades before the first picture reaches it, the ending fades in once it fits */
- h.style.opacity=Math.max(0,Math.min(1,(room-x)/(room*.75))).toFixed(3);end.style.opacity=Math.max(0,Math.min(1,(x-dist+tail)/(tail*.8))).toFixed(3);
- figs.forEach(function(f,i){var l=pos[i][0]-x,c=(l+pos[i][1]/2)/w;f.classList.toggle('on',l<w*.72);f.querySelector('figcaption').style.opacity=l<edge-6?Math.max(0,(l-4)/(edge-10)).toFixed(3):'';f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(1.15-c)/1.3))*10.7).toFixed(2)+'%,0,0)'})}
+ h.style.opacity=x>room?0:1;h.style.transform=x>room?'translate3d('+(room-x)+'px,0,0)':'';end.style.opacity=x>=dist-tail+24?1:0; /* words are either there or gone, with a short fade between: stop anywhere and nothing rests as a ghost */
+ figs.forEach(function(f,i){var l=pos[i][0]-x,c=(l+pos[i][1]/2)/w;f.classList.toggle('on',l<w*.72);f.querySelector('figcaption').style.opacity=l<6?0:'';f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(1.15-c)/1.3))*10.7).toFixed(2)+'%,0,0)'})}
 function step(){if(small.matches){run=0;return}x+=(to-x)*.16;if(Math.abs(to-x)<.3)x=to;draw();run=x===to?0:requestAnimationFrame(step)}
 addEventListener('scroll',function(){if(small.matches){if(vh)step1();return}aim();if(!run&&x!==to)run=requestAnimationFrame(step)},{passive:true});
 addEventListener('resize',size);addEventListener('load',function(){w=0;size()});if(d.fonts&&d.fonts.ready)d.fonts.ready.then(function(){w=0;size()});size();

@@ -28,7 +28,7 @@ body.p-index:not(#x):not(#y):not(#z) main .fx.fx .fx-end .fx-big{max-width:9em;m
 .fx.go{z-index:2;background:none;pointer-events:none}.fx.go .fx-in{background:#fff;box-shadow:0 140px 0 #fff;pointer-events:auto}
 body.p-index .fx.go.gone .fx-end{opacity:0!important;visibility:hidden!important;transition:opacity .25s ease,visibility 0s .25s}body.p-index .fx.go.gone .fx-end *{visibility:hidden!important}
 .fx.go.out .fx-in{visibility:hidden}body.p-index .fx.go.gone .fx-in,body.p-index .fx.go.gone .fx-in *{pointer-events:none!important}
-.fx.go+.knock{z-index:1;margin-top:-200vh;margin-top:-200svh}body.p-index.pale.woods:not(#x):not(#y):not(#z) .fx.go+.knock.go{height:360vh;height:360svh}@media(max-width:760px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .fx.go+.knock.go{height:335vh;height:335svh}}
+.fx.go+.knock{z-index:1;margin-top:-200vh;margin-top:-200svh}body.p-index.pale.woods:not(#x):not(#y):not(#z) .fx.go+.knock.go{height:360vh;height:360svh}@media(max-width:760px){body.p-index.pale.woods:not(#x):not(#y):not(#z) .fx.go+.knock.go{height:250vh;height:250svh}}
 .fx.go+.knock.knock::before,.fx.go+.knock.knock::after{display:none}
 @supports (animation-timeline:scroll()){@media (prefers-reduced-motion:no-preference){body.p-index main>.open{animation:fx-back linear both;animation-timeline:scroll(root);animation-range:0 100svh}}}
 @keyframes fx-back{to{transform:translate3d(0,24svh,0)}}
@@ -190,17 +190,34 @@ body.p-index main .knock.knock.go.in:not(.ran) .told-t>div.on{transition:opacity
 @media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) main .knock .scenes img[src*="lake44"]{object-position:50% 25%!important}
 /* the week and the school sit closer: no empty half screen between them */
 body.p-index:not(#x):not(#y) main .knock+.knock-cg+.prosp.prosp{position:relative;z-index:2;margin-top:-76px}}
-/* phones: the question sits on two lines, so all of it shows under the opening, never half a sentence, and the children stay clear of the headline */
+/* phones: the opening has one job, the brochure button, so it fills the whole screen, right down behind Safari's bar, and nothing else competes */
+@media(max-width:760px) and (orientation:portrait){
+body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open{--v:max(100svh,560px);--o:0px;height:calc(var(--v) + var(--o))!important}
+body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open>div{bottom:calc(26px + var(--o))}
+body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture{height:calc(var(--v)*.72)}
+body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open>div p{margin-top:12px!important;margin-bottom:0!important}
+body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open>div .btn{margin-top:22px!important}}
+@supports (height:1lvh){@media(max-width:760px) and (orientation:portrait){body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open{--o:calc(100lvh - 100svh + 64px)}}}
+@media(max-width:760px) and (max-height:700px) and (orientation:portrait){body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture{height:calc(var(--v)*.64)}}
+@media(max-width:760px) and (max-height:600px) and (orientation:portrait){body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture{height:calc(var(--v)*.54)}}
 @media(max-width:760px) and (min-width:360px) and (min-height:620px) and (orientation:portrait){
 body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) main .fx.fx.go h2,body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) main .fx.fx .fx-end .fx-big{font-size:clamp(24px,6.9vw,40px)!important;line-height:1.14!important}
-body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open{height:calc(100svh - 106px)!important}
-body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open>div{bottom:18px}
-body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open>div p{margin-top:12px!important;margin-bottom:0!important}
-body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open>div .btn{margin-top:22px!important}
-body .fx.go.go .fx-in{padding-top:28px}body .fx.go.go .fx-big{top:28px}body .fx.go.go{--h:calc(100svh - 376px)}
-body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) main .fx.fx.go h2{margin-bottom:28px!important}}
-/* shortest phones: the opening runs on behind Safari's bar, so no scrap of the next line shows underneath it */
-@supports (height:1lvh){@media(max-width:760px) and (max-height:619px) and (orientation:portrait){
-body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open{height:max(100lvh + 64px,560px)!important}
-body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open>div{bottom:calc(22px + max(100lvh + 64px,560px) - max(100svh,560px))}
-body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture{height:calc(max(100svh,560px)*.54)}}}
+body .fx.go.go .fx-in{padding-top:44px}body .fx.go.go .fx-big{top:44px}body .fx.go.go{--h:calc(100svh - 402px)}
+body.p-index.pale.woods:not(#x):not(#y):not(#z):not(#w) main .fx.fx.go h2{margin-bottom:32px!important}}
+/* the stops */
+.stop{position:absolute;left:0;width:1px;height:1px;visibility:hidden;scroll-snap-align:start;scroll-snap-stop:always}
+@media(max-width:760px) and (orientation:portrait){html.stops{scroll-snap-type:y mandatory}html.stops .open{scroll-snap-align:start;scroll-snap-stop:always}}
+/* phones: room to breathe. Every line under a picture starts at the same height in the same size, and the link and the days stand clear of the words above them */
+@media(max-width:760px) and (min-width:360px) and (min-height:620px) and (orientation:portrait){
+body.p-index:not(#x):not(#y):not(#z):not(#w) main .fx.fx.go:not(#v) figcaption{margin-top:28px;line-height:1.4!important}
+body.p-index:not(#x):not(#y):not(#z):not(#w) main .fx.fx.go .fx-end p:not(.fx-big){font-size:clamp(18px,4.95vw,24px)!important;line-height:1.4!important;margin-top:0!important}
+body.p-index:not(#x):not(#y):not(#z):not(#w) main .fx.fx.go .fx-go .ln{margin-top:18px!important}
+body.p-index:not(#x):not(#y):not(#z) main .knock.knock .told-t>div>p:not(.ask){margin-top:8px}
+body.p-index:not(#x):not(#y):not(#z) main .knock.knock .told>.picks{margin-top:24px}
+body.p-index:not(#x) main .knock.knock.go .told{padding-bottom:calc(96px + env(safe-area-inset-bottom) + var(--gap,0px))}}
+/* phones: the next screen is painted before the first flick, so it never arrives as a blank */
+@media(max-width:760px) and (orientation:portrait){.fx.go .fx-in{will-change:opacity}}
+/* laptops: the intro's words fade in and out on a short clock, not with the scroll */
+@media(min-width:761px) and (orientation:landscape){.fx.go .fx-in>h2,.fx.go .fx-end{transition:opacity .28s ease}.fx.go figcaption{transition:opacity .28s ease,transform .5s cubic-bezier(.2,.7,.2,1)}}
+/* the link opens the door for you, so the button has nothing to ask */
+body.p-index .knock.knock.self .knock-b{opacity:0;visibility:hidden;transition:none}

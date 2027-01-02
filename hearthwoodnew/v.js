@@ -48,7 +48,7 @@
     k.classList.add('go','wait');
     /* nothing behind the door shows until the house and the door are ready */
     var ready=function(){k.classList.remove('wait')};Promise.all($$('.house img',k).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(ready);setTimeout(ready,8000);
-    var auto=null,last=0,press=0,HOLD=$('.fx')?.9:.3,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+    var auto=null,last=0,press=0,HOLD=$('.fx')?(innerWidth<761?.7:.9):.3,TR=innerWidth<761?.7:1.2,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     function size(){
       var w=box.clientWidth,pr=box.appendChild(document.createElement('i'));pr.style.cssText='position:absolute;visibility:hidden;width:0;height:100svh';var h=pr.offsetHeight,gap=Math.max(0,box.clientHeight-h);pr.remove();box.style.setProperty('--gap',gap+'px');sc.style.transformOrigin='50% '+h/2+'px';var W=Math.max(w,(h+gap)*16/9)*1.113,H=W*9/16,cx=W*0.50000,cy=H*0.57712,L=w/2-cx,T=Math.min(-H*.03,Math.max(h+gap-H,h/2-cy+(w>760?36:0)));
       phone=w<761;house.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px';leaf.style.setProperty('--deep',H*.95+'px');
@@ -56,7 +56,7 @@
     }
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
-      var aim=clamp((-r.top-HOLD*g.h)/(g.h*1.2)),now=performance.now(),far=aim-p;if(auto!==null)p=auto;else if(Math.abs(far)<.0006||Math.abs(far)>.6)p=aim;else{p+=far*(1-Math.exp(-Math.min(34,now-(last||now-16))/85));wait=requestAnimationFrame(draw)}last=wait?now:0; /* scrolling by hand: the door glides after the finger instead of stepping with it */
+      var aim=clamp((-r.top-HOLD*g.h)/(g.h*TR)),now=performance.now(),far=aim-p,dt=Math.min(34,now-(last||now-16)),held=phone&&r.top<=1&&r.bottom>=g.h;if(auto!==null)p=auto;else if(Math.abs(far)<.0006||Math.abs(far)>.6&&!held)p=aim;else{var go=far*(1-Math.exp(-dt/85)),cap=phone?dt/1500:1;p+=Math.max(-cap,Math.min(cap,go)); /* a hard flick still opens the door at a walking pace */wait=requestAnimationFrame(draw)}last=wait?now:0; /* scrolling by hand: the door glides after the finger instead of stepping with it */
       var u=clamp((p-.05)/.48),o=ease(u),turn=Math.max(press,clamp(p/.04))*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=ease(clamp((p-.66)/.28)),s=Math.pow(g.far,z);
       /* the handle turns, the latch gives, then the door swings into the light */
       swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o;leaf.style.setProperty('--open',o);leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.16);leaf.style.setProperty('--shut',1-clamp(o*60));
@@ -70,15 +70,18 @@
     /* press the button or the door: the handle goes down, the door swings and you walk in, all on a clock. The page itself only moves once, unseen, at the end */
     function stop(){cancelAnimationFrame(run);run=0;auto=null;press=0;draw()}
     addEventListener('wheel',function(e){if(run&&!e.isTrusted)stop()},{passive:true}); /* a map link asks for the page back */
+    var kit=$('.scenes .on img,.scenes img',k),kin=false;kit.loading='eager';Promise.race([kit.decode?kit.decode().catch(function(){}):0,new Promise(function(r){setTimeout(r,6000)})]).then(function(){kin=true});
     function knock(){
       if(run)return;
-      var r=k.getBoundingClientRect(),p0=p,t0=performance.now(),PRE=300,T=4200;if(r.top>0)scrollTo({top:scrollY+r.top+g.h*.05,behavior:'smooth'});
+      if(!kin||k.classList.contains('wait')){clearTimeout(knock.t);knock.t=setTimeout(knock,80);return} /* never opens onto an empty room */
+      var r=k.getBoundingClientRect(),p0=p,t0=performance.now(),PRE=180,T=3700,a0=Math.max(p0,.051);if(r.top>0)scrollTo({top:scrollY+r.top+g.h*.05,behavior:'smooth'});
       auto=p0;run=requestAnimationFrame(function f(t){var q=clamp((t-t0)/PRE),x=clamp((t-t0-PRE)/T);
-        press=x<.5?1-Math.pow(1-q,2):0;auto=p0+(1-p0)*(.5-Math.cos(Math.PI*x)/2);draw();
+        press=x<.5?1-Math.pow(1-q,2):0;auto=x?a0+(1-a0)*(.5-Math.cos(Math.PI*x)/2):p0+(a0-p0)*q;draw();
         if(x<1){run=requestAnimationFrame(f);return}
-        var n=k.getBoundingClientRect(),y=scrollY+n.top+g.h*(1.21+HOLD);if(n.top<=0&&n.bottom>g.h&&scrollY<y)scrollTo({top:y,behavior:'instant'});stop()});
+        /* the page catches up with the open door. A phone can refuse the first ask, so it asks until it has landed: the door never swings shut on you */
+        var tries=0;(function land(){var n=k.getBoundingClientRect(),y=Math.round(scrollY+n.top+g.h*(TR+.03+HOLD));if(n.top<=0&&n.bottom>g.h&&scrollY<y-3&&tries++<120){scrollTo({top:y,behavior:'instant'});run=requestAnimationFrame(land);return}stop()})()});
     }
-    $('.knock-b',k).addEventListener('click',knock);house.addEventListener('click',knock);
+    var kb=$('.knock-b',k),kx=0,ky=0;kb.addEventListener('click',knock);kb.addEventListener('touchstart',function(e){kx=e.touches[0].clientX;ky=e.touches[0].clientY},{passive:true});kb.addEventListener('touchend',function(e){var c=e.changedTouches[0];if(Math.abs(c.clientX-kx)+Math.abs(c.clientY-ky)<16){if(e.cancelable)e.preventDefault();knock()}});house.addEventListener('click',knock);
   })();
 
   /* life7: every age is loaded before anyone presses its button */
