@@ -74,7 +74,7 @@
     function knock(){
       if(run)return;
       if(!kin||k.classList.contains('wait')){clearTimeout(knock.t);knock.t=setTimeout(knock,80);return} /* never opens onto an empty room */
-      var r=k.getBoundingClientRect(),p0=p,t0=performance.now(),PRE=180,T=3700,a0=Math.max(p0,.051);if(r.top>0)scrollTo({top:scrollY+r.top+g.h*.05,behavior:'smooth'});
+      var r=k.getBoundingClientRect(),p0=p,t0=performance.now(),PRE=180,T=3700,a0=Math.max(p0,.051);if(r.top>0)scrollTo({top:scrollY+r.top+g.h*(document.documentElement.classList.contains('stops')?.6:.05),behavior:'smooth'});
       auto=p0;run=requestAnimationFrame(function f(t){var q=clamp((t-t0)/PRE),x=clamp((t-t0-PRE)/T);
         press=x<.5?1-Math.pow(1-q,2):0;auto=x?a0+(1-a0)*(.5-Math.cos(Math.PI*x)/2):p0+(a0-p0)*q;draw();
         if(x<1){run=requestAnimationFrame(f);return}
