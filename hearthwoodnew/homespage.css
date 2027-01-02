@@ -147,3 +147,8 @@ body.p-homes:not(#x):not(#y) main .u-cmp .pz-a .btn{display:none}body.p-homes:no
 body.p-homes:not(#x):not(#y):not(#z) main #questions#questions{padding-top:80px}
 }
 @media(max-width:350px){body.p-homes:not(#x):not(#y):not(#z) main section.hn:not(.open):not(.end) h2{font-size:29px!important;line-height:33px!important}}
+/* laptop: the three house pictures bigger, in a wider table */
+@media(min-width:761px){body.p-homes:not(#x):not(#y):not(#z) main #sizes#sizes{max-width:1320px!important;overflow:clip}
+body.p-homes:not(#x):not(#y) main .u-cmp thead img{aspect-ratio:5/4}
+body.p-homes:not(#x):not(#y) main .u-cmp thead th:nth-child(4) img{transform:scale(1.3);transform-origin:58% 50%;clip-path:inset(11.54% 9.69% 11.54% 13.38%)}}
+@media(min-width:1101px){.u-cmp col:first-child{width:14%}}

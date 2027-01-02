@@ -16,7 +16,7 @@ body.p-index:not(#x):not(#y) main .ag.hg .ag-f{display:block;margin-top:4px;colo
 .ec :is(dt,dd){margin:0;font:500 18px/27px "DM Sans",system-ui,sans-serif;color:#1d1c18}.ec dd{font-weight:400;color:#4b514d}
 body.p-index:not(#x):not(#y) main .ec-b p{max-width:44em;margin:24px 0 0;padding:0;text-align:left;font-size:17px;line-height:27px;color:#4b514d}.ec-b b{font-weight:500;color:#1d1c18}
 .hm-r{margin-top:96px;padding:104px 0;background:#fff}
-body.p-index:not(#x):not(#y):not(#z) main #homes .hm-r>h3,body.p-index:not(#x):not(#y):not(#z) main #homes .hg h3{margin:0;padding:0 24px;max-width:none;text-align:center;font:500 36px/44px "DM Sans",system-ui,sans-serif;letter-spacing:-.025em;color:#1d1c18;text-wrap:balance}
+body.p-index:not(#x):not(#y):not(#z) main #homes :is(.hm-r,.hm-c)>h3,body.p-index:not(#x):not(#y):not(#z) main #homes .hg h3{margin:0;padding:0 24px;max-width:none;text-align:center;font:500 36px/44px "DM Sans",system-ui,sans-serif;letter-spacing:-.025em;color:#1d1c18;text-wrap:balance}
 body.p-index:not(#x):not(#y) main .hm-r>p{margin:12px auto 0;padding:0 24px;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18}
 .hm-g{margin:0;background:#fff}body.p-index:not(#x):not(#y) main .hm-g img{display:block;width:100%;max-width:none;height:min(44vw,640px);margin:0;border-radius:0;object-fit:cover;object-position:50% 62%}
 body.p-index:not(#x):not(#y) main .hm-g figcaption{margin:0;padding:24px 24px 0;max-width:none;text-align:center;font:500 24px/32px "DM Sans",system-ui,sans-serif;letter-spacing:-.02em;color:#1d1c18}
@@ -33,7 +33,7 @@ body.p-index:not(#x):not(#y) main .hg .ag-i img{object-position:50% 70%}
 body.p-index:not(#x):not(#y) main .ag.hg .ag-f{margin-top:10px}
 .ec{margin:32px 20px 0}.ec summary{min-height:64px;font-size:18px;line-height:26px}.ec dl>div{display:block;padding:12px 0}.ec :is(dt,dd){font-size:17px;line-height:25px}
 .hm-r{margin-top:64px;padding:72px 0}
-body.p-index:not(#x):not(#y):not(#z) main #homes .hm-r>h3,body.p-index:not(#x):not(#y):not(#z) main #homes .hg h3{padding:0 20px;font-size:28px;line-height:34px}
+body.p-index:not(#x):not(#y):not(#z) main #homes :is(.hm-r,.hm-c)>h3,body.p-index:not(#x):not(#y):not(#z) main #homes .hg h3{padding:0 20px;font-size:28px;line-height:34px}
 body.p-index:not(#x):not(#y) main .hm-r>p{padding:0 20px;font-size:18px;line-height:27px;text-wrap:balance}
 body.p-index:not(#x):not(#y) main .hm-g img{height:auto;aspect-ratio:1.25;object-position:36% 50%}
 body.p-index:not(#x):not(#y) main .hm-g figcaption{padding:20px 20px 0;font-size:21px;line-height:28px}
@@ -42,6 +42,8 @@ body.p-index:not(#x):not(#y) main .hm-g figcaption{padding:20px 20px 0;font-size
 /* the page's own section padding stays out of here */
 body.p-index:not(#x):not(#y):not(#z):not(#w):not(#v):not(#t) main section#homes.hm.hm{padding:0!important;margin:0;max-width:none;width:100%}
 body.p-index:not(#x):not(#y):not(#z) main #homes .hm-g{width:100%;max-width:none;margin:0;padding:0}body.p-index:not(#x):not(#y):not(#z) main #homes .hm-g figcaption{display:block;text-align:center!important}
+/* the close: picture, one line with a reason, then the brochure */
+body.p-index:not(#x):not(#y):not(#z) main #homes .hm-c>h3{margin:0 0 12px;text-wrap:balance}
 /* line under the heading: same spacing between lines as the school section */
 body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{line-height:30px!important}@media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{line-height:28px!important}}
 /* the ending: dark words and the same black button on clear daylight sky */
