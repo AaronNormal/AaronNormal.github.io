@@ -46,6 +46,12 @@ body.p-index:not(#x):not(#y):not(#z) main #homes .hm-g{width:100%;max-width:none
 body.p-index:not(#x):not(#y):not(#z) main #homes .hm-c>h3{margin:0 0 12px;text-wrap:balance}
 /* line under the heading: same spacing between lines as the school section */
 body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{line-height:30px!important}@media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{line-height:28px!important}}
+/* the chosen home: a white row with a black edge, so there is no doubt which one the picture shows */
+@media(min-width:761px){body.p-index:not(#x):not(#y) main .hg .ag-g{margin-top:0}body.p-index:not(#x):not(#y) main .ag.hg{padding-top:56px}
+body.p-index:not(#x):not(#y) main .hg .ag-t button{padding-inline:28px 24px}
+body.p-index:not(#x):not(#y) main .hg .ag-t button[aria-pressed=true]{background:#fff;box-shadow:inset 3px 0 0 #1d1c18}}
+/* phones: size, line and leasehold each get room */
+@media(max-width:760px){body.p-index:not(#x):not(#y) main .ag.hg .ag-x{margin-top:28px}body.p-index:not(#x):not(#y) main .ag.hg .ag-x p{margin-top:12px}body.p-index:not(#x):not(#y) main .ag.hg .ag-x p.ag-f{margin-top:20px}}
 /* the ending: dark words and the same black button on clear daylight sky */
 body.p-index footer.hwx.hwx{background:#26466f!important}
 .fin{position:relative;height:clamp(640px,56vw,860px);overflow:hidden;background:#8fbbe2}
