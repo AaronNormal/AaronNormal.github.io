@@ -42,6 +42,8 @@ body.p-index:not(#x):not(#y) main .hm-g figcaption{padding:20px 20px 0;font-size
 /* the page's own section padding stays out of here */
 body.p-index:not(#x):not(#y):not(#z):not(#w):not(#v):not(#t) main section#homes.hm.hm{padding:0!important;margin:0;max-width:none;width:100%}
 body.p-index:not(#x):not(#y):not(#z) main #homes .hm-g{width:100%;max-width:none;margin:0;padding:0}body.p-index:not(#x):not(#y):not(#z) main #homes .hm-g figcaption{display:block;text-align:center!important}
+/* line under the heading: same spacing between lines as the school section */
+body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{line-height:30px!important}@media(max-width:760px){body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{line-height:28px!important}}
 /* the ending: dark words and the same black button on clear daylight sky */
 body.p-index footer.hwx.hwx{background:#26466f!important}
 .fin{position:relative;height:clamp(640px,56vw,860px);overflow:hidden;background:#8fbbe2}

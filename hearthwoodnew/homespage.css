@@ -111,7 +111,25 @@ body.p-homes:not(#x):not(#y):not(#z) main #questions#questions{padding-top:clamp
 .fin{height:clamp(700px,60vw,1000px);background:#a6c4de}
 body.p-homes:not(#x):not(#y) footer.hwx .fin-t p{max-width:25em;margin-inline:auto;text-wrap:balance}
 body.p-homes:not(#x):not(#y) footer.hwx .fin img{object-position:50% 100%}
+body.p-homes:not(#x):not(#y) footer.hwx .fin small{font-size:16px}
 body.p-homes footer.hwx.hwx{background:#26466f!important}
+@media(max-width:760px){.fin{height:max(169vw,610px)}}
+@media(min-width:761px) and (max-width:1280px) and (orientation:landscape){.fin{height:max(62vw,720px)}}
+/* end of the ending */
+/* the same letter spacing as every other section */
+body.p-homes:not(#x):not(#y) main .u-cmp{letter-spacing:normal}
+/* what the price buys: same layout as the school run on the school page */
+.hn{background:#f5f6f4;color:#1d1c18;padding:clamp(72px,6.6vw,112px) 0}
+.hn-i{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-areas:"p h" "p t";grid-template-rows:1fr 1fr;column-gap:clamp(40px,5.4vw,80px);row-gap:24px;max-width:1168px;margin:0 auto;padding:0 24px}
+.hn-p{grid-area:p}.hn-t{grid-area:t}
+body.p-homes:not(#x):not(#y):not(#z) main section.hn:not(.open):not(.end) h2{grid-area:h;align-self:end;margin:0;padding:0;max-width:none;text-align:left;font:500 clamp(34px,3vw,46px)/1.12 "DM Sans",system-ui,sans-serif!important;letter-spacing:-.035em;color:#1d1c18;text-wrap:balance}
+body.p-homes:not(#x):not(#y) main .hn-p img{display:block;width:100%;height:100%;min-height:480px;max-height:640px;max-width:none;margin:0;border-radius:0;object-fit:cover;object-position:50% 62%}
+body.p-homes:not(#x):not(#y) main .hn-t p{margin:0;padding:0;max-width:24em;text-align:left;font-size:20px;line-height:30px;color:#1d1c18;text-wrap:pretty}
+body.p-homes:not(#x):not(#y) main .hn-t .ln{display:inline-block;margin-top:24px}
+@media(max-width:900px){.hn{padding:72px 0}.hn-i{display:flex;flex-direction:column;gap:0;max-width:600px;padding:0 20px}
+body.p-homes:not(#x):not(#y):not(#z) main section.hn:not(.open):not(.end) h2{align-self:center;text-align:center;font-size:34px!important;line-height:38px!important}
+.hn-p{margin:28px -20px 0}body.p-homes:not(#x):not(#y) main .hn-p img{height:auto;min-height:0;max-height:none;aspect-ratio:1.05;object-position:50% 60%}
+.hn-t{margin-top:24px;text-align:center}body.p-homes:not(#x):not(#y) main .hn-t p{margin-inline:auto;text-align:center;font-size:18px;line-height:27px;text-wrap:balance}}
 @media(max-width:760px){
 body.p-homes:not(#x):not(#y):not(#z) main section.sc:not(.open):not(.end) h2,body.p-homes:not(#x):not(#y):not(#z) main #sizes#sizes .pz-h h2,body.p-homes:not(#x):not(#y):not(#z) main #questions#questions h2{font-size:34px!important;line-height:38px!important}
 body.p-homes:not(#x):not(#y):not(#z) main #sizes#sizes{padding:80px 20px 0!important}
@@ -119,13 +137,13 @@ body.p-homes:not(#x):not(#y):not(#z) main #sizes#sizes .pz-h p{margin-top:16px;p
 body.p-homes:not(#x):not(#y):not(#z) main #sizes#sizes .pz-h br{display:none}
 /* the same size buttons as the homepage: words, price, one line underneath */
 body.p-homes:not(#x):not(#y) main .u-cmp .u-seg{gap:0;margin-top:32px;padding:0;border-radius:0;background:none}
-body.p-homes:not(#x):not(#y) main .u-cmp .u-seg button{display:block;height:auto;padding:8px 0 16px;border-radius:0;background:none;color:#5a605c;text-align:center}
-.u-seg :is(b,i){display:block;font:500 17px/24px "DM Sans",system-ui,sans-serif;letter-spacing:-.01em;color:inherit}.u-seg i{font-weight:400;font-size:16px;line-height:22px;font-variant-numeric:tabular-nums}
+body.p-homes:not(#x):not(#y) main .u-cmp .u-seg button{display:block;height:auto;padding:10px 0 12px;border-radius:0;background:none;color:#5a605c;text-align:center}
+.u-seg :is(b,i){display:block;font:500 17px/24px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em;color:inherit}.u-seg i{font-weight:400;font-size:15px;line-height:20px;letter-spacing:0;font-variant-numeric:tabular-nums}
 body.p-homes:not(#x):not(#y) main .u-cmp .u-seg [aria-pressed=true]{background:linear-gradient(#1d1c18,#1d1c18) 50% 100%/106px 2px no-repeat;color:#1d1c18}
 body.p-homes:not(#x):not(#y) main .u-cmp table{margin-top:16px}
 /* the brochure button is already fixed to the bottom of the screen */
 body.p-homes:not(#x):not(#y) main .u-cmp .pz-a .btn{display:none}body.p-homes:not(#x):not(#y) main .u-cmp .pz-a .ln{margin-top:0}
 .cards.cards-w{--w:min(84vw,420px);--g:12px}
 body.p-homes:not(#x):not(#y):not(#z) main #questions#questions{padding-top:80px}
-.fin{height:max(169vw,610px)}}
-@media(min-width:761px) and (max-width:1280px) and (orientation:landscape){.fin{height:max(62vw,720px)}}
+}
+@media(max-width:350px){body.p-homes:not(#x):not(#y):not(#z) main section.hn:not(.open):not(.end) h2{font-size:29px!important;line-height:33px!important}}
