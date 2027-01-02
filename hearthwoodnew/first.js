@@ -22,6 +22,8 @@ function mstep(t){var d=Math.min(34,t-(mt||t-16));mt=t;v+=(aimv-v)*(1-Math.exp(-
 function go2(x){aimv=x;if(!mrun&&v!==aimv)mrun=requestAnimationFrame(mstep)}
 function melt(){var y=-door.getBoundingClientRect().top/innerHeight/NEAR;y=y<0?0:y>1?1:y;go2(hold(vs,y));clearTimeout(rest);if(y>0&&y<1)rest=setTimeout(function(){vs.r=y;vs.s=y>.3?1:0;go2(vs.s)},220)}
 addEventListener('scroll',melt,{passive:true});addEventListener('load',melt);
+/* the link under the last picture walks you up to the closed door */
+q('.fx-go a').addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();scrollTo({top:door.getBoundingClientRect().top+scrollY+innerHeight*.7,behavior:'smooth'});if(!e.detail)door.querySelector('.knock-b').focus({preventScroll:true});if(window.hwTrack)hwTrack('door_link',{where:'intro'})});
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
  if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=e.style.opacity=''});s.classList.remove('end','by');figs.forEach(function(f){f.querySelector('figcaption').style.opacity='';f.firstElementChild.style.transform=''});at=-1}
  was=m;w=innerWidth;
