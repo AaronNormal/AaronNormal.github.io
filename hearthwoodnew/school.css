@@ -90,3 +90,10 @@ body.p-school:not(#x):not(#y) main .sr .sr-q,body.p-school:not(#x):not(#y) main 
 .sr-b b{font-size:60px}}
 body.p-school:not(#x):not(#y):not(#z) main #run .sr-b b{color:#1d1c18}
 @media(min-width:901px){body.p-school:not(#x):not(#y):not(#z) main #run#run h2{max-width:none;font-size:clamp(34px,3vw,46px)!important}body.p-school:not(#x):not(#y) main .sr-p img{min-height:480px}}
+/* the result line is balanced so it never leaves a word alone; the promise has its own line */
+body.p-school:not(#x):not(#y) main .sr .sr-b{text-wrap:balance}
+body.p-school:not(#x):not(#y) main .sr .sr-r{font-weight:400}
+body.p-school:not(#x):not(#y) main .sr .sr-w{margin-top:20px;font-size:26px;line-height:34px;font-weight:500;letter-spacing:-.02em}
+@media(max-width:900px){body.p-school:not(#x):not(#y) main .sr .sr-w{font-size:23px;line-height:31px}}
+/* smallest phones: the drive stays on one line, so nothing hops as you drag */
+@media(max-width:350px){body.p-school:not(#x):not(#y) main .sr .sr-q{font-size:16px;letter-spacing:-.015em}}
