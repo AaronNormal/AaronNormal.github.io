@@ -37,7 +37,7 @@ $('h2',s).after(box);go(0)});
 part(function(){var S=d.getElementById('sizes'),A=d.getElementById('account');if(!S||!A)return;
 var st=$$('.pz-st',S),rows=$$('tbody tr',A),s=make('section',{className:'pz u-cmp'});s.dataset.n=2;s.append($('.pz-h',S).cloneNode(true));
 var seg=make('div',{className:'u-seg'});seg.setAttribute('role','group');seg.setAttribute('aria-label','Choose a size');
-var b=[3,4,5].map(function(n,i){var x=make('button',{type:'button',textContent:n+' bed'});x.onclick=function(){s.dataset.n=i+1;press(b,i)};seg.append(x);return x});press(b,1);
+var b=[3,4,5].map(function(n,i){var x=make('button',{type:'button',innerHTML:'<b>'+n+' bed</b><i>'+rows[1].children[i+1].textContent+'</i>'});x.onclick=function(){s.dataset.n=i+1;press(b,i)};seg.append(x);return x});press(b,1);
 var t=make('table',{id:'account',innerHTML:'<caption class="pz-v">Size, price and monthly cost of each home</caption><col><col><col><col><thead><tr><td></td></tr></thead><tbody></tbody>'});
 st.forEach(function(a,i){var h=make('th',{scope:'col',className:'c'+(i+1)});h.append(pic($('img',a),'(max-width:760px) 100vw, 330px'),make('b',{textContent:$('h3',a).textContent}),make('span',{textContent:$('p',a).textContent}));$('thead tr',t).append(h)});
 rows.forEach(function(r,k){var w=make('tr',{className:k===rows.length-1?'u-sum':''});[].forEach.call(r.children,function(c,i){var e=c.cloneNode(true);if(i)e.className='c'+i;w.append(e)});$('tbody',t).append(w)});
