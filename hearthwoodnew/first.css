@@ -278,3 +278,7 @@ body.p-index:not(#x):not(#y) main .cl figcaption{margin-top:10px;font-size:17px;
 body.p-index:not(#x):not(#y) main .cl figure:first-child img{object-position:78% 50%}
 body.p-index:not(#x):not(#y) main #school .ag-s{max-width:1120px;margin:20px auto 0;padding:0 24px;box-sizing:content-box;text-align:center;font-size:20px;line-height:30px;color:#1d1c18}
 @media(max-width:760px){body.p-index:not(#x):not(#y) main #school .ag-s{margin-top:16px;padding:0 20px;box-sizing:border-box;font-size:18px;line-height:27px;text-wrap:balance}}
+body.p-index:not(#x):not(#y) main .cl figcaption{font-size:22px;line-height:28px;letter-spacing:-.015em}
+body.p-index:not(#x):not(#y) main .cl figcaption span{display:block;margin-top:4px;font-size:17px;line-height:25px;font-weight:400;letter-spacing:0;color:#4b514d;text-wrap:pretty}
+@media(max-width:760px){body.p-index:not(#x):not(#y) main .cl figcaption{font-size:20px;line-height:26px}body.p-index:not(#x):not(#y) main .cl figcaption span{font-size:16px;line-height:23px}}
+@media(min-width:761px){body.p-index:not(#x):not(#y) main .cl figure:nth-child(2) img{object-position:100% 50%}}
