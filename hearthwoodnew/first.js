@@ -8,13 +8,20 @@ if(window.hwTrack)hwTrack('map_link',{where:a.dataset.map})});
 /* their way home. Laptops: scrolling down moves the strip sideways. Phones and upright tablets: each stretch of scrolling brings in the next whole picture, so nothing ever rests half way.
    With reduced motion, or no script, it is a plain row you swipe. */
 (function(){var d=document,s=d.querySelector('.fx');if(!s||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.25,dist=0,span=0,x=0,to=0,room=0,tail=0,edge=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
-STOPS=[.36,.74,1.1],LAST=1.5,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
+var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.5,dist=0,span=0,x=0,to=0,room=0,tail=0,edge=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
+STOPS=[.36,.74,1.1],LAST=2.1,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
 s.classList.add('go');
 /* the next picture is ready before it slides in, never a blank panel */
 [].forEach.call(s.querySelectorAll('figure img'),function(i){i.decoding='sync';if(i.decode)i.decode().catch(function(){})});
-/* the walk ends at the front door: the house is already standing behind, and the last picture melts into it. It runs by itself, so it never rests half way */
-var door=s.nextElementSibling;function melt(){s.classList.toggle('gone',door.getBoundingClientRect().top<=-.02*innerHeight)}addEventListener('scroll',melt,{passive:true});addEventListener('load',melt);
+/* the walk ends at the front door. It follows the scroll: the words clear first, then the house comes up out of the white and grows a little, as if you were walking up to it.
+   Stop half way and it gently finishes by itself, so it never rests as a ghost */
+var door=s.nextElementSibling,home=door.querySelector('.house'),NEAR=.6,v=0,aimv=0,mrun=0,mt=0,rest=0;
+function ss(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
+function paint(){var c=ss((v-.28)/.72);box.style.opacity=(1-c).toFixed(3);var o=1-ss(v/.3);tr.style.opacity=o.toFixed(3);end.style.filter=o<1?'opacity('+o.toFixed(3)+')':'';home.style.scale=c>=1?'':(.9434+.0566*c).toFixed(4);s.classList.toggle('gone',v>.3);s.classList.toggle('out',v>=1)}
+function mstep(t){var d=Math.min(34,t-(mt||t-16));mt=t;v+=(aimv-v)*(1-Math.exp(-d/130));if(Math.abs(aimv-v)<.002)v=aimv;paint();mrun=v===aimv?0:requestAnimationFrame(mstep);if(!mrun)mt=0}
+function go2(x){aimv=x;if(!mrun&&v!==aimv)mrun=requestAnimationFrame(mstep)}
+function melt(){var y=-door.getBoundingClientRect().top/innerHeight/NEAR;y=y<0?0:y>1?1:y;go2(y);clearTimeout(rest);if(y>0&&y<1)rest=setTimeout(function(){go2(y>.3?1:0)},260)}
+addEventListener('scroll',melt,{passive:true});addEventListener('load',melt);
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
  if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=e.style.opacity=''});s.classList.remove('end','by');figs.forEach(function(f){f.querySelector('figcaption').style.opacity=''});at=-1}
  was=m;w=innerWidth;

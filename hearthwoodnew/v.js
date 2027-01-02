@@ -48,16 +48,16 @@
     k.classList.add('go','wait');
     /* nothing behind the door shows until the house and the door are ready */
     var ready=function(){k.classList.remove('wait')};Promise.all($$('.house img',k).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(ready);setTimeout(ready,8000);
-    var auto=null,last=0,press=0,HOLD=$('.fx')?.85:.3,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+    var auto=null,last=0,press=0,HOLD=$('.fx')?1.05:.3,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     function size(){
-      var w=box.clientWidth,pr=box.appendChild(document.createElement('i'));pr.style.cssText='position:absolute;visibility:hidden;width:0;height:100svh';var h=pr.offsetHeight,gap=Math.max(0,box.clientHeight-h);pr.remove();box.style.setProperty('--gap',gap+'px');sc.style.transformOrigin='50% '+h/2+'px';var W=Math.max(w,(h+gap)*16/9)*1.05,H=W*9/16,cx=W*0.50000,cy=H*0.57712,L=w/2-cx,T=Math.min(-H*.03,Math.max(h+gap-H,h/2-cy+(w>760?36:0)));
+      var w=box.clientWidth,pr=box.appendChild(document.createElement('i'));pr.style.cssText='position:absolute;visibility:hidden;width:0;height:100svh';var h=pr.offsetHeight,gap=Math.max(0,box.clientHeight-h);pr.remove();box.style.setProperty('--gap',gap+'px');sc.style.transformOrigin='50% '+h/2+'px';var W=Math.max(w,(h+gap)*16/9)*1.113,H=W*9/16,cx=W*0.50000,cy=H*0.57712,L=w/2-cx,T=Math.min(-H*.03,Math.max(h+gap-H,h/2-cy+(w>760?36:0)));
       phone=w<761;house.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px';leaf.style.setProperty('--deep',H*.95+'px');
       var dw=W*0.12390,dh=H*0.45294,f=Math.max(dw/w,dh/h);g={gap:gap,w:w,h:h,dw:dw,dh:dh,y:T+cy-h/2,far:Math.max(w/dw,h/dh)*1.24,near:Math.max(f*1.16,.4),told:phone?told.offsetHeight:0};draw();
     }
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
       var aim=clamp((-r.top-HOLD*g.h)/(g.h*1.2)),now=performance.now(),far=aim-p;if(auto!==null)p=auto;else if(Math.abs(far)<.0006||Math.abs(far)>.6)p=aim;else{p+=far*(1-Math.exp(-Math.min(34,now-(last||now-16))/85));wait=requestAnimationFrame(draw)}last=wait?now:0; /* scrolling by hand: the door glides after the finger instead of stepping with it */
-      var u=clamp((p-.05)/.48),o=ease(u),turn=Math.max(press,clamp(p/.04))*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=clamp((p-.88)/.12),s=Math.pow(g.far,z);
+      var u=clamp((p-.05)/.48),o=ease(u),turn=Math.max(press,clamp(p/.04))*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=ease(clamp((p-.7)/.3)),s=Math.pow(g.far,z);
       /* the handle turns, the latch gives, then the door swings into the light */
       swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o;leaf.style.setProperty('--open',o);leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.16);leaf.style.setProperty('--shut',1-clamp(o*60));
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
@@ -274,5 +274,5 @@
 })();
 
 /* phones: the brochure button waits while the front door is shut, so there is one thing to press */
-(function(){var k=document.querySelector('.knock'),p=document.querySelector('.pin');if(!k||!p)return;function look(){var r=k.getBoundingClientRect();p.classList.toggle('door',k.classList.contains('go')&&!k.classList.contains('in')&&r.top<innerHeight*(document.querySelector('.fx')?-.02:.3)&&r.bottom>innerHeight*.9)}
+(function(){var k=document.querySelector('.knock'),p=document.querySelector('.pin');if(!k||!p)return;function look(){var r=k.getBoundingClientRect();p.classList.toggle('door',k.classList.contains('go')&&!k.classList.contains('in')&&r.top<innerHeight*(document.querySelector('.fx')?-.16:.3)&&r.bottom>innerHeight*.9)}
 addEventListener('scroll',look,{passive:true});addEventListener('resize',look);new MutationObserver(look).observe(k,{attributes:true,attributeFilter:['class']});look()})();
