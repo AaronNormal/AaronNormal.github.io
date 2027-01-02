@@ -11,10 +11,14 @@ if(window.hwTrack)hwTrack('map_link',{where:a.dataset.map})});
 var q=function(a){return s.querySelector(a)},box=q('.fx-in'),h=q('h2'),tr=q('.fx-track'),end=q('.fx-end'),go=q('.fx-go'),big=q('.fx-big'),figs=[].slice.call(s.querySelectorAll('figure')),K=.62,A=.08,B=.25,dist=0,span=0,x=0,to=0,room=0,tail=0,edge=0,run=0,w=0,was=null,small=matchMedia('(max-width:760px), (orientation:portrait)'),pos=[],
 STOPS=[.36,.74,1.1],LAST=1.5,vh=0,at=-1; /* in screens: picture two, picture three, the answer; then the door starts to rise */
 s.classList.add('go');
+/* the next picture is ready before it slides in, never a blank panel */
+[].forEach.call(s.querySelectorAll('figure img'),function(i){i.decoding='sync';if(i.decode)i.decode().catch(function(){})});
+/* the walk ends at the front door: the house is already standing behind, and the last picture melts into it. It runs by itself, so it never rests half way */
+var door=s.nextElementSibling;function melt(){s.classList.toggle('gone',door.getBoundingClientRect().top<=-.02*innerHeight)}addEventListener('scroll',melt,{passive:true});addEventListener('load',melt);
 function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
  if(was!==m){[h,end,tr].concat(figs.map(function(f){return f.querySelector('img')})).forEach(function(e){e.style.transform=e.style.opacity=''});s.classList.remove('end','by');figs.forEach(function(f){f.querySelector('figcaption').style.opacity=''});at=-1}
  was=m;w=innerWidth;
- if(m){vh=box.offsetHeight;s.style.height=Math.round(vh*(2+LAST))+'px';go.style.top=tr.offsetTop+tr.offsetHeight+16+'px';big.style.top=h.offsetTop+h.offsetHeight-big.offsetHeight+'px';step1();return}
+ if(m){vh=box.offsetHeight;s.style.height=Math.round(vh*(2+LAST))+'px';go.style.top=tr.offsetTop+tr.offsetHeight+(innerHeight<620?14:22)+'px';big.style.top=h.offsetTop+h.offsetHeight-big.offsetHeight+'px';step1();return}
  go.style.top=big.style.top='';var o=h.offsetWidth;dist=Math.max(0,o+tr.offsetWidth+end.offsetWidth-w);span=dist*K;s.style.height='calc(200svh + '+Math.round(span+innerHeight*(A+B))+'px)';
  [h,end].forEach(function(e){e.style.transform=''});
  pos=figs.map(function(f){return[o+f.offsetLeft-figs[0].offsetLeft,f.offsetWidth]});var g=d.createRange();edge=parseFloat(getComputedStyle(h).paddingLeft);g.selectNodeContents(h);room=Math.max(60,o-(g.getBoundingClientRect().right-h.getBoundingClientRect().left)-16);g.selectNodeContents(big);tail=Math.max(40,end.getBoundingClientRect().right-g.getBoundingClientRect().right);aim();x=to;draw()}
@@ -22,7 +26,7 @@ function size(){var m=small.matches;if(m&&was===m&&w===innerWidth)return;
 function step1(){var y=-s.getBoundingClientRect().top/vh,n=0;while(n<STOPS.length&&y>=STOPS[n])n++;
  if(n!==at){at=n;var k=Math.min(n,figs.length-1);figs.forEach(function(f,i){f.classList.toggle('is',i===k);f.classList.toggle('was',i<k)});s.classList.toggle('end',n===STOPS.length)}
  s.classList.toggle('by',y>LAST+.52); /* the words bow out just before the door reaches them */
- figs.forEach(function(f,i){var a=i?STOPS[i-1]:-.5,b=i===2?LAST:STOPS[i];f.querySelector('img').style.transform='translate3d('+(-Math.max(0,Math.min(1,(y-a)/(b-a)))*10.7).toFixed(2)+'%,0,0)'})}
+}
 function turn(by){var n=Math.max(0,Math.min(STOPS.length,at+by));scrollTo({top:s.getBoundingClientRect().top+scrollY+vh*(n?STOPS[n-1]+.04:0),behavior:'smooth'})}
 /* laptops */
 function aim(){var y=-s.getBoundingClientRect().top-innerHeight*A;to=Math.max(0,Math.min(1,span?y/span:0))*dist}
