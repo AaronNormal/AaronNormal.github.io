@@ -275,3 +275,4 @@ body.p-index:not(#x):not(#y) main .cl figcaption{margin-top:10px;font-size:17px;
 @media(max-width:380px){body.p-index:not(#x):not(#y) main .ag .ag-h p span{display:inline}body.p-index:not(#x):not(#y) main .ag .ag-h p{text-wrap:balance}}
 @media(max-width:760px){body.p-index:not(#x):not(#y) main .ag{padding-top:44px}body.p-index:not(#x):not(#y) main .ag .ag-h p{text-wrap:balance}body.p-index:not(#x):not(#y) main .ag .ag-h p span{display:inline}body.p-index:not(#x):not(#y) main .prosp .lead span{text-wrap:balance}}
 @media(max-width:380px){body.p-index:not(#x):not(#y) main .prosp-h h2 br{display:none}body.p-index:not(#x):not(#y) main .prosp-h h2{text-wrap:balance}}
+body.p-index:not(#x):not(#y) main .cl figure:first-child img{object-position:78% 50%}
