@@ -183,7 +183,5 @@ body.p-index main .knock.wait.in .scenes picture.on,body.p-index main .knock.wai
 /* the brochure button fades in where it stands. Sliding it up past Safari's own bar made that bar flash dark */
 body #u-bar{transform:none;opacity:0;transition:opacity .3s ease,visibility 0s .3s}body #u-bar.on{opacity:1;transition:opacity .3s ease}
 @media(max-width:760px) and (max-height:619px) and (orientation:portrait){.fx.go.go{--h:calc(100svh - 404px)}.fx.go .fx-in{padding-top:48px}.fx.go .fx-big{top:48px}.fx.go.go .fx-c img{object-position:50% 84%}}
-/* phones: a menu icon you notice at a glance. The tap area stays 48px */
-@media(max-width:760px){body .top.top .burger.burger::before,body .bar.bar .burger.burger::before{width:28px;height:18px;background:linear-gradient(currentColor,currentColor) 0 0/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 8px/100% 2px no-repeat,linear-gradient(currentColor,currentColor) 0 16px/100% 2px no-repeat}}
 /* walking in: the first words arrive together with the day buttons, not a beat later */
 body.p-index main .knock.knock.go.in:not(.ran) .told-t>div.on{transition:opacity .45s ease,visibility 0s}
