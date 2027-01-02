@@ -259,26 +259,12 @@ body.p-index:not(#x):not(#y) main #school#school .prosp-f .btn{display:none}body
 body.p-index:not(#x):not(#y) main .ag .ag-t :is(b,i,em,span){color:inherit}
 @media(min-width:761px){.ag-g{row-gap:0}.ag-p{display:contents}.ag-t{grid-area:1/1;align-self:stretch;grid-auto-rows:1fr}.ag-i{grid-area:1/2}.ag-x{grid-area:2/2}body.p-index .ag-t button{padding:0;align-content:center}}
 /* after school: three clubs, all in view, nothing to swipe */
-.cl{max-width:1168px;margin:0 auto;padding:112px 24px 0}
+.cl{margin:0;padding:112px 0 0}
 body.p-index:not(#x):not(#y) main .cl h3{margin:0;text-align:center;font:500 36px/44px "DM Sans",system-ui,sans-serif;letter-spacing:-.025em;color:#1d1c18;text-wrap:balance}
-body.p-index:not(#x):not(#y) main .cl>p{margin:12px auto 0;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18}body.p-index:not(#x):not(#y) main .cl>p span{display:block}
-.cl-g{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:56px}
-body.p-index:not(#x):not(#y) main .cl figure{margin:0;padding:0;width:auto;max-width:none}
-body.p-index:not(#x):not(#y) main .cl img{display:block;width:100%;height:420px;object-fit:cover;border-radius:0;margin:0;max-width:none}
-body.p-index:not(#x):not(#y) main .cl figcaption{margin:14px 0 0;padding:0;text-align:left;font-size:18px;line-height:26px;font-weight:500;color:#1d1c18}
-@media(min-width:761px) and (max-width:1000px){body.p-index:not(#x):not(#y) main .cl img{height:300px}.cl-g{gap:16px}}
-@media(max-width:760px){.cl{padding:72px 0 0}body.p-index:not(#x):not(#y) main .cl h3{font-size:28px;line-height:34px;padding:0 20px}body.p-index:not(#x):not(#y) main .cl>p{font-size:18px;line-height:27px;padding:0 20px;text-wrap:balance}body.p-index:not(#x):not(#y) main .cl>p span{display:inline}
-.cl-g{grid-template-columns:1fr 1fr;gap:20px 12px;margin-top:28px;padding:0 20px}.cl-g figure:first-child{grid-column:1/-1}
-body.p-index:not(#x):not(#y) main .cl figure:first-child{margin:0 -20px}body.p-index:not(#x):not(#y) main .cl figure:first-child figcaption{padding:0 20px}
-body.p-index:not(#x):not(#y) main .cl img{height:auto;aspect-ratio:.8}body.p-index:not(#x):not(#y) main .cl figure:first-child img{aspect-ratio:1.36}
-body.p-index:not(#x):not(#y) main .cl figcaption{margin-top:10px;font-size:17px;line-height:24px}}
+body.p-index:not(#x):not(#y) main .cl>p{margin:12px auto 0;padding:0 24px;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18}body.p-index:not(#x):not(#y) main .cl>p span{display:block}
+@media(max-width:760px){.cl{padding:72px 0 0}body.p-index:not(#x):not(#y) main .cl h3{font-size:28px;line-height:34px;padding:0 20px}body.p-index:not(#x):not(#y) main .cl>p{font-size:18px;line-height:27px;padding:0 20px;text-wrap:balance}body.p-index:not(#x):not(#y) main .cl>p span{display:inline}}
 @media(max-width:380px){body.p-index:not(#x):not(#y) main .ag .ag-h p span{display:inline}body.p-index:not(#x):not(#y) main .ag .ag-h p{text-wrap:balance}}
 @media(max-width:760px){body.p-index:not(#x):not(#y) main .ag{padding-top:44px}body.p-index:not(#x):not(#y) main .ag .ag-h p{text-wrap:balance}body.p-index:not(#x):not(#y) main .ag .ag-h p span{display:inline}body.p-index:not(#x):not(#y) main .prosp .lead span{text-wrap:balance}}
 @media(max-width:380px){body.p-index:not(#x):not(#y) main .prosp-h h2 br{display:none}body.p-index:not(#x):not(#y) main .prosp-h h2{text-wrap:balance}}
-body.p-index:not(#x):not(#y) main .cl figure:first-child img{object-position:78% 50%}
 body.p-index:not(#x):not(#y) main #school .ag-s{max-width:1120px;margin:20px auto 0;padding:0 24px;box-sizing:content-box;text-align:center;font-size:20px;line-height:30px;color:#1d1c18}
 @media(max-width:760px){body.p-index:not(#x):not(#y) main #school .ag-s{margin-top:16px;padding:0 20px;box-sizing:border-box;font-size:18px;line-height:27px;text-wrap:balance}}
-body.p-index:not(#x):not(#y) main .cl figcaption{font-size:22px;line-height:28px;letter-spacing:-.015em}
-body.p-index:not(#x):not(#y) main .cl figcaption span{display:block;margin-top:4px;font-size:17px;line-height:25px;font-weight:400;letter-spacing:0;color:#4b514d;text-wrap:pretty}
-@media(max-width:760px){body.p-index:not(#x):not(#y) main .cl figcaption{font-size:20px;line-height:26px}body.p-index:not(#x):not(#y) main .cl figcaption span{font-size:16px;line-height:23px}}
-@media(min-width:761px){body.p-index:not(#x):not(#y) main .cl figure:nth-child(2) img{object-position:100% 50%}}

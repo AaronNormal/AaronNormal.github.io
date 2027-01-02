@@ -1,0 +1,18 @@
+/* one row of picture cards you swipe or step through. Used on the homepage (clubs) and the school page (what did you do today) */
+.cards{--e:max(24px,calc((100vw - 1120px)/2));--w:300px;--g:20px;margin-top:48px}
+body:not(#x):not(#y):not(#z) main .cards-r{display:flex;gap:var(--g);margin:0;padding:0 var(--e) 4px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--e);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.cards-r::-webkit-scrollbar{display:none}
+.cards-r:focus-visible{outline:3px solid #1d1c18;outline-offset:-3px}
+body:not(#x):not(#y):not(#z) main .cards-r figure{flex:0 0 var(--w);width:var(--w);min-width:0;max-width:none;margin:0;padding:0;scroll-snap-align:start}
+body:not(#x):not(#y):not(#z) main .cards-r img{display:block;width:100%;height:auto;aspect-ratio:4/5;max-width:none;margin:0;border-radius:0;object-fit:cover;object-position:50% 50%}
+body:not(#x):not(#y):not(#z) main .cards-r figcaption{display:block;margin:16px 0 0;padding:0;text-align:left;font:500 21px/28px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em;color:#1d1c18;text-wrap:balance}
+body:not(#x):not(#y):not(#z) main .cards-r figcaption span{display:block;margin-top:2px;font-size:17px;line-height:25px;font-weight:400;letter-spacing:0;color:#4b514d;white-space:nowrap}
+.cards-n{display:flex;justify-content:flex-end;gap:4px;margin:12px 0 0;padding:0 calc(var(--e) - 14px)}
+.cards-n[hidden]{display:none}
+.cards-n button{display:grid;place-items:center;width:48px;height:48px;margin:0;padding:0;border:0;background:none;color:#1d1c18;cursor:pointer;transition:opacity .15s ease-out}
+.cards-n button svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.cards-n button:disabled{opacity:.25;cursor:default}
+.cards-n button:focus-visible{outline:3px solid #1d1c18;outline-offset:-3px}
+@media(max-width:760px){.cards{--e:20px;--w:min(74vw,320px);--g:12px;margin-top:28px}
+body:not(#x):not(#y):not(#z) main .cards-r figcaption{margin-top:12px;font-size:20px;line-height:26px}body:not(#x):not(#y):not(#z) main .cards-r figcaption span{font-size:16px;line-height:24px}}
+@media(max-width:760px) and (pointer:coarse){.cards-n{display:none}}

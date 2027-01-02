@@ -18,17 +18,7 @@ body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open .down{displa
 body.p-school:not(#x):not(#y) main .sc :is(h2,p,figcaption,th,td){font-family:"DM Sans",system-ui,sans-serif;text-shadow:none}
 body.p-school:not(#x):not(#y) main :is(.sc h2,#run h2,#questions h2){margin:0 auto;padding:0 20px;max-width:16em;text-align:center;font-weight:500!important;font-size:clamp(40px,3.5vw,52px)!important;line-height:1.1;letter-spacing:-.032em;color:#1d1c18;text-wrap:balance}
 body.p-school:not(#x):not(#y) main .sc .sc-l{margin:20px auto 0;padding:0 20px;max-width:34em;text-align:center;font-size:20px;line-height:30px;color:#1d1c18;text-wrap:balance}
-body.p-school:not(#x):not(#y) main #run .pz-h p{color:#1d1c18}
-body.p-school:not(#x):not(#y) main #run#run{margin-top:0;max-width:none}
 
-/* what did you do today */
-.sc-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px;max-width:1168px;margin:56px auto 0;padding:0 24px}
-body.p-school:not(#x):not(#y) main .sc-g figure{margin:0;padding:0;width:auto;max-width:none}
-.sc-g figure:nth-child(1),.sc-g figure:nth-child(4){grid-column:span 2}
-body.p-school:not(#x):not(#y) main .sc-g img{display:block;width:100%;height:clamp(300px,34vw,500px);max-width:none;margin:0;border-radius:0;object-fit:cover}
-body.p-school:not(#x):not(#y) main .sc-g figure:nth-child(2) img{object-position:54% 50%}
-body.p-school:not(#x):not(#y) main .sc-g figure:nth-child(3) img{object-position:72% 50%}
-body.p-school:not(#x):not(#y) main .sc-g figcaption{margin:14px 0 0;padding:0;text-align:left;font-size:22px;line-height:28px;font-weight:500;letter-spacing:-.015em;color:#1d1c18}
 
 /* their class lives here */
 body.p-school:not(#x):not(#y) main .sc-w{display:block;width:100%;height:min(46vw,80svh);max-width:none;margin:clamp(44px,4.4vw,64px) 0 0;border-radius:0;object-fit:cover;object-position:50% 60%}
@@ -61,12 +51,6 @@ body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open small{margin
 .sc{padding-top:80px}
 body.p-school:not(#x):not(#y) main :is(.sc h2,#run h2,#questions h2){font-size:34px!important;line-height:38px}
 body.p-school:not(#x):not(#y) main .sc .sc-l{margin-top:16px;font-size:18px;line-height:27px}
-.sc-g{grid-template-columns:1fr 1fr;gap:28px 12px;margin-top:32px;padding:0 20px}
-body.p-school:not(#x):not(#y) main .sc-g figure:is(:nth-child(1),:nth-child(4)){margin:0 -20px}
-body.p-school:not(#x):not(#y) main .sc-g figure:is(:nth-child(1),:nth-child(4)) figcaption{padding:0 20px}
-body.p-school:not(#x):not(#y) main .sc-g img{height:auto;aspect-ratio:1.36}
-body.p-school:not(#x):not(#y) main .sc-g figure:is(:nth-child(2),:nth-child(3)) img{aspect-ratio:.8}
-body.p-school:not(#x):not(#y) main .sc-g figcaption{margin-top:10px;font-size:20px;line-height:26px}
 body.p-school:not(#x):not(#y) main .sc-w{height:auto;aspect-ratio:1.2;margin-top:32px}
 body.p-school:not(#x):not(#y) main .sc-t{width:calc(100% - 40px);margin-top:32px}
 body.p-school:not(#x):not(#y) main .sc-t tr>*{padding:16px 0;font-size:19px;line-height:26px}
@@ -79,3 +63,30 @@ body.p-school:not(#x):not(#y) main .sc .sc-a .btn{display:none}
 body.p-school:not(#x):not(#y) main #questions h2{margin-bottom:clamp(24px,2.8vw,40px)}
 /* phone on its side */
 @media(max-height:500px) and (orientation:landscape){body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open{--v:max(100svh,340px)}body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture{inset:0;height:100%;-webkit-mask-image:none;mask-image:none}body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open picture::after{display:block!important}body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open>div{inset:auto auto 16px 24px;text-align:left}body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open h1{margin:0;font-size:34px;line-height:1;text-align:left}body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open p{margin:10px 0 0;max-width:20em;font-size:16px;line-height:23px;text-align:left}body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open .btn{display:inline-flex;width:auto;min-height:48px;margin:14px 0 0;padding:0 24px}body.p-school.pale.woods:not(#x):not(#y):not(#z):not(#w) .open.open small{margin:8px 0 0;text-align:left}}
+
+/* the school run: what it is on the left, what it costs them on the right */
+.sr{background:#f5f6f4;color:#1d1c18;padding:clamp(72px,6.6vw,112px) 0}
+.sr-i{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);grid-template-areas:"p h" "p t" "p n";grid-template-rows:auto auto 1fr;column-gap:clamp(40px,5.4vw,80px);max-width:1168px;margin:0 auto;padding:0 24px}
+.sr-p{grid-area:p}.sr-t{grid-area:t}
+body.p-school:not(#x):not(#y):not(#z) main #run h2{grid-area:h;margin:0;padding:0;max-width:12em;text-align:left}
+body.p-school:not(#x):not(#y) main .sr-p img{display:block;width:100%;height:100%;min-height:520px;max-width:none;margin:0;border-radius:0;object-fit:cover;object-position:52% 50%}
+body.p-school:not(#x):not(#y) main .sr p{margin:0;padding:0;max-width:none;text-align:left;font-family:"DM Sans",system-ui,sans-serif;color:#1d1c18;text-shadow:none}
+body.p-school:not(#x):not(#y) main .sr .sr-q{margin-top:28px;font-size:20px;line-height:30px}
+.sr-q output{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sr input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:48px;margin:6px 0 0;border-radius:0;background:linear-gradient(90deg,#1d1c18 calc(var(--at,.4545)*100%),#cfd3ce 0) 50%/100% 4px no-repeat;cursor:pointer;touch-action:pan-y}
+.sr input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#1d1c18;border:4px solid #fff;box-shadow:0 1px 6px rgba(20,30,24,.35)}
+.sr input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#1d1c18;border:4px solid #fff;box-shadow:0 1px 6px rgba(20,30,24,.35)}
+.sr input:focus-visible{outline:3px solid #1d1c18;outline-offset:2px}
+.sr-e{display:flex;justify-content:space-between;font:400 15px/22px "DM Sans",system-ui,sans-serif;color:#5a605c}
+body.p-school:not(#x):not(#y) main .sr .sr-b{margin-top:32px;font-size:20px;line-height:30px;text-wrap:pretty}
+.sr-b b{display:block;margin:2px 0 8px;font-size:clamp(56px,5.2vw,76px);line-height:1.04;font-weight:500;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+body.p-school:not(#x):not(#y) main .sr .sr-r{margin-top:16px;font-size:20px;line-height:30px;font-weight:500}
+body.p-school:not(#x):not(#y) main .sr .sr-n{grid-area:n;align-self:end;margin-top:28px;font-size:15px;line-height:23px;color:#5a605c;text-wrap:pretty}
+@media(max-width:900px){.sr{padding:72px 0}
+.sr-i{display:block;max-width:600px;padding:0 20px}
+body.p-school:not(#x):not(#y):not(#z) main #run h2{margin:0 auto;text-align:center}
+.sr-p{margin:28px -20px 0}body.p-school:not(#x):not(#y) main .sr-p img{height:auto;min-height:0;aspect-ratio:1.62;object-position:50% 62%}
+body.p-school:not(#x):not(#y) main .sr .sr-q,body.p-school:not(#x):not(#y) main .sr .sr-b,body.p-school:not(#x):not(#y) main .sr .sr-r{font-size:18px;line-height:27px}
+.sr-b b{font-size:60px}}
+body.p-school:not(#x):not(#y):not(#z) main #run .sr-b b{color:#1d1c18}
+@media(min-width:901px){body.p-school:not(#x):not(#y):not(#z) main #run#run h2{max-width:none;font-size:clamp(34px,3vw,46px)!important}body.p-school:not(#x):not(#y) main .sr-p img{min-height:480px}}
