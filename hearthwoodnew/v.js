@@ -48,7 +48,7 @@
     k.classList.add('go','wait');
     /* nothing behind the door shows until the house and the door are ready */
     var ready=function(){k.classList.remove('wait')};Promise.all($$('.house img',k).map(function(i){return i.decode?i.decode().catch(function(){}):0})).then(ready);setTimeout(ready,8000);
-    var auto=null,last=0,press=0,HOLD=$('.fx')?1.05:.3,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+    var auto=null,last=0,press=0,HOLD=$('.fx')?.9:.3,clamp=function(x){return x<0?0:x>1?1:x},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
     function size(){
       var w=box.clientWidth,pr=box.appendChild(document.createElement('i'));pr.style.cssText='position:absolute;visibility:hidden;width:0;height:100svh';var h=pr.offsetHeight,gap=Math.max(0,box.clientHeight-h);pr.remove();box.style.setProperty('--gap',gap+'px');sc.style.transformOrigin='50% '+h/2+'px';var W=Math.max(w,(h+gap)*16/9)*1.113,H=W*9/16,cx=W*0.50000,cy=H*0.57712,L=w/2-cx,T=Math.min(-H*.03,Math.max(h+gap-H,h/2-cy+(w>760?36:0)));
       phone=w<761;house.style.cssText='width:'+W+'px;height:'+H+'px;left:'+L+'px;top:'+T+'px';leaf.style.setProperty('--deep',H*.95+'px');
