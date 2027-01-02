@@ -121,7 +121,7 @@ body.p-index:not(#x):not(#y) main .knock .told-t>div>p:not(.ask){font-size:17px;
 body.p-index:not(#x):not(#y) main .knock .told-t>div>p.ask{margin:0}
 body.p-index:not(#x):not(#y) main .knock .told>.picks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;width:auto;margin:18px 0 0;padding:0;overflow:visible}
 body.p-index:not(#x):not(#y) main .knock .picks button{height:46px;min-width:0;padding:0;font-size:16px;text-align:center;background-color:#f0efeb}
-body.p-index:not(#x):not(#y) main .knock .picks button[aria-pressed=true]{background-color:#26466f}
+body.p-index:not(#x):not(#y) main .knock .picks button[aria-pressed=true]{background-color:#1d1c18}
 body.p-index:not(#x):not(#y) main .knock .told>.k-map{top:12px;right:28px;gap:8px}}
 @media(min-width:761px){.told-t p span{display:block}}
 @media(hover:hover) and (min-width:761px){body.p-index:not(#x):not(#y) main .knock .picks button:not([aria-pressed=true]):hover{background-color:#e3e1da}}
@@ -137,13 +137,11 @@ body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open>div{bottom:22px}
 @media(max-width:374px) and (min-height:620px) and (max-height:700px) and (orientation:portrait){body.p-index.pale.woods:not(#x):not(#y):not(#z) .open.open picture{height:51%}}
 /* phones: each day's line breaks where the thought does */
 @media(min-width:375px) and (max-width:760px){body.p-index:not(#x):not(#y) main .knock .told-t p span{display:block}body.p-index:not(#x):not(#y) main .knock .told-t p{max-width:none}}
-/* the chosen day takes the front door's green, so the brochure button is the only black thing on the screen */
-body.p-index:not(#x):not(#y) main .knock .picks button[aria-pressed=true]{background-color:#26466f}
 /* the week plays by itself: today's button fills as its time passes */
 body.p-index .knock .picks button{position:relative;overflow:hidden;isolation:isolate}
 @keyframes day-fill{from{transform:scaleX(0)}to{transform:none}}
-body.p-index:not(#x):not(#y) main .knock.auto .picks button[aria-pressed=true]{background-color:#3b5a80}
-body.p-index .knock.auto .picks button[aria-pressed=true]::before{content:"";position:absolute;z-index:-1;inset:0;background:#26466f;transform-origin:0 50%;animation:day-fill 4.5s linear both}
+body.p-index:not(#x):not(#y) main .knock.auto .picks button[aria-pressed=true]{background-color:#6a675f}
+body.p-index .knock.auto .picks button[aria-pressed=true]::before{content:"";position:absolute;z-index:-1;inset:0;background:#1d1c18;transform-origin:0 50%;animation:day-fill 4.5s linear both}
 @media(hover:hover){body.p-index .knock.auto .told:hover .picks button::before{animation-play-state:paused}}
 /* iPhone Safari: the house runs down to the real bottom of the screen when the address bar shrinks, and the bar at the top stays light. The sides are trimmed on the section, because Safari trims the bottom too if it is done on the box */
 @supports (overflow-x:clip) and (height:1lvh){body.p-index main .knock.go{overflow-x:clip}body.p-index main .knock.go .knock-in{overflow:visible;clip-path:inset(0 0 calc(-1*var(--gap,0px)) 0)}}

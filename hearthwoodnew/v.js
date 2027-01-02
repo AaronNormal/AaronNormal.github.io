@@ -9,11 +9,11 @@
   matchMedia('(min-width:1101px)').addEventListener('change',function(m){if(m.matches&&!menu.hidden)setMenu(false)});
   /* phone button: away while another brochure button is on screen */
   var pin=$('.pin'),seen=new Set(),io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});pin.classList.toggle('on',!seen.size)});
-  $$('main .btn[href="#quiz"],.bk-g,.vmap,footer.hwx').forEach(function(e){io.observe(e)});
+  $$('.open .btn[href="#quiz"],.eve .btn[href="#quiz"],footer.hwx').forEach(function(e){io.observe(e)});
   /* laptop bar: arrives once the opening picture has gone, away over the evening and the map tour */
   var bar=$('.bar');var past=false,end=false,small=matchMedia('(max-width:760px)'),up=false,last=0,kdoor=$('.knock'),atDoor=function(){if(!kdoor||!small.matches)return false;var r=kdoor.getBoundingClientRect();return r.top<=64&&r.bottom>innerHeight*.6},setBar=function(){bar.classList.toggle('on',past&&!end&&(!small.matches||up&&!atDoor()))};
   /* phones: the logo and menu come back as soon as you scroll up */
-  addEventListener('scroll',function(){var y=scrollY;if(Math.abs(y-last)<8)return;var u=y<last;last=y;if(u!==up||small.matches){up=u;setBar()}},{passive:true});new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;setBar()},{rootMargin:'-90px 0px 0px'}).observe($('.open'));
+  addEventListener('scroll',function(){var y=scrollY;var u=y<last;if(u!==up&&Math.abs(y-last)<40)return;last=y;if(u!==up||small.matches){up=u;setBar()}},{passive:true});new IntersectionObserver(function(es){past=!es[0].isIntersecting&&es[0].boundingClientRect.top<0;setBar()},{rootMargin:'-90px 0px 0px'}).observe($('.open'));
   /* the closing picture has its own button, and the bar would sit on its headline */
   new IntersectionObserver(function(es){end=es[0].isIntersecting;setBar()},{rootMargin:'-90px 0px -80% 0px'}).observe($('.eve'));
   /* the knock: scroll or knock, the door swings, you go through it, then five places fill the screen */
@@ -62,7 +62,7 @@
       swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o;leaf.style.setProperty('--open',o);leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.16);leaf.style.setProperty('--shut',1-clamp(o*60));
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
       var gy=g.y*(1-z),hole=Math.max(g.dw*s/g.w,g.dh*s/g.h),fill=Math.min(hole,1+2*Math.abs(gy)/g.h)*1.03; /* the picture always fills the doorway */
-      sc.style.transform=z>=1&&e>=1?'none':'translate3d(0,'+gy+'px,0) scale('+(1+(Math.max(Math.pow(g.near,1-z)*Math.pow(1.1,z),fill)-1)*(1-e))+')';
+      sc.style.transform=z>=1&&e>=1?'none':'translate3d(0,'+gy+'px,0) scale('+(1+(Math.max(Math.pow(g.near,1-z),fill)-1)*(1-e))+')';
       sc.style.bottom=(phone?g.told*e:0)-g.gap*(1-e)+'px';
       k.classList.toggle('in',p>.9);k.classList.toggle('off',p>.05);
     }
