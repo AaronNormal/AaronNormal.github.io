@@ -185,3 +185,4 @@ body #u-bar{transform:none;opacity:0;transition:opacity .3s ease,visibility 0s .
 @media(max-width:760px) and (max-height:619px) and (orientation:portrait){.fx.go.go{--h:calc(100svh - 404px)}.fx.go .fx-in{padding-top:48px}.fx.go .fx-big{top:48px}.fx.go.go .fx-c img{object-position:50% 84%}}
 /* walking in: the first words arrive together with the day buttons, not a beat later */
 body.p-index main .knock.knock.go.in:not(.ran) .told-t>div.on{transition:opacity .45s ease,visibility 0s}
+@media(max-width:760px){body.p-index:not(#x):not(#y) main .knock.knock .told .k-map{background:none}}

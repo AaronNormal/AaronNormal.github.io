@@ -57,14 +57,14 @@
     function draw(){
       wait=0;var r=k.getBoundingClientRect();if(r.top>innerHeight*1.2||r.bottom<-200)return;
       var aim=clamp((-r.top-HOLD*g.h)/(g.h*1.2)),now=performance.now(),far=aim-p;if(auto!==null)p=auto;else if(Math.abs(far)<.0006||Math.abs(far)>.6)p=aim;else{p+=far*(1-Math.exp(-Math.min(34,now-(last||now-16))/85));wait=requestAnimationFrame(draw)}last=wait?now:0; /* scrolling by hand: the door glides after the finger instead of stepping with it */
-      var u=clamp((p-.05)/.48),o=ease(u),turn=Math.max(press,clamp(p/.04))*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=ease(clamp((p-.7)/.3)),s=Math.pow(g.far,z);
+      var u=clamp((p-.05)/.48),o=ease(u),turn=Math.max(press,clamp(p/.04))*(1-clamp((p-.5)/.04)),z=ease(clamp((p-.26)/.62)),e=ease(clamp((p-.66)/.28)),s=Math.pow(g.far,z);
       /* the handle turns, the latch gives, then the door swings into the light */
       swing.style.transform='rotateY('+(o*96)+'deg)';shade.style.opacity=o;leaf.style.setProperty('--open',o);leaf.style.setProperty('--turn',-26*turn+'deg');leaf.style.setProperty('--sheen',Math.sin(Math.PI*Math.min(1,o*1.15))*.16);leaf.style.setProperty('--shut',1-clamp(o*60));
       house.style.transform='translate3d(0,'+(-g.y*z)+'px,0) scale('+s+')';house.style.visibility=z>=1?'hidden':'visible';
       var gy=g.y*(1-z),hole=Math.max(g.dw*s/g.w,g.dh*s/g.h),fill=Math.min(hole,1+2*Math.abs(gy)/g.h)*1.03; /* the picture always fills the doorway */
       sc.style.transform=z>=1&&e>=1?'none':'translate3d(0,'+gy+'px,0) scale('+(1+(Math.max(Math.pow(g.near,1-z),fill)-1)*(1-e))+')';
       sc.style.bottom=(phone?g.told*e:0)+'px';
-      k.classList.toggle('in',p>.9);k.classList.toggle('off',p>.05);
+      k.classList.toggle('in',p>.94);k.classList.toggle('off',p>.05);
     }
     addEventListener('scroll',function(){if(!wait)wait=requestAnimationFrame(draw)},{passive:true});addEventListener('resize',size);size();addEventListener('load',size);
     /* press the button or the door: the handle goes down, the door swings and you walk in, all on a clock. The page itself only moves once, unseen, at the end */
