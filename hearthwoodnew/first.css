@@ -221,3 +221,40 @@ body.p-index:not(#x) main .knock.knock.go .told{padding-bottom:calc(96px + env(s
 @media(min-width:761px) and (orientation:landscape){.fx.go .fx-in>h2,.fx.go .fx-end{transition:opacity .28s ease}.fx.go figcaption{transition:opacity .28s ease,transform .5s cubic-bezier(.2,.7,.2,1)}}
 /* the link opens the door for you, so the button has nothing to ask */
 body.p-index .knock.knock.self .knock-b{opacity:0;visibility:hidden;transition:none}
+/* the school: pick your child's age. One picture that stays put, all four fees in view, nothing moves under your thumb */
+body.p-index:not(#x):not(#y) main .prosp .lead span{display:block}
+.ag{max-width:1168px;margin:0 auto;padding:88px 24px 0}
+body.p-index:not(#x):not(#y) main .ag .ag-h h3{margin:0;text-align:center;font:500 36px/44px "DM Sans",system-ui,sans-serif;letter-spacing:-.025em;color:#1d1c18}
+body.p-index:not(#x):not(#y) main .ag .ag-h p{margin:12px auto 0;text-align:center;font-size:20px;line-height:30px;color:#1d1c18;max-width:none}
+.ag-g{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:72px;margin-top:56px;align-items:start}
+.ag-t{display:grid;border-bottom:1px solid #dfe2df}
+body.p-index .ag-t button{appearance:none;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:baseline;width:100%;margin:0;padding:23px 0;border:0;border-top:1px solid #dfe2df;border-radius:0;background:none;text-align:left;cursor:pointer;color:#5a605c;font:400 17px/26px "DM Sans",system-ui,sans-serif;transition:color .2s ease}
+.ag-t b,.ag-t em{font-style:normal;font-weight:500;font-size:21px;line-height:28px;letter-spacing:-.015em;font-variant-numeric:tabular-nums}
+.ag-t i{grid-row:2;grid-column:1/-1;font-style:normal;font-size:16px;line-height:24px}.ag-t em span{font-weight:400;font-size:16px;letter-spacing:0}
+.ag-t button[aria-pressed=true]{color:#1d1c18!important;box-shadow:inset 0 2px 0 #1d1c18}
+.ag-t button:focus-visible{outline:2px solid #1d1c18;outline-offset:3px}@media(hover:hover){.ag-t button:hover{color:#1d1c18!important}}
+.ag-i,.ag-x{display:grid}.ag-i>*,.ag-x>*{grid-area:1/1}
+body.p-index:not(#x):not(#y) main .ag .ag-i img{display:block;width:100%;height:auto;aspect-ratio:1.5;object-fit:cover;border-radius:0;margin:0;max-width:none;opacity:0;transition:opacity 0s .32s}
+body.p-index:not(#x):not(#y) main .ag .ag-i img.on{opacity:1;z-index:1;transition:opacity .32s ease}
+.ag-x{margin-top:20px}.ag-x>div{visibility:hidden;opacity:0}.ag-x>div.on{visibility:visible;opacity:1;transition:opacity .32s ease}
+body.p-index:not(#x):not(#y) main .ag .ag-x small,body.p-index:not(#x):not(#y) main .ag .ag-f{display:none}
+body.p-index:not(#x):not(#y) main .ag .ag-x p{margin:0;max-width:none;text-align:left;font-size:20px;line-height:30px;color:#1d1c18;text-wrap:pretty}
+body.p-index:not(#x):not(#y) main .prosp .prosp-f{padding-top:64px}
+@media(min-width:761px) and (max-width:1000px){.ag-g{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:36px}}
+@media(max-width:760px){.ag{padding:64px 0 0}
+body.p-index:not(#x):not(#y) main .ag .ag-h{padding:0 20px}body.p-index:not(#x):not(#y) main .ag .ag-h h3{font-size:28px;line-height:34px}body.p-index:not(#x):not(#y) main .ag .ag-h p{font-size:18px;line-height:27px}body.p-index:not(#x):not(#y) main .ag .ag-h p span{display:block}
+.ag-g{display:block;margin-top:28px}.ag-t{grid-template-columns:repeat(4,1fr);padding:0 12px;border:0}
+body.p-index .ag-t button{display:block;padding:10px 0 12px;text-align:center;border:0;min-height:64px}
+.ag-t b,.ag-t em{display:block;font-size:17px;line-height:24px;white-space:nowrap}.ag-t em{font-weight:400;font-size:15px;line-height:20px;letter-spacing:0}.ag-t b span,.ag-t em span,.ag-t i{display:none}
+.ag-t button[aria-pressed=true]{box-shadow:none;position:relative}.ag-t button[aria-pressed=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;background:#1d1c18}
+.ag-p{margin-top:16px;touch-action:pan-y}
+body.p-index:not(#x):not(#y) main .ag .ag-i img{aspect-ratio:1.36}
+.ag-x{margin-top:20px;padding:0 20px}body.p-index:not(#x):not(#y) main .ag .ag-x small{display:block;font-size:16px;line-height:24px;color:#5a605c}
+body.p-index:not(#x):not(#y) main .ag .ag-x p{margin-top:6px;font-size:20px;line-height:28px;letter-spacing:-.01em;text-wrap:balance}
+body.p-index:not(#x):not(#y) main .ag .ag-x p.ag-f{display:block;margin-top:10px;font-size:17px;line-height:25px;letter-spacing:0;color:#5a605c}
+body.p-index:not(#x):not(#y) main .prosp .prosp-f{padding-top:36px}
+/* the brochure button is already fixed to the bottom of the screen: one is enough */
+body.p-index:not(#x):not(#y) main #school#school .prosp-f .btn{display:none}body.p-index:not(#x):not(#y) main #school#school .prosp-f .ln{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.ag *{transition:none!important}}
+body.p-index:not(#x):not(#y) main .ag .ag-t :is(b,i,em,span){color:inherit}
+@media(min-width:761px){.ag-g{row-gap:0}.ag-p{display:contents}.ag-t{grid-area:1/1;align-self:stretch;grid-auto-rows:1fr}.ag-i{grid-area:1/2}.ag-x{grid-area:2/2}body.p-index .ag-t button{padding:0;align-content:center}}
