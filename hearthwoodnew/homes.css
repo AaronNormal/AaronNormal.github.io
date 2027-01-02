@@ -1,0 +1,66 @@
+/* homepage homes: same heading, picker and carousel as the school above it */
+.hm{background:#f5f6f4;color:#1d1c18;padding:0}
+.hm-h{padding:112px 24px 0;text-align:center}
+body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h h2{margin:0 auto;padding:0;max-width:none;text-align:center;text-wrap:balance}
+body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{margin:20px auto 0;padding:0;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18}
+body.p-index:not(#x):not(#y) main .ag.hg{padding-top:64px}
+body.p-index:not(#x):not(#y) main .hg .ag-i img{object-position:50% 60%}
+.ag-t u{display:none;text-decoration:none}
+body.p-index:not(#x):not(#y) main .ag.hg .ag-f{display:block;margin-top:4px;color:#5a605c;font-size:17px;line-height:26px}
+/* the estate charge, folded away until you ask */
+.ec{max-width:1120px;margin:56px auto 0;border-block:1px solid #d5dad6}
+.ec summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;cursor:pointer;list-style:none;font:500 20px/28px "DM Sans",system-ui,sans-serif;letter-spacing:-.015em}
+.ec summary::-webkit-details-marker{display:none}.ec summary:focus-visible{outline:2px solid #1d1c18;outline-offset:3px}
+.ec summary svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease-out}.ec[open] summary svg{transform:rotate(180deg)}
+.ec-b{padding:0 0 32px}.ec dl{margin:0}.ec dl>div{display:grid;grid-template-columns:400px minmax(0,1fr);gap:72px;padding:14px 0;border-top:1px solid #dfe2df}
+.ec :is(dt,dd){margin:0;font:500 18px/27px "DM Sans",system-ui,sans-serif;color:#1d1c18}.ec dd{font-weight:400;color:#4b514d}
+body.p-index:not(#x):not(#y) main .ec-b p{max-width:44em;margin:24px 0 0;padding:0;text-align:left;font-size:17px;line-height:27px;color:#4b514d}.ec-b b{font-weight:500;color:#1d1c18}
+.hm-r{margin-top:96px;padding:104px 0;background:#fff}
+body.p-index:not(#x):not(#y):not(#z) main #homes .hm-r>h3,body.p-index:not(#x):not(#y):not(#z) main #homes .hg h3{margin:0;padding:0 24px;max-width:none;text-align:center;font:500 36px/44px "DM Sans",system-ui,sans-serif;letter-spacing:-.025em;color:#1d1c18;text-wrap:balance}
+body.p-index:not(#x):not(#y) main .hm-r>p{margin:12px auto 0;padding:0 24px;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18}
+.hm-g{margin:0;background:#fff}body.p-index:not(#x):not(#y) main .hm-g img{display:block;width:100%;max-width:none;height:min(44vw,640px);margin:0;border-radius:0;object-fit:cover;object-position:50% 62%}
+body.p-index:not(#x):not(#y) main .hm-g figcaption{margin:0;padding:24px 24px 0;max-width:none;text-align:center;font:500 24px/32px "DM Sans",system-ui,sans-serif;letter-spacing:-.02em;color:#1d1c18}
+.hm-c{display:flex;flex-direction:column;align-items:center;padding:56px 24px 112px;background:#fff;text-align:center}
+body.p-index:not(#x):not(#y) main .hm-c p{margin:0 0 24px;padding:0;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18;text-wrap:balance}
+body.p-index:not(#x):not(#y) main .hm-c .btn{margin:0}body.p-index:not(#x):not(#y) main .hm-c .ln{margin:24px 0 0}
+body.p-index:not(#x):not(#y) main .hm-c p.hm-n{margin:32px 0 0;max-width:32em;font-size:15px;line-height:23px;color:#5a605c}
+@media(min-width:761px) and (max-width:1168px){.ec{margin-inline:24px}.ec dl>div{grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:36px}}
+@media(max-width:760px){.hm-h{padding:80px 20px 0}
+body.p-index:not(#x):not(#y):not(#z) main #homes .hm-h p{margin-top:16px;font-size:18px;line-height:27px;text-wrap:balance}
+body.p-index:not(#x):not(#y) main .ag.hg{padding-top:44px}body.p-index:not(#x):not(#y) main .hg .ag-g{margin-top:20px}
+body.p-index:not(#x):not(#y) main .hg .ag-t{grid-template-columns:repeat(3,1fr)}.hg .ag-t u{display:inline}
+body.p-index:not(#x):not(#y) main .hg .ag-i img{object-position:50% 70%}
+body.p-index:not(#x):not(#y) main .ag.hg .ag-f{margin-top:10px}
+.ec{margin:32px 20px 0}.ec summary{min-height:64px;font-size:18px;line-height:26px}.ec dl>div{display:block;padding:12px 0}.ec :is(dt,dd){font-size:17px;line-height:25px}
+.hm-r{margin-top:64px;padding:72px 0}
+body.p-index:not(#x):not(#y):not(#z) main #homes .hm-r>h3,body.p-index:not(#x):not(#y):not(#z) main #homes .hg h3{padding:0 20px;font-size:28px;line-height:34px}
+body.p-index:not(#x):not(#y) main .hm-r>p{padding:0 20px;font-size:18px;line-height:27px;text-wrap:balance}
+body.p-index:not(#x):not(#y) main .hm-g img{height:auto;aspect-ratio:1.25;object-position:36% 50%}
+body.p-index:not(#x):not(#y) main .hm-g figcaption{padding:20px 20px 0;font-size:21px;line-height:28px}
+.hm-c{padding:40px 20px 80px}body.p-index:not(#x):not(#y) main .hm-c p{font-size:18px;line-height:27px}}
+
+/* the page's own section padding stays out of here */
+body.p-index:not(#x):not(#y):not(#z):not(#w):not(#v):not(#t) main section#homes.hm.hm{padding:0!important;margin:0;max-width:none;width:100%}
+body.p-index:not(#x):not(#y):not(#z) main #homes .hm-g{width:100%;max-width:none;margin:0;padding:0}body.p-index:not(#x):not(#y):not(#z) main #homes .hm-g figcaption{display:block;text-align:center!important}
+/* the ending: dark words and the same black button on clear daylight sky */
+body.p-index footer.hwx.hwx{background:#26466f!important}
+.fin{position:relative;height:clamp(640px,56vw,860px);overflow:hidden;background:#8fbbe2}
+body.p-index:not(#x):not(#y) footer.hwx .fin picture,body.p-index:not(#x):not(#y) footer.hwx .fin img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;border-radius:0;object-fit:cover;object-position:46% 100%;transform:none;opacity:1;z-index:0}
+.fin-t{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:clamp(56px,5.4vw,88px) 24px 0;text-align:center}
+body.p-index:not(#x):not(#y) footer.hwx .fin h2{margin:0;max-width:none;text-align:center;font:500 56px/62px "DM Sans",system-ui,sans-serif!important;letter-spacing:-.035em;color:#1d1c18}
+body.p-index:not(#x):not(#y) footer.hwx .fin p{margin:16px 0 0!important;max-width:none;text-align:center;font-size:20px;line-height:30px;color:#1d1c18;text-wrap:balance}
+body.p-index:not(#x):not(#y) footer.hwx .fin .btn{margin:28px 0 0!important}
+body.p-index:not(#x):not(#y) footer.hwx .fin small{display:block;margin:14px 0 0;font-size:15px;line-height:22px;color:#1d1c18;text-align:center}
+body.p-index:not(#x):not(#y) footer.hwx .sky{padding:0}body.p-index:not(#x):not(#y) footer.hwx .cols{padding-top:64px}
+@media(max-width:760px),(max-width:1000px) and (orientation:portrait){.fin{height:max(169vw,610px);max-height:1180px}body.p-index:not(#x):not(#y) footer.hwx .fin img{object-position:50% 100%}}
+@media(max-width:760px){.fin-t{padding:64px 20px 0}
+body.p-index:not(#x):not(#y) footer.hwx .fin h2{font-size:clamp(25px,8vw,36px)!important;line-height:1.12!important}
+body.p-index:not(#x):not(#y) footer.hwx .fin p{margin-top:14px!important;font-size:18px;line-height:27px}
+body.p-index:not(#x):not(#y) footer.hwx .fin .btn{width:100%;justify-content:center;margin-top:24px!important}body.p-index:not(#x):not(#y) footer.hwx .cols{padding-top:48px}}
+/* small laptops and sideways phones: everything stays on the sky, clear of the trees */
+@media(min-width:761px) and (max-width:1280px) and (orientation:landscape){.fin{height:max(56vw,700px)}.fin-t{padding-top:48px}
+body.p-index:not(#x):not(#y) footer.hwx .fin h2{font-size:44px!important;line-height:50px!important}
+body.p-index:not(#x):not(#y) footer.hwx .fin p{margin-top:12px!important;font-size:18px;line-height:27px}
+body.p-index:not(#x):not(#y) footer.hwx .fin .btn{margin-top:22px!important}body.p-index:not(#x):not(#y) footer.hwx .fin small{margin-top:10px}}
+/* phones: the brochure button is already fixed to the bottom of the screen, so the sections above it do not repeat it */
+@media(max-width:760px){body.p-index:not(#x):not(#y) main #homes#homes .hm-c .btn,body.p-index:not(#x):not(#y) main section#brochure#brochure .bk-s .btn{display:none}body.p-index:not(#x):not(#y) main #homes#homes .hm-c .ln{margin-top:0}}

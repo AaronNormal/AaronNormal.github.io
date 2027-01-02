@@ -97,3 +97,7 @@ body.p-school:not(#x):not(#y) main .sr .sr-w{margin-top:20px;font-size:26px;line
 @media(max-width:900px){body.p-school:not(#x):not(#y) main .sr .sr-w{font-size:23px;line-height:31px}}
 /* smallest phones: the drive stays on one line, so nothing hops as you drag */
 @media(max-width:350px){body.p-school:not(#x):not(#y) main .sr .sr-q{font-size:16px;letter-spacing:-.015em}}
+
+/* the journey reads as one line of its own, so nothing hops as the slider moves */
+.sr-q span{display:block;font-weight:600}
+@media(min-width:901px){body.p-school:not(#x):not(#y) main .sr .sr-q span{font-size:26px;line-height:34px;letter-spacing:-.02em}}@media(max-width:900px){body.p-school:not(#x):not(#y) main .sr .sr-q span{font-size:23px;line-height:31px;letter-spacing:-.02em}}

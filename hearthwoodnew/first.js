@@ -76,14 +76,14 @@ box.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x
 /* keyboard: tabbing to the link brings you to the end of the walk */
 s.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible')){box.scrollLeft=0;scrollTo({top:s.getBoundingClientRect().top+scrollY+(small.matches?vh*(STOPS[2]+.1):s.offsetHeight-2*innerHeight-2),behavior:'instant'})}});
 })();
-/* the school: pick your child's age by tap, arrow keys or a swipe on the picture */
-(function(){var g=document.querySelector('.ag');if(!g)return;var q=function(s){return [].slice.call(g.querySelectorAll(s))},b=q('.ag-t button'),im=q('.ag-i img'),tx=q('.ag-x>div'),p=g.querySelector('.ag-p'),n=0,want=0,told=false;
-function go(k,f){if(k<0||k>3||k===want)return;want=k;b.forEach(function(x,i){x.setAttribute('aria-pressed',i===k)});if(f)b[k].focus({preventScroll:true});
+/* the school and the homes: pick an age or a size by tap, arrow keys or a swipe on the picture */
+[].forEach.call(document.querySelectorAll('.ag'),function(g){var q=function(s){return [].slice.call(g.querySelectorAll(s))},b=q('.ag-t button'),im=q('.ag-i img'),tx=q('.ag-x>div'),p=g.querySelector('.ag-p'),want=Math.max(0,b.findIndex(function(x){return x.getAttribute('aria-pressed')==='true'})),n=want,told=false;
+function go(k,f){if(k<0||k>=b.length||k===want)return;want=k;b.forEach(function(x,i){x.setAttribute('aria-pressed',i===k)});if(f)b[k].focus({preventScroll:true});
 var i=im[k],put=function(){if(want!==k)return;n=k;im.forEach(function(x,m){x.classList.toggle('on',m===k)});tx.forEach(function(x,m){x.classList.toggle('on',m===k)})};i.loading='eager';i.decode?i.decode().then(put,put):put();
-if(!told&&window.hwTrack){told=true;hwTrack('school_age',{stage:k})}}
+if(!told&&window.hwTrack){told=true;hwTrack(g.dataset.track||'school_age',{stage:k})}}
 b.forEach(function(x,k){x.addEventListener('click',function(){go(k)})});
-g.querySelector('.ag-t').addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();go((want+d+4)%4,true)}});
+g.querySelector('.ag-t').addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();go((want+d+b.length)%b.length,true)}});
 var x0=null,y0=0;p.addEventListener('touchstart',function(e){x0=e.touches.length===1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
 p.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.5)go(want+(dx<0?1:-1))},{passive:true});
 /* the other three pictures are ready before you ask */
-if(window.IntersectionObserver){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();im.forEach(function(x){x.loading='eager'})}},{rootMargin:'600px 0px'});o.observe(g)}})();
+if(window.IntersectionObserver){var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){o.disconnect();im.forEach(function(x){x.loading='eager'})}},{rootMargin:'600px 0px'});o.observe(g)}});
